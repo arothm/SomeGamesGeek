@@ -1,0 +1,6601 @@
+[
+ {
+  "id": "abyssal-mask",
+  "name": "Abyssal Mask",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 10,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 300,
+    "percent": false
+   },
+   {
+    "key": "mana",
+    "label": "Mana",
+    "value": 300,
+    "percent": false
+   },
+   {
+    "key": "mr",
+    "label": "Magic Resist",
+    "value": 40,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Eternity",
+    "unique": true,
+    "text": "Restore mana equal to 15% of damage taken from champions. Restore health equal to 20% of mana spent, up to 25 health per cast, while toggle abilities can heal for up to 25 per second."
+   },
+   {
+    "kind": "Passive",
+    "name": "Abyssal",
+    "unique": true,
+    "text": "Generate stacks of Charge equal to 20% of incoming magic damage, which lasts 5 seconds and refreshes on subsequent hits. Immobilizing an enemy champion will consume all stacks to deal equal magic damage in an explosion around them."
+   }
+  ],
+  "recipe": [
+   "Catalyst of Aeons",
+   "Negatron Cloak"
+  ],
+  "cost": 2800,
+  "icon": "/img/wildrift/items/abyssal-mask.png",
+  "buildsInto": []
+ },
+ {
+  "id": "aether-wisp",
+  "name": "Aether Wisp",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 35,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Wisp",
+    "unique": true,
+    "text": "+5% move speed"
+   }
+  ],
+  "recipe": [
+   "Amplifying Tome"
+  ],
+  "cost": 950,
+  "icon": "/img/wildrift/items/aether-wisp.png",
+  "buildsInto": [
+   "Ardent Censer",
+   "Cosmic Drive",
+   "Infinity Orb",
+   "Lich Bane",
+   "Stormsurge"
+  ]
+ },
+ {
+  "id": "amaranths-twinguard",
+  "name": "Amaranth's Twinguard",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "armor",
+    "label": "Armor",
+    "value": 60,
+    "percent": false
+   },
+   {
+    "key": "mr",
+    "label": "Magic Resist",
+    "value": 60,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Endurance",
+    "unique": true,
+    "text": "Generates a stack of Endurance every second in combat with champions, which expires out of combat and stacks up to 5 times.\nAt max stacks, you gain 30% size, 20% tenacity, and 30% bonus armor and magic resistance."
+   }
+  ],
+  "recipe": [
+   "Negatron Cloak",
+   "Surging Scales"
+  ],
+  "cost": 3100,
+  "icon": "/img/wildrift/items/amaranths-twinguard.png",
+  "buildsInto": []
+ },
+ {
+  "id": "amplifying-tome",
+  "name": "Amplifying Tome",
+  "category": "basic",
+  "tier": 1,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 25,
+    "percent": false
+   }
+  ],
+  "effects": [],
+  "recipe": [],
+  "cost": 500,
+  "icon": "/img/wildrift/items/amplifying-tome.png",
+  "buildsInto": [
+   "Aether Wisp",
+   "Blasting Wand",
+   "Boots of Mana",
+   "Fiendish Codex",
+   "Haunting Guise",
+   "Hextech Alternator",
+   "Lich Bane",
+   "Lost Chapter",
+   "Mejai's Soulstealer",
+   "Needlessly Large Rod",
+   "Oblivion Orb",
+   "Prophet's Pendant",
+   "Psychic Projector",
+   "Stormsurge"
+  ]
+ },
+ {
+  "id": "ancient-coin",
+  "name": "Ancient Coin",
+  "category": "basic",
+  "tier": 1,
+  "menu": [
+   "physical",
+   "magical",
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 5,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 80,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Offering",
+    "unique": true,
+    "text": "Generates a charge every 30 seconds, up to 3 charges. While you are near an allied champion, nearby minions that die will each consume a charge. Consuming a charge will grant 65 gold and heal you for 20–80 (levels 0–100) You earn 50% reduced gold from killing minions and monsters. Killing minions will also grant 100% kill gold gold to the nearby ally."
+   },
+   {
+    "kind": "Passive",
+    "name": "Quest",
+    "unique": true,
+    "text": "Earn 750 gold using Quest items to upgrade to Talisman of Ascension."
+   }
+  ],
+  "recipe": [],
+  "cost": 500,
+  "limit": "Offering charges are disabled while near allies with Quest items.",
+  "icon": "/img/wildrift/items/ancient-coin.png",
+  "buildsInto": [
+   "Talisman of Ascension"
+  ]
+ },
+ {
+  "id": "archangels-staff",
+  "name": "Archangel's Staff",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 20,
+    "percent": false
+   },
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 35,
+    "percent": false
+   },
+   {
+    "key": "mana",
+    "label": "Mana",
+    "value": 500,
+    "percent": false
+   },
+   {
+    "key": "mpen",
+    "label": "Magic Pen",
+    "value": 7,
+    "percent": true
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Awe",
+    "unique": true,
+    "text": "Grants bonus ability power equal to 1% maximum mana. Refunds 25% of mana spent."
+   },
+   {
+    "kind": "Passive",
+    "name": "Mana Charge",
+    "unique": true,
+    "text": "Generates a charge every 4 seconds, up to 3 charges. Each mana expenditure consumes a charge and grants +15 mana, stacking up to 700 mana."
+   },
+   {
+    "kind": "Passive",
+    "name": "",
+    "unique": false,
+    "text": "Transforms into Seraph's Embrace at +700 mana."
+   }
+  ],
+  "recipe": [
+   "Lost Chapter",
+   "Ring of Revelation",
+   "Tear of the Goddess"
+  ],
+  "cost": 2950,
+  "icon": "/img/wildrift/items/archangels-staff.png",
+  "buildsInto": [
+   "Seraph's Embrace"
+  ]
+ },
+ {
+  "id": "ardent-censer",
+  "name": "Ardent Censer",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 20,
+    "percent": false
+   },
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 55,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 250,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Ardent",
+    "unique": true,
+    "text": "+5% move speed."
+   },
+   {
+    "kind": "Passive",
+    "name": "Censer",
+    "unique": true,
+    "text": "Healing or shielding another allied champion will enhance them for 6 seconds, granting 15–40% (by level) bonus attack speed and 20–40 (by level) bonus magic damage on-hit on basic attacks."
+   }
+  ],
+  "recipe": [
+   "Kindlegem",
+   "Aether Wisp",
+   "Ring of Revelation"
+  ],
+  "cost": 2800,
+  "icon": "/img/wildrift/items/ardent-censer.png",
+  "buildsInto": []
+ },
+ {
+  "id": "awakened-soulstealer",
+  "name": "Awakened Soulstealer",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 20,
+    "percent": false
+   },
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 65,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 150,
+    "percent": false
+   },
+   {
+    "key": "mpen",
+    "label": "Magic Pen",
+    "value": 7,
+    "percent": true
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Soul Hunt",
+    "unique": true,
+    "text": "+15 magic penetration."
+   },
+   {
+    "kind": "Passive",
+    "name": "Soulflare",
+    "unique": true,
+    "text": "Takedowns against enemy champions within 3 seconds of damaging them will reduce your abilities' remaining cooldowns by 25%."
+   }
+  ],
+  "recipe": [
+   "Fiendish Codex",
+   "Prophet's Pendant",
+   "Ring of Revelation"
+  ],
+  "cost": 3000,
+  "icon": "/img/wildrift/items/awakened-soulstealer.png",
+  "buildsInto": []
+ },
+ {
+  "id": "b-f-sword",
+  "name": "B. F. Sword",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 40,
+    "percent": false
+   }
+  ],
+  "effects": [],
+  "recipe": [
+   "Long Sword",
+   "Long Sword"
+  ],
+  "cost": 1500,
+  "icon": "/img/wildrift/items/b-f-sword.png",
+  "buildsInto": [
+   "Guardian Angel",
+   "Infinity Edge",
+   "Spear of Shojin",
+   "Sterak's Gage",
+   "Terminus"
+  ]
+ },
+ {
+  "id": "bamis-cinder",
+  "name": "Bami's Cinder",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 250,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Immolate",
+    "unique": true,
+    "text": "While in combat, deal 10–20 (by level) magic damage per second to nearby enemies, increased to 115% against minions and monsters."
+   }
+  ],
+  "recipe": [
+   "Ruby Crystal",
+   "Shimmering Spark"
+  ],
+  "cost": 1300,
+  "icon": "/img/wildrift/items/bamis-cinder.png",
+  "buildsInto": [
+   "Sunfire Aegis",
+   "Titanic Hydra"
+  ]
+ },
+ {
+  "id": "berserkers-greaves",
+  "name": "Berserker's Greaves",
+  "category": "boots",
+  "tier": 2,
+  "menu": [],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 20,
+    "percent": false
+   },
+   {
+    "key": "as",
+    "label": "Attack Speed",
+    "value": 35,
+    "percent": true
+   },
+   {
+    "key": "msflat",
+    "label": "Move Speed",
+    "value": 45,
+    "percent": false
+   }
+  ],
+  "effects": [],
+  "recipe": [
+   "Boots of Speed",
+   "Long Sword"
+  ],
+  "cost": 1400,
+  "icon": "/img/wildrift/items/berserkers-greaves.png",
+  "buildsInto": []
+ },
+ {
+  "id": "black-cleaver",
+  "name": "Black Cleaver",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 40,
+    "percent": false
+   },
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 20,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 350,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Sunder",
+    "unique": true,
+    "text": "Dealing physical damage to an enemy champion inflicts 4% armor reduction for 6 seconds, refreshing on subsequent hits and stacking up to 6 times for 24% reduction."
+   },
+   {
+    "kind": "Passive",
+    "name": "Rage",
+    "unique": true,
+    "text": "Basic attacks on-hit grant +20 (melee) / 10 (ranged) bonus move speed for 2 seconds. Killing a unit grants +60 (melee) / 30 (ranged) bonus move speed instead. Bonuses do not stack."
+   }
+  ],
+  "recipe": [
+   "Kindlegem",
+   "Long Sword",
+   "Phage"
+  ],
+  "cost": 3000,
+  "icon": "/img/wildrift/items/black-cleaver.png",
+  "buildsInto": []
+ },
+ {
+  "id": "black-mist-scythe",
+  "name": "Black Mist Scythe",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical",
+   "magical",
+   "defense"
+  ],
+  "stats": [],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Versatile",
+    "unique": true,
+    "text": "Gain 14 bonus attack damage or 28 ability power (Adaptive)."
+   },
+   {
+    "kind": "Passive",
+    "name": "Soulcast",
+    "unique": true,
+    "text": "Generates a stack every 60 seconds, granting 75 gold, 25 bonus health, and 2 bonus attack damage or 4 ability power (Adaptive).\nThis stacks up to 10 times for 750 gold, 250 bonus health, and 20 bonus attack damage or 40 ability power (Adaptive)."
+   }
+  ],
+  "recipe": [
+   "Spectral Sickle"
+  ],
+  "cost": "=>Spectral Sickle",
+  "icon": "/img/wildrift/items/black-mist-scythe.png",
+  "buildsInto": []
+ },
+ {
+  "id": "blade-of-the-ruined-king",
+  "name": "Blade of the Ruined King",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 25,
+    "percent": false
+   },
+   {
+    "key": "as",
+    "label": "Attack Speed",
+    "value": 35,
+    "percent": true
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Thirst",
+    "unique": true,
+    "text": "+12% physical vamp."
+   },
+   {
+    "kind": "Passive",
+    "name": "Ruined Strikes",
+    "unique": true,
+    "text": "Basic attacks deal bonus physical damage on-hit equal to 9% (melee) / 6% (ranged) target's current health, with a minimum of 15 against all units, and a maximum of 60 against monsters."
+   },
+   {
+    "kind": "Passive",
+    "name": "Drain",
+    "unique": true,
+    "text": "Hitting a champion with 3 basic attacks or abilities within 2 seconds will deal 30–100 (by level) magic damage on-hit and slow the target by 25% for 2 seconds, while granting you 25% bonus move speed for the same duration.",
+    "cooldown": "60"
+   }
+  ],
+  "recipe": [
+   "Vampiric Scepter",
+   "Recurve Bow"
+  ],
+  "cost": 3200,
+  "icon": "/img/wildrift/items/blade-of-the-ruined-king.png",
+  "buildsInto": []
+ },
+ {
+  "id": "blasting-wand",
+  "name": "Blasting Wand",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 40,
+    "percent": false
+   }
+  ],
+  "effects": [],
+  "recipe": [
+   "Amplifying Tome"
+  ],
+  "cost": 900,
+  "icon": "/img/wildrift/items/blasting-wand.png",
+  "buildsInto": [
+   "Harmonic Echo",
+   "Horizon Focus",
+   "Liandry's Torment",
+   "Luden's Echo",
+   "Oceanid's Trident",
+   "Rabadon's Deathcap",
+   "Rod of Ages",
+   "Rylai's Crystal Scepter",
+   "Stormsurge"
+  ]
+ },
+ {
+  "id": "bloodthirster",
+  "name": "Bloodthirster",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 50,
+    "percent": false
+   },
+   {
+    "key": "crit",
+    "label": "Critical Rate",
+    "value": 25,
+    "percent": true
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Bloody",
+    "unique": true,
+    "text": "+12% Physical Vamp."
+   },
+   {
+    "kind": "Passive",
+    "name": "Bloodsworn",
+    "unique": true,
+    "text": "While above 50% maximum health, gain 11–25 (by level) bonus attack damage and 10% bonus attack speed."
+   }
+  ],
+  "recipe": [
+   "Cloak of Agility",
+   "Long Sword",
+   "Vampiric Scepter"
+  ],
+  "cost": 3300,
+  "icon": "/img/wildrift/items/bloodthirster.png",
+  "buildsInto": []
+ },
+ {
+  "id": "boots-of-dynamism",
+  "name": "Boots of Dynamism",
+  "category": "boots",
+  "tier": 1,
+  "menu": [],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 30,
+    "percent": false
+   },
+   {
+    "key": "msflat",
+    "label": "Move Speed",
+    "value": 45,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Strike",
+    "unique": true,
+    "text": "+10 armor penetration."
+   }
+  ],
+  "recipe": [
+   "Boots of Speed",
+   "Long Sword"
+  ],
+  "cost": 1400,
+  "icon": "/img/wildrift/items/boots-of-dynamism.png",
+  "buildsInto": []
+ },
+ {
+  "id": "boots-of-mana",
+  "name": "Boots of Mana",
+  "category": "boots",
+  "tier": 1,
+  "menu": [],
+  "stats": [
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 55,
+    "percent": false
+   },
+   {
+    "key": "mp5",
+    "label": "Mana Regen",
+    "value": 150,
+    "percent": false
+   },
+   {
+    "key": "msflat",
+    "label": "Move Speed",
+    "value": 45,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Magic Break",
+    "unique": true,
+    "text": "+8 magic penetration."
+   }
+  ],
+  "recipe": [
+   "Boots of Speed",
+   "Amplifying Tome"
+  ],
+  "cost": 1400,
+  "icon": "/img/wildrift/items/boots-of-mana.png",
+  "buildsInto": []
+ },
+ {
+  "id": "boots-of-speed",
+  "name": "Boots of Speed",
+  "category": "boots",
+  "tier": 1,
+  "menu": [],
+  "stats": [
+   {
+    "key": "msflat",
+    "label": "Move Speed",
+    "value": 25,
+    "percent": false
+   }
+  ],
+  "effects": [],
+  "recipe": [],
+  "cost": 400,
+  "icon": "/img/wildrift/items/boots-of-speed.png",
+  "buildsInto": [
+   "Berserker's Greaves",
+   "Boots of Dynamism",
+   "Boots of Mana",
+   "Gluttonous Greaves",
+   "Ionian Boots of Lucidity",
+   "Mercury's Treads",
+   "Plated Steelcaps"
+  ]
+ },
+ {
+  "id": "bramble-vest",
+  "name": "Bramble Vest",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "armor",
+    "label": "Armor",
+    "value": 30,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Thorns",
+    "unique": true,
+    "text": "When struck by a basic attack, you deal 4 (+ 6% bonus armor) magic damage to the attacker and, if they are a champion, inflict 40% Grievous Wounds for 3 seconds."
+   }
+  ],
+  "recipe": [
+   "Cloth Armor"
+  ],
+  "cost": 1000,
+  "icon": "/img/wildrift/items/bramble-vest.png",
+  "buildsInto": [
+   "Thornmail"
+  ]
+ },
+ {
+  "id": "brawlers-gloves",
+  "name": "Brawler's Gloves",
+  "category": "basic",
+  "tier": 1,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "crit",
+    "label": "Critical Rate",
+    "value": 10,
+    "percent": true
+   }
+  ],
+  "effects": [],
+  "recipe": [],
+  "cost": 500,
+  "icon": "/img/wildrift/items/brawlers-gloves.png",
+  "buildsInto": [
+   "Cloak of Agility",
+   "Immortal Shieldbow",
+   "Mortal Reminder",
+   "Phantom Dancer",
+   "Stormrazor",
+   "Zeal"
+  ]
+ },
+ {
+  "id": "bulwark-of-the-mountain",
+  "name": "Bulwark of the Mountain",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical",
+   "magical",
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 10,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 175,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Soulcast",
+    "unique": true,
+    "text": "Generates a stack every 60 seconds, granting 75 gold, 25 bonus health, and 2 bonus attack damage or 4 ability power (Adaptive).\nThis stacks up to 10 times for 750 gold, 250 bonus health, and 20 bonus attack damage or 40 ability power (Adaptive)."
+   }
+  ],
+  "recipe": [
+   "Relic Shield"
+  ],
+  "cost": "=>Relic Shield",
+  "icon": "/img/wildrift/items/bulwark-of-the-mountain.png",
+  "buildsInto": []
+ },
+ {
+  "id": "catalyst-of-aeons",
+  "name": "Catalyst of Aeons",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 200,
+    "percent": false
+   },
+   {
+    "key": "mana",
+    "label": "Mana",
+    "value": 300,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Eternity",
+    "unique": true,
+    "text": "You restore mana equal to 15% of incoming damage taken from champions, and heal for 20% of mana spent, up to 15 health per cast. Toggled abilities can only heal for up to 15 per second."
+   }
+  ],
+  "recipe": [
+   "Ruby Crystal"
+  ],
+  "cost": 1100,
+  "icon": "/img/wildrift/items/catalyst-of-aeons.png",
+  "buildsInto": [
+   "Abyssal Mask",
+   "Redemption",
+   "Rod of Ages"
+  ]
+ },
+ {
+  "id": "caulfields-warhammer",
+  "name": "Caulfield's Warhammer",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 25,
+    "percent": false
+   },
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 10,
+    "percent": false
+   }
+  ],
+  "effects": [],
+  "recipe": [
+   "Long Sword"
+  ],
+  "cost": 1200,
+  "icon": "/img/wildrift/items/caulfields-warhammer.png",
+  "buildsInto": [
+   "Chempunk Chainsword",
+   "Death's Dance",
+   "Duskblade of Draktharr",
+   "Eclipse",
+   "Essence Reaver",
+   "Hubris",
+   "Manamune",
+   "Navori Quickblades",
+   "Serpent's Fang",
+   "Serylda's Grudge",
+   "Sundered Sky",
+   "Youmuu's Ghostblade"
+  ]
+ },
+ {
+  "id": "chain-vest",
+  "name": "Chain Vest",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "armor",
+    "label": "Armor",
+    "value": 40,
+    "percent": false
+   }
+  ],
+  "effects": [],
+  "recipe": [
+   "Cloth Armor"
+  ],
+  "cost": 900,
+  "icon": "/img/wildrift/items/chain-vest.png",
+  "buildsInto": [
+   "Dawnshroud",
+   "Dead Man's Plate",
+   "Death's Dance",
+   "Guardian Angel",
+   "Protector's Vow",
+   "Thornmail"
+  ]
+ },
+ {
+  "id": "chempunk-chainsword",
+  "name": "Chempunk Chainsword",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 45,
+    "percent": false
+   },
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 15,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 250,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Punishment",
+    "unique": true,
+    "text": "Dealing physical damage to enemy champions inflicts 50% Grievous Wounds for 3 seconds."
+   }
+  ],
+  "recipe": [
+   "Caulfield's Warhammer",
+   "Executioner's Calling"
+  ],
+  "cost": 2800,
+  "icon": "/img/wildrift/items/chempunk-chainsword.png",
+  "buildsInto": []
+ },
+ {
+  "id": "cloak-of-agility",
+  "name": "Cloak of Agility",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "crit",
+    "label": "Critical Rate",
+    "value": 20,
+    "percent": true
+   }
+  ],
+  "effects": [],
+  "recipe": [
+   "Brawler's Gloves"
+  ],
+  "cost": 1000,
+  "icon": "/img/wildrift/items/cloak-of-agility.png",
+  "buildsInto": [
+   "Bloodthirster",
+   "Essence Reaver",
+   "Infinity Edge",
+   "Navori Quickblades",
+   "Solari Chargeblade",
+   "The Collector"
+  ]
+ },
+ {
+  "id": "cloth-armor",
+  "name": "Cloth Armor",
+  "category": "basic",
+  "tier": 1,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "armor",
+    "label": "Armor",
+    "value": 20,
+    "percent": false
+   }
+  ],
+  "effects": [],
+  "recipe": [],
+  "cost": 500,
+  "icon": "/img/wildrift/items/cloth-armor.png",
+  "buildsInto": [
+   "Bramble Vest",
+   "Chain Vest",
+   "Glacial Shroud",
+   "Seeker's Armguard",
+   "Surging Scales",
+   "Warden's Mail"
+  ]
+ },
+ {
+  "id": "control-ward",
+  "name": "Control Ward",
+  "category": "trinket",
+  "tier": null,
+  "menu": [],
+  "stats": [],
+  "effects": [
+   {
+    "kind": "Active",
+    "name": "",
+    "unique": false,
+    "text": "Place a visible Control Ward at the target location ( 500 range), which grants sight over the surrounding 900 units and reveals enemy wards, stealthed traps, and camouflaged champions.",
+    "cooldown": "100"
+   }
+  ],
+  "recipe": [],
+  "cost": null,
+  "limit": "controlwarding, trinket",
+  "icon": "/img/wildrift/items/control-ward.png",
+  "buildsInto": []
+ },
+ {
+  "id": "cosmic-drive",
+  "name": "Cosmic Drive",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 75,
+    "percent": false
+   },
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 30,
+    "percent": false
+   },
+   {
+    "key": "mpen",
+    "label": "Magic Pen",
+    "value": 7,
+    "percent": true
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Hyperdrive",
+    "unique": true,
+    "text": "+5% move speed."
+   },
+   {
+    "kind": "Passive",
+    "name": "Spellweaving",
+    "unique": true,
+    "text": "Damaging an enemy champion with abilities or empowered attacks grants bonus move speed equal to 30 (+ 70% ability haste from items), decaying over 2 seconds (1 second cooldown per source)."
+   }
+  ],
+  "recipe": [
+   "Aether Wisp",
+   "Fiendish Codex"
+  ],
+  "cost": 2800,
+  "icon": "/img/wildrift/items/cosmic-drive.png",
+  "buildsInto": []
+ },
+ {
+  "id": "crown-of-the-shattered-queen",
+  "name": "Crown of the Shattered Queen",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 20,
+    "percent": false
+   },
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 60,
+    "percent": false
+   },
+   {
+    "key": "mpen",
+    "label": "Magic Pen",
+    "value": 7,
+    "percent": true
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Safeguard",
+    "unique": true,
+    "text": "Grants a spell shield that blocks the next hostile ability. When the shield is broken, gain 50% incoming damage reduction for 1.5 seconds.",
+    "cooldown": "40"
+   },
+   {
+    "kind": "Passive",
+    "name": "Poise",
+    "unique": true,
+    "text": "While Safeguard is not on cooldown, gain 20 ability power. Your damaging active abilities against champions will reduce Safeguard's remaining cooldown by 4 seconds."
+   }
+  ],
+  "recipe": [
+   "Fiendish Codex",
+   "Lost Chapter",
+   "Ring of Revelation"
+  ],
+  "cost": 3000,
+  "icon": "/img/wildrift/items/crown-of-the-shattered-queen.png",
+  "buildsInto": []
+ },
+ {
+  "id": "crystalline-reflector",
+  "name": "Crystalline Reflector",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 70,
+    "percent": false
+   },
+   {
+    "key": "armor",
+    "label": "Armor",
+    "value": 40,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 200,
+    "percent": false
+   },
+   {
+    "key": "mpen",
+    "label": "Magic Pen",
+    "value": 7,
+    "percent": true
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Mirrored Force",
+    "unique": true,
+    "text": "Ability casts generate a stack lasting 3 seconds, refreshing on subsequent casts and stacking up to 3 times.\nPhysical damage taken from enemy champions is reduced by 8–25 (by level), consuming a stack and dealing 10 (+ 3% AP) (+ 1% bonus health) magic damage to the attacker."
+   }
+  ],
+  "recipe": [
+   "Haunting Guise",
+   "Seeker's Armguard"
+  ],
+  "cost": 3000,
+  "icon": "/img/wildrift/items/crystalline-reflector.png",
+  "buildsInto": []
+ },
+ {
+  "id": "dagger",
+  "name": "Dagger",
+  "category": "basic",
+  "tier": 1,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "as",
+    "label": "Attack Speed",
+    "value": 15,
+    "percent": true
+   }
+  ],
+  "effects": [],
+  "recipe": [],
+  "cost": 500,
+  "icon": "/img/wildrift/items/dagger.png",
+  "buildsInto": [
+   "Kircheis Shard",
+   "Noonquiver",
+   "Phantom Dancer",
+   "Recurve Bow",
+   "Stinger",
+   "Zeal"
+  ]
+ },
+ {
+  "id": "dawnshroud",
+  "name": "Dawnshroud",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "armor",
+    "label": "Armor",
+    "value": 50,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 250,
+    "percent": false
+   },
+   {
+    "key": "mr",
+    "label": "Magic Resist",
+    "value": 30,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Dawnbringer",
+    "unique": true,
+    "text": "If you are within 400 units of an enemy champion when you immobilize an enemy champion or are immobilized by enemy champions, you deal 80 (+ 5% bonus health) magic damage to nearby enemy champions and reveal them for 3 seconds.",
+    "cooldown": "3"
+   }
+  ],
+  "recipe": [
+   "Spectre's Cowl",
+   "Chain Vest"
+  ],
+  "cost": 2700,
+  "icon": "/img/wildrift/items/dawnshroud.png",
+  "buildsInto": []
+ },
+ {
+  "id": "dead-mans-plate",
+  "name": "Dead Man's Plate",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "armor",
+    "label": "Armor",
+    "value": 50,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 250,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Relentless",
+    "unique": true,
+    "text": "+5% move speed."
+   },
+   {
+    "kind": "Passive",
+    "name": "Momentum",
+    "unique": true,
+    "text": "Your movement generates stacks of Momentum, which is all expended by basic attacks and decays while movement is impaired.\nEach stack grants 0.4 bonus move speed, stacking up to 100 times for 40 bonus move speed."
+   },
+   {
+    "kind": "Passive",
+    "name": "Crushing Blow",
+    "unique": true,
+    "text": "Your basic attacks deal bonus magic damage equal to expended Momentum. Melee basic attacks that expend maximum Momentum also slow by 50% for 1 second."
+   }
+  ],
+  "recipe": [
+   "Winged Moonplate",
+   "Chain Vest"
+  ],
+  "cost": 2900,
+  "icon": "/img/wildrift/items/dead-mans-plate.png",
+  "buildsInto": []
+ },
+ {
+  "id": "deaths-dance",
+  "name": "Death's Dance",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 35,
+    "percent": false
+   },
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 15,
+    "percent": false
+   },
+   {
+    "key": "armor",
+    "label": "Armor",
+    "value": 40,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Cauterize",
+    "unique": true,
+    "text": "35% (melee) / 15% (ranged) of physical damage taken from enemy champions is instead dealt as true damage over 3 seconds, dealing a third of the stored damage every second."
+   },
+   {
+    "kind": "Passive",
+    "name": "Dance",
+    "unique": true,
+    "text": "Champion takedowns remove Cauterize's remaining stored damage and heal you for 12% maximum health over 2 seconds."
+   }
+  ],
+  "recipe": [
+   "Chain Vest",
+   "Caulfield's Warhammer"
+  ],
+  "cost": 3000,
+  "icon": "/img/wildrift/items/deaths-dance.png",
+  "buildsInto": []
+ },
+ {
+  "id": "divine-sunderer",
+  "name": "Divine Sunderer",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 25,
+    "percent": false
+   },
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 25,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 425,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Spellblade",
+    "unique": true,
+    "text": "After using an ability, your next basic attack within 10 seconds deals bonus physical damage on-hit equal to 10% (melee) / 7% (ranged) target's maximum health, with a minimum damage equal to 125% base AD and a maximum damage against monsters equal to 225% base AD.\nAgainst champions, you also heal for 7% (melee) / 3% (ranged) target's maximum health, with a minimum heal equal to 90% (melee) / 50% (ranged) base AD.",
+    "cooldown": "1.5 (post-effect)"
+   }
+  ],
+  "recipe": [
+   "Sheen",
+   "Jaurim's Fist",
+   "Kindlegem"
+  ],
+  "cost": 3400,
+  "icon": "/img/wildrift/items/divine-sunderer.png",
+  "buildsInto": []
+ },
+ {
+  "id": "duskblade-of-draktharr",
+  "name": "Duskblade of Draktharr",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 55,
+    "percent": false
+   },
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 10,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Razor",
+    "unique": true,
+    "text": "+18 armor penetration."
+   },
+   {
+    "kind": "Passive",
+    "name": "Nightstalker",
+    "unique": true,
+    "text": "Your next basic attack against an enemy champion deals 60–160 (by level) bonus physical damage and slows by 99% for 0.35 seconds.\nScoring a champion takedown will reset the cooldown.",
+    "cooldown": "10"
+   }
+  ],
+  "recipe": [
+   "Serrated Dirk",
+   "Caulfield's Warhammer"
+  ],
+  "cost": 3000,
+  "icon": "/img/wildrift/items/duskblade-of-draktharr.png",
+  "buildsInto": []
+ },
+ {
+  "id": "eclipse",
+  "name": "Eclipse",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 60,
+    "percent": false
+   },
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 20,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Ever Rising Moon",
+    "unique": true,
+    "text": "Hitting an enemy champion will inflict a stack for 1.8 seconds, up to one per attack or cast per champion. Inflicting 2 stacks will consume them all to deal bonus physical damage equal to 6% (melee) / 3% (ranged) target's maximum health and grant you a shield equal to 160 (melee) / 80 (ranged) (+ 40% (melee) / 20% (ranged) bonus AD) lasting 2 seconds.\nHits include damaging basic attacks, abilities, item effects, and summoner spells, as well as inflicting crowd control and damage over time effects.",
+    "cooldown": "6"
+   }
+  ],
+  "recipe": [
+   "Caulfield's Warhammer",
+   "Caulfield's Warhammer"
+  ],
+  "cost": 2900,
+  "icon": "/img/wildrift/items/eclipse.png",
+  "buildsInto": []
+ },
+ {
+  "id": "edge-of-night",
+  "name": "Edge of Night",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 50,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 250,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Gouge",
+    "unique": true,
+    "text": "+8 armor penetration."
+   },
+   {
+    "kind": "Passive",
+    "name": "Annul",
+    "unique": true,
+    "text": "Grants a spell shield that blocks the next enemy ability."
+   }
+  ],
+  "recipe": [
+   "Jaurim's Fist",
+   "Long Sword",
+   "Serrated Dirk"
+  ],
+  "cost": 3150,
+  "icon": "/img/wildrift/items/edge-of-night.png",
+  "buildsInto": []
+ },
+ {
+  "id": "essence-reaver",
+  "name": "Essence Reaver",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 40,
+    "percent": false
+   },
+   {
+    "key": "crit",
+    "label": "Critical Rate",
+    "value": 25,
+    "percent": true
+   },
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 20,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Essence Flare",
+    "unique": true,
+    "text": "Your next damaging ability or empowered attack deals 20–30% (levels 0–100 by 10) bonus physical damage.\nBasic attacks against champions reduce the remaining cooldown by 1 second.",
+    "cooldown": "4"
+   },
+   {
+    "kind": "Passive",
+    "name": "Mana Siphon",
+    "unique": true,
+    "text": "Basic attacks restore 3% missing mana on-hit."
+   }
+  ],
+  "recipe": [
+   "Caulfield's Warhammer",
+   "Cloak of Agility"
+  ],
+  "cost": 3050,
+  "icon": "/img/wildrift/items/essence-reaver.png",
+  "buildsInto": []
+ },
+ {
+  "id": "executioners-calling",
+  "name": "Executioner's Calling",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 15,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Sepsis",
+    "unique": true,
+    "text": "Physical damage inflicts 40% Grievous Wounds on enemy champions for 3 seconds."
+   }
+  ],
+  "recipe": [
+   "Long Sword"
+  ],
+  "cost": 800,
+  "icon": "/img/wildrift/items/executioners-calling.png",
+  "buildsInto": [
+   "Chempunk Chainsword",
+   "Mortal Reminder"
+  ]
+ },
+ {
+  "id": "fiendish-codex",
+  "name": "Fiendish Codex",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 10,
+    "percent": false
+   },
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 35,
+    "percent": false
+   }
+  ],
+  "effects": [],
+  "recipe": [
+   "Amplifying Tome"
+  ],
+  "cost": 1000,
+  "icon": "/img/wildrift/items/fiendish-codex.png",
+  "buildsInto": [
+   "Awakened Soulstealer",
+   "Cosmic Drive",
+   "Crown of the Shattered Queen",
+   "Horizon Focus",
+   "Imperial Mandate",
+   "Malignance",
+   "Morellonomicon",
+   "Riftmaker",
+   "Searing Crown",
+   "Staff of Flowing Waters"
+  ]
+ },
+ {
+  "id": "fimbulwinter",
+  "name": "Fimbulwinter",
+  "category": "legendary",
+  "tier": 4,
+  "menu": [],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 15,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": "=>Winter's Approach",
+    "percent": false
+   },
+   {
+    "key": "mana",
+    "label": "Mana",
+    "value": 1200,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Awe",
+    "unique": true,
+    "text": "Grants bonus health equal to 10% maximum mana. Refunds 15% of mana spent."
+   },
+   {
+    "kind": "Passive",
+    "name": "Frozen Colossus",
+    "unique": true,
+    "text": "Immobilizing or slowing an enemy champion consumes 3% current mana to gain a shield for (100–200 (by level) (+ 5 current mana) / 50–100 (by level) (+ 2.5% current mana)) lasting 3 seconds. The shield strength is increased to 180% if at least 2 enemy champions were nearby.\nThis effect only activates while you are above 20% maximum mana. The mana cost incurs after the shield.",
+    "cooldown": "8"
+   }
+  ],
+  "recipe": [
+   "Winter's Approach"
+  ],
+  "cost": "=>Winter's Approach",
+  "icon": "/img/wildrift/items/fimbulwinter.png",
+  "buildsInto": []
+ },
+ {
+  "id": "force-of-nature",
+  "name": "Force of Nature",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 350,
+    "percent": false
+   },
+   {
+    "key": "mr",
+    "label": "Magic Resist",
+    "value": 55,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Storm",
+    "unique": true,
+    "text": "+5% move speed."
+   },
+   {
+    "kind": "Passive",
+    "name": "Absorb",
+    "unique": true,
+    "text": "Taking ability damage will generate a stack of Steadfast lasting 7 seconds, which stacks up to 4 times. Subsequent hits and dealing damage against champions will refresh the stacks.\nAt maximum stacks, you gain 10% bonus move speed and 25% incoming magic damage reduction."
+   }
+  ],
+  "recipe": [
+   "Spectre's Cowl",
+   "Winged Moonplate"
+  ],
+  "cost": 2750,
+  "icon": "/img/wildrift/items/force-of-nature.png",
+  "buildsInto": []
+ },
+ {
+  "id": "frozen-heart",
+  "name": "Frozen Heart",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "armor",
+    "label": "Armor",
+    "value": 80,
+    "percent": false
+   },
+   {
+    "key": "mana",
+    "label": "Mana",
+    "value": 200,
+    "percent": false
+   },
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 25,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Winter's Caress",
+    "unique": true,
+    "text": "Against champions, basic attacks and magic damage you deal or take will inflict a stack of Chill lasting 3 seconds, refreshing on subsequent hits and stacking up to 4 times (1 second cooldown per ability per target).\nEach stack cripples the target's attack speed by 9%, stacking up to 36% reduction."
+   }
+  ],
+  "recipe": [
+   "Warden's Mail",
+   "Glacial Shroud"
+  ],
+  "cost": 2700,
+  "icon": "/img/wildrift/items/frozen-heart.png",
+  "buildsInto": []
+ },
+ {
+  "id": "gargoyle-enchant",
+  "name": "Gargoyle Enchant",
+  "category": "enchant",
+  "tier": 1,
+  "menu": [],
+  "stats": [],
+  "effects": [
+   {
+    "kind": "Active",
+    "name": "Stoneplate",
+    "unique": true,
+    "text": "Gain a shield equal to 25–75% (levels 1 / 3) maximum health decaying over 4 seconds, while dealing 40% reduced outgoing damage for 3 seconds while the shield holds.",
+    "cooldown": "60"
+   }
+  ],
+  "recipe": [],
+  "cost": 500,
+  "icon": "/img/wildrift/items/gargoyle-enchant.png",
+  "buildsInto": []
+ },
+ {
+  "id": "giants-belt",
+  "name": "Giant's Belt",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 300,
+    "percent": false
+   }
+  ],
+  "effects": [],
+  "recipe": [
+   "Ruby Crystal"
+  ],
+  "cost": 1000,
+  "icon": "/img/wildrift/items/giants-belt.png",
+  "buildsInto": [
+   "Heartsteel",
+   "Randuin's Omen",
+   "Rylai's Crystal Scepter",
+   "Titanic Hydra",
+   "Warmog's Armor",
+   "Winter's Approach",
+   "Zeke's Convergence"
+  ]
+ },
+ {
+  "id": "glacial-shroud",
+  "name": "Glacial Shroud",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 10,
+    "percent": false
+   },
+   {
+    "key": "armor",
+    "label": "Armor",
+    "value": 20,
+    "percent": false
+   },
+   {
+    "key": "mana",
+    "label": "Mana",
+    "value": 150,
+    "percent": false
+   }
+  ],
+  "effects": [],
+  "recipe": [
+   "Cloth Armor"
+  ],
+  "cost": 1000,
+  "icon": "/img/wildrift/items/glacial-shroud.png",
+  "buildsInto": [
+   "Frozen Heart",
+   "Iceborn Gauntlet",
+   "Zeke's Convergence"
+  ]
+ },
+ {
+  "id": "glorious-enchant",
+  "name": "Glorious Enchant",
+  "category": "enchant",
+  "tier": 1,
+  "menu": [],
+  "stats": [],
+  "effects": [
+   {
+    "kind": "Active",
+    "name": "Glory",
+    "unique": true,
+    "text": "Gain 15% bonus move speed for 4 seconds, increasing to 60% towards enemy champions or turrets. After 4 seconds or upon reaching an enemy champion, you emit a shockwave that slows nearby enemies by 50% for 2 seconds.",
+    "cooldown": "45"
+   }
+  ],
+  "recipe": [],
+  "cost": 500,
+  "icon": "/img/wildrift/items/glorious-enchant.png",
+  "buildsInto": []
+ },
+ {
+  "id": "gluttonous-greaves",
+  "name": "Gluttonous Greaves",
+  "category": "boots",
+  "tier": 2,
+  "menu": [],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 35,
+    "percent": false
+   },
+   {
+    "key": "msflat",
+    "label": "Move Speed",
+    "value": 45,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Conversion",
+    "unique": true,
+    "text": "+7% omnivamp."
+   }
+  ],
+  "recipe": [
+   "Boots of Speed",
+   "Long Sword"
+  ],
+  "cost": 1400,
+  "icon": "/img/wildrift/items/gluttonous-greaves.png",
+  "buildsInto": []
+ },
+ {
+  "id": "guardian-angel",
+  "name": "Guardian Angel",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 40,
+    "percent": false
+   },
+   {
+    "key": "armor",
+    "label": "Armor",
+    "value": 40,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Resurrect",
+    "unique": true,
+    "text": "Upon taking lethal damage, you enter resurrection for 4 seconds, undergoing stasis.\nAfterwards, you heal for 50% base health and restore 30% maximum mana.",
+    "cooldown": "210"
+   }
+  ],
+  "recipe": [
+   "B. F. Sword",
+   "Chain Vest"
+  ],
+  "cost": 3400,
+  "icon": "/img/wildrift/items/guardian-angel.png",
+  "buildsInto": []
+ },
+ {
+  "id": "harmonic-echo",
+  "name": "Harmonic Echo",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 10,
+    "percent": false
+   },
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 75,
+    "percent": false
+   },
+   {
+    "key": "mana",
+    "label": "Mana",
+    "value": 300,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Harmonic Echo",
+    "unique": true,
+    "text": "Your movement and ability casts will generate stacks of Harmony, stacking up to 100 times. At maximum stacks, your next heal or shield ability on another allied champion consumes them all to heal for 130 (+ 10% AP) to them and up to 3 surrounding allied champions."
+   }
+  ],
+  "recipe": [
+   "Blasting Wand",
+   "Lost Chapter",
+   "Ring of Revelation"
+  ],
+  "cost": 2900,
+  "icon": "/img/wildrift/items/harmonic-echo.png",
+  "buildsInto": []
+ },
+ {
+  "id": "haunting-guise",
+  "name": "Haunting Guise",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 30,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 100,
+    "percent": false
+   }
+  ],
+  "effects": [],
+  "recipe": [
+   "Amplifying Tome"
+  ],
+  "cost": 900,
+  "icon": "/img/wildrift/items/haunting-guise.png",
+  "buildsInto": [
+   "Crystalline Reflector",
+   "Liandry's Torment",
+   "Oceanid's Trident",
+   "Psychic Projector",
+   "Searing Crown"
+  ]
+ },
+ {
+  "id": "heartsteel",
+  "name": "Heartsteel",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 25,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 700,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Colossal Consumption",
+    "unique": true,
+    "text": "Enemy champions within 650 units will generate stacks over 2.5 seconds, stacking up to 6 times.\nYour next basic attack against a target with maximum stacks will consume them all to deal 120 (+ 5% maximum health) bonus physical damage on-hit and grant you permanent bonus health equal to15% of that amount. (20 second cooldown per target)"
+   }
+  ],
+  "recipe": [
+   "Giant's Belt",
+   "Kindlegem",
+   "Ruby Crystal"
+  ],
+  "cost": 2800,
+  "icon": "/img/wildrift/items/heartsteel.png",
+  "buildsInto": []
+ },
+ {
+  "id": "hexdrinker",
+  "name": "Hexdrinker",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 20,
+    "percent": false
+   },
+   {
+    "key": "mr",
+    "label": "Magic Resist",
+    "value": 20,
+    "percent": false
+   }
+  ],
+  "effects": [],
+  "recipe": [
+   "Long Sword"
+  ],
+  "cost": 1100,
+  "icon": "/img/wildrift/items/hexdrinker.png",
+  "buildsInto": [
+   "Maw of Malmortius"
+  ]
+ },
+ {
+  "id": "hextech-alternator",
+  "name": "Hextech Alternator",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 25,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 150,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Revved",
+    "unique": true,
+    "text": "Your damaging abilities and empowered attacks against champions deal 25–60 (by level) magic damage.",
+    "cooldown": "20"
+   }
+  ],
+  "recipe": [
+   "Amplifying Tome",
+   "Ruby Crystal"
+  ],
+  "cost": 1400,
+  "icon": "/img/wildrift/items/hextech-alternator.png",
+  "buildsInto": [
+   "Riftmaker"
+  ]
+ },
+ {
+  "id": "horizon-focus",
+  "name": "Horizon Focus",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 20,
+    "percent": false
+   },
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 90,
+    "percent": false
+   },
+   {
+    "key": "mpen",
+    "label": "Magic Pen",
+    "value": 7,
+    "percent": true
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Hypershot",
+    "unique": true,
+    "text": "Your ability damage against champions will inflict them with Hypershot if it was cast from at least 600 units away. The target is revealed and takes 9% increased incoming damage for 6 seconds."
+   },
+   {
+    "kind": "Passive",
+    "name": "Focus",
+    "unique": true,
+    "text": "Inflicting Hypershot will reveal surrounding enemy champions within 1200 units for 2 seconds.",
+    "cooldown": "15"
+   }
+  ],
+  "recipe": [
+   "Blasting Wand",
+   "Fiendish Codex",
+   "Ring of Revelation"
+  ],
+  "cost": 3100,
+  "icon": "/img/wildrift/items/horizon-focus.png",
+  "buildsInto": []
+ },
+ {
+  "id": "hubris",
+  "name": "Hubris",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 65,
+    "percent": false
+   },
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 15,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "",
+    "unique": false,
+    "text": "+18 armor penetration."
+   },
+   {
+    "kind": "Passive",
+    "name": "Eminence",
+    "unique": true,
+    "text": "Scoring a champion takedown within 3 seconds of damaging them will generate a permanent stack and grants you 10 (+ 2 per stack) bonus attack damage for 70 seconds."
+   }
+  ],
+  "recipe": [
+   "Caulfield's Warhammer",
+   "Serrated Dirk",
+   "Serrated Dirk"
+  ],
+  "cost": 3888,
+  "icon": "/img/wildrift/items/hubris.png",
+  "buildsInto": []
+ },
+ {
+  "id": "iceborn-gauntlet",
+  "name": "Iceborn Gauntlet",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 30,
+    "percent": false
+   },
+   {
+    "key": "armor",
+    "label": "Armor",
+    "value": 50,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 250,
+    "percent": false
+   },
+   {
+    "key": "mana",
+    "label": "Mana",
+    "value": 250,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Spellblade",
+    "unique": true,
+    "text": "After using an ability, your next basic attack within 10 seconds deals bonus physical damage on-hit equal to 100% base AD (+ 25% bonus armor), and the same damage to surrounding enemies within 180 range. It also creates a 180 (+ 55% bonus armor) radius frost field under them for 2 seconds, which slows enemies within by 30%.\nThe damage is reduced by 50% against structures.",
+    "cooldown": "1.5 (post effect)"
+   }
+  ],
+  "recipe": [
+   "Glacial Shroud",
+   "Kindlegem",
+   "Sheen"
+  ],
+  "cost": 3100,
+  "icon": "/img/wildrift/items/iceborn-gauntlet.png",
+  "buildsInto": []
+ },
+ {
+  "id": "immortal-shieldbow",
+  "name": "Immortal Shieldbow",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 40,
+    "percent": false
+   },
+   {
+    "key": "as",
+    "label": "Attack Speed",
+    "value": 15,
+    "percent": true
+   },
+   {
+    "key": "crit",
+    "label": "Critical Rate",
+    "value": 25,
+    "percent": true
+   },
+   {
+    "key": "pvamp",
+    "label": "Physical Vamp",
+    "value": 5,
+    "percent": true
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Lifeline",
+    "unique": true,
+    "text": "If you take damage that would reduce you below 35% maximum health, you first gain a shield for 250–550 (by level) lasting 5 seconds.",
+    "cooldown": "90"
+   },
+   {
+    "kind": "Passive",
+    "name": "Battle Furor",
+    "unique": true,
+    "text": "Triggering Lifeline will grant 8% physical vamp for 8 seconds."
+   }
+  ],
+  "recipe": [
+   "Brawler's Gloves",
+   "Long Sword",
+   "Noonquiver"
+  ],
+  "cost": 3000,
+  "icon": "/img/wildrift/items/immortal-shieldbow.png",
+  "buildsInto": []
+ },
+ {
+  "id": "imperial-mandate",
+  "name": "Imperial Mandate",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 20,
+    "percent": false
+   },
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 40,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 200,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Coordinated Fire",
+    "unique": true,
+    "text": "Abilities that slow or immobilize enemy champions will deal 47–75 (by level) bonus magic damage and mark them for 4 seconds.\nAllied champions that damage marked enemies consume the mark to deal 94–150 (by level) bonus magic damage and grant both of you 20% bonus move speed for 2 seconds",
+    "cooldown": "6 (per target)"
+   }
+  ],
+  "recipe": [
+   "Fiendish Codex",
+   "Kindlegem"
+  ],
+  "cost": 2500,
+  "icon": "/img/wildrift/items/imperial-mandate.png",
+  "buildsInto": []
+ },
+ {
+  "id": "infinity-edge",
+  "name": "Infinity Edge",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 60,
+    "percent": false
+   },
+   {
+    "key": "crit",
+    "label": "Critical Rate",
+    "value": 25,
+    "percent": true
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Infinity",
+    "unique": true,
+    "text": "+30% critical strike damage."
+   }
+  ],
+  "recipe": [
+   "B. F. Sword",
+   "Cloak of Agility"
+  ],
+  "cost": 3400,
+  "icon": "/img/wildrift/items/infinity-edge.png",
+  "buildsInto": []
+ },
+ {
+  "id": "infinity-orb",
+  "name": "Infinity Orb",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 85,
+    "percent": false
+   },
+   {
+    "key": "mpen",
+    "label": "Magic Pen",
+    "value": 7,
+    "percent": true
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Destiny",
+    "unique": true,
+    "text": "+5% move speed."
+   },
+   {
+    "kind": "Passive",
+    "name": "Balance",
+    "unique": true,
+    "text": "+15 magic penetration."
+   },
+   {
+    "kind": "Passive",
+    "name": "Inevitable Demise",
+    "unique": true,
+    "text": "Abilities critically strike for 20% bonus damage against enemies below 35% of their maximum health."
+   }
+  ],
+  "recipe": [
+   "Aether Wisp",
+   "Prophet's Pendant"
+  ],
+  "cost": 2900,
+  "icon": "/img/wildrift/items/infinity-orb.png",
+  "buildsInto": []
+ },
+ {
+  "id": "ionian-boots-of-lucidity",
+  "name": "Ionian Boots of Lucidity",
+  "category": "boots",
+  "tier": 2,
+  "menu": [],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 30,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 150,
+    "percent": false
+   },
+   {
+    "key": "msflat",
+    "label": "Move Speed",
+    "value": 45,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Summoned",
+    "unique": true,
+    "text": "Reduce summoner spell cooldowns by 15%."
+   }
+  ],
+  "recipe": [
+   "Boots of Speed",
+   "Ruby Crystal"
+  ],
+  "cost": 1400,
+  "icon": "/img/wildrift/items/ionian-boots-of-lucidity.png",
+  "buildsInto": []
+ },
+ {
+  "id": "ixtali-seedjar",
+  "name": "Ixtali Seedjar",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 25,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 425,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Spring",
+    "unique": true,
+    "text": "+5% move speed."
+   },
+   {
+    "kind": "Passive",
+    "name": "Propagation",
+    "unique": true,
+    "text": "When you or an ally hit a nearby plant, it drops a seed that you can collect. Collecting the seed will replace your trinket for 60 seconds, and deploying the seed ( 300 range) will grow the plant over 1 second. Upon deployment, you cannot collect the same seed type for 30 seconds."
+   },
+   {
+    "kind": "Passive",
+    "name": "Harvester",
+    "unique": true,
+    "text": "Picking up a seed grants 40% bonus move speed decaying over 2.5 seconds."
+   }
+  ],
+  "recipe": [
+   "Winged Moonplate",
+   "Kindlegem"
+  ],
+  "cost": 2400,
+  "icon": "/img/wildrift/items/ixtali-seedjar.png",
+  "buildsInto": []
+ },
+ {
+  "id": "jaurims-fist",
+  "name": "Jaurim's Fist",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 15,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 175,
+    "percent": false
+   }
+  ],
+  "effects": [],
+  "recipe": [
+   "Long Sword"
+  ],
+  "cost": 1100,
+  "icon": "/img/wildrift/items/jaurims-fist.png",
+  "buildsInto": [
+   "Divine Sunderer",
+   "Edge of Night",
+   "Sterak's Gage",
+   "Sundered Sky"
+  ]
+ },
+ {
+  "id": "kindlegem",
+  "name": "Kindlegem",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 10,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 175,
+    "percent": false
+   }
+  ],
+  "effects": [],
+  "recipe": [
+   "Ruby Crystal"
+  ],
+  "cost": 1000,
+  "icon": "/img/wildrift/items/kindlegem.png",
+  "buildsInto": [
+   "Ardent Censer",
+   "Black Cleaver",
+   "Divine Sunderer",
+   "Heartsteel",
+   "Iceborn Gauntlet",
+   "Imperial Mandate",
+   "Ixtali Seedjar",
+   "Protector's Vow",
+   "Psychic Projector",
+   "Redemption",
+   "Spear of Shojin",
+   "Spirit Visage",
+   "Sunfire Aegis",
+   "Warmog's Armor"
+  ]
+ },
+ {
+  "id": "kircheis-shard",
+  "name": "Kircheis Shard",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "as",
+    "label": "Attack Speed",
+    "value": 20,
+    "percent": true
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Energized",
+    "unique": true,
+    "text": "Your movement and basic attacks will generate stacks of Energy, stacking up to 100. At maximum stacks, your next basic attack will consume them all to deal 50 bonus magic damage and activate all Energized effects."
+   }
+  ],
+  "recipe": [
+   "Dagger"
+  ],
+  "cost": 900,
+  "icon": "/img/wildrift/items/kircheis-shard.png",
+  "buildsInto": [
+   "Magnetic Blaster"
+  ]
+ },
+ {
+  "id": "last-whisper",
+  "name": "Last Whisper",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 15,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Last Whisper",
+    "unique": true,
+    "text": "+15% armor penetration."
+   }
+  ],
+  "recipe": [
+   "Long Sword"
+  ],
+  "cost": 1300,
+  "icon": "/img/wildrift/items/last-whisper.png",
+  "buildsInto": [
+   "Mortal Reminder",
+   "Serylda's Grudge"
+  ]
+ },
+ {
+  "id": "liandrys-torment",
+  "name": "Liandry's Torment",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 75,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 200,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Torment",
+    "unique": true,
+    "text": "Your ability damage and empowered attacks inflict a burn that deals magic damage equal to0.4% (+ 0.5% per 100 AP) target's maximum health per secondover 3 seconds."
+   }
+  ],
+  "recipe": [
+   "Blasting Wand",
+   "Haunting Guise",
+   "Ruby Crystal"
+  ],
+  "cost": 3000,
+  "icon": "/img/wildrift/items/liandrys-torment.png",
+  "buildsInto": []
+ },
+ {
+  "id": "lich-bane",
+  "name": "Lich Bane",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 10,
+    "percent": false
+   },
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 80,
+    "percent": false
+   },
+   {
+    "key": "mpen",
+    "label": "Magic Pen",
+    "value": 7,
+    "percent": true
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Bane",
+    "unique": true,
+    "text": "+5% move speed."
+   },
+   {
+    "kind": "Passive",
+    "name": "Spellblade",
+    "unique": true,
+    "text": "After using an ability, your next basic attack within 10 seconds deals bonus magic damage on-hit equal to 75% base AD (+ 50% AP).\nThe damage is reduced to 50% against structures.",
+    "cooldown": "1.5 (post-effect)"
+   }
+  ],
+  "recipe": [
+   "Aether Wisp",
+   "Amplifying Tome",
+   "Sheen"
+  ],
+  "cost": 2950,
+  "icon": "/img/wildrift/items/lich-bane.png",
+  "buildsInto": []
+ },
+ {
+  "id": "locket-enchant",
+  "name": "Locket Enchant",
+  "category": "enchant",
+  "tier": 1,
+  "menu": [],
+  "stats": [],
+  "effects": [
+   {
+    "kind": "Active",
+    "name": "Locket",
+    "unique": true,
+    "text": "shield yourself and nearby allied champions for 60–390 (by level) lasting 2.5 seconds.\nThis effect is reduced to 50% strength if the target has been affected by another Locket in the last 20 seconds.",
+    "cooldown": "60"
+   }
+  ],
+  "recipe": [],
+  "cost": 500,
+  "icon": "/img/wildrift/items/locket-enchant.png",
+  "buildsInto": []
+ },
+ {
+  "id": "long-sword",
+  "name": "Long Sword",
+  "category": "basic",
+  "tier": 1,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 12,
+    "percent": false
+   }
+  ],
+  "effects": [],
+  "recipe": [],
+  "cost": 500,
+  "icon": "/img/wildrift/items/long-sword.png",
+  "buildsInto": [
+   "B. F. Sword",
+   "Berserker's Greaves",
+   "Black Cleaver",
+   "Bloodthirster",
+   "Boots of Dynamism",
+   "Caulfield's Warhammer",
+   "Edge of Night",
+   "Executioner's Calling",
+   "Gluttonous Greaves",
+   "Hexdrinker",
+   "Immortal Shieldbow",
+   "Jaurim's Fist",
+   "Last Whisper",
+   "Noonquiver",
+   "Phage",
+   "Serrated Dirk",
+   "Stormrazor",
+   "Vampiric Scepter"
+  ]
+ },
+ {
+  "id": "lost-chapter",
+  "name": "Lost Chapter",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 30,
+    "percent": false
+   },
+   {
+    "key": "mana",
+    "label": "Mana",
+    "value": 200,
+    "percent": false
+   }
+  ],
+  "effects": [],
+  "recipe": [
+   "Amplifying Tome"
+  ],
+  "cost": 900,
+  "icon": "/img/wildrift/items/lost-chapter.png",
+  "buildsInto": [
+   "Archangel's Staff",
+   "Crown of the Shattered Queen",
+   "Harmonic Echo",
+   "Luden's Echo",
+   "Malignance",
+   "Staff of Flowing Waters"
+  ]
+ },
+ {
+  "id": "ludens-echo",
+  "name": "Luden's Echo",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 20,
+    "percent": false
+   },
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 85,
+    "percent": false
+   },
+   {
+    "key": "mana",
+    "label": "Mana",
+    "value": 300,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Discordic Echo",
+    "unique": true,
+    "text": "Your movement and ability casts will generate stacks of Discord, stacking up to 100 times. At maximum stacks, your next damaging ability consumes them all to deal 110 (+ 10% AP) bonus magic damage to the target and up to 3 surrounding enemies."
+   }
+  ],
+  "recipe": [
+   "Blasting Wand",
+   "Lost Chapter",
+   "Ring of Revelation"
+  ],
+  "cost": 3000,
+  "icon": "/img/wildrift/items/ludens-echo.png",
+  "buildsInto": []
+ },
+ {
+  "id": "magnetic-blaster",
+  "name": "Magnetic Blaster",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "as",
+    "label": "Attack Speed",
+    "value": 35,
+    "percent": true
+   },
+   {
+    "key": "crit",
+    "label": "Critical Rate",
+    "value": 25,
+    "percent": true
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Power Blitz",
+    "unique": true,
+    "text": "Energy stacks charge 25% faster. Energized attacks deal 50–120 (by level) bonus magic damage and gain 50 (melee) / 120 (ranged) bonus attack range. This damage can critically strike and will bounce to the nearest enemy within 500 range, repeating up to 4 other targets."
+   },
+   {
+    "kind": "Passive",
+    "name": "Energized",
+    "unique": true,
+    "text": "Your movement and basic attacks will generate stacks of Energy, stacking up to 100. At maximum stacks, your next basic attack will consume them all to activate all Energized effects."
+   }
+  ],
+  "recipe": [
+   "Kircheis Shard",
+   "Zeal"
+  ],
+  "cost": 2900,
+  "icon": "/img/wildrift/items/magnetic-blaster.png",
+  "buildsInto": []
+ },
+ {
+  "id": "magnetron-enchant",
+  "name": "Magnetron Enchant",
+  "category": "enchant",
+  "tier": 1,
+  "menu": [],
+  "stats": [],
+  "effects": [
+   {
+    "kind": "Active",
+    "name": "Magnetron",
+    "unique": true,
+    "text": "Dash to the target minion, monster, or allied champion ( 550 range).",
+    "cooldown": "50"
+   }
+  ],
+  "recipe": [],
+  "cost": 500,
+  "icon": "/img/wildrift/items/magnetron-enchant.png",
+  "buildsInto": []
+ },
+ {
+  "id": "malignance",
+  "name": "Malignance",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 25,
+    "percent": false
+   },
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 95,
+    "percent": false
+   },
+   {
+    "key": "mana",
+    "label": "Mana",
+    "value": 600,
+    "percent": false
+   },
+   {
+    "key": "mpen",
+    "label": "Magic Pen",
+    "value": 7,
+    "percent": true
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Scorn",
+    "unique": true,
+    "text": "+20 ultimate haste."
+   },
+   {
+    "kind": "Passive",
+    "name": "Hatefog",
+    "unique": true,
+    "text": "Dealing ability damage to enemy champions with your ultimate ability will create a 251 / 251.8 / 253.1 / 255.5 / 259.8 / 267.3 / 280.7 / 304.2 / 345.9 / 419.7 / 550 (levels 0–823) radius scorched zone beneath them for 3 seconds, inflicting a Curse to enemies within that deals 15 (+ 1.5% AP) magic damage every 0.25 seconds and reduces their magic resistance by 10.",
+    "cooldown": "3 (per target, starts on zone creation)"
+   }
+  ],
+  "recipe": [
+   "Fiendish Codex",
+   "Lost Chapter",
+   "Lost Chapter"
+  ],
+  "cost": 3688,
+  "icon": "/img/wildrift/items/malignance.png",
+  "buildsInto": []
+ },
+ {
+  "id": "manamune",
+  "name": "Manamune",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 25,
+    "percent": false
+   },
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 20,
+    "percent": false
+   },
+   {
+    "key": "mana",
+    "label": "Mana",
+    "value": 300,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Awe",
+    "unique": true,
+    "text": "Grants bonus attack damage equal to 1.5% maximum mana. Refunds 15% of mana spent."
+   },
+   {
+    "kind": "Passive",
+    "name": "Mana Charge",
+    "unique": true,
+    "text": "Generates a charge every 4 seconds, stacking up to 3 charges. Each basic attack on-hit or mana expenditure consumes a charge and grants +10 mana, stacking up to 700 mana."
+   },
+   {
+    "kind": "Passive",
+    "name": "",
+    "unique": false,
+    "text": "Transforms into Muramana at +700 mana."
+   }
+  ],
+  "recipe": [
+   "Tear of the Goddess",
+   "Caulfield's Warhammer"
+  ],
+  "cost": 2700,
+  "icon": "/img/wildrift/items/manamune.png",
+  "buildsInto": [
+   "Muramana"
+  ]
+ },
+ {
+  "id": "mantle-of-the-twelfth-hour",
+  "name": "Mantle of the Twelfth Hour",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "armor",
+    "label": "Armor",
+    "value": 40,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 200,
+    "percent": false
+   },
+   {
+    "key": "mr",
+    "label": "Magic Resist",
+    "value": 40,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Lifeline",
+    "unique": true,
+    "text": "If you take damage that would reduce you below 35% maximum health, you gain base health equal to 200 (+ 50% bonus health) over 3 seconds, as well as 50% slow resistance and 30% bonus move speed.",
+    "cooldown": "90"
+   }
+  ],
+  "recipe": [
+   "Negatron Cloak",
+   "Surging Scales"
+  ],
+  "cost": 2900,
+  "icon": "/img/wildrift/items/mantle-of-the-twelfth-hour.png",
+  "buildsInto": []
+ },
+ {
+  "id": "maw-of-malmortius",
+  "name": "Maw of Malmortius",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 55,
+    "percent": false
+   },
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 10,
+    "percent": false
+   },
+   {
+    "key": "mr",
+    "label": "Magic Resist",
+    "value": 45,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Demonbane",
+    "unique": true,
+    "text": "Your attacks and abilities against champions will generate a shield that absorbs magic damage equal to 20% of the physical damage dealt, stacking up to 60–400 (by level)."
+   }
+  ],
+  "recipe": [
+   "Hexdrinker",
+   "Hexdrinker"
+  ],
+  "cost": 3000,
+  "icon": "/img/wildrift/items/maw-of-malmortius.png",
+  "buildsInto": []
+ },
+ {
+  "id": "mejais-soulstealer",
+  "name": "Mejai's Soulstealer",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 25,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 70,
+    "percent": false
+   },
+   {
+    "key": "mpen",
+    "label": "Magic Pen",
+    "value": 7,
+    "percent": true
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Glory",
+    "unique": true,
+    "text": "Generate 3 (melee) / 4 (ranged) stacks for each champion kill and 2 stacks for each assist, stacking up to 30. Lose 10 stacks on death."
+   },
+   {
+    "kind": "Passive",
+    "name": "Fear",
+    "unique": true,
+    "text": "For each stack of Glory you gain 5 ability power, up to 150. You also gain 10% bonus move speed while you have at least 10 stacks."
+   }
+  ],
+  "recipe": [
+   "Amplifying Tome"
+  ],
+  "cost": 1800,
+  "icon": "/img/wildrift/items/mejais-soulstealer.png",
+  "buildsInto": []
+ },
+ {
+  "id": "mercurys-treads",
+  "name": "Mercury's Treads",
+  "category": "boots",
+  "tier": 2,
+  "menu": [],
+  "stats": [
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 150,
+    "percent": false
+   },
+   {
+    "key": "hp5",
+    "label": "Health Regen",
+    "value": 100,
+    "percent": false
+   },
+   {
+    "key": "mr",
+    "label": "Magic Resist",
+    "value": 35,
+    "percent": false
+   },
+   {
+    "key": "msflat",
+    "label": "Move Speed",
+    "value": 45,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Dissolve",
+    "unique": true,
+    "text": "Reduce incoming magic damage by 7–12% (by level)."
+   }
+  ],
+  "recipe": [
+   "Boots of Speed",
+   "Ruby Crystal"
+  ],
+  "cost": 1350,
+  "icon": "/img/wildrift/items/mercurys-treads.png",
+  "buildsInto": []
+ },
+ {
+  "id": "meteor-enchant",
+  "name": "Meteor Enchant",
+  "category": "enchant",
+  "tier": 1,
+  "menu": [],
+  "stats": [],
+  "effects": [
+   {
+    "kind": "Active",
+    "name": "Starfall",
+    "unique": true,
+    "text": "Reveal the target location (3000 range) and after 2.5 seconds, a meteor hits enemies within, dealing magic damage equal to 25% of their maximum health. This damage is capped at 500 against minions and monsters.",
+    "cooldown": "90"
+   }
+  ],
+  "recipe": [],
+  "cost": 500,
+  "icon": "/img/wildrift/items/meteor-enchant.png",
+  "buildsInto": []
+ },
+ {
+  "id": "morellonomicon",
+  "name": "Morellonomicon",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 20,
+    "percent": false
+   },
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 75,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 150,
+    "percent": false
+   },
+   {
+    "key": "mpen",
+    "label": "Magic Pen",
+    "value": 7,
+    "percent": true
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Affliction",
+    "unique": true,
+    "text": "Dealing magic damage to enemy champions inflicts 50% Grievous Wounds for 3 seconds."
+   }
+  ],
+  "recipe": [
+   "Fiendish Codex",
+   "Oblivion Orb"
+  ],
+  "cost": 2600,
+  "icon": "/img/wildrift/items/morellonomicon.png",
+  "buildsInto": []
+ },
+ {
+  "id": "mortal-reminder",
+  "name": "Mortal Reminder",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 30,
+    "percent": false
+   },
+   {
+    "key": "crit",
+    "label": "Critical Rate",
+    "value": 25,
+    "percent": true
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Last Whisper",
+    "unique": true,
+    "text": "+16–33% (by level) armor penetration."
+   },
+   {
+    "kind": "Passive",
+    "name": "Sepsis",
+    "unique": true,
+    "text": "Dealing physical damage to enemy champions inflicts 50% Grievous Wounds for 3 seconds."
+   }
+  ],
+  "recipe": [
+   "Brawler's Gloves",
+   "Executioner's Calling",
+   "Last Whisper"
+  ],
+  "cost": 3300,
+  "icon": "/img/wildrift/items/mortal-reminder.png",
+  "buildsInto": []
+ },
+ {
+  "id": "muramana",
+  "name": "Muramana",
+  "category": "legendary",
+  "tier": 4,
+  "menu": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": "=>Manamune",
+    "percent": false
+   },
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": "=>Manamune",
+    "percent": false
+   },
+   {
+    "key": "mana",
+    "label": "Mana",
+    "value": 1000,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Awe",
+    "unique": true,
+    "text": "Grants bonus attack damage equal to 2% maximum mana. Refunds 15% of mana spent."
+   },
+   {
+    "kind": "Passive",
+    "name": "Shock",
+    "unique": true,
+    "text": "Your basic attacks against champions deal bonus physical damage equal to 3% of current mana and consume the same mana. Your ability damage against champions deal bonus physical damage equal to 4% of current mana (+ 6% AD) and consume the same mana. This effect occurs once per instance and activates while you are above 20% maximum mana."
+   }
+  ],
+  "recipe": [
+   "Manamune"
+  ],
+  "cost": "=>Manamune",
+  "icon": "/img/wildrift/items/muramana.png",
+  "buildsInto": []
+ },
+ {
+  "id": "nashors-talon",
+  "name": "Nashor's Talon",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "physical",
+   "magical"
+  ],
+  "stats": [],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Magic Needle",
+    "unique": true,
+    "text": "Gain 20 attack damage or 40 ability power (Adaptive)."
+   }
+  ],
+  "recipe": [],
+  "cost": 800,
+  "icon": "/img/wildrift/items/nashors-talon.png",
+  "buildsInto": [
+   "Nashor's Tooth",
+   "Runaan's Hurricane"
+  ]
+ },
+ {
+  "id": "nashors-tooth",
+  "name": "Nashor's Tooth",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 25,
+    "percent": false
+   },
+   {
+    "key": "as",
+    "label": "Attack Speed",
+    "value": 50,
+    "percent": true
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Magic Fang",
+    "unique": true,
+    "text": "Gain 30 attack damage or 60 ability power (Adaptive)."
+   },
+   {
+    "kind": "Passive",
+    "name": "Gnaw",
+    "unique": true,
+    "text": "Basic attacks against champions deal 15 (+ 25% bonus AD) (+ 25% AP) bonus magic damage."
+   }
+  ],
+  "recipe": [
+   "Nashor's Talon",
+   "Recurve Bow"
+  ],
+  "cost": 3000,
+  "icon": "/img/wildrift/items/nashors-tooth.png",
+  "buildsInto": []
+ },
+ {
+  "id": "navori-quickblades",
+  "name": "Navori Quickblades",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 45,
+    "percent": false
+   },
+   {
+    "key": "crit",
+    "label": "Critical Rate",
+    "value": 25,
+    "percent": true
+   },
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 15,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Deft Strikes",
+    "unique": true,
+    "text": "Critical strikes with basic attacks reduce the remaining cooldowns your basic abilities by 20%."
+   }
+  ],
+  "recipe": [
+   "Caulfield's Warhammer",
+   "Cloak of Agility"
+  ],
+  "cost": 3000,
+  "icon": "/img/wildrift/items/navori-quickblades.png",
+  "buildsInto": []
+ },
+ {
+  "id": "needlessly-large-rod",
+  "name": "Needlessly Large Rod",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 60,
+    "percent": false
+   }
+  ],
+  "effects": [],
+  "recipe": [
+   "Amplifying Tome",
+   "Amplifying Tome"
+  ],
+  "cost": 1500,
+  "icon": "/img/wildrift/items/needlessly-large-rod.png",
+  "buildsInto": [
+   "Rabadon's Deathcap"
+  ]
+ },
+ {
+  "id": "negatron-cloak",
+  "name": "Negatron Cloak",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "mr",
+    "label": "Magic Resist",
+    "value": 40,
+    "percent": false
+   }
+  ],
+  "effects": [],
+  "recipe": [
+   "Null-Magic Mantle"
+  ],
+  "cost": 900,
+  "icon": "/img/wildrift/items/negatron-cloak.png",
+  "buildsInto": [
+   "Abyssal Mask",
+   "Amaranth's Twinguard",
+   "Mantle of the Twelfth Hour",
+   "Wit's End"
+  ]
+ },
+ {
+  "id": "noonquiver",
+  "name": "Noonquiver",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 25,
+    "percent": false
+   },
+   {
+    "key": "as",
+    "label": "Attack Speed",
+    "value": 15,
+    "percent": true
+   }
+  ],
+  "effects": [],
+  "recipe": [
+   "Dagger",
+   "Long Sword"
+  ],
+  "cost": 1350,
+  "icon": "/img/wildrift/items/noonquiver.png",
+  "buildsInto": [
+   "Immortal Shieldbow",
+   "Phantom Dancer",
+   "Stormrazor"
+  ]
+ },
+ {
+  "id": "null-magic-mantle",
+  "name": "Null-Magic Mantle",
+  "category": "basic",
+  "tier": 1,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "mr",
+    "label": "Magic Resist",
+    "value": 20,
+    "percent": false
+   }
+  ],
+  "effects": [],
+  "recipe": [],
+  "cost": 500,
+  "icon": "/img/wildrift/items/null-magic-mantle.png",
+  "buildsInto": [
+   "Negatron Cloak",
+   "Spectre's Cowl"
+  ]
+ },
+ {
+  "id": "oblivion-orb",
+  "name": "Oblivion Orb",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 30,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Cursed",
+    "unique": true,
+    "text": "Dealing magic damage to champions also inflicts 40% Grievous Wounds for 3 seconds."
+   }
+  ],
+  "recipe": [
+   "Amplifying Tome"
+  ],
+  "cost": 800,
+  "icon": "/img/wildrift/items/oblivion-orb.png",
+  "buildsInto": [
+   "Morellonomicon"
+  ]
+ },
+ {
+  "id": "oceanids-trident",
+  "name": "Oceanid's Trident",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 10,
+    "percent": false
+   },
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 80,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 200,
+    "percent": false
+   },
+   {
+    "key": "mpen",
+    "label": "Magic Pen",
+    "value": 7,
+    "percent": true
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Lethal Weapon",
+    "unique": true,
+    "text": "Dealing ability damage to an enemy champion afflicts them for 3 seconds, reducing their active shields as well as any others they gain.\nSingle-target abilities inflict 40% (+ 5% per 100 AP) reduction, capped at 60%. Area-of-effect abilities inflict 25% (+ 5% per 100 AP) reduction, capped at 45%."
+   }
+  ],
+  "recipe": [
+   "Blasting Wand",
+   "Haunting Guise"
+  ],
+  "cost": 2600,
+  "icon": "/img/wildrift/items/oceanids-trident.png",
+  "buildsInto": []
+ },
+ {
+  "id": "phage",
+  "name": "Phage",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 15,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 150,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Rage",
+    "unique": true,
+    "text": "Basic attacks on-hit grant +20 (melee) / 10 (ranged) bonus move speed for 2 seconds. Killing a unit grants +60 (melee) / 30 (ranged) bonus move speed. Bonuses do not stack."
+   }
+  ],
+  "recipe": [
+   "Long Sword"
+  ],
+  "cost": 1000,
+  "icon": "/img/wildrift/items/phage.png",
+  "buildsInto": [
+   "Black Cleaver",
+   "Trinity Force"
+  ]
+ },
+ {
+  "id": "phantom-dancer",
+  "name": "Phantom Dancer",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 25,
+    "percent": false
+   },
+   {
+    "key": "as",
+    "label": "Attack Speed",
+    "value": 30,
+    "percent": true
+   },
+   {
+    "key": "crit",
+    "label": "Critical Rate",
+    "value": 25,
+    "percent": true
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Shadowalk",
+    "unique": true,
+    "text": "+5% move speed."
+   },
+   {
+    "kind": "Passive",
+    "name": "Spectral Waltz",
+    "unique": true,
+    "text": "Basic attacks on-attack grant 7% bonus move speed and generate a stack of Spectral Waltz lasting 3 seconds. Spectral Waltz refreshes on subsequent hits and stacks up to 4 times, upon which you gain 25% bonus attack speed."
+   }
+  ],
+  "recipe": [
+   "Brawler's Gloves",
+   "Dagger",
+   "Noonquiver"
+  ],
+  "cost": 3000,
+  "icon": "/img/wildrift/items/phantom-dancer.png",
+  "buildsInto": []
+ },
+ {
+  "id": "plated-steelcaps",
+  "name": "Plated Steelcaps",
+  "category": "boots",
+  "tier": 2,
+  "menu": [],
+  "stats": [
+   {
+    "key": "armor",
+    "label": "Armor",
+    "value": 35,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 150,
+    "percent": false
+   },
+   {
+    "key": "hp5",
+    "label": "Health Regen",
+    "value": 100,
+    "percent": false
+   },
+   {
+    "key": "msflat",
+    "label": "Move Speed",
+    "value": 45,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Block",
+    "unique": true,
+    "text": "Reduce incoming physical damage by 7–10% (by level)."
+   }
+  ],
+  "recipe": [
+   "Boots of Speed",
+   "Ruby Crystal"
+  ],
+  "cost": 1350,
+  "icon": "/img/wildrift/items/plated-steelcaps.png",
+  "buildsInto": []
+ },
+ {
+  "id": "prophets-pendant",
+  "name": "Prophet's Pendant",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 30,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Doomsayer",
+    "unique": true,
+    "text": "+12 magic penetration."
+   }
+  ],
+  "recipe": [
+   "Amplifying Tome"
+  ],
+  "cost": 1000,
+  "icon": "/img/wildrift/items/prophets-pendant.png",
+  "buildsInto": [
+   "Awakened Soulstealer",
+   "Infinity Orb"
+  ]
+ },
+ {
+  "id": "protectors-vow",
+  "name": "Protector's Vow",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 10,
+    "percent": false
+   },
+   {
+    "key": "armor",
+    "label": "Armor",
+    "value": 40,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 350,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Protector",
+    "unique": true,
+    "text": "While near an allied champion, if you or your ally take damage from a champion, monster, or turret, both of you gain a shield equal to 125 (+ 30% bonus health), and 20% bonus move speed for 1.5 seconds.\nShield prioritizes the most wounded ally, else the nearest ally.",
+    "cooldown": "20"
+   }
+  ],
+  "recipe": [
+   "Chain Vest",
+   "Kindlegem"
+  ],
+  "cost": 2700,
+  "icon": "/img/wildrift/items/protectors-vow.png",
+  "buildsInto": []
+ },
+ {
+  "id": "protobelt-enchant",
+  "name": "Protobelt Enchant",
+  "category": "enchant",
+  "tier": 1,
+  "menu": [],
+  "stats": [],
+  "effects": [
+   {
+    "kind": "Active",
+    "name": "Protobelt",
+    "unique": true,
+    "text": "Dash forward and unleash a cone of missiles that each deal 70 magic damage. If champions or monsters are hit by more than one missile, the additional missiles deal only 10% damage.",
+    "cooldown": "60"
+   }
+  ],
+  "recipe": [],
+  "cost": 500,
+  "icon": "/img/wildrift/items/protobelt-enchant.png",
+  "buildsInto": []
+ },
+ {
+  "id": "psychic-projector",
+  "name": "Psychic Projector",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 15,
+    "percent": false
+   },
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 60,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 300,
+    "percent": false
+   },
+   {
+    "key": "mpen",
+    "label": "Magic Pen",
+    "value": 7,
+    "percent": true
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Conversion",
+    "unique": true,
+    "text": "Gain ability power equal to 3% bonus health, up to 999 AP."
+   },
+   {
+    "kind": "Passive",
+    "name": "Projection",
+    "unique": true,
+    "text": "Upon taking damage from champions, you gain a shield equal to 30 (+ 10% AP) (+ 5% bonus health) lasting 3 seconds. Ranged users gain60% shield strength.",
+    "cooldown": "3"
+   }
+  ],
+  "recipe": [
+   "Amplifying Tome",
+   "Haunting Guise",
+   "Kindlegem"
+  ],
+  "cost": 3100,
+  "icon": "/img/wildrift/items/psychic-projector.png",
+  "buildsInto": []
+ },
+ {
+  "id": "quicksilver-enchant",
+  "name": "Quicksilver Enchant",
+  "category": "enchant",
+  "tier": 1,
+  "menu": [],
+  "stats": [],
+  "effects": [
+   {
+    "kind": "Active",
+    "name": "Quicksilver",
+    "unique": true,
+    "text": "Cleanse all crowd control (except Airborne) effects, and gain Cc-immunity for 0.75 seconds.",
+    "cooldown": "60"
+   },
+   {
+    "kind": "Passive",
+    "name": "Perseverance",
+    "unique": true,
+    "text": "Incoming crowd control duration is reduced by 25% (except Airborne, Drowsy, Nearsight, Stasis, and Suppression). After Quicksilver ends, gain 30% Tenacity and 30% slow resist for 1.5 seconds."
+   }
+  ],
+  "recipe": [],
+  "cost": 800,
+  "icon": "/img/wildrift/items/quicksilver-enchant.png",
+  "buildsInto": []
+ },
+ {
+  "id": "rabadons-deathcap",
+  "name": "Rabadon's Deathcap",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 100,
+    "percent": false
+   },
+   {
+    "key": "mpen",
+    "label": "Magic Pen",
+    "value": 7,
+    "percent": true
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Overkill",
+    "unique": true,
+    "text": "+20–45% (by level) AP."
+   }
+  ],
+  "recipe": [
+   "Blasting Wand",
+   "Needlessly Large Rod"
+  ],
+  "cost": 3400,
+  "icon": "/img/wildrift/items/rabadons-deathcap.png",
+  "buildsInto": []
+ },
+ {
+  "id": "randuins-omen",
+  "name": "Randuin's Omen",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "armor",
+    "label": "Armor",
+    "value": 65,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 400,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Cold Steel",
+    "unique": true,
+    "text": "When struck by a basic attack on-hit, cripple the target's attack speed by 15% for 1.5 seconds."
+   },
+   {
+    "kind": "Passive",
+    "name": "Determination",
+    "unique": true,
+    "text": "Generate stacks of Determination equal to 25% (melee) / 18% (ranged) of incoming critical damage for 5 seconds, which refresh on subsequent hits and stack up to 500 times.\nYour next basic attack against a champion will consume them all to heal you for the same amount. Once the stacks expire, you will heal for 50% of the amount."
+   }
+  ],
+  "recipe": [
+   "Warden's Mail",
+   "Giant's Belt"
+  ],
+  "cost": 2800,
+  "icon": "/img/wildrift/items/randuins-omen.png",
+  "buildsInto": []
+ },
+ {
+  "id": "ravenous-hydra",
+  "name": "Ravenous Hydra",
+  "category": "enchant",
+  "tier": 1,
+  "menu": [],
+  "stats": [],
+  "effects": [
+   {
+    "kind": "Active",
+    "name": "Ravenous Crescent",
+    "unique": true,
+    "text": "Deal (140% AD + 30% AP) adaptive damage to nearby enemies and heal for 60% of the damage dealt.\nDeals 50% damage against minions and monsters.",
+    "cooldown": "10"
+   }
+  ],
+  "recipe": [],
+  "cost": 500,
+  "icon": "/img/wildrift/items/ravenous-hydra.png",
+  "buildsInto": []
+ },
+ {
+  "id": "recurve-bow",
+  "name": "Recurve Bow",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "as",
+    "label": "Attack Speed",
+    "value": 30,
+    "percent": true
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Reinforced",
+    "unique": true,
+    "text": "Basic attacks deal 15 bonus physical damage on-hit."
+   }
+  ],
+  "recipe": [
+   "Dagger",
+   "Dagger"
+  ],
+  "cost": 1400,
+  "icon": "/img/wildrift/items/recurve-bow.png",
+  "buildsInto": [
+   "Blade of the Ruined King",
+   "Nashor's Tooth",
+   "Runaan's Hurricane",
+   "Terminus",
+   "Wit's End"
+  ]
+ },
+ {
+  "id": "redemption",
+  "name": "Redemption",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 20,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 400,
+    "percent": false
+   },
+   {
+    "key": "mana",
+    "label": "Mana",
+    "value": 300,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Eternity",
+    "unique": true,
+    "text": "Restore mana equal to 15% of damage taken from champions. Restore health equal to 20% of mana spent, up to 15 health per cast, while toggle abilities can heal for up to 15 per second."
+   },
+   {
+    "kind": "Passive",
+    "name": "Salvation",
+    "unique": true,
+    "text": "While near an allied champion, you and nearby allied champions heal for 50 (+ 6% of your bonus health).",
+    "cooldown": "8"
+   }
+  ],
+  "recipe": [
+   "Catalyst of Aeons",
+   "Kindlegem"
+  ],
+  "cost": 2600,
+  "icon": "/img/wildrift/items/redemption.png",
+  "buildsInto": []
+ },
+ {
+  "id": "relic-shield",
+  "name": "Relic Shield",
+  "category": "basic",
+  "tier": 1,
+  "menu": [
+   "physical",
+   "magical",
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 125,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Spoils of War",
+    "unique": true,
+    "text": "Generates a charge every 30 seconds, up to 3 charges. While you are near an allied champion, your basic attacks execute minions below 65% of their maximum health, consuming 1 charge per minion. Consuming a charge will heal you for 15–65 (levels 0–100), as well as grant 65 gold to you and 100% kill gold gold to the nearest allied champion. You earn 50% reduced gold from killing minions and monsters. Killing minions will also grant 100% kill gold gold to the nearby ally."
+   },
+   {
+    "kind": "Passive",
+    "name": "Quest",
+    "unique": true,
+    "text": "Earn 750 gold using Quest items to upgrade to Bulwark of the Mountain."
+   }
+  ],
+  "recipe": [],
+  "cost": 500,
+  "limit": "Spoils of War charges are disabled while near allies with Quest items.",
+  "icon": "/img/wildrift/items/relic-shield.png",
+  "buildsInto": [
+   "Bulwark of the Mountain"
+  ]
+ },
+ {
+  "id": "repulsor-enchant",
+  "name": "Repulsor Enchant",
+  "category": "enchant",
+  "tier": 1,
+  "menu": [],
+  "stats": [],
+  "effects": [
+   {
+    "kind": "Active",
+    "name": "Repulsor",
+    "unique": true,
+    "text": "Stun for 0.75 seconds and knock back nearby enemies within 350 units out to 350 units. Upon knocking back a champion, gain 30% bonus move speed for 3 seconds.",
+    "cooldown": "60"
+   }
+  ],
+  "recipe": [],
+  "cost": 500,
+  "icon": "/img/wildrift/items/repulsor-enchant.png",
+  "buildsInto": []
+ },
+ {
+  "id": "revitalizing-enchant",
+  "name": "Revitalizing Enchant",
+  "category": "enchant",
+  "tier": 1,
+  "menu": [],
+  "stats": [],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Blessed",
+    "unique": true,
+    "text": "+20% heal and shield power."
+   }
+  ],
+  "recipe": [],
+  "cost": 500,
+  "icon": "/img/wildrift/items/revitalizing-enchant.png",
+  "buildsInto": []
+ },
+ {
+  "id": "riftmaker",
+  "name": "Riftmaker",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 15,
+    "percent": false
+   },
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 80,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 150,
+    "percent": false
+   },
+   {
+    "key": "mpen",
+    "label": "Magic Pen",
+    "value": 7,
+    "percent": true
+   },
+   {
+    "key": "omnivamp",
+    "label": "Omnivamp",
+    "value": 15,
+    "percent": true
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Assimilation",
+    "unique": true,
+    "text": "+13 omnivamp."
+   },
+   {
+    "kind": "Passive",
+    "name": "Void Corruption",
+    "unique": true,
+    "text": "Generates a stack of Corruption every second in champion combat, which expires out of combat and stacks up to 3 times.\nEach stack grants 2.5% bonus damage, stacking up to 9%, upon which it converts into true damage."
+   }
+  ],
+  "recipe": [
+   "Fiendish Codex",
+   "Hextech Alternator"
+  ],
+  "cost": 3200,
+  "icon": "/img/wildrift/items/riftmaker.png",
+  "buildsInto": []
+ },
+ {
+  "id": "ring-of-revelation",
+  "name": "Ring of Revelation",
+  "category": "basic",
+  "tier": 1,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 10,
+    "percent": false
+   }
+  ],
+  "effects": [],
+  "recipe": [],
+  "cost": 400,
+  "icon": "/img/wildrift/items/ring-of-revelation.png",
+  "buildsInto": [
+   "Archangel's Staff",
+   "Ardent Censer",
+   "Awakened Soulstealer",
+   "Crown of the Shattered Queen",
+   "Harmonic Echo",
+   "Horizon Focus",
+   "Luden's Echo",
+   "Sheen"
+  ]
+ },
+ {
+  "id": "rod-of-ages",
+  "name": "Rod of Ages",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 60,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 250,
+    "percent": false
+   },
+   {
+    "key": "mana",
+    "label": "Mana",
+    "value": 300,
+    "percent": false
+   },
+   {
+    "key": "mpen",
+    "label": "Magic Pen",
+    "value": 7,
+    "percent": true
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Eternity",
+    "unique": true,
+    "text": "Restore mana equal to 15% of incoming damage from champions, and heal for an amount equal to 20% of mana spent, up to 25 per cast; toggle abilities can only heal for up to 25 per second."
+   },
+   {
+    "kind": "Passive",
+    "name": "Veteran",
+    "unique": false,
+    "text": "This item gains 25 bonus health, 10 bonus mana and 6 ability power every 40 seconds, stacking up to 10 times for a maximum of 250 bonus health, 100 bonus mana and 60 ability power."
+   }
+  ],
+  "recipe": [
+   "Catalyst of Aeons",
+   "Blasting Wand"
+  ],
+  "cost": 2800,
+  "icon": "/img/wildrift/items/rod-of-ages.png",
+  "buildsInto": []
+ },
+ {
+  "id": "ruby-crystal",
+  "name": "Ruby Crystal",
+  "category": "basic",
+  "tier": 1,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 150,
+    "percent": false
+   }
+  ],
+  "effects": [],
+  "recipe": [],
+  "cost": 500,
+  "icon": "/img/wildrift/items/ruby-crystal.png",
+  "buildsInto": [
+   "Bami's Cinder",
+   "Catalyst of Aeons",
+   "Giant's Belt",
+   "Heartsteel",
+   "Hextech Alternator",
+   "Ionian Boots of Lucidity",
+   "Kindlegem",
+   "Liandry's Torment",
+   "Mercury's Treads",
+   "Plated Steelcaps",
+   "Winged Moonplate"
+  ]
+ },
+ {
+  "id": "runaans-hurricane",
+  "name": "Runaan's Hurricane",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "as",
+    "label": "Attack Speed",
+    "value": 45,
+    "percent": true
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Wind's Fury",
+    "unique": true,
+    "text": "Basic attacks on-attack fire additional bolts at up to 2 enemies in front of you (180), each dealing 50% AD physical damage. Bolts apply on-hit effects at 100% effectiveness and are affected by critical strike modifiers."
+   },
+   {
+    "kind": "Passive",
+    "name": "Wind's Favor",
+    "unique": true,
+    "text": "Gain 15 bonus attack damage or 30 ability power (Adaptive)."
+   },
+   {
+    "kind": "Passive",
+    "name": "Wind Blade",
+    "unique": true,
+    "text": "Basic attacks deal 15 bonus physical damage on-hit."
+   }
+  ],
+  "recipe": [
+   "Nashor's Talon",
+   "Recurve Bow"
+  ],
+  "cost": 2900,
+  "limit": "Can only be purchased on ranged champions.",
+  "icon": "/img/wildrift/items/runaans-hurricane.png",
+  "buildsInto": []
+ },
+ {
+  "id": "rylais-crystal-scepter",
+  "name": "Rylai's Crystal Scepter",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 70,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 350,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Icy",
+    "unique": true,
+    "text": "Damaging active abilities slow enemies by 30% for 1 second."
+   }
+  ],
+  "recipe": [
+   "Blasting Wand",
+   "Giant's Belt"
+  ],
+  "cost": 2700,
+  "icon": "/img/wildrift/items/rylais-crystal-scepter.png",
+  "buildsInto": []
+ },
+ {
+  "id": "sapphire-crystal",
+  "name": "Sapphire Crystal",
+  "category": "basic",
+  "tier": 1,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "mana",
+    "label": "Mana",
+    "value": 100,
+    "percent": false
+   },
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 5,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Mana Charge",
+    "unique": true,
+    "text": "Generates a charge every 4 seconds, stacking up to 3 charges. Each mana expenditure consumes a charge and grants +5 mana, stacking up to 250 mana."
+   }
+  ],
+  "recipe": [],
+  "cost": 500,
+  "icon": "/img/wildrift/items/sapphire-crystal.png",
+  "buildsInto": [
+   "Tear of the Goddess"
+  ]
+ },
+ {
+  "id": "searing-crown",
+  "name": "Searing Crown",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "armor",
+    "label": "Armor",
+    "value": 50,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 300,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Fiery Touch",
+    "unique": true,
+    "text": "Your basic attacks and ability hits inflict a burn that deals magic damage equal to1.4% (melee) / 0.7% (ranged) target's maximum health per secondover 3 seconds.\nThis deals 150% damage against minions and monsters, up to 125 damage against monsters."
+   }
+  ],
+  "recipe": [
+   "Fiendish Codex",
+   "Haunting Guise"
+  ],
+  "cost": 3200,
+  "icon": "/img/wildrift/items/searing-crown.png",
+  "buildsInto": []
+ },
+ {
+  "id": "seekers-armguard",
+  "name": "Seeker's Armguard",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 25,
+    "percent": false
+   },
+   {
+    "key": "armor",
+    "label": "Armor",
+    "value": 30,
+    "percent": false
+   }
+  ],
+  "effects": [],
+  "recipe": [
+   "Cloth Armor"
+  ],
+  "cost": 1200,
+  "icon": "/img/wildrift/items/seekers-armguard.png",
+  "buildsInto": [
+   "Crystalline Reflector"
+  ]
+ },
+ {
+  "id": "seraphs-embrace",
+  "name": "Seraph's Embrace",
+  "category": "legendary",
+  "tier": 4,
+  "menu": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17",
+   "18"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 20,
+    "percent": false
+   },
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": "=>Archangel's Staff",
+    "percent": false
+   },
+   {
+    "key": "mana",
+    "label": "Mana",
+    "value": 1200,
+    "percent": false
+   },
+   {
+    "key": "mpen",
+    "label": "Magic Pen",
+    "value": 7,
+    "percent": true
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Awe",
+    "unique": true,
+    "text": "Grants ability power equal to 3% maximum mana. Refunds 25% of mana spent."
+   },
+   {
+    "kind": "Passive",
+    "name": "Lifeline",
+    "unique": true,
+    "text": "If you would take damage that would reduce you below 35% maximum health, you first gain a shield equal to 100 (+ 15% current mana) lasting 2 seconds, which consumes 15% current mana.",
+    "cooldown": "90"
+   }
+  ],
+  "recipe": [
+   "Archangel's Staff"
+  ],
+  "cost": "=>Archangel's Staff",
+  "icon": "/img/wildrift/items/seraphs-embrace.png",
+  "buildsInto": []
+ },
+ {
+  "id": "serpents-fang",
+  "name": "Serpent's Fang",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 10,
+    "percent": false
+   },
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 50,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Stab",
+    "unique": true,
+    "text": "+15 armor penetration."
+   },
+   {
+    "kind": "Passive",
+    "name": "Shield Reaver",
+    "unique": true,
+    "text": "Dealing damage to an enemy champion afflicts them for 3 seconds, reducing their active shields strength as well as any others they gain.\nMelee champions inflict 40% (+ 10% per 100 bonus AD) reduction, capped at 60%. Ranged champions inflict 25% (+ 10% per 100 bonus AD) reduction, capped at 45%."
+   }
+  ],
+  "recipe": [
+   "Caulfield's Warhammer",
+   "Serrated Dirk"
+  ],
+  "cost": 3000,
+  "icon": "/img/wildrift/items/serpents-fang.png",
+  "buildsInto": []
+ },
+ {
+  "id": "serrated-dirk",
+  "name": "Serrated Dirk",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 20,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Sharp",
+    "unique": true,
+    "text": "+8 armor penetration."
+   }
+  ],
+  "recipe": [
+   "Long Sword"
+  ],
+  "cost": 1000,
+  "icon": "/img/wildrift/items/serrated-dirk.png",
+  "buildsInto": [
+   "Duskblade of Draktharr",
+   "Edge of Night",
+   "Hubris",
+   "Serpent's Fang",
+   "The Collector",
+   "Youmuu's Ghostblade"
+  ]
+ },
+ {
+  "id": "seryldas-grudge",
+  "name": "Serylda's Grudge",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 40,
+    "percent": false
+   },
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 15,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Last Whisper",
+    "unique": true,
+    "text": "+16–33% (by level) armor penetration."
+   },
+   {
+    "kind": "Passive",
+    "name": "Bitter Cold",
+    "unique": true,
+    "text": "Your ability damage and empowered attacks slow affected units by 30% for 1 second."
+   }
+  ],
+  "recipe": [
+   "Caulfield's Warhammer",
+   "Last Whisper"
+  ],
+  "cost": 3100,
+  "icon": "/img/wildrift/items/seryldas-grudge.png",
+  "buildsInto": []
+ },
+ {
+  "id": "sheen",
+  "name": "Sheen",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "physical",
+   "magical",
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 10,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Spellblade",
+    "unique": true,
+    "text": "After using an ability, your next basic attack within 10 seconds deals bonus physical damage on-hit equal to 100% base AD.\nThe damage is reduced to 50% against structures.",
+    "cooldown": "1.5 (post-effect)"
+   }
+  ],
+  "recipe": [
+   "Ring of Revelation"
+  ],
+  "cost": 800,
+  "icon": "/img/wildrift/items/sheen.png",
+  "buildsInto": [
+   "Divine Sunderer",
+   "Iceborn Gauntlet",
+   "Lich Bane",
+   "Trinity Force"
+  ]
+ },
+ {
+  "id": "shimmering-spark",
+  "name": "Shimmering Spark",
+  "category": "basic",
+  "tier": 1,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 50,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Immolate",
+    "unique": true,
+    "text": "While in combat, deal 5–10 (by level) magic damage per second to nearby enemies."
+   }
+  ],
+  "recipe": [],
+  "cost": 500,
+  "icon": "/img/wildrift/items/shimmering-spark.png",
+  "buildsInto": [
+   "Bami's Cinder"
+  ]
+ },
+ {
+  "id": "solari-chargeblade",
+  "name": "Solari Chargeblade",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 20,
+    "percent": false
+   },
+   {
+    "key": "as",
+    "label": "Attack Speed",
+    "value": 40,
+    "percent": true
+   },
+   {
+    "key": "crit",
+    "label": "Critical Rate",
+    "value": 25,
+    "percent": true
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Sunburst",
+    "unique": true,
+    "text": "Your ability casts generate a stack of Radiance lasting 10 seconds, refreshing on subsequent casts and stacking up to 3 times. Each unique ability counts once every 2 seconds.\nBasic attacks that critically strike will consume a stack to deal 50–92 (by level) bonus magic damage on-hit. This damage can critically strike."
+   }
+  ],
+  "recipe": [
+   "Stinger",
+   "Cloak of Agility"
+  ],
+  "cost": 3000,
+  "icon": "/img/wildrift/items/solari-chargeblade.png",
+  "buildsInto": []
+ },
+ {
+  "id": "spear-of-shojin",
+  "name": "Spear of Shojin",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 25,
+    "percent": false
+   },
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 50,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 300,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Dragon Awakening",
+    "unique": true,
+    "text": "For 10 seconds after casting your ultimate ability, you gain 25% basic ability haste, as well as 25% bonus move speed decaying over 3 seconds (20 second cooldown). Scoring a takedown during this time will trigger the effect again."
+   },
+   {
+    "kind": "Passive",
+    "name": "Rising Dragon",
+    "unique": true,
+    "text": "+5% move speed."
+   }
+  ],
+  "recipe": [
+   "B. F. Sword",
+   "Kindlegem"
+  ],
+  "cost": 3200,
+  "icon": "/img/wildrift/items/spear-of-shojin.png",
+  "buildsInto": []
+ },
+ {
+  "id": "spectral-sickle",
+  "name": "Spectral Sickle",
+  "category": "basic",
+  "tier": 1,
+  "menu": [
+   "physical",
+   "magical",
+   "defense"
+  ],
+  "stats": [],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Versatile",
+    "unique": true,
+    "text": "Gain 10 attack damage or 20 ability power (Adaptive)."
+   },
+   {
+    "kind": "Passive",
+    "name": "Tribute",
+    "unique": true,
+    "text": "Generates a charge every 30 seconds, up to 3 charges. While you are near an allied champion, your damaging abilities and attacks against champions and structures consume up to one charge per attack or cast. Consuming a charge grants 65 gold and heals for 20–80 (levels 0–100). You earn 50% reduced gold from killing minions and monsters. Killing minions will also grant 100% kill gold gold to the nearby ally."
+   },
+   {
+    "kind": "Passive",
+    "name": "Quest",
+    "unique": true,
+    "text": "Earn 750 gold using Quest items to upgrade to Black Mist Scythe."
+   }
+  ],
+  "recipe": [],
+  "cost": 500,
+  "limit": "Tribute charges are disabled while near allies with Quest items.",
+  "icon": "/img/wildrift/items/spectral-sickle.png",
+  "buildsInto": [
+   "Black Mist Scythe"
+  ]
+ },
+ {
+  "id": "spectres-cowl",
+  "name": "Spectre's Cowl",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 175,
+    "percent": false
+   },
+   {
+    "key": "mr",
+    "label": "Magic Resist",
+    "value": 20,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Spectral Visit",
+    "unique": true,
+    "text": "Grants 150% base health regen for 10 seconds after taking damage from an enemy champion."
+   }
+  ],
+  "recipe": [
+   "Null-Magic Mantle"
+  ],
+  "cost": 1100,
+  "icon": "/img/wildrift/items/spectres-cowl.png",
+  "buildsInto": [
+   "Dawnshroud",
+   "Force of Nature",
+   "Spirit Visage"
+  ]
+ },
+ {
+  "id": "spirit-visage",
+  "name": "Spirit Visage",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 20,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 350,
+    "percent": false
+   },
+   {
+    "key": "hp5",
+    "label": "Health Regen",
+    "value": 100,
+    "percent": false
+   },
+   {
+    "key": "mr",
+    "label": "Magic Resist",
+    "value": 50,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Blessed",
+    "unique": true,
+    "text": "Increases all healing, shielding, health regeneration, and drain effects on yourself by 30%."
+   }
+  ],
+  "recipe": [
+   "Spectre's Cowl",
+   "Kindlegem"
+  ],
+  "cost": 2800,
+  "icon": "/img/wildrift/items/spirit-visage.png",
+  "buildsInto": []
+ },
+ {
+  "id": "staff-of-flowing-waters",
+  "name": "Staff of Flowing Waters",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 65,
+    "percent": false
+   },
+   {
+    "key": "mana",
+    "label": "Mana",
+    "value": 350,
+    "percent": false
+   },
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 20,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Rapids",
+    "unique": true,
+    "text": "Healing or shielding another allied champion grants both of you 20 ability haste and 20–40 (by level) ability power for 6 seconds."
+   }
+  ],
+  "recipe": [
+   "Fiendish Codex",
+   "Lost Chapter"
+  ],
+  "cost": 2500,
+  "icon": "/img/wildrift/items/staff-of-flowing-waters.png",
+  "buildsInto": []
+ },
+ {
+  "id": "stasis-enchant",
+  "name": "Stasis Enchant",
+  "category": "enchant",
+  "tier": 1,
+  "menu": [],
+  "stats": [],
+  "effects": [
+   {
+    "kind": "Active",
+    "name": "Stasis",
+    "unique": true,
+    "text": "Enter stasis for 2.5 seconds.\nStasis:",
+    "cooldown": "120"
+   }
+  ],
+  "recipe": [],
+  "cost": 1000,
+  "icon": "/img/wildrift/items/stasis-enchant.png",
+  "buildsInto": []
+ },
+ {
+  "id": "steraks-gage",
+  "name": "Sterak's Gage",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 400,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Heavy Handed",
+    "unique": true,
+    "text": "Gain bonus attack damage equal to 50% base AD."
+   },
+   {
+    "kind": "Passive",
+    "name": "Lifeline",
+    "unique": true,
+    "text": "If you would take damage that would reduce you below 35% maximum health, you first gain a shield equal to 75% bonus health decaying over 3 seconds.",
+    "cooldown": "90"
+   },
+   {
+    "kind": "Passive",
+    "name": "Sterak's Fury",
+    "unique": true,
+    "text": "Triggering Lifeline will increase size and grant 30% tenacity for 8 seconds."
+   }
+  ],
+  "recipe": [
+   "B. F. Sword",
+   "Jaurim's Fist"
+  ],
+  "cost": 3000,
+  "icon": "/img/wildrift/items/steraks-gage.png",
+  "buildsInto": []
+ },
+ {
+  "id": "stinger",
+  "name": "Stinger",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 10,
+    "percent": false
+   },
+   {
+    "key": "as",
+    "label": "Attack Speed",
+    "value": 30,
+    "percent": true
+   }
+  ],
+  "effects": [],
+  "recipe": [
+   "Dagger"
+  ],
+  "cost": 1200,
+  "icon": "/img/wildrift/items/stinger.png",
+  "buildsInto": [
+   "Solari Chargeblade",
+   "Trinity Force"
+  ]
+ },
+ {
+  "id": "stormrazor",
+  "name": "Stormrazor",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 40,
+    "percent": false
+   },
+   {
+    "key": "as",
+    "label": "Attack Speed",
+    "value": 20,
+    "percent": true
+   },
+   {
+    "key": "crit",
+    "label": "Critical Rate",
+    "value": 25,
+    "percent": true
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Energized",
+    "unique": true,
+    "text": "Your movement and basic attacks will generate stacks of Energy, stacking up to 100. At maximum stacks, your next basic attack will consume them all to deal 65–135 (by level) bonus magic damage and activate all Energized effects."
+   },
+   {
+    "kind": "Passive",
+    "name": "Paralyze",
+    "unique": true,
+    "text": "Energized attacks slow by 75% for 0.75 seconds."
+   }
+  ],
+  "recipe": [
+   "Noonquiver",
+   "Long Sword",
+   "Brawler's Gloves"
+  ],
+  "cost": 3100,
+  "icon": "/img/wildrift/items/stormrazor.png",
+  "buildsInto": []
+ },
+ {
+  "id": "stormsurge",
+  "name": "Stormsurge",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "ap",
+    "label": "Ability Power",
+    "value": 100,
+    "percent": false
+   },
+   {
+    "key": "mpen",
+    "label": "Magic Pen",
+    "value": 7,
+    "percent": true
+   },
+   {
+    "key": "mpenflat",
+    "label": "Magic Pen",
+    "value": 15,
+    "percent": false
+   },
+   {
+    "key": "ms",
+    "label": "Move Speed",
+    "value": 5,
+    "percent": true
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Stormraider",
+    "unique": true,
+    "text": "Dealing damage to an enemy champion equal to 35% of their maximum health within 2.5 seconds will inflict them with Squall and grant you 20% bonus movement speed for 2 seconds.",
+    "cooldown": "20 (starts on application)"
+   },
+   {
+    "kind": "Passive",
+    "name": "Squall",
+    "unique": true,
+    "text": "After 1.5 seconds of having applied Squall, strike the target with lightning, dealing 120 (+ 20% AP) magic damage to them. If the target dies before being struck, they emit an electric field instantly that shocks nearby enemy champions, dealing the same damage and granting you 25 gold."
+   }
+  ],
+  "recipe": [
+   "Aether Wisp",
+   "Amplifying Tome",
+   "Blasting Wand"
+  ],
+  "cost": 3988,
+  "icon": "/img/wildrift/items/stormsurge.png",
+  "buildsInto": []
+ },
+ {
+  "id": "sundered-sky",
+  "name": "Sundered Sky",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 40,
+    "percent": false
+   },
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 15,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 300,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Lightshield Strike",
+    "unique": true,
+    "text": "Your next basic attack against a champion will critically strike for 160% damage and heal you equal to 140% base AD (+ 6% missing health).",
+    "cooldown": "6 (per target)"
+   }
+  ],
+  "recipe": [
+   "Caulfield's Warhammer",
+   "Jaurim's Fist"
+  ],
+  "cost": 2900,
+  "icon": "/img/wildrift/items/sundered-sky.png",
+  "buildsInto": []
+ },
+ {
+  "id": "sunfire-aegis",
+  "name": "Sunfire Aegis",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 15,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 500,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Immolate",
+    "unique": true,
+    "text": "While in combat, deal 16–25 (by level) (+ 0.8% bonus health) magic damage per second to nearby enemies within 325, increased to 130% against monsters, and 175–250% (by level) against minions.\nDamaging champions or epic monsters with Immolate increases the damage by 11% for 5 seconds, stacking up to 4 times for 44%."
+   },
+   {
+    "kind": "Passive",
+    "name": "Flame Touch",
+    "unique": true,
+    "text": "At maximum Immolate stacks, your basic attacks burn enemies around you for Immolate's damage over 3 seconds."
+   }
+  ],
+  "recipe": [
+   "Bami's Cinder",
+   "Kindlegem"
+  ],
+  "cost": 2900,
+  "icon": "/img/wildrift/items/sunfire-aegis.png",
+  "buildsInto": []
+ },
+ {
+  "id": "surging-scales",
+  "name": "Surging Scales",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "armor",
+    "label": "Armor",
+    "value": 40,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Surge",
+    "unique": true,
+    "text": "While in champion combat, gain 20% slow resist."
+   }
+  ],
+  "recipe": [
+   "Cloth Armor",
+   "Cloth Armor"
+  ],
+  "cost": 1300,
+  "icon": "/img/wildrift/items/surging-scales.png",
+  "buildsInto": [
+   "Amaranth's Twinguard",
+   "Mantle of the Twelfth Hour"
+  ]
+ },
+ {
+  "id": "sweeping-lens",
+  "name": "Sweeping Lens",
+  "category": "trinket",
+  "tier": null,
+  "menu": [],
+  "stats": [],
+  "effects": [
+   {
+    "kind": "Active",
+    "name": "",
+    "unique": false,
+    "text": "Scans the surrounding 600 units for 10 seconds, granting obscured vision of enemy units within that are not visible.\nStealthed wards and traps are revealed. Stealthed wards are also disabled, lingering for 2 seconds after no longer being revealed.",
+    "cooldown": "75"
+   }
+  ],
+  "recipe": [],
+  "cost": null,
+  "limit": "trinket",
+  "icon": "/img/wildrift/items/sweeping-lens.png",
+  "buildsInto": []
+ },
+ {
+  "id": "talisman-of-ascension",
+  "name": "Talisman of Ascension",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical",
+   "magical",
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 15,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 125,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Soulcast",
+    "unique": true,
+    "text": "Generates a stack every 60 seconds, granting 75 gold, 25 bonus health, and 2 bonus attack damage or 4 ability power (Adaptive).\nThis stacks up to 10 times for 750 gold, 250 bonus health, and 20 bonus attack damage or 40 ability power (Adaptive)."
+   }
+  ],
+  "recipe": [
+   "Ancient Coin"
+  ],
+  "cost": "=>Ancient Coin",
+  "icon": "/img/wildrift/items/talisman-of-ascension.png",
+  "buildsInto": []
+ },
+ {
+  "id": "tear-of-the-goddess",
+  "name": "Tear of the Goddess",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "mana",
+    "label": "Mana",
+    "value": 300,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Awe",
+    "unique": true,
+    "text": "Refunds 10% of mana spent."
+   },
+   {
+    "kind": "Passive",
+    "name": "Mana Charge",
+    "unique": true,
+    "text": "Generates a charge every 4 seconds, up to 3 charges. Each mana expenditure consumes a charge and grants +7 mana, stacking up to 700 mana."
+   }
+  ],
+  "recipe": [
+   "Sapphire Crystal"
+  ],
+  "cost": 900,
+  "icon": "/img/wildrift/items/tear-of-the-goddess.png",
+  "buildsInto": [
+   "Archangel's Staff",
+   "Manamune",
+   "Winter's Approach"
+  ]
+ },
+ {
+  "id": "teleport-enchant",
+  "name": "Teleport Enchant",
+  "category": "enchant",
+  "tier": 1,
+  "menu": [],
+  "stats": [],
+  "effects": [
+   {
+    "kind": "Active",
+    "name": "Teleport",
+    "unique": true,
+    "text": "After channeling for 3.5 seconds, you blink to the original location of the target allied champion, structure, or ward.",
+    "cooldown": "180"
+   }
+  ],
+  "recipe": [],
+  "cost": 1000,
+  "icon": "/img/wildrift/items/teleport-enchant.png",
+  "buildsInto": []
+ },
+ {
+  "id": "terminus",
+  "name": "Terminus",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 40,
+    "percent": false
+   },
+   {
+    "key": "as",
+    "label": "Attack Speed",
+    "value": 30,
+    "percent": true
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "",
+    "unique": true,
+    "text": "Your total percent armor and magic penetration from items is each capped at 40%."
+   },
+   {
+    "kind": "Passive",
+    "name": "Shadow",
+    "unique": true,
+    "text": "Basic attack deal 35 bonus magic damage on-hit."
+   },
+   {
+    "kind": "Passive",
+    "name": "Juxtaposition",
+    "unique": true,
+    "text": "Basic attacks on-hit against champions alternate between Light and Dark hits, each granting a bonus for 5 seconds that stacks up to 3 times.\nLight hits grant 5–8 (by level) bonus armor and bonus magic resist while Dark hits grant 11% armor penetration and magic penetration, for a total of 15–24 (by level) bonus resistances and 33% penetration at maximum stacks of each."
+   }
+  ],
+  "recipe": [
+   "B. F. Sword",
+   "Recurve Bow"
+  ],
+  "cost": 3400,
+  "limit": "Cannot be purchased with Black Cleaver, Mortal Reminder, Serylda's Grudge.",
+  "icon": "/img/wildrift/items/terminus.png",
+  "buildsInto": []
+ },
+ {
+  "id": "the-collector",
+  "name": "The Collector",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 40,
+    "percent": false
+   },
+   {
+    "key": "crit",
+    "label": "Critical Rate",
+    "value": 25,
+    "percent": true
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Killer",
+    "unique": true,
+    "text": "+10 armor penetration."
+   },
+   {
+    "kind": "Passive",
+    "name": "Death and Taxes",
+    "unique": true,
+    "text": "If you deal damage that would reduce a champion below 5% of their maximum health, you execute them. Champion kills grant you an additional 25 gold."
+   }
+  ],
+  "recipe": [
+   "Cloak of Agility",
+   "Serrated Dirk"
+  ],
+  "cost": 2900,
+  "icon": "/img/wildrift/items/the-collector.png",
+  "buildsInto": []
+ },
+ {
+  "id": "thornmail",
+  "name": "Thornmail",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "armor",
+    "label": "Armor",
+    "value": 75,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 200,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Thorns",
+    "unique": true,
+    "text": "When struck by a basic attack on-hit, deal 20 (+ 6% bonus armor) (+ 2% bonus health) magic damage to the attacker, and inflict 60% Grievous Wounds for 3 seconds against champions."
+   }
+  ],
+  "recipe": [
+   "Bramble Vest",
+   "Chain Vest"
+  ],
+  "cost": 2700,
+  "icon": "/img/wildrift/items/thornmail.png",
+  "buildsInto": []
+ },
+ {
+  "id": "titanic-hydra",
+  "name": "Titanic Hydra",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical",
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 450,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Colossus",
+    "unique": true,
+    "text": "Gain bonus attack damage equal to 15 (+ 2.5% maximum health)."
+   },
+   {
+    "kind": "Passive",
+    "name": "Cleave",
+    "unique": true,
+    "text": "Your next basic attack on-hit will deal bonus physical damage equal to 25 (+ 3% bonus health), and 80 (+ 10% bonus health) physical damage to other enemies in a 550-range cone in the direction of the primary target.",
+    "cooldown": "1.75"
+   }
+  ],
+  "recipe": [
+   "Bami's Cinder",
+   "Giant's Belt"
+  ],
+  "cost": 3000,
+  "icon": "/img/wildrift/items/titanic-hydra.png",
+  "buildsInto": []
+ },
+ {
+  "id": "trinity-force",
+  "name": "Trinity Force",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 30,
+    "percent": false
+   },
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 25,
+    "percent": false
+   },
+   {
+    "key": "as",
+    "label": "Attack Speed",
+    "value": 30,
+    "percent": true
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 250,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Fervor",
+    "unique": true,
+    "text": "+5% move speed."
+   },
+   {
+    "kind": "Passive",
+    "name": "Spellblade",
+    "unique": true,
+    "text": "After using an ability, your next basic attack within 10 seconds deals bonus physical damage on-hit equal to 200% base AD.\nThe damage is reduced to 50% against structures.",
+    "cooldown": "1.5 (post-effect)"
+   },
+   {
+    "kind": "Passive",
+    "name": "Valor",
+    "unique": true,
+    "text": "Basic attacks on-hit grant +20 (melee) / 10 (ranged) bonus move speed for 2 seconds. Killing a unit grants +60 (melee) / 30 (ranged) bonus move speed instead. Bonuses do not stack."
+   }
+  ],
+  "recipe": [
+   "Phage",
+   "Stinger",
+   "Sheen"
+  ],
+  "cost": 3333,
+  "icon": "/img/wildrift/items/trinity-force.png",
+  "buildsInto": []
+ },
+ {
+  "id": "vampiric-scepter",
+  "name": "Vampiric Scepter",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 20,
+    "percent": false
+   },
+   {
+    "key": "pvamp",
+    "label": "Physical Vamp",
+    "value": 10,
+    "percent": true
+   }
+  ],
+  "effects": [],
+  "recipe": [
+   "Long Sword"
+  ],
+  "cost": 1200,
+  "icon": "/img/wildrift/items/vampiric-scepter.png",
+  "buildsInto": [
+   "Blade of the Ruined King",
+   "Bloodthirster"
+  ]
+ },
+ {
+  "id": "veil-enchant",
+  "name": "Veil Enchant",
+  "category": "enchant",
+  "tier": 1,
+  "menu": [],
+  "stats": [],
+  "effects": [
+   {
+    "kind": "Active",
+    "name": "Veil",
+    "unique": true,
+    "text": "Grant the target ally a spell shield lasting 3 seconds.",
+    "cooldown": "45"
+   }
+  ],
+  "recipe": [],
+  "cost": 500,
+  "icon": "/img/wildrift/items/veil-enchant.png",
+  "buildsInto": []
+ },
+ {
+  "id": "wardens-mail",
+  "name": "Warden's Mail",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "armor",
+    "label": "Armor",
+    "value": 35,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Cold Steel",
+    "unique": true,
+    "text": "When struck by a basic attack, cripple the attacker's attack speed by 15% for 1.5 seconds."
+   }
+  ],
+  "recipe": [
+   "Cloth Armor"
+  ],
+  "cost": 1050,
+  "icon": "/img/wildrift/items/wardens-mail.png",
+  "buildsInto": [
+   "Frozen Heart",
+   "Randuin's Omen"
+  ]
+ },
+ {
+  "id": "warding-totem",
+  "name": "Warding Totem",
+  "category": "trinket",
+  "tier": null,
+  "menu": [],
+  "stats": [],
+  "effects": [
+   {
+    "kind": "Active",
+    "name": "",
+    "unique": false,
+    "text": "Place an invisible ward that grants sight of its surroundings for 90 seconds.\nQuick-casting prioritizes placing wards in brush you are within range of or walking towards.",
+    "cooldown": "1"
+   }
+  ],
+  "recipe": [],
+  "cost": null,
+  "limit": "warding,trinket",
+  "icon": "/img/wildrift/items/warding-totem.png",
+  "buildsInto": []
+ },
+ {
+  "id": "warmogs-armor",
+  "name": "Warmog's Armor",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 10,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 700,
+    "percent": false
+   },
+   {
+    "key": "hp5",
+    "label": "Health Regen",
+    "value": 200,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "",
+    "unique": true,
+    "text": "Grants Warmog's Heart if you have at least 950 bonus health."
+   },
+   {
+    "kind": "Passive",
+    "name": "Warmog's Heart",
+    "unique": true,
+    "text": "After 6 seconds without taking damage, you regenerate 5% maximum health every second."
+   }
+  ],
+  "recipe": [
+   "Giant's Belt",
+   "Kindlegem"
+  ],
+  "cost": 2850,
+  "icon": "/img/wildrift/items/warmogs-armor.png",
+  "buildsInto": []
+ },
+ {
+  "id": "winged-moonplate",
+  "name": "Winged Moonplate",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "magical"
+  ],
+  "stats": [
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 150,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Flight",
+    "unique": true,
+    "text": "+5% move speed"
+   }
+  ],
+  "recipe": [
+   "Ruby Crystal"
+  ],
+  "cost": 900,
+  "icon": "/img/wildrift/items/winged-moonplate.png",
+  "buildsInto": [
+   "Dead Man's Plate",
+   "Force of Nature",
+   "Ixtali Seedjar"
+  ]
+ },
+ {
+  "id": "winters-approach",
+  "name": "Winter's Approach",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 15,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 350,
+    "percent": false
+   },
+   {
+    "key": "mana",
+    "label": "Mana",
+    "value": 500,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Awe",
+    "unique": true,
+    "text": "Grants bonus health equal to 8% maximum mana. Refunds 15% of mana spent."
+   },
+   {
+    "kind": "Passive",
+    "name": "Mana Charge",
+    "unique": true,
+    "text": "Generates a charge every 4 seconds, stacking up to 3 charges. Each basic attack on-hit, mana expenditure, or taking damage from champions, epic monsters, or turrets consumes a charge and grants +12 mana, stacking up to 700 mana."
+   },
+   {
+    "kind": "Passive",
+    "name": "",
+    "unique": false,
+    "text": "Transforms into Fimbulwinter at +700 mana."
+   }
+  ],
+  "recipe": [
+   "Tear of the Goddess",
+   "Giant's Belt"
+  ],
+  "cost": 2600,
+  "icon": "/img/wildrift/items/winters-approach.png",
+  "buildsInto": [
+   "Fimbulwinter"
+  ]
+ },
+ {
+  "id": "wits-end",
+  "name": "Wit's End",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "as",
+    "label": "Attack Speed",
+    "value": 45,
+    "percent": true
+   },
+   {
+    "key": "mr",
+    "label": "Magic Resist",
+    "value": 50,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "At Wit's End",
+    "unique": true,
+    "text": "Your basic attacks deal 15–80 (by level) bonus magic damage on-hit. While below 50% maximum health, you heal for 100% (melee) / 33% (ranged) of the damage that enemy champions take from this effect."
+   }
+  ],
+  "recipe": [
+   "Recurve Bow",
+   "Negatron Cloak"
+  ],
+  "cost": 2700,
+  "icon": "/img/wildrift/items/wits-end.png",
+  "buildsInto": []
+ },
+ {
+  "id": "youmuus-ghostblade",
+  "name": "Youmuu's Ghostblade",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "ad",
+    "label": "Attack Damage",
+    "value": 55,
+    "percent": false
+   },
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 15,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Slice",
+    "unique": true,
+    "text": "+15 armor penetration."
+   },
+   {
+    "kind": "Passive",
+    "name": "Momentum",
+    "unique": true,
+    "text": "Your movement generates stacks of Momentum, which is all expended by basic attacks and decays while movement is impaired.\nEach stack grants 0.4 bonus move speed, stacking up to 100 times for 40 bonus move speed."
+   },
+   {
+    "kind": "Passive",
+    "name": "Spectral Haste",
+    "unique": true,
+    "text": "Basic attacks that expend maximum Momentum grant 25% bonus attack speed for 4 seconds."
+   }
+  ],
+  "recipe": [
+   "Serrated Dirk",
+   "Caulfield's Warhammer"
+  ],
+  "cost": 3000,
+  "icon": "/img/wildrift/items/youmuus-ghostblade.png",
+  "buildsInto": []
+ },
+ {
+  "id": "zeal",
+  "name": "Zeal",
+  "category": "epic",
+  "tier": 2,
+  "menu": [
+   "physical"
+  ],
+  "stats": [
+   {
+    "key": "as",
+    "label": "Attack Speed",
+    "value": 15,
+    "percent": true
+   },
+   {
+    "key": "crit",
+    "label": "Critical Rate",
+    "value": 15,
+    "percent": true
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Fervor",
+    "unique": true,
+    "text": "+5% move speed."
+   }
+  ],
+  "recipe": [
+   "Brawler's Gloves",
+   "Dagger"
+  ],
+  "cost": 1400,
+  "icon": "/img/wildrift/items/zeal.png",
+  "buildsInto": [
+   "Magnetic Blaster"
+  ]
+ },
+ {
+  "id": "zekes-convergence",
+  "name": "Zeke's Convergence",
+  "category": "legendary",
+  "tier": 3,
+  "menu": [
+   "defense"
+  ],
+  "stats": [
+   {
+    "key": "ah",
+    "label": "Ability Haste",
+    "value": 10,
+    "percent": false
+   },
+   {
+    "key": "armor",
+    "label": "Armor",
+    "value": 40,
+    "percent": false
+   },
+   {
+    "key": "hp",
+    "label": "Health",
+    "value": 350,
+    "percent": false
+   },
+   {
+    "key": "mana",
+    "label": "Mana",
+    "value": 150,
+    "percent": false
+   }
+  ],
+  "effects": [
+   {
+    "kind": "Passive",
+    "name": "Harbinger",
+    "unique": true,
+    "text": "While near an allied champion, casting your ultimate ability grants you and a nearby allied champion bonus effects for 10 seconds. Prioritizes highest attack damage ally, else the nearest ally.\nYou have a 300 range Frost aura that slows enemies within by 20%, and your ally's basic attacks burn their target with Fire dealing 30% bonus magic damage over 2 seconds."
+   },
+   {
+    "kind": "Passive",
+    "name": "Frostfire Covenant",
+    "unique": true,
+    "text": "If an enemy is both struck by Frost and Fire, your Frost aura ignites and becomes a Frostfire storm, dealing 60 magic damage per second to nearby enemies and slowing by 50% for 3 seconds."
+   }
+  ],
+  "recipe": [
+   "Giant's Belt",
+   "Glacial Shroud"
+  ],
+  "cost": 2700,
+  "icon": "/img/wildrift/items/zekes-convergence.png",
+  "buildsInto": []
+ }
+]

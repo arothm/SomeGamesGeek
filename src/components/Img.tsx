@@ -1,17 +1,30 @@
 import { useState } from 'react';
-import sources from '../games/aoe3de/data/image-sources.json';
 
-const local = new Set<string>(sources.local);
-const remote = sources.remote as Record<string, string>;
+/** Where a game's images live: files in /public, else the wiki's CDN (see scripts/resolve-images.mjs). */
+export interface ImageSources {
+  base: string;
+  local: string[];
+  remote: Record<string, string>;
+}
+
+const registry: { local: Set<string>; remote: Record<string, string>; base: string }[] = [];
+
+/** Each game registers its image-sources.json once, when its data module loads. */
+export function registerImageSources(sources: ImageSources) {
+  registry.push({ local: new Set(sources.local), remote: sources.remote, base: sources.base });
+}
 
 /** Resolve an image path from the data: the file in /public (e.g. extracted from the game, as .webp) or the wiki URL. */
 export function resolveImage(path: string | null | undefined): string | undefined {
   if (!path) return undefined;
-  if (local.has(path)) return path;
   const webp = path.replace(/\.[a-z]+$/i, '.webp');
-  if (local.has(webp)) return webp;
-  const r = remote[path];
-  return r ? (r.startsWith('http') ? r : sources.base + r) : undefined;
+  for (const s of registry) {
+    if (s.local.has(path)) return path;
+    if (s.local.has(webp)) return webp;
+    const r = s.remote[path];
+    if (r) return r.startsWith('http') ? r : s.base + r;
+  }
+  return undefined;
 }
 
 interface Props {

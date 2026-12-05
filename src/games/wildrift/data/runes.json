@@ -1,0 +1,452 @@
+[
+ {
+  "id": "electrocute",
+  "name": "Electrocute",
+  "path": "Keystone",
+  "slot": "Keystone",
+  "row": 1,
+  "description": "Passive: Your basic attacks and abilities apply stacks against enemy champions hit, up to one per attack or cast. Applying 3 stacks to a target within 3 seconds will consume them to strike lightning that deals 40–194 (by level) (+ 40% bonus AD) (+ 25% AP) Adaptive damage.",
+  "icon": "/img/wildrift/runes/electrocute.png"
+ },
+ {
+  "id": "aery",
+  "name": "Aery",
+  "path": "Keystone",
+  "slot": "Keystone",
+  "row": 1,
+  "description": "Passive: Basic attacks and abilities against an enemy champion signals Aery to dash to them, dealing 10–60 (by level) (+ 20% bonus AD) (+ 10% AP) Adaptive damage. Healing, shielding, or buffing an ally signals Aery to dash to them, shielding them for 20–120 (by level) (+ 40% bonus AD) (+ 20% AP) for 2 seconds.\nAery lingers on the target for 2 seconds before flying back to the user and cannot be sent out again until she returns. Aery will gradually accelerate her return and can be picked up by moving near her.",
+  "icon": "/img/wildrift/runes/aery.png"
+ },
+ {
+  "id": "phase-rush",
+  "name": "Phase Rush",
+  "path": "Keystone",
+  "slot": "Keystone",
+  "row": 1,
+  "description": "Passive: Hitting enemy champions with 3 separate attacks or abilities within 3 seconds grants 40 to 60 (melee) / 30 to 50 (ranged) bonus movement speed and 25 basic ability haste for 3 seconds. Your basic ability remaining cooldowns are also reduced by 20%.",
+  "icon": "/img/wildrift/runes/phase-rush.png"
+ },
+ {
+  "id": "conqueror",
+  "name": "Conqueror",
+  "path": "Keystone",
+  "slot": "Keystone",
+  "row": 1,
+  "description": "Passive: Hitting enemy champions with separate attacks or abilities will generate a stack lasting 6 seconds, refreshing on subsequent hits. Stacks expire by 1 every 0.5 seconds.\nEach stack grants 2–6 (by level) bonus Attack Damage or 3–9 (by level) Ability Power (Adaptive), stacking up to 6 times for a maximum 12–36 (by level) bonus Attack Damage or 18–54 (by level) Ability Power (Adaptive), upon which you gain 8% (melee) / 5% (ranged) omnivamp.",
+  "icon": "/img/wildrift/runes/conqueror.png"
+ },
+ {
+  "id": "fleet-footwork",
+  "name": "Fleet Footwork",
+  "path": "Keystone",
+  "slot": "Keystone",
+  "row": 1,
+  "description": "Fleet Footwork: When fully Energized, your next basic attack gains 100% attack speed, heal you for 15–85 (by level) (+ 30% bonus AD) (+ 30% AP) and grants 20% bonus movement speed for 1 second.\nAgainst minions and monsters, the healing is 60% (melee) / 20% (ranged) effective. Against champions, additionally restore 8% missing mana or 8% missing energy.",
+  "icon": "/img/wildrift/runes/fleet-footwork.png"
+ },
+ {
+  "id": "empowerment",
+  "name": "Empowerment",
+  "path": "Keystone",
+  "slot": "Keystone",
+  "row": 1,
+  "description": "Passive: Basic attacks on-hit against enemy champions inflict a stack lasting 4 seconds, refreshing on subsequent hits, expiring upon attacking a new champion, and stacking up to 3 times.\nThe third stack consumes them all to deal 40–180 (by level) bonus adaptive damage and mark the target for 6 seconds, causing them to take 8% increased incoming damage and your basic attacks against them to deal 8–24 (by level) bonus true damage.",
+  "icon": "/img/wildrift/runes/empowerment.png"
+ },
+ {
+  "id": "grasp-of-the-undying",
+  "name": "Grasp of the Undying",
+  "path": "Keystone",
+  "slot": "Keystone",
+  "row": 1,
+  "description": "Passive: Entering combat generates one stack every second for the next 3 seconds. After reaching 3 stacks, your next basic attack within 7 seconds against an enemy champion consumes them all to deal bonus magic damage equal to 3% (melee) / 1.2% (ranged) of your maximum health (+ 20% AD) (+ 10% AP), heal you for 2% (melee) / 0.8% (ranged) of your maximum health, and permanently grant 5 (melee) / 2 (ranged) bonus health.\nThe empowered attack duration refreshes whenever entering combat.",
+  "icon": "/img/wildrift/runes/grasp-of-the-undying.png"
+ },
+ {
+  "id": "aftershock",
+  "name": "Aftershock",
+  "path": "Keystone",
+  "slot": "Keystone",
+  "row": 1,
+  "description": "Passive: Immobilizing an enemy champion grants 35 (+ 80% bonus armor) bonus armor and 35 (+ 80% bonus magic resistance) bonus magic resistance for 2.5 seconds.\nAfter the duration, you release a shockwave that deals 25–125 (by level) (+ 3% of your maximum health) magic damage to nearby enemies.",
+  "icon": "/img/wildrift/runes/aftershock.png"
+ },
+ {
+  "id": "lethal-tempo",
+  "name": "Lethal Tempo",
+  "path": "Keystone",
+  "slot": "Keystone",
+  "row": 1,
+  "description": "Passive: Your basic attacks on-attack against champions generate a stack lasting 6 seconds, refreshing on subsequent attacks. Each stack grants 10 to 18 for 15 (melee) / 7 to 15 for 15 (ranged) bonus attack speed, stacking up to 6 times for a maximum 10*6 to 18*6 for 15 (melee) / 7*6 to 15*6 for 15 (ranged)\nWhile at max stacks, you gain 50 (melee) / 75 (ranged) bonus attack range.\nAfter the duration, stacks expire by one every 0.5 seconds.",
+  "icon": "/img/wildrift/runes/lethal-tempo.png"
+ },
+ {
+  "id": "first-strike",
+  "name": "First Strike",
+  "path": "Keystone",
+  "slot": "Keystone",
+  "row": 1,
+  "description": "Passive: When you deal damage or inflict crowd control against an enemy champion within the first 0.25 seconds of champion combat, you gain 5 gold and First Strike for 3 seconds, causing all of your post-mitigation damage dealt against champions to deal 7% bonus true damage. Afterwards, you are granted gold gold equal to 100% (melee) / 85% (ranged) of all bonus damage dealt within the duration.\nFirst Strike will be placed on 10 second cooldown after being struck by an enemy champion before you strike them.",
+  "icon": "/img/wildrift/runes/first-strike.png"
+ },
+ {
+  "id": "glacial-augment",
+  "name": "Glacial Augment",
+  "path": "Keystone",
+  "slot": "Keystone",
+  "row": 1,
+  "description": "Passive: Your next basic attack against a champion will slow them by 20% for 1.5 seconds. (10 seconds cooldown per target)\nPassive: Immobilizing an enemy champion will cause 3 glacial rays to emanate from them, creating icy zones that last for 3 seconds. Enemies within the zone are slowed by (20 + 1.5% of your bonus health)% and deal 12% reduced damage against you and your allies. The slow persists for 1.5 seconds after leaving the zone. (20 seconds cooldown)",
+  "icon": "/img/wildrift/runes/glacial-augment.png"
+ },
+ {
+  "id": "arcane-comet",
+  "name": "Arcane Comet",
+  "path": "Keystone",
+  "slot": "Keystone",
+  "row": 1,
+  "description": "Your ability damage against an enemy champion will hurl an Arcane Comet at their current location that lands after 0.8 seconds, dealing 30–100 (by level) (+ 2 per stack) (+ 35% bonus AD) (+ 20% AP) physical or magic damage to enemies hit, and generating 1 stack if it hits at least one enemy champion. (16–8 (by level) second cooldown)\nIfbonus AD ≥ 50% AP,deals physical damage. If otherwise, deals magic damage.",
+  "icon": "/img/wildrift/runes/arcane-comet.png"
+ },
+ {
+  "id": "scorch",
+  "name": "Scorch",
+  "path": "Domination",
+  "slot": "Malice",
+  "row": 1,
+  "description": "Passive: Your next damaging ability against a champion will deal 28–42 (by level) bonus magic damage after 1 second.",
+  "icon": "/img/wildrift/runes/scorch.png"
+ },
+ {
+  "id": "shield-bash",
+  "name": "Shield Bash",
+  "path": "Domination",
+  "slot": "Malice",
+  "row": 1,
+  "description": "Passive: When you gain a heal or shield, your next basic attack against a champion will deal 15–50 (by level) (+ 15% bonus AD) (+ 10% AP) bonus adaptive damage.\nThe empowered attack lasts up to 5 seconds after the shield expires.",
+  "icon": "/img/wildrift/runes/shield-bash.png"
+ },
+ {
+  "id": "sudden-impact",
+  "name": "Sudden Impact",
+  "path": "Domination",
+  "slot": "Malice",
+  "row": 1,
+  "description": "Passive: When you damage a champion within 4 seconds after exiting stealth or using a dash, lunge, blink, or teleport effect, you gain 13 armor penetration and 13 magic penetration for 4 seconds.",
+  "icon": "/img/wildrift/runes/sudden-impact.png"
+ },
+ {
+  "id": "psychic-wave",
+  "name": "Psychic Wave",
+  "path": "Domination",
+  "slot": "Malice",
+  "row": 1,
+  "description": "Passive: Upon hitting an enemy champion with a basic attack and an ability within 4 seconds, an explosion will detonate upon the target dealing 22–50 (by level) (+ 15% bonus AD) (+ 7.5% AP) adaptive damage to enemies hit, reduced to 70% damage for Ranged users.",
+  "icon": "/img/wildrift/runes/psychic-wave.png"
+ },
+ {
+  "id": "empowered-attack",
+  "name": "Empowered Attack",
+  "path": "Domination",
+  "slot": "Tracking",
+  "row": 2,
+  "description": "Passive: Your next basic attack against champions will deal 35–50 (by level) bonus adaptive damage",
+  "icon": "/img/wildrift/runes/empowered-attack.png"
+ },
+ {
+  "id": "cheap-shot",
+  "name": "Cheap Shot",
+  "path": "Domination",
+  "slot": "Tracking",
+  "row": 2,
+  "description": "Passive: Your damaging basic attacks and ability damage deal 10–45 (by level) bonus true damage against champions affected by certain crowd control effects.\nValid Crowd Control:",
+  "icon": "/img/wildrift/runes/cheap-shot.png"
+ },
+ {
+  "id": "mark-of-the-weak",
+  "name": "Mark of the Weak",
+  "path": "Domination",
+  "slot": "Tracking",
+  "row": 2,
+  "description": "Passive: Your ability damage will mark champions hit, increasing their ability damage taken by 4–7% (levels 1–13). The mark expires after 7 seconds or when they take ability damage 3 times.",
+  "icon": "/img/wildrift/runes/mark-of-the-weak.png"
+ },
+ {
+  "id": "eyeball-collector",
+  "name": "Eyeball Collector",
+  "path": "Domination",
+  "slot": "Hunter",
+  "row": 3,
+  "description": "Passive: You gain 1 Attack Damage or 2 Ability Power (Adaptive) upon champion takedown, stacking up to 10 times for 10 Attack Damage or 20 Ability Power (Adaptive).\nAt max stacks, you gain an additional 10 Attack Damage or 20 Ability Power (Adaptive).",
+  "icon": "/img/wildrift/runes/eyeball-collector.png"
+ },
+ {
+  "id": "ingenious-hunter",
+  "name": "Ingenious Hunter",
+  "path": "Domination",
+  "slot": "Hunter",
+  "row": 3,
+  "description": "Passive: Gain 20 item haste. Gain 5 item haste upon champion takedown, up to once per unique champion.",
+  "icon": "/img/wildrift/runes/ingenious-hunter.png"
+ },
+ {
+  "id": "zombie-ward",
+  "name": "Zombie Ward",
+  "path": "Domination",
+  "slot": "Hunter",
+  "row": 3,
+  "description": "Passive: Scoring a takedown against an enemy ward (excluding Zombie Wards) within 10 seconds of damaging it will summon an allied Zombie Ward in its place. Gain 3 Attack Damage or 6 Ability Power (Adaptive) for every Zombie Ward spawned, stacking up to 5 times for 15 Attack Damage or 30 Ability Power (Adaptive). At max stacks, you gain an additional 10 Attack Damage or 20 Ability Power (Adaptive).\nZombie Wards grant sight, are untargetable to your team, have 1 health, last for 120 seconds and don't count towards your ward limit.",
+  "icon": "/img/wildrift/runes/zombie-ward.png"
+ },
+ {
+  "id": "brutal",
+  "name": "Brutal",
+  "path": "Precision",
+  "slot": "Heroism",
+  "row": 1,
+  "description": "Passive: Your basic attacks deal 12 / 13 / 14 / 15 / 17 / 18 / 19 (levels 1 / 2 / 4 / 5 / 9 / 12 / 13) bonus adaptive damage on-hit against champions.",
+  "icon": "/img/wildrift/runes/brutal.png"
+ },
+ {
+  "id": "triumph",
+  "name": "Triumph",
+  "path": "Precision",
+  "slot": "Heroism",
+  "row": 1,
+  "description": "Passive: Champion takedowns heal you for 10% missing health and 10% of maximum mana or energy.",
+  "icon": "/img/wildrift/runes/triumph.png"
+ },
+ {
+  "id": "gathering-storm",
+  "name": "Gathering Storm",
+  "path": "Precision",
+  "slot": "Heroism",
+  "row": 1,
+  "description": "Passive: Gain (x^2+3*x)/2 / ∞ (levels 3–24 by 3 / ∞) bonus Attack Damage or (x^2+3*x) / ∞ (levels 3–24 by 3 / ∞) Ability Power.",
+  "icon": "/img/wildrift/runes/gathering-storm.png"
+ },
+ {
+  "id": "last-stand",
+  "name": "Last Stand",
+  "path": "Precision",
+  "slot": "Combat",
+  "row": 2,
+  "description": "Passive: You deal 5–11% (levels 30–60) increased damage (except true damage) against champions.",
+  "icon": "/img/wildrift/runes/last-stand.png"
+ },
+ {
+  "id": "giant-slayer",
+  "name": "Giant Slayer",
+  "path": "Precision",
+  "slot": "Combat",
+  "row": 2,
+  "description": "Passive: You deal 0–16% (levels 0–1600 by 100) increased damage against champions.",
+  "icon": "/img/wildrift/runes/giant-slayer.png"
+ },
+ {
+  "id": "coup-de-grace",
+  "name": "Coup de Grace",
+  "path": "Precision",
+  "slot": "Combat",
+  "row": 2,
+  "description": "Passive: You deal 8% increased damage (except true damage) against champions below 40% maximum health.",
+  "icon": "/img/wildrift/runes/coup-de-grace.png"
+ },
+ {
+  "id": "legend-alacrity",
+  "name": "Legend: Alacrity",
+  "path": "Precision",
+  "slot": "Legend",
+  "row": 3,
+  "description": "Passive: Gain 3% (+ 1% per Legend stack) bonus attack speed, up to 20% at maximum stacks.\nLegend: Gain Legend stacks for every 15 points earned, up to 17:\n* 15 points for champion takedowns\n* 15 points for epic monster takedowns.\n* 5 points for large monster kills.\n* 3 points for minion kills.",
+  "icon": "/img/wildrift/runes/legend-alacrity.png"
+ },
+ {
+  "id": "legend-tenacity",
+  "name": "Legend: Tenacity",
+  "path": "Precision",
+  "slot": "Legend",
+  "row": 3,
+  "description": "Passive: Gain 3% (+ 1% per Legend stack) tenacity and 3% (+ 1.41% per Legend stack) slow resist, up to 15% tenacity and 20% slow resist at maximum stacks.\nLegend: Gain Legend stacks for every 15–15 for 3;30;15;30;15;30;15;30;15;30 (levels 0–11) points earned, up to 12:\n* 15 points for champion takedowns\n* 15 points for epic monster takedowns.\n* 5 points for large monster kills.\n* 3 points for minion kills.",
+  "icon": "/img/wildrift/runes/legend-tenacity.png"
+ },
+ {
+  "id": "legend-bloodline",
+  "name": "Legend: Bloodline",
+  "path": "Precision",
+  "slot": "Legend",
+  "row": 3,
+  "description": "Passive: Gain 1% (+ 1% per Legend stack) omnivamp, up to 7% at maximum stacks.\nLegend: Gain Legend stacks for every 30 / 45 / 45 / 30 / 45 / 45 (levels 0–5 by 1) points earned, up to 6:\n* 15 points for champion takedowns\n* 15 points for epic monster takedowns.\n* 5 points for large monster kills.\n* 3 points for minion kills.",
+  "icon": "/img/wildrift/runes/legend-bloodline.png"
+ },
+ {
+  "id": "font-of-life",
+  "name": "Font of Life",
+  "path": "Resolve",
+  "slot": "Strength",
+  "row": 1,
+  "description": "Passive: Your basic attacks and abilities mark enemy champions hit for 3 seconds.\nWhen you or allies damage marked champions, it heals those allies for 3% of your maximum health (+ 15% of your AP), while you heal for 1% of your maximum health (+ 5% of your AP).\nEach ally can trigger this healing once per mark. Consecutive ally-heals are reduced by 75%.",
+  "icon": "/img/wildrift/runes/font-of-life.png"
+ },
+ {
+  "id": "courage-of-the-colossus",
+  "name": "Courage of the Colossus",
+  "path": "Resolve",
+  "slot": "Strength",
+  "row": 1,
+  "description": "Passive: When you immobilize an enemy champion, gain a shield equal to 25–45 (by level) (+ 1% maximum health) lasting 3 seconds.",
+  "icon": "/img/wildrift/runes/courage-of-the-colossus.png"
+ },
+ {
+  "id": "nullifying-orb",
+  "name": "Nullifying Orb",
+  "path": "Resolve",
+  "slot": "Strength",
+  "row": 1,
+  "description": "Passive: If you would take damage that would reduce you below 35% maximum health, you first gain a shield that absorbs 60–190 (by level) for 4 seconds.",
+  "icon": "/img/wildrift/runes/nullifying-orb.png"
+ },
+ {
+  "id": "second-wind",
+  "name": "Second Wind",
+  "path": "Resolve",
+  "slot": "Resistance",
+  "row": 2,
+  "description": "Passive: Restore 5 health every 5 seconds. When you take damage from an enemy champion, regenerate 12 (melee) / 6 (ranged) (+ 4% (melee) / 2% (ranged) missing health) over 5 seconds.",
+  "icon": "/img/wildrift/runes/second-wind.png"
+ },
+ {
+  "id": "loyalty",
+  "name": "Loyalty",
+  "path": "Resolve",
+  "slot": "Resistance",
+  "row": 2,
+  "description": "Passive: Gain 2 bonus armor and 5 bonus magic resistance. Your closest ally champion gains 5 bonus armor and 2 bonus magic resistance, which can be stacked.",
+  "icon": "/img/wildrift/runes/loyalty.png"
+ },
+ {
+  "id": "bone-plating",
+  "name": "Bone Plating",
+  "path": "Resolve",
+  "slot": "Resistance",
+  "row": 2,
+  "description": "Passive: The next 3 champion abilities or basic attacks that damage you within 1.5 seconds deal 30–60 (by level) reduced post-mitigation damage (except true damage).",
+  "icon": "/img/wildrift/runes/bone-plating.png"
+ },
+ {
+  "id": "overgrowth",
+  "name": "Overgrowth",
+  "path": "Resolve",
+  "slot": "Vitality",
+  "row": 3,
+  "description": "Passive: For every 1 monster or 2 enemy minions that die near you, you generate a stack that grants 3 bonus health, stacking indefinitely. At 30 stacks (30 monsters or 60 minions), your base and bonus health are increased by 3%.",
+  "icon": "/img/wildrift/runes/overgrowth.png"
+ },
+ {
+  "id": "revitalize",
+  "name": "Revitalize",
+  "path": "Resolve",
+  "slot": "Vitality",
+  "row": 3,
+  "description": "Passive: Gain 5% Heal and shield power. Outgoing healing and shielding is increased by 10% against targets below 40% of their maximum health.",
+  "icon": "/img/wildrift/runes/revitalize.png"
+ },
+ {
+  "id": "perseverance",
+  "name": "Perseverance",
+  "path": "Resolve",
+  "slot": "Vitality",
+  "row": 3,
+  "description": "Passive: Gain 10% Tenacity. When enemy champions immobilize you, gain 16–30 (by level) armor and magic resistance for 1.5 seconds, refreshing on subsequent inflictions.",
+  "icon": "/img/wildrift/runes/perseverance.png"
+ },
+ {
+  "id": "onslaught",
+  "name": "Onslaught",
+  "path": "Resolve",
+  "slot": "Vitality",
+  "row": 3,
+  "description": "Passive: Gain 5–20% (levels 0–3) tenacity.",
+  "icon": "/img/wildrift/runes/onslaught.png"
+ },
+ {
+  "id": "sweet-tooth",
+  "name": "Sweet Tooth",
+  "path": "Inspiration",
+  "slot": "Contraption",
+  "row": 1,
+  "description": "Passive: Increases Honeyfruit healing by 20%, each fruit eaten by yourself also provides 15 gold.",
+  "icon": "/img/wildrift/runes/sweet-tooth.png"
+ },
+ {
+  "id": "hextech-flashtraption",
+  "name": "Hextech Flashtraption",
+  "path": "Inspiration",
+  "slot": "Contraption",
+  "row": 1,
+  "description": "Passive: While Flash has a remaining cooldown greater than 2 seconds, it is replaced by Hexflash.\nActive: You begin charging for up to 6.5 seconds, increasing Hexflash's range over a portion of the duration. Releasing the charge early, or entering combat with an enemy champion will end the charge and incur a 10 second cooldown.\nRecast: You blink to the target location within range.",
+  "icon": "/img/wildrift/runes/hextech-flashtraption.png"
+ },
+ {
+  "id": "item-crafting",
+  "name": "Item Crafting",
+  "path": "Inspiration",
+  "slot": "Contraption",
+  "row": 1,
+  "description": "Passive: While you are out of combat outside the fountain, you can buy an upgraded or enchantment item for an additional 50 gold.",
+  "icon": "/img/wildrift/runes/item-crafting.png"
+ },
+ {
+  "id": "transcendence",
+  "name": "Transcendence",
+  "path": "Inspiration",
+  "slot": "Tomorrow",
+  "row": 2,
+  "description": "Passive: Gain bonuses upon reaching the following levels:\n* Level 1: +6 ability haste.\n* Level 6: +6 ability haste.\n* Level 11: When your next basic ability hits a target, its cooldown is reduced by 15% total cooldown.",
+  "icon": "/img/wildrift/runes/transcendence.png"
+ },
+ {
+  "id": "futures-market",
+  "name": "Future's Market",
+  "path": "Inspiration",
+  "slot": "Tomorrow",
+  "row": 2,
+  "description": "Passive: You can enter debt to buy items, up to 145 gold (+ 7 gold per minute), which is displayed as negative gold in your treasury.\nFuture's Market activates after 2:00 elapse.",
+  "icon": "/img/wildrift/runes/futures-market.png"
+ },
+ {
+  "id": "pathfinder",
+  "name": "Pathfinder",
+  "path": "Inspiration",
+  "slot": "Tomorrow",
+  "row": 2,
+  "description": "Passive: While in the river, you gain 50 bonus movement speed. If you are also out of combat, restore 2% missing health or mana (whichever resource is lower) every second.",
+  "icon": "/img/wildrift/runes/pathfinder.png"
+ },
+ {
+  "id": "nimbus-cloak",
+  "name": "Nimbus Cloak",
+  "path": "Inspiration",
+  "slot": "Beyond",
+  "row": 3,
+  "description": "Passive: Casting a summoner spell grants 5% - 25% (based on summoner spell cooldown) bonus movement speed for 2 seconds.",
+  "icon": "/img/wildrift/runes/nimbus-cloak.png"
+ },
+ {
+  "id": "demolish",
+  "name": "Demolish",
+  "path": "Inspiration",
+  "slot": "Beyond",
+  "row": 3,
+  "description": "Passive: While you are within 550 range of a turret, it generates 6 stacks over 3 seconds. At maximum stacks, your next basic attack against the turret detonates the stacks to deal 200 (+ 30% of your maximum health) bonus adaptive damage.\nDemolish cannot be triggered against the same turret again by anyone for 3.5 seconds. Stacks expire by one every 1 second if you move out of range.",
+  "icon": "/img/wildrift/runes/demolish.png"
+ },
+ {
+  "id": "manaflow-band",
+  "name": "Manaflow Band",
+  "path": "Inspiration",
+  "slot": "Beyond",
+  "row": 3,
+  "description": "Passive: Hitting an enemy champion with an ability or empowered attack permanently increases your maximum mana by 30, up to 300 mana.",
+  "icon": "/img/wildrift/runes/manaflow-band.png"
+ }
+]

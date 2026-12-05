@@ -116,8 +116,12 @@ function renderTemplate(name, positional, params) {
   }
 }
 
-/** Convert wikitext to readable plain text (keeps "*" bullets and line breaks). */
-export function clean(text = '') {
+/**
+ * Convert wikitext to readable plain text (keeps "*" bullets and line breaks).
+ * `render(name, positional, params)` can handle a wiki's own templates: return a string, or
+ * undefined to fall back to the built-in ones (unknown templates render as nothing).
+ */
+export function clean(text = '', render) {
   let s = String(text);
   s = s.replace(/<!--[\s\S]*?-->/g, '');
   s = s.replace(/<ref[^>]*\/>/gi, '').replace(/<ref[^>]*>[\s\S]*?<\/ref>/gi, '');
@@ -133,7 +137,8 @@ export function clean(text = '') {
         if (eq !== -1 && !p.slice(0, eq).includes('[')) params[p.slice(0, eq).trim()] = p.slice(eq + 1).trim();
         else pos.push(p.trim());
       }
-      return renderTemplate(parts[0], pos, params);
+      const custom = render?.(parts[0].trim().toLowerCase(), pos, params);
+      return custom ?? renderTemplate(parts[0], pos, params);
     });
     if (s === before) break;
   }

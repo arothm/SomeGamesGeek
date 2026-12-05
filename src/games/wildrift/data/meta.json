@@ -1,0 +1,23 @@
+{
+ "source": "https://leagueoflegends.fandom.com/wiki/Wild_Rift",
+ "scraped": "2026-12-05",
+ "withoutData": [
+  "Ambessa",
+  "Gnar",
+  "Hecarim",
+  "Kalista",
+  "Kindred",
+  "Lissandra",
+  "Maokai",
+  "Milio",
+  "Mordekaiser",
+  "Viego",
+  "Viktor"
+ ],
+ "counts": {
+  "champions": 110,
+  "items": 162,
+  "runes": 50,
+  "spells": 13
+ }
+}

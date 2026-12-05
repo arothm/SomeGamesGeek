@@ -2,12 +2,15 @@ import civsJson from './data/civs.json';
 import unitsJson from './data/units.json';
 import buildingsJson from './data/buildings.json';
 import meta from './data/meta.json';
+import imageSources from './data/image-sources.json';
+import { registerImageSources } from '../../components/Img';
 import type { Building, Civ, Unit } from './types';
 
 export const civs = civsJson as unknown as Civ[];
 export const units = unitsJson as unknown as Unit[];
 export const buildings = buildingsJson as unknown as Building[];
 export { meta };
+registerImageSources(imageSources);
 
 export const civById = new Map(civs.map((c) => [c.id, c]));
 export const unitById = new Map(units.map((u) => [u.id, u]));

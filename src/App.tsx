@@ -10,6 +10,12 @@ const CivPage = lazy(() => import('./games/aoe3de/pages/CivPage'));
 const UnitsPage = lazy(() => import('./games/aoe3de/pages/UnitsPage'));
 const UnitPage = lazy(() => import('./games/aoe3de/pages/UnitPage'));
 const MatchupPage = lazy(() => import('./games/aoe3de/pages/MatchupPage'));
+const WrHub = lazy(() => import('./games/wildrift/pages/Hub'));
+const WrChampions = lazy(() => import('./games/wildrift/pages/ChampionList'));
+const WrChampion = lazy(() => import('./games/wildrift/pages/ChampionPage'));
+const WrItems = lazy(() => import('./games/wildrift/pages/ItemsPage'));
+const WrRunes = lazy(() => import('./games/wildrift/pages/RunesPage'));
+const WrMatchup = lazy(() => import('./games/wildrift/pages/MatchupPage'));
 
 export default function App() {
   return (
@@ -23,6 +29,12 @@ export default function App() {
           <Route path="/aoe3de/units" element={<UnitsPage />} />
           <Route path="/aoe3de/units/:id" element={<UnitPage />} />
           <Route path="/aoe3de/1v1" element={<MatchupPage />} />
+          <Route path="/wildrift" element={<WrHub />} />
+          <Route path="/wildrift/champions" element={<WrChampions />} />
+          <Route path="/wildrift/champions/:id" element={<WrChampion />} />
+          <Route path="/wildrift/items" element={<WrItems />} />
+          <Route path="/wildrift/runes" element={<WrRunes />} />
+          <Route path="/wildrift/1v1" element={<WrMatchup />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

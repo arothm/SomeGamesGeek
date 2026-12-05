@@ -1,0 +1,92 @@
+[
+ {
+  "id": "barrier",
+  "name": "Barrier",
+  "cooldown": 100,
+  "effect": "Shield your champion for 110–450 (by level) for 2 seconds.",
+  "icon": "/img/wildrift/spells/barrier.png"
+ },
+ {
+  "id": "chilling-smite",
+  "name": "Chilling Smite",
+  "cooldown": 15,
+  "effect": "Deal 800 true damage to the target large or epic monster or minion and heal for 70 + (10% maximum health).\nChilling Smite can be cast on enemy champions, dealing 38–184 (by level) true damage and slowing the target by 25% for 2 seconds, while also granting you 25% bonus movement speed for the same duration.\nPassive - Jungle Expertise:Earn 20% bonus experience and gold from monsters. Earn 60% reduced experience and gold from minions until 07:00 elapse.Deal 10% bonus damage and 15% bonus ability damage to monsters. Attacking monsters restores 40 health over 5 seconds.Restore 4 mana per second while in jungle or river.",
+  "icon": "/img/wildrift/spells/chilling-smite.png"
+ },
+ {
+  "id": "dash",
+  "name": "Dash",
+  "cooldown": "0",
+  "effect": "Active: Dash to the target struck by Mark while being untargetable, dealing 16–100 (by level) true damage upon arrival. This reduces Mark's remaining cooldown by 25%.\nDash is disabled while you are unable to cast abilities.",
+  "icon": "/img/wildrift/spells/dash.png"
+ },
+ {
+  "id": "empowered-recall",
+  "name": "Empowered Recall",
+  "cooldown": "0",
+  "effect": "Your champion starts to hard channel for 3 seconds. If the channel is not interrupted, the champion will blink to their team's fountain.",
+  "icon": "/img/wildrift/spells/empowered-recall.png"
+ },
+ {
+  "id": "execute-smite",
+  "name": "Execute Smite",
+  "effect": "Passive: If you would damage an epic monster within 800 health, or a large monster within 400 health, you deal true damage equal to that amount and heal for 8% maximum health. This will not trigger from persistent damage.\nPassive - Jungle Expertise:Earn 20% bonus experience and gold from monsters. Earn 60% reduced experience and gold from minions until 07:00 elapse.Deal 10% bonus damage and 15% bonus ability damage to monsters. Attacking monsters restores 40 health over 5 seconds.Restore 4 mana per second while in jungle or river.",
+  "icon": "/img/wildrift/spells/execute-smite.png"
+ },
+ {
+  "id": "exhaust",
+  "name": "Exhaust",
+  "cooldown": 100,
+  "effect": "Exhaust the target enemy champion for 2.5 seconds, reducing their damage dealt by 40% and slowing them by 60% decaying over the duration.",
+  "icon": "/img/wildrift/spells/exhaust.png"
+ },
+ {
+  "id": "flash",
+  "name": "Flash",
+  "cooldown": 150,
+  "effect": "Blink your champion a short distance forward or towards the target direction.\nFlash is disabled while you are unable to cast abilities.",
+  "icon": "/img/wildrift/spells/flash.png"
+ },
+ {
+  "id": "ghost",
+  "name": "Ghost",
+  "cooldown": 90,
+  "effect": "Gain a burst of movement speed that decays to 25% bonus movement speed for 8 seconds. Scoring a champion takedown will extend the duration by 6 seconds and refresh the effects, up to the original duration.",
+  "icon": "/img/wildrift/spells/ghost.png"
+ },
+ {
+  "id": "heal",
+  "name": "Heal",
+  "cooldown": 110,
+  "effect": "Heal for 100–390 (by level) to you and the most wounded nearby ally champion, and both of you gain 30% bonus movement speed for 1 second.\nChampions affected by Heal within X seconds cause subsequent Heal casts on them to restore 50% less health.",
+  "icon": "/img/wildrift/spells/heal.png"
+ },
+ {
+  "id": "ignite",
+  "name": "Ignite",
+  "cooldown": 100,
+  "effect": "Ignite the target enemy champion for 5 seconds, revealing them, inflicting 60% Grievous Wounds, and dealing 72–380 (by level) true damage over the duration.\nThe first tick of damage occurs briefly after the cast, then subsequent ticks occur every 1.056 seconds.",
+  "icon": "/img/wildrift/spells/ignite.png"
+ },
+ {
+  "id": "hexflash",
+  "name": "Hexflash",
+  "cooldown": "{{Rune data Hextech Flashtraption (Wild Rift)|pst2|cooldown}}",
+  "effect": "",
+  "icon": "/img/wildrift/spells/hexflash.png"
+ },
+ {
+  "id": "recall",
+  "name": "Recall",
+  "cooldown": "0",
+  "effect": "Your champion starts to hard channel for 6 seconds. If the channel is not interrupted, the champion will blink to their team's fountain.",
+  "icon": "/img/wildrift/spells/recall.png"
+ },
+ {
+  "id": "smite",
+  "name": "Smite",
+  "cooldown": 10,
+  "effect": "Deal 600 true damage to the target large or epic monster or minion and heal for 70 + (10% maximum health).\nTransforms into Chilling Smite after 3 uses.\nPassive - Jungle Expertise:Earn 20% bonus experience and gold from monsters. Earn 60% reduced experience and gold from minions until 07:00 elapse.Deal 10% bonus damage and 15% bonus ability damage to monsters. Attacking monsters restores 40 health over 5 seconds.Restore 4 mana per second while in jungle or river.",
+  "icon": "/img/wildrift/spells/smite.png"
+ }
+]
