@@ -1,0 +1,29 @@
+{
+  "name": "somegamesgeek",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
+    "scrape:aoe3": "node scripts/scrape-aoe3.mjs && node scripts/resolve-images.mjs",
+    "check:aoe3": "node scripts/check-profiles.mjs",
+    "icons:aoe3": "node scripts/extract-game-icons.mjs && node scripts/resolve-images.mjs"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "sharp": "^0.35.6",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}

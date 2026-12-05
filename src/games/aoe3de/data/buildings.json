@@ -1,0 +1,1685 @@
+[
+ {
+  "id": "arsenal",
+  "name": "Arsenal",
+  "wikiTitle": "Arsenal (Age of Empires III)",
+  "icon": "/img/aoe3de/buildings/arsenal-aoe3de.png",
+  "civs": [
+   "british",
+   "dutch",
+   "french",
+   "germans",
+   "ottomans",
+   "portuguese",
+   "russians",
+   "spanish",
+   "swedes",
+   "italians",
+   "maltese",
+   "danes",
+   "poles",
+   "united-states",
+   "mexicans"
+  ],
+  "description": "Provides military improvements.",
+  "cost": {
+   "wood": 250
+  },
+  "trainedAt": [],
+  "hp": 3000,
+  "los": 12,
+  "buildTime": 20
+ },
+ {
+  "id": "artillery-foundry",
+  "name": "Artillery Foundry",
+  "wikiTitle": "Artillery Foundry",
+  "icon": "/img/aoe3de/buildings/artillery-depot-aoe3de.png",
+  "civs": [
+   "british",
+   "dutch",
+   "french",
+   "germans",
+   "ottomans",
+   "portuguese",
+   "russians",
+   "spanish",
+   "swedes",
+   "italians",
+   "maltese",
+   "danes",
+   "poles",
+   "united-states",
+   "mexicans"
+  ],
+  "description": "Trains and upgrades artillery.",
+  "age": "Commerce Age (British, Danes, Dutch, Ottomans, Russians, and Swedes)",
+  "cost": {
+   "wood": 250
+  },
+  "trainedAt": [],
+  "hp": 2500,
+  "los": 12,
+  "buildTime": 30
+ },
+ {
+  "id": "bank",
+  "name": "Bank",
+  "wikiTitle": "Bank",
+  "icon": "/img/aoe3de/buildings/bank-aoe3de.png",
+  "civs": [
+   "dutch"
+  ],
+  "description": "Dutch building that produces Coin.",
+  "age": "Exploration Age",
+  "cost": {
+   "food": 350,
+   "wood": 350
+  },
+  "trainedAt": [],
+  "hp": 3500,
+  "los": 12,
+  "buildTime": 30
+ },
+ {
+  "id": "barracks",
+  "name": "Barracks",
+  "wikiTitle": "Barracks (Age of Empires III)",
+  "icon": "/img/aoe3de/buildings/barracks-aoe3de.png",
+  "civs": [
+   "british",
+   "dutch",
+   "french",
+   "germans",
+   "ottomans",
+   "portuguese",
+   "spanish",
+   "swedes",
+   "italians",
+   "danes",
+   "poles",
+   "indians",
+   "japanese",
+   "united-states",
+   "mexicans"
+  ],
+  "description": "Trains and upgrades hand and ranged infantry.",
+  "age": "Commerce Age",
+  "cost": {
+   "wood": 200
+  },
+  "trainedAt": [],
+  "hp": 2500,
+  "los": 12,
+  "buildTime": 30
+ },
+ {
+  "id": "basilica",
+  "name": "Basilica",
+  "wikiTitle": "Basilica",
+  "icon": "/img/aoe3de/buildings/basilica-portrait.png",
+  "civs": [
+   "italians"
+  ],
+  "description": "Ships powerful Papal allies and boosts nearby building construction speed. Also provides town improvements and trickles XP.",
+  "age": "Commerce Age",
+  "cost": {
+   "wood": 200,
+   "coin": 200
+  },
+  "trainedAt": [],
+  "hp": 5000,
+  "los": 34,
+  "buildTime": 40
+ },
+ {
+  "id": "blockhouse",
+  "name": "Blockhouse",
+  "wikiTitle": "Blockhouse",
+  "icon": "/img/aoe3de/buildings/blockhouse-aoe3de.png",
+  "civs": [
+   "russians"
+  ],
+  "description": "Russian combination of Barracks and Outpost. Can defend the frontier or train infantry in groups. Also provides 5 population.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 250
+  },
+  "trainedAt": [],
+  "hp": 2000,
+  "los": 34,
+  "buildTime": 50
+ },
+ {
+  "id": "capitol",
+  "name": "Capitol",
+  "wikiTitle": "Capitol",
+  "icon": "/img/aoe3de/buildings/capitol-aoe3de.png",
+  "civs": [
+   "british",
+   "dutch",
+   "french",
+   "germans",
+   "ottomans",
+   "portuguese",
+   "russians",
+   "spanish",
+   "swedes",
+   "italians",
+   "maltese",
+   "danes",
+   "mexicans"
+  ],
+  "description": "Powerful improvements for your civilization.",
+  "age": "Imperial Age",
+  "cost": {
+   "wood": 300
+  },
+  "trainedAt": [],
+  "hp": 5000,
+  "los": 34,
+  "buildTime": 20
+ },
+ {
+  "id": "caravanserai",
+  "name": "Caravanserai",
+  "wikiTitle": "Caravanserai (Age of Empires III)",
+  "icon": "/img/aoe3de/buildings/caravanseraide.png",
+  "civs": [
+   "indians"
+  ],
+  "description": "Trains and upgrades hand and ranged cavalry.",
+  "age": "Commerce Age",
+  "cost": {
+   "wood": 200
+  },
+  "trainedAt": [],
+  "hp": 2500,
+  "los": 14,
+  "buildTime": 30
+ },
+ {
+  "id": "castle",
+  "name": "Castle",
+  "wikiTitle": "Castle (Age of Empires III)",
+  "icon": "/img/aoe3de/buildings/chinese-castle-aoe3de.png",
+  "civs": [
+   "chinese",
+   "indians",
+   "japanese"
+  ],
+  "description": "A powerful defensive building that can also train and upgrade artillery.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 250,
+   "coin": 50
+  },
+  "trainedAt": [],
+  "hp": 3000,
+  "los": 32,
+  "buildTime": 55
+ },
+ {
+  "id": "cathedral",
+  "name": "Cathedral",
+  "wikiTitle": "Cathedral (Age of Empires III)",
+  "icon": "/img/aoe3de/buildings/cathedral-portrait.png",
+  "civs": [
+   "mexicans"
+  ],
+  "description": "Mexican Church building that can revive a fallen Padre, protects nearby buildings, and has powerful unique upgrades.",
+  "age": "Commerce Age",
+  "cost": {
+   "wood": 200,
+   "coin": 200
+  },
+  "trainedAt": [],
+  "hp": 5000,
+  "los": 34,
+  "buildTime": 30
+ },
+ {
+  "id": "cherry-orchard",
+  "name": "Cherry Orchard",
+  "wikiTitle": "Cherry Orchard",
+  "icon": "/img/aoe3de/buildings/cherry-orchard-portrait-aoe3de.png",
+  "civs": [
+   "japanese"
+  ],
+  "description": "A beautiful Cherry Orchard which can be harvested for Food.",
+  "age": "Exploration Age",
+  "cost": {},
+  "trainedAt": [],
+  "hp": 100,
+  "los": 12,
+  "buildTime": 5
+ },
+ {
+  "id": "church",
+  "name": "Church",
+  "wikiTitle": "Church",
+  "icon": "/img/aoe3de/buildings/church-aoe3de.png",
+  "civs": [
+   "british",
+   "dutch",
+   "french",
+   "germans",
+   "portuguese",
+   "russians",
+   "spanish",
+   "swedes",
+   "maltese",
+   "poles"
+  ],
+  "description": "Trains healers and provides colony improvements and unique improvements.",
+  "age": "Commerce Age",
+  "cost": {
+   "wood": 150
+  },
+  "trainedAt": [],
+  "hp": 1500,
+  "los": 12,
+  "buildTime": 20
+ },
+ {
+  "id": "commandery",
+  "name": "Commandery",
+  "wikiTitle": "Commandery",
+  "icon": "/img/aoe3de/buildings/commandery-portrait.png",
+  "civs": [
+   "maltese"
+  ],
+  "description": "Defensive Building. Units that can be garrisoned may be deployed from ANY other Commandery. Trains powerful foreign allies from around Europe who pledge their allegiance to the Knights of St John.",
+  "age": "Commerce Age",
+  "cost": {
+   "wood": 250,
+   "coin": 100
+  },
+  "trainedAt": [],
+  "hp": 3500,
+  "los": 32,
+  "buildTime": 40
+ },
+ {
+  "id": "community-plaza",
+  "name": "Community Plaza",
+  "wikiTitle": "Community Plaza",
+  "icon": "/img/aoe3de/buildings/community-plaza-aoe3de.png",
+  "civs": [
+   "aztecs",
+   "haudenosaunee",
+   "lakota",
+   "inca"
+  ],
+  "description": "Task Villagers on the Community Plaza to perform powerful ceremonies.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 100
+  },
+  "trainedAt": [],
+  "hp": 1200,
+  "los": 12,
+  "buildTime": 20
+ },
+ {
+  "id": "consulate",
+  "name": "Consulate",
+  "wikiTitle": "Consulate",
+  "icon": "/img/aoe3de/buildings/consulate-icon-aoe3de.png",
+  "civs": [
+   "chinese",
+   "indians",
+   "japanese"
+  ],
+  "description": "Spend Export here to enter into relations with European powers and gain a powerful bonus. Also use Export to purchase European troops and technologies.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 200
+  },
+  "trainedAt": [],
+  "hp": 3500,
+  "los": 12,
+  "buildTime": 50
+ },
+ {
+  "id": "corral",
+  "name": "Corral",
+  "wikiTitle": "Corral",
+  "icon": "/img/aoe3de/buildings/corral-aoe3de.png",
+  "civs": [
+   "haudenosaunee",
+   "lakota"
+  ],
+  "description": "Trains and upgrades hand and ranged cavalry.",
+  "age": "Commerce Age",
+  "cost": {
+   "wood": 200
+  },
+  "trainedAt": [],
+  "hp": 2500,
+  "los": 14,
+  "buildTime": 30
+ },
+ {
+  "id": "customs-house",
+  "name": "Customs House",
+  "wikiTitle": "Customs House",
+  "icon": "/img/aoe3de/buildings/aoe3de-customs-house.png",
+  "civs": [
+   "danes"
+  ],
+  "description": "Ships resource crates and creates coin income each time another player receives a shipment.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 150,
+   "coin": 150
+  },
+  "trainedAt": [],
+  "hp": 1200,
+  "los": 10,
+  "buildTime": 60
+ },
+ {
+  "id": "depot",
+  "name": "Depot",
+  "wikiTitle": "Depot",
+  "icon": "/img/aoe3de/buildings/depot-portrait.png",
+  "civs": [
+   "maltese"
+  ],
+  "description": "Depot filled to the brim with gunpowder. Boosts attack speed of nearby Gunpowder Units, Artillery and Buildings. Will EXPLODE if destroyed, damaging ALL units.",
+  "age": "Commerce Age",
+  "cost": {
+   "wood": 60,
+   "coin": 60
+  },
+  "trainedAt": [],
+  "hp": 1200,
+  "los": 16,
+  "buildTime": 24
+ },
+ {
+  "id": "dock",
+  "name": "Dock",
+  "wikiTitle": "Dock (Age of Empires III)",
+  "icon": "/img/aoe3de/buildings/dock-aoe3de.png",
+  "civs": [
+   "british",
+   "dutch",
+   "french",
+   "germans",
+   "ottomans",
+   "portuguese",
+   "russians",
+   "spanish",
+   "swedes",
+   "italians",
+   "maltese",
+   "danes",
+   "poles",
+   "aztecs",
+   "haudenosaunee",
+   "lakota",
+   "inca",
+   "chinese",
+   "indians",
+   "japanese",
+   "united-states",
+   "mexicans"
+  ],
+  "description": "Builds and upgrades Fishing Boats and warships. Repairs nearby ships.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 200
+  },
+  "trainedAt": [],
+  "hp": 2500,
+  "los": 34,
+  "buildTime": 20
+ },
+ {
+  "id": "dojo",
+  "name": "Dojo",
+  "wikiTitle": "Dojo (Age of Empires III)",
+  "icon": "/img/aoe3de/buildings/dojo-aoe3de.png",
+  "civs": [
+   "japanese"
+  ],
+  "description": "Generates armies automatically. Configure it to produce different things. Can only be sent from the Home City.",
+  "age": "Fortress Age",
+  "cost": {
+   "wood": 200,
+   "coin": 400
+  },
+  "trainedAt": [],
+  "hp": 2500,
+  "los": 14,
+  "buildTime": 40
+ },
+ {
+  "id": "estate",
+  "name": "Estate",
+  "wikiTitle": "Estate",
+  "icon": "/img/aoe3de/buildings/plantation-aoe3de.png",
+  "civs": [
+   "british",
+   "dutch",
+   "french",
+   "germans",
+   "ottomans",
+   "portuguese",
+   "russians",
+   "spanish",
+   "swedes",
+   "italians",
+   "maltese",
+   "danes",
+   "poles",
+   "aztecs",
+   "haudenosaunee",
+   "lakota",
+   "inca",
+   "united-states"
+  ],
+  "description": "Slow, infinite source of Coin. Limited to 10 gatherers.",
+  "age": "Fortress Age",
+  "cost": {
+   "wood": 600
+  },
+  "trainedAt": [],
+  "hp": 3500,
+  "los": 12,
+  "buildTime": 20
+ },
+ {
+  "id": "factory",
+  "name": "Factory",
+  "wikiTitle": "Factory",
+  "icon": "/img/aoe3de/buildings/factory-aoe3de.png",
+  "civs": [
+   "british",
+   "dutch",
+   "french",
+   "germans",
+   "ottomans",
+   "portuguese",
+   "russians",
+   "spanish",
+   "swedes",
+   "italians",
+   "maltese",
+   "danes",
+   "poles",
+   "united-states",
+   "mexicans"
+  ],
+  "description": "Generates resources or artillery automatically. Configure it to produce different things. Can only be sent from the Home City.",
+  "age": "Fortress Age (United States)",
+  "cost": {
+   "wood": 200,
+   "coin": 400
+  },
+  "trainedAt": [],
+  "hp": 5000,
+  "los": 12,
+  "buildTime": 30
+ },
+ {
+  "id": "farm",
+  "name": "Farm",
+  "wikiTitle": "Farm (Age of Empires III)",
+  "icon": "/img/aoe3de/buildings/farm-aoe3de.png",
+  "civs": [
+   "aztecs",
+   "haudenosaunee",
+   "lakota",
+   "inca"
+  ],
+  "description": "Slow, infinite source of Food. Limited to 10 gatherers.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 400
+  },
+  "trainedAt": [],
+  "hp": 2500,
+  "los": 12,
+  "buildTime": 20
+ },
+ {
+  "id": "field",
+  "name": "Field",
+  "wikiTitle": "Field",
+  "icon": "/img/aoe3de/buildings/field-portrait-aoe3de.png",
+  "civs": [
+   "ethiopians",
+   "hausa"
+  ],
+  "description": "Slow, infinite source of Food or Coin for up to three gatherers. Builds slowly, but is inexpensive.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 50
+  },
+  "trainedAt": [],
+  "hp": 600,
+  "los": 3,
+  "buildTime": 60
+ },
+ {
+  "id": "fixed-gun-maltese",
+  "name": "Fixed Gun",
+  "wikiTitle": "Fixed Gun (Maltese)",
+  "icon": "/img/aoe3de/buildings/fixed-gun-portrait-aoe3de.png",
+  "civs": [
+   "maltese"
+  ],
+  "description": "Powerful stationary artillery.",
+  "age": "Fortress Age",
+  "cost": {
+   "wood": 100,
+   "coin": 600
+  },
+  "trainedAt": [],
+  "hp": 2250,
+  "los": 36,
+  "buildTime": 30,
+  "pop": 4
+ },
+ {
+  "id": "folwark",
+  "name": "Folwark",
+  "wikiTitle": "Folwark (Age of Empires III)",
+  "icon": "/img/aoe3de/buildings/aoe3de-folwark.png",
+  "civs": [
+   "poles"
+  ],
+  "description": "Infinite food source that supports 10 population and can train basic soldiers. Can be upgraded with specializations.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 170
+  },
+  "trainedAt": [],
+  "hp": 1875,
+  "los": 12,
+  "buildTime": 17
+ },
+ {
+  "id": "fort",
+  "name": "Fort",
+  "wikiTitle": "Fort (Age of Empires III)",
+  "icon": "/img/aoe3de/buildings/fort-aoe3de.png",
+  "civs": [
+   "british",
+   "dutch",
+   "french",
+   "germans",
+   "ottomans",
+   "portuguese",
+   "russians",
+   "spanish",
+   "swedes",
+   "italians",
+   "maltese",
+   "danes",
+   "poles",
+   "united-states",
+   "mexicans"
+  ],
+  "description": "Powerful, defensive building that can also train units. Can only be sent from the Home City.",
+  "age": "Fortress Age",
+  "cost": {
+   "wood": 600,
+   "coin": 500
+  },
+  "trainedAt": [],
+  "hp": 9000,
+  "los": 26,
+  "buildTime": 150
+ },
+ {
+  "id": "granary",
+  "name": "Granary",
+  "wikiTitle": "Granary (Age of Empires III)",
+  "icon": "/img/aoe3de/buildings/granary-portrait-aoe3de.png",
+  "civs": [
+   "ethiopians",
+   "hausa"
+  ],
+  "description": "Improves nearby Food and Field gather rates and lures hunt. Builds slowly but for free. Contains hunting and farming upgrades.",
+  "age": "Exploration Age",
+  "cost": {},
+  "trainedAt": [],
+  "hp": 600,
+  "los": 1,
+  "buildTime": 30
+ },
+ {
+  "id": "hacienda",
+  "name": "Hacienda",
+  "wikiTitle": "Hacienda",
+  "icon": "/img/aoe3de/buildings/hacienda-portrait.png",
+  "civs": [
+   "mexicans"
+  ],
+  "description": "Economic building that combines Estate, Mill, and Livestock Pen.",
+  "age": "Commerce Age",
+  "cost": {
+   "wood": 600
+  },
+  "trainedAt": [],
+  "hp": 3500,
+  "los": 24,
+  "buildTime": 40
+ },
+ {
+  "id": "hospital",
+  "name": "Hospital",
+  "wikiTitle": "Hospital",
+  "icon": "/img/aoe3de/buildings/hospital-portrait.png",
+  "civs": [
+   "maltese"
+  ],
+  "description": "Trains Maltese infantry. Heals idle units.",
+  "age": "Commerce Age",
+  "cost": {
+   "wood": 100
+  },
+  "trainedAt": [],
+  "hp": 1500,
+  "los": 18,
+  "buildTime": 20
+ },
+ {
+  "id": "house",
+  "name": "House",
+  "wikiTitle": "House (Age of Empires III)",
+  "icon": "/img/aoe3de/buildings/house-aoe3de.png",
+  "civs": [
+   "dutch",
+   "french",
+   "germans",
+   "ottomans",
+   "portuguese",
+   "russians",
+   "spanish",
+   "italians",
+   "maltese",
+   "poles",
+   "aztecs",
+   "indians",
+   "united-states",
+   "mexicans"
+  ],
+  "description": "Supports 10 population.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 100
+  },
+  "trainedAt": [],
+  "hp": 1200,
+  "los": 12,
+  "buildTime": 10
+ },
+ {
+  "id": "hut",
+  "name": "Hut",
+  "wikiTitle": "Hut (Age of Empires III)",
+  "icon": "/img/aoe3de/buildings/hut-portrait-aoe3de.png",
+  "civs": [
+   "ethiopians",
+   "hausa"
+  ],
+  "description": "Supports 10 population.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 100
+  },
+  "trainedAt": [],
+  "hp": 1200,
+  "los": 12,
+  "buildTime": 10
+ },
+ {
+  "id": "kallanka",
+  "name": "Kallanka",
+  "wikiTitle": "Kallanka",
+  "icon": "/img/aoe3de/buildings/inca-kallanka.png",
+  "civs": [
+   "inca"
+  ],
+  "description": "Military building that trains Inca elite infantry and reduces the population cost of garrisoned units.",
+  "age": "Fortress Age",
+  "cost": {
+   "wood": 200,
+   "coin": 100
+  },
+  "trainedAt": [],
+  "hp": 3000,
+  "los": 34,
+  "buildTime": 40
+ },
+ {
+  "id": "kancha-house",
+  "name": "Kancha House",
+  "wikiTitle": "Kancha House",
+  "icon": "/img/aoe3de/buildings/inca-kancha-house.png",
+  "civs": [
+   "inca"
+  ],
+  "description": "Inca House that supports 16 population and produces food.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 170
+  },
+  "trainedAt": [],
+  "hp": 1700,
+  "los": 18,
+  "buildTime": 18
+ },
+ {
+  "id": "livestock-market",
+  "name": "Livestock Market",
+  "wikiTitle": "Livestock Market",
+  "icon": "/img/aoe3de/buildings/livestock-market-aoe3de.png",
+  "civs": [
+   "ethiopians",
+   "hausa"
+  ],
+  "description": "Combines Market and Livestock Pen. Can fatten and sell livestock for wood or gold.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 200
+  },
+  "trainedAt": [],
+  "hp": 2000,
+  "los": 12,
+  "buildTime": 15
+ },
+ {
+  "id": "livestock-pen",
+  "name": "Livestock Pen",
+  "wikiTitle": "Livestock Pen (Age of Empires III)",
+  "icon": "/img/aoe3de/buildings/livestock-pen-aoe3de.png",
+  "civs": [
+   "british",
+   "dutch",
+   "french",
+   "germans",
+   "ottomans",
+   "portuguese",
+   "russians",
+   "spanish",
+   "swedes",
+   "italians",
+   "maltese",
+   "danes",
+   "united-states"
+  ],
+  "description": "Livestock fatten faster when tasked on a Pen. Trains Sheep.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 150
+  },
+  "trainedAt": [],
+  "hp": 1200,
+  "los": 10,
+  "buildTime": 20
+ },
+ {
+  "id": "lombard",
+  "name": "Lombard",
+  "wikiTitle": "Lombard",
+  "icon": "/img/aoe3de/buildings/lombard-portrait.png",
+  "civs": [
+   "italians"
+  ],
+  "description": "Exchange office where resources can be converted over time, at favorable rates. Trains mercenaries and outlaws that are as shady as the business.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 100,
+   "coin": 100
+  },
+  "trainedAt": [],
+  "hp": 2500,
+  "los": 12,
+  "buildTime": 20
+ },
+ {
+  "id": "longhouse",
+  "name": "Longhouse",
+  "wikiTitle": "Longhouse (Age of Empires III)",
+  "icon": "/img/aoe3de/buildings/iro-house-icon.png",
+  "civs": [
+   "haudenosaunee"
+  ],
+  "description": "Haudenosaunee Longhouse. Supports 15 population.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 125
+  },
+  "trainedAt": [],
+  "hp": 1800,
+  "los": 12,
+  "buildTime": 10
+ },
+ {
+  "id": "mango-grove",
+  "name": "Mango Grove",
+  "wikiTitle": "Mango Grove",
+  "icon": "/img/aoe3de/buildings/mangogrovede.png",
+  "civs": [
+   "indians"
+  ],
+  "description": "A grove of mango trees that can be harvested for Wood.",
+  "age": "Exploration Age",
+  "cost": {},
+  "trainedAt": [],
+  "hp": 100,
+  "los": 0.1,
+  "buildTime": 5
+ },
+ {
+  "id": "manor-house",
+  "name": "Manor House",
+  "wikiTitle": "Manor House",
+  "icon": "/img/aoe3de/buildings/house-aoe3de.png",
+  "civs": [
+   "british"
+  ],
+  "description": "More expensive than a normal House. Spawns a Settler when built. Supports 10 population.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 140
+  },
+  "trainedAt": [],
+  "hp": 1800,
+  "los": 12,
+  "buildTime": 20
+ },
+ {
+  "id": "market",
+  "name": "Market",
+  "wikiTitle": "Market (Age of Empires III)",
+  "icon": "/img/aoe3de/buildings/market-icon-aoe3de.png",
+  "civs": [
+   "british",
+   "dutch",
+   "french",
+   "germans",
+   "ottomans",
+   "portuguese",
+   "russians",
+   "spanish",
+   "swedes",
+   "italians",
+   "maltese",
+   "danes",
+   "poles",
+   "aztecs",
+   "haudenosaunee",
+   "lakota",
+   "inca",
+   "chinese",
+   "indians",
+   "japanese",
+   "united-states",
+   "mexicans"
+  ],
+  "description": "Provides early economic improvements and exchanges one resource for another.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 100
+  },
+  "trainedAt": [],
+  "hp": 2000,
+  "los": 12,
+  "buildTime": 15
+ },
+ {
+  "id": "meeting-house",
+  "name": "Meeting House",
+  "wikiTitle": "Meeting House",
+  "icon": "/img/aoe3de/buildings/meeting-house-aoe3de-icon.png",
+  "civs": [
+   "united-states"
+  ],
+  "description": "Trains healers, provides town improvements and trickles XP.",
+  "age": "Commerce Age",
+  "cost": {
+   "wood": 150
+  },
+  "trainedAt": [],
+  "hp": 1500,
+  "los": 12,
+  "buildTime": 20
+ },
+ {
+  "id": "mill",
+  "name": "Mill",
+  "wikiTitle": "Mill (Age of Empires III)",
+  "icon": "/img/aoe3de/buildings/mill-aoe3de.png",
+  "civs": [
+   "british",
+   "dutch",
+   "french",
+   "germans",
+   "ottomans",
+   "portuguese",
+   "russians",
+   "spanish",
+   "swedes",
+   "italians",
+   "maltese",
+   "danes",
+   "united-states"
+  ],
+  "description": "Slow, infinite source of Food. Limited to 10 gatherers.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 400
+  },
+  "trainedAt": [],
+  "hp": 2500,
+  "los": 12,
+  "buildTime": 20
+ },
+ {
+  "id": "monastery",
+  "name": "Monastery",
+  "wikiTitle": "Monastery (Age of Empires III)",
+  "icon": "/img/aoe3de/buildings/monastery-aoe3de.png",
+  "civs": [
+   "chinese",
+   "indians",
+   "japanese"
+  ],
+  "description": "Trains repentant outlaws and mercenaries. Provides Monk improvements.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 225
+  },
+  "trainedAt": [],
+  "hp": 3000,
+  "los": 12,
+  "buildTime": 20
+ },
+ {
+  "id": "mosque",
+  "name": "Mosque",
+  "wikiTitle": "Mosque (Age of Empires III)",
+  "icon": "/img/aoe3de/buildings/aoe3de-mosque.png",
+  "civs": [
+   "ottomans"
+  ],
+  "description": "Trains healers and provides colony improvements and unique improvements.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 150
+  },
+  "trainedAt": [],
+  "hp": 1500,
+  "los": 12,
+  "buildTime": 20
+ },
+ {
+  "id": "mountain-monastery",
+  "name": "Mountain Monastery",
+  "wikiTitle": "Mountain Monastery",
+  "icon": "/img/aoe3de/buildings/mountain-monastery-portrait-aoe3de.png",
+  "civs": [
+   "ethiopians"
+  ],
+  "description": "Can be placed on a mine and toggle between Coin and Influence generation. Trains Abun and researches Alliance technologies.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 150
+  },
+  "trainedAt": [],
+  "hp": 2000,
+  "los": 32,
+  "buildTime": 40
+ },
+ {
+  "id": "native-embassy",
+  "name": "Native Embassy\nRoyal Embassy",
+  "wikiTitle": "Native Embassy",
+  "icon": "/img/aoe3de/buildings/native-embassy-de-icon.png",
+  "civs": [
+   "aztecs",
+   "haudenosaunee",
+   "lakota",
+   "inca"
+  ],
+  "description": "Trains Native units you are allied with.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 100
+  },
+  "trainedAt": [],
+  "hp": 2500,
+  "los": 12,
+  "buildTime": 30
+ },
+ {
+  "id": "nobles-hut",
+  "name": "Nobles' Hut",
+  "wikiTitle": "Nobles' Hut",
+  "icon": "/img/aoe3de/buildings/nobles-aoe3de.png",
+  "civs": [
+   "aztecs"
+  ],
+  "description": "A powerful temple that provides an excellent defense and trains elite Aztec units.",
+  "age": "Fortress Age",
+  "cost": {
+   "wood": 200,
+   "coin": 100
+  },
+  "trainedAt": [],
+  "hp": 3000,
+  "los": 34,
+  "buildTime": 40
+ },
+ {
+  "id": "outpost",
+  "name": "Outpost",
+  "wikiTitle": "Outpost (Age of Empires III)",
+  "icon": "/img/aoe3de/buildings/outpost-aoe3de.png",
+  "civs": [
+   "british",
+   "dutch",
+   "french",
+   "germans",
+   "ottomans",
+   "portuguese",
+   "spanish",
+   "swedes",
+   "italians",
+   "maltese",
+   "danes",
+   "poles",
+   "united-states",
+   "mexicans"
+  ],
+  "description": "Tower that can be used to defend the frontier.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 250
+  },
+  "trainedAt": [],
+  "hp": 2000,
+  "los": 32,
+  "buildTime": 50
+ },
+ {
+  "id": "palace",
+  "name": "Palace",
+  "wikiTitle": "Palace (Age of Empires III)",
+  "icon": "/img/aoe3de/buildings/palace-portrait-aoe3de.png",
+  "civs": [
+   "ethiopians",
+   "hausa"
+  ],
+  "description": "Powerful, defensive building that can also train units.",
+  "age": "Commerce Age",
+  "cost": {
+   "wood": 200,
+   "coin": 200
+  },
+  "trainedAt": [],
+  "hp": 3500,
+  "los": 30,
+  "buildTime": 60
+ },
+ {
+  "id": "port",
+  "name": "Port",
+  "wikiTitle": "Port (Age of Empires III)",
+  "icon": "/img/aoe3de/buildings/port-portrait-aoe3de.png",
+  "civs": [
+   "ethiopians",
+   "hausa"
+  ],
+  "description": "Builds and upgrades Fishing Boats and warships. Repairs nearby ships.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 200
+  },
+  "trainedAt": [],
+  "hp": 2500,
+  "los": 34,
+  "buildTime": 20
+ },
+ {
+  "id": "rice-paddy",
+  "name": "Rice Paddy",
+  "wikiTitle": "Rice Paddy",
+  "icon": "/img/aoe3de/buildings/china-rice-paddy-icon-aoe3de.png",
+  "civs": [
+   "chinese",
+   "indians",
+   "japanese"
+  ],
+  "description": "Slow, infinite source of Food or Coin. Limited to 10 gatherers.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 400
+  },
+  "trainedAt": [],
+  "hp": 2500,
+  "los": 12,
+  "buildTime": 20
+ },
+ {
+  "id": "round-church",
+  "name": "Round Church",
+  "wikiTitle": "Round Church",
+  "icon": "/img/aoe3de/buildings/aoe3de-round-church.png",
+  "civs": [
+   "danes"
+  ],
+  "description": "Defensive Church with a ranged attack. Trickles XP, trains healers and Spies. Good against Mercenaries and Outlaws.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 150,
+   "coin": 100
+  },
+  "trainedAt": [],
+  "hp": 2000,
+  "los": 32,
+  "buildTime": 50
+ },
+ {
+  "id": "sacred-field",
+  "name": "Sacred Field",
+  "wikiTitle": "Sacred Field",
+  "icon": "/img/aoe3de/buildings/sacredfieldde.png",
+  "civs": [
+   "indians"
+  ],
+  "description": "Livestock generate more experience points when tasked to a Sacred Field. Trains Cows.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 200
+  },
+  "trainedAt": [],
+  "hp": 1400,
+  "los": 10,
+  "buildTime": 20
+ },
+ {
+  "id": "saloon",
+  "name": "Saloon",
+  "wikiTitle": "Saloon",
+  "icon": "/img/aoe3de/buildings/saloon-aoe3de.png",
+  "civs": [
+   "united-states",
+   "mexicans"
+  ],
+  "description": "Trains sinister outlaws and mercenaries.",
+  "age": "Commerce Age",
+  "cost": {
+   "wood": 200
+  },
+  "trainedAt": [],
+  "hp": 2500,
+  "los": 12,
+  "buildTime": 30
+ },
+ {
+  "id": "sejm",
+  "name": "Sejm",
+  "wikiTitle": "Sejm",
+  "icon": "/img/aoe3de/buildings/aoe3de-sejm.png",
+  "civs": [
+   "poles"
+  ],
+  "description": "The Sejm is a unique Polish building that can be built by Settlers and the Hetman in the Commerce Age. Uniquely, it combines the Capitol and the Factory, granting Poles earlier access to powerful economic upgrades. The Sejm generates resources based on your current Settler count, rewarding a booming economy. In the Industrial Age, the 'Democracy of Nobles' card can halve this reliance on Settlers, while the Cossacks Revolution has the option to include the Military count, too.",
+  "age": "Commerce Age",
+  "cost": {
+   "wood": 255
+  },
+  "trainedAt": [],
+  "hp": 3750,
+  "los": 34,
+  "buildTime": 17
+ },
+ {
+  "id": "shrine",
+  "name": "Shrine",
+  "wikiTitle": "Shrine (Age of Empires III)",
+  "icon": "/img/aoe3de/buildings/shrine-aoe3de.png",
+  "civs": [
+   "japanese"
+  ],
+  "description": "Generates a tiny amount of resources. Configure it to produce different things. Attract nearby animals for bonus production. Supports 10 population.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 125
+  },
+  "trainedAt": [],
+  "hp": 1300,
+  "los": 12,
+  "buildTime": 15
+ },
+ {
+  "id": "siege-workshop",
+  "name": "Siege Workshop",
+  "wikiTitle": "Siege Workshop (Age of Empires III)",
+  "icon": "/img/aoe3de/buildings/artillery-depot-aoe3de.png",
+  "civs": [
+   "haudenosaunee"
+  ],
+  "description": "Trains and upgrades artillery.",
+  "age": "Fortress Age",
+  "cost": {
+   "wood": 200
+  },
+  "trainedAt": [],
+  "hp": 2500,
+  "los": 12,
+  "buildTime": 30
+ },
+ {
+  "id": "stable",
+  "name": "Stable",
+  "wikiTitle": "Stable (Age of Empires III)",
+  "icon": "/img/aoe3de/buildings/stables-aoe3de.png",
+  "civs": [
+   "british",
+   "dutch",
+   "french",
+   "germans",
+   "ottomans",
+   "portuguese",
+   "russians",
+   "spanish",
+   "swedes",
+   "italians",
+   "danes",
+   "poles",
+   "japanese",
+   "united-states",
+   "mexicans"
+  ],
+  "description": "Trains and upgrades hand and ranged cavalry.",
+  "age": "Commerce Age",
+  "cost": {
+   "wood": 200
+  },
+  "trainedAt": [],
+  "hp": 2500,
+  "los": 14,
+  "buildTime": 30
+ },
+ {
+  "id": "state-capitol",
+  "name": "State Capitol",
+  "wikiTitle": "State Capitol",
+  "icon": "/img/aoe3de/buildings/state-capitol-aoe3de-icon.png",
+  "civs": [
+   "united-states"
+  ],
+  "description": "Wagon training and powerful improvements for your civilization.",
+  "age": "Fortress Age",
+  "cost": {
+   "wood": 300
+  },
+  "trainedAt": [],
+  "hp": 5000,
+  "los": 34,
+  "buildTime": 20
+ },
+ {
+  "id": "stronghold",
+  "name": "Stronghold",
+  "wikiTitle": "Stronghold (Age of Empires III)",
+  "icon": "/img/aoe3de/buildings/inca-stronghold.png",
+  "civs": [
+   "inca"
+  ],
+  "description": "A powerful defensive fortification that can train all Inca military units. Garrisoned units strengthen its attack.",
+  "age": "Fortress Age",
+  "cost": {
+   "wood": 350,
+   "coin": 350
+  },
+  "trainedAt": [],
+  "hp": 6000,
+  "los": 29,
+  "buildTime": 60
+ },
+ {
+  "id": "tambo",
+  "name": "Tambo",
+  "wikiTitle": "Tambo",
+  "icon": "/img/aoe3de/buildings/inca-tambo.png",
+  "civs": [
+   "inca"
+  ],
+  "description": "Defensive Inca Trading Post that supports 5 population and can shelter civilians, who strengthen its attack.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 250
+  },
+  "trainedAt": [],
+  "hp": 3000,
+  "los": 14,
+  "buildTime": 72
+ },
+ {
+  "id": "tavern",
+  "name": "Tavern",
+  "wikiTitle": "Tavern",
+  "icon": "/img/aoe3de/buildings/tavern-icon-de.png",
+  "civs": [
+   "british",
+   "dutch",
+   "french",
+   "germans",
+   "ottomans",
+   "portuguese",
+   "russians",
+   "spanish",
+   "swedes",
+   "maltese",
+   "danes",
+   "poles"
+  ],
+  "description": "Trains sinister outlaws and mercenaries.",
+  "age": "Commerce Age",
+  "cost": {
+   "wood": 200
+  },
+  "trainedAt": [],
+  "hp": 2500,
+  "los": 12,
+  "buildTime": 30
+ },
+ {
+  "id": "teepee",
+  "name": "Teepee",
+  "wikiTitle": "Teepee",
+  "icon": "/img/aoe3de/buildings/teepee-icon-de.png",
+  "civs": [
+   "lakota"
+  ],
+  "description": "Provides a hitpoint and gathering rate boost to nearby units.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 50
+  },
+  "trainedAt": [],
+  "hp": 600,
+  "los": 22,
+  "buildTime": 10
+ },
+ {
+  "id": "torp",
+  "name": "Torp",
+  "wikiTitle": "Torp",
+  "icon": "/img/aoe3de/buildings/swedish-torp.png",
+  "civs": [
+   "swedes"
+  ],
+  "description": "Swedish House that supports 10 population and gathers nearby resources. Spawns a small Berry Bush.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 140
+  },
+  "trainedAt": [],
+  "hp": 1300,
+  "los": 12,
+  "buildTime": 19,
+  "pop": 10
+ },
+ {
+  "id": "town-center",
+  "name": "Town Center",
+  "wikiTitle": "Town Center (Age of Empires III)",
+  "icon": "/img/aoe3de/buildings/towncenter-aoe3de.png",
+  "civs": [
+   "british",
+   "dutch",
+   "french",
+   "germans",
+   "ottomans",
+   "portuguese",
+   "russians",
+   "spanish",
+   "swedes",
+   "italians",
+   "maltese",
+   "danes",
+   "poles",
+   "aztecs",
+   "haudenosaunee",
+   "lakota",
+   "inca",
+   "chinese",
+   "indians",
+   "japanese",
+   "ethiopians",
+   "hausa",
+   "united-states",
+   "mexicans"
+  ],
+  "description": "Most important building in a colony. Home City arrival point. Supports 10 population.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 500
+  },
+  "trainedAt": [],
+  "hp": 6500,
+  "los": 38,
+  "buildTime": 60
+ },
+ {
+  "id": "trading-post",
+  "name": "Trading Post",
+  "wikiTitle": "Trading Post (Age of Empires III)",
+  "icon": "/img/aoe3de/buildings/trading-post-aoe3de.png",
+  "civs": [
+   "aztecs",
+   "haudenosaunee",
+   "lakota"
+  ],
+  "description": "Build near Native settlements or Trade Routes. Provides experience points and other benefits.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 200
+  },
+  "trainedAt": [],
+  "hp": 2500,
+  "los": 14,
+  "buildTime": 72
+ },
+ {
+  "id": "tribal-marketplace",
+  "name": "Tribal Marketplace",
+  "wikiTitle": "Tribal Marketplace",
+  "icon": "/img/aoe3de/buildings/tribal-marketplace-icon.png",
+  "civs": [
+   "haudenosaunee",
+   "lakota"
+  ],
+  "description": "Source of Coin that lasts longer. Must be built next to a Mine. Limited to 10 gatherers.",
+  "age": "Exploration Age",
+  "cost": {},
+  "trainedAt": [],
+  "hp": 600,
+  "los": 12,
+  "buildTime": 20
+ },
+ {
+  "id": "university",
+  "name": "University",
+  "wikiTitle": "University (Age of Empires III)",
+  "icon": "/img/aoe3de/buildings/university-portrait.png",
+  "civs": [
+   "hausa"
+  ],
+  "description": "Unique Hausa building that can toggle between XP and Influence generation. Trains Griots and researches Alliance technologies. Most effective when near a Town Center, Trading Post, and Palace.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 200,
+   "coin": 200
+  },
+  "trainedAt": [],
+  "hp": 3500,
+  "los": 12,
+  "buildTime": 30
+ },
+ {
+  "id": "village",
+  "name": "Village",
+  "wikiTitle": "Village (Age of Empires III)",
+  "icon": "/img/aoe3de/buildings/chinese-village-aoe3de.png",
+  "civs": [
+   "chinese"
+  ],
+  "description": "Supports 20 population, which can be increased here with improvements. Also fattens livestock faster and trains Goats.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 180
+  },
+  "trainedAt": [],
+  "hp": 2000,
+  "los": 20,
+  "buildTime": 18
+ },
+ {
+  "id": "wall",
+  "name": "Wall",
+  "wikiTitle": "Wall (Age of Empires III)",
+  "icon": "/img/aoe3de/buildings/wall-aoe3de.png",
+  "civs": [
+   "british",
+   "dutch",
+   "french",
+   "germans",
+   "ottomans",
+   "portuguese",
+   "russians",
+   "spanish",
+   "swedes",
+   "italians",
+   "maltese",
+   "danes",
+   "poles",
+   "aztecs",
+   "haudenosaunee",
+   "lakota",
+   "inca",
+   "chinese",
+   "indians",
+   "japanese",
+   "ethiopians",
+   "hausa",
+   "united-states",
+   "mexicans"
+  ],
+  "description": "A wall. Prevents enemies from entering a colony.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 10
+  },
+  "trainedAt": [],
+  "hp": 750,
+  "los": 1,
+  "buildTime": 7
+ },
+ {
+  "id": "war-academy",
+  "name": "War Academy",
+  "wikiTitle": "War Academy (Age of Empires III)",
+  "icon": "/img/aoe3de/buildings/china-waracademy-aoe3de.png",
+  "civs": [
+   "chinese"
+  ],
+  "description": "Chinese combination of Barracks and Stable. Trains infantry and cavalry in mixed groups. Also, upgrades infantry and cavalry.",
+  "age": "Commerce Age",
+  "cost": {
+   "wood": 200
+  },
+  "trainedAt": [],
+  "hp": 2500,
+  "los": 12,
+  "buildTime": 30
+ },
+ {
+  "id": "war-camp",
+  "name": "War Camp",
+  "wikiTitle": "War Camp",
+  "icon": "/img/aoe3de/buildings/war-camp-aoe3de-portrait.png",
+  "civs": [
+   "ethiopians",
+   "hausa"
+  ],
+  "description": "Trains and upgrades African regular units.",
+  "age": "Commerce Age",
+  "cost": {
+   "wood": 200
+  },
+  "trainedAt": [],
+  "hp": 2500,
+  "los": 12,
+  "buildTime": 30
+ },
+ {
+  "id": "war-hut",
+  "name": "War Hut",
+  "wikiTitle": "War Hut (Age of Empires III)",
+  "icon": "/img/aoe3de/buildings/war-hut-aoe3de.png",
+  "civs": [
+   "aztecs",
+   "haudenosaunee",
+   "lakota",
+   "inca"
+  ],
+  "description": "Trains and upgrades infantry units as well as defends an area with a ranged attack.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 250
+  },
+  "trainedAt": [],
+  "hp": 2000,
+  "los": 34,
+  "buildTime": 50
+ },
+ {
+  "id": "watch-house",
+  "name": "Watch House",
+  "wikiTitle": "Watch House",
+  "icon": "/img/aoe3de/buildings/aoe3de-watch-house.png",
+  "civs": [
+   "danes"
+  ],
+  "description": "Supports 10 population and has an increased line-of-sight. Trains and upgrades Snaphaner.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 100
+  },
+  "trainedAt": [],
+  "hp": 1200,
+  "los": 18,
+  "buildTime": 10
+ },
+ {
+  "id": "watch-tower",
+  "name": "Watch Tower",
+  "wikiTitle": "Watch Tower (Age of Empires III)",
+  "icon": "/img/aoe3de/buildings/watch-tower-aoe3de-portrait.png",
+  "civs": [
+   "ethiopians",
+   "hausa"
+  ],
+  "description": "Watch Tower that can be used to defend the border.",
+  "age": "Exploration Age",
+  "cost": {
+   "wood": 250
+  },
+  "trainedAt": [],
+  "hp": 2000,
+  "los": 32,
+  "buildTime": 50
+ }
+]
