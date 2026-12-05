@@ -3,9 +3,10 @@ import itemsJson from './data/items.json';
 import runesJson from './data/runes.json';
 import spellsJson from './data/spells.json';
 import meta from './data/meta.json';
+import wrmetaJson from './data/wrmeta.json';
 import imageSources from './data/image-sources.json';
 import { registerImageSources } from '../../components/Img';
-import type { Champion, Item, Position, Rune, Spell } from './types';
+import type { Ability, Champion, ChampionMeta, Item, MetaRates, Position, Rune, Spell } from './types';
 
 registerImageSources(imageSources);
 
@@ -40,22 +41,164 @@ const FALLBACK: Record<string, [Position[], string]> = {
   zoe: [['Mid'], 'Burst'],
 };
 
-export const champions = (championsJson as unknown as Champion[]).map((c) => {
+// --- WR-META (wr-meta.com): live tiers, rates, current base stats, builds, counters ----------
+interface WrMetaChampion {
+  id: string; name: string; url: string; classes: string[]; updated: string | null;
+  portrait: string | null; splash: string | null; resource: string | null;
+  ratings: Partial<Record<'damage' | 'toughness' | 'utility' | 'difficulty', number>>;
+  stats: ChampionMeta['rates'];
+  base: Partial<Record<'ad' | 'hp' | 'hpRegen' | 'as' | 'mana' | 'manaRegen' | 'ms' | 'armor' | 'mr', [number, number]>>;
+  builds: ChampionMeta['builds']; counters: ChampionMeta['counters']; counterItems: string[];
+  abilities: { key: Ability['key']; name: string; icon: string | null; cooldown: string | null; cost: string | null; effects: string[]; description: string }[];
+  pc: { title: string; classes: string[]; roles: string[]; rangeType: string; adaptive: string; range: number | null; ms: number | null } | null;
+  /** WR-META has a page but no data: the champion isn't in Wild Rift (yet). */
+  placeholder?: boolean;
+}
+interface CatalogItem { name: string; icon: string | null; tone: string; stats: Item['stats']; effects: Item['effects']; cost: number | null; summary: string | null; description: string; boots?: boolean }
+interface CatalogRune { name: string; icon: string | null; tone: string; keystone: boolean; path?: string; summary: string | null; description: string }
+interface CatalogSpell { name: string; icon: string | null; description: string; cooldown: string | null }
+const wrmeta = wrmetaJson as unknown as {
+  source: string; patch: string | null; scraped: string; champions: Record<string, WrMetaChampion>;
+  catalog?: { items: Record<string, CatalogItem>; runes: Record<string, CatalogRune>; spells: Record<string, CatalogSpell> };
+};
+export const metaInfo = { source: wrmeta.source, patch: wrmeta.patch, scraped: wrmeta.scraped };
+
+/** Lanes WR-META lists for the champion, most picked first (Diamond+), then lanes it only has a build or counters for. */
+function metaPositions(m: WrMetaChampion): Position[] {
+  const rated = (Object.entries(m.stats) as [Position, Partial<Record<string, MetaRates>>][])
+    .sort((a, b) => (b[1]['Diamond+']?.pick ?? 0) - (a[1]['Diamond+']?.pick ?? 0))
+    .map(([p]) => p);
+  const other = [...m.builds, ...m.counters].map((b) => b.role).filter((p): p is Position => !!p);
+  return [...new Set([...rated, ...other])];
+}
+
+const toMeta = (m: WrMetaChampion): ChampionMeta => ({
+  url: m.url, updated: m.updated, rates: m.stats, builds: m.builds, counters: m.counters, counterItems: m.counterItems,
+});
+
+/** WR-META's base stats are for the current patch, so they replace the wiki's (which are often placeholders). */
+function metaStats(m: WrMetaChampion, wiki: Champion['stats'] | null): Champion['stats'] | null {
+  const b = m.base;
+  if (!b.hp || !b.ad || !b.armor || !b.mr) return null;
+  return {
+    hp: b.hp[0], hpLvl: b.hp[1], ad: b.ad[0], adLvl: b.ad[1], armor: b.armor[0], armorLvl: b.armor[1], mr: b.mr[0], mrLvl: b.mr[1],
+    hp5: b.hpRegen?.[0] ?? wiki?.hp5 ?? null, hp5Lvl: b.hpRegen?.[1] ?? wiki?.hp5Lvl ?? null,
+    mp: b.mana?.[0] ?? null, mpLvl: b.mana?.[1] ?? null,
+    as: b.as?.[0] ?? wiki?.as ?? null, asLvl: b.as?.[1] ?? null,
+    range: wiki?.range ?? m.pc?.range ?? 175,
+    ms: b.ms?.[0] ?? wiki?.ms ?? m.pc?.ms ?? 340,
+  };
+}
+
+const rating = (v: number | undefined) => (v == null ? 2 : Math.max(1, Math.min(3, Math.round(v / 33.4))));
+
+/** A champion the wiki has no Wild Rift page for yet, built from WR-META (abilities, stats) and the PC data (range, subclass). */
+function fromMeta(raw: WrMetaChampion): Champion {
+  // The PC data is a fallback; drop it when it contradicts WR-META's classes (the wiki's PC entry for
+  // Ambessa, for one, is a copy of Mel's: a ranged mage).
+  const rangedClass = raw.classes.some((c) => c === 'Marksman' || c === 'Mage');
+  const m = raw.pc && raw.pc.rangeType === 'Ranged' && !rangedClass && raw.classes.length ? { ...raw, pc: null } : raw;
+  // No PC data (Wild Rift-only champions): guess range from the class.
+  const ranged = m.pc ? m.pc.rangeType === 'Ranged' : rangedClass;
+  const range = m.pc?.range ?? (ranged ? 525 : 175);
+  const stats = metaStats(m, null) ?? {
+    hp: null, hpLvl: null, ad: null, adLvl: null, armor: null, armorLvl: null, mr: null, mrLvl: null,
+    hp5: null, hp5Lvl: null, mp: null, mpLvl: null, as: null, asLvl: null, range, ms: m.pc?.ms ?? 340,
+  };
+  stats.range = range;
+  return {
+    id: m.id, name: m.name, title: m.pc?.title ?? '',
+    classes: m.classes.length ? m.classes : m.pc?.classes ?? [],
+    roles: m.pc?.roles ?? [],
+    positions: metaPositions(m),
+    rangeType: m.pc?.rangeType ?? (ranged ? 'Ranged' : 'Melee'), adaptive: m.pc?.adaptive ?? (m.classes[0] === 'Mage' ? 'Magic' : 'Physical'), resource: m.resource ?? '',
+    ratings: { damage: rating(m.ratings.damage), toughness: rating(m.ratings.toughness), utility: rating(m.ratings.utility), difficulty: rating(m.ratings.difficulty) },
+    stats, estimatedStats: ['range'], price: {},
+    icon: m.portrait, splash: m.splash,
+    abilities: m.abilities.map((a) => ({
+      key: a.key, name: a.name, icon: a.icon, description: a.description,
+      cooldown: a.cooldown ?? undefined, cost: a.cost ?? undefined,
+      damageType: a.effects.filter((e) => /magic|physical|true/i.test(e)).join(', ') || undefined,
+    })),
+    builds: [], source: 'wr-meta', statsFromMeta: true, meta: toMeta(m),
+  };
+}
+
+const wikiChampions = (championsJson as unknown as Champion[]).map((c): Champion => {
+  const m = wrmeta.champions[c.id]?.placeholder ? undefined : wrmeta.champions[c.id];
   const fb = FALLBACK[c.id];
-  if (!fb) return c;
-  const estimatedPositions = !c.positions.length;
-  const estimatedRole = !c.roles.length;
+  const ms = m && metaStats(m, c.stats);
+  // Lanes: WR-META's current ones, else the wiki's, else the curated fallback.
+  const mPos = m ? metaPositions(m) : [];
+  const positions = mPos.length ? mPos : c.positions.length ? c.positions : fb?.[0] ?? [];
+  const estimatedRole = !c.roles.length && !!fb;
   return {
     ...c,
-    positions: estimatedPositions ? fb[0] : c.positions,
+    positions,
     roles: estimatedRole ? [fb[1]] : c.roles,
-    classes: c.classes.length ? c.classes : fb[1] === 'Marksman' ? ['Marksman'] : c.classes,
-    estimated: estimatedPositions || estimatedRole,
+    classes: c.classes.length ? c.classes : m?.classes.length ? m.classes : fb?.[1] === 'Marksman' ? ['Marksman'] : c.classes,
+    estimated: (!mPos.length && !c.positions.length && !!fb) || estimatedRole,
+    source: 'wiki',
+    ...(ms ? { stats: ms, statsFromMeta: true, estimatedStats: c.estimatedStats.filter((k) => k === 'range' || !m.base.ms) } : {}),
+    meta: m ? toMeta(m) : undefined,
   };
 });
-export const items = itemsJson as unknown as Item[];
-export const runes = runesJson as unknown as Rune[];
-export const spells = (spellsJson as unknown as Spell[]).filter((s) => !/Recall/.test(s.name));
+const wikiIds = new Set(wikiChampions.map((c) => c.id));
+
+export const champions: Champion[] = [
+  ...wikiChampions,
+  ...Object.values(wrmeta.champions).filter((m) => !wikiIds.has(m.id) && !m.placeholder && m.abilities?.length).map(fromMeta),
+].sort((a, b) => a.name.localeCompare(b.name));
+
+// --- Items, runes and spells: the wiki's, plus newer ones WR-META builds use ----------------------
+const norm = (n: string) => n.replace(/[’‘]/g, "'").trim();
+const RUNE_ALIAS: Record<string, string> = { 'Eyeball Collection': 'Eyeball Collector', 'Grasp of Undying': 'Grasp of the Undying' };
+/** WR-META's spelling of a rune → the name used here. */
+export const canonRune = (n: string) => RUNE_ALIAS[norm(n)] ?? norm(n);
+const slugify = (n: string) => norm(n).toLowerCase().replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const catalog = wrmeta.catalog ?? { items: {}, runes: {}, spells: {} };
+
+const wikiItems = itemsJson as unknown as Item[];
+const wikiItemNames = new Set(wikiItems.map((i) => i.name));
+export const items: Item[] = [
+  ...wikiItems,
+  ...Object.values(catalog.items).filter((c) => !wikiItemNames.has(norm(c.name)) && c.cost).map((c): Item => ({
+    id: slugify(c.name), name: norm(c.name),
+    category: c.boots || /(boots|shoes|greaves|treads|steelcaps|crushers)/i.test(c.name) ? 'boots' : (c.cost ?? 0) >= 2000 ? 'legendary' : (c.cost ?? 0) >= 1000 ? 'epic' : 'basic',
+    tier: null, menu: [], stats: c.stats, effects: c.effects, recipe: [], buildsInto: [], cost: c.cost, icon: c.icon, source: 'wr-meta',
+  })),
+];
+
+const wikiRunes = runesJson as unknown as Rune[];
+const wikiRuneNames = new Set(wikiRunes.map((r) => r.name));
+// New runes without a path in the data take the path most runes of the same colour have.
+const toneVotes = new Map<string, Map<string, number>>();
+for (const c of Object.values(catalog.runes)) {
+  const w = wikiRunes.find((r) => r.name === canonRune(c.name));
+  const path = w?.path ?? c.path;
+  if (!path || path === 'Keystone') continue;
+  const m = toneVotes.get(c.tone) ?? new Map<string, number>();
+  m.set(path, (m.get(path) ?? 0) + 1);
+  toneVotes.set(c.tone, m);
+}
+const pathForTone = (tone: string) => [...(toneVotes.get(tone) ?? new Map()).entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
+export const runes: Rune[] = [
+  ...wikiRunes,
+  ...Object.values(catalog.runes).filter((c) => !wikiRuneNames.has(canonRune(c.name))).map((c): Rune => ({
+    id: slugify(c.name), name: canonRune(c.name),
+    path: (c.keystone ? 'Keystone' : c.path ?? pathForTone(c.tone) ?? 'Domination') as Rune['path'],
+    slot: 'New (WR-META)', row: c.keystone ? 1 : 4, description: c.summary ? `${c.summary}. ${c.description}` : c.description, icon: c.icon, source: 'wr-meta',
+  })),
+];
+
+const wikiSpells = (spellsJson as unknown as Spell[]).filter((s) => !/Recall/.test(s.name));
+const wikiSpellNames = new Set(wikiSpells.map((s) => s.name));
+export const spells: Spell[] = [
+  ...wikiSpells,
+  ...Object.values(catalog.spells).filter((c) => !wikiSpellNames.has(c.name)).map((c): Spell => ({
+    id: slugify(c.name), name: c.name, cooldown: c.cooldown ?? undefined, effect: c.description.replace(/\n*Cooldown:.*$/s, ''), icon: c.icon, source: 'wr-meta',
+  })),
+];
 export { meta };
 
 export const championById = new Map(champions.map((c) => [c.id, c]));
@@ -77,5 +220,13 @@ export const MAX_LEVEL = 15;
 
 export const statAt = (base: number | null, growth: number | null, level: number) =>
   base == null || (growth == null && level > 1) ? null : base + (growth ?? 0) * (level - 1);
+/** Rates for a lane and bracket (default: the champion's main lane, Diamond+). */
+export function ratesOf(c: Champion, lane?: Position, bracket: keyof NonNullable<ChampionMeta['rates'][Position]> = 'Diamond+'): MetaRates | undefined {
+  const r = c.meta?.rates;
+  if (!r) return undefined;
+  return (lane && r[lane]?.[bracket]) || r[c.positions[0]]?.[bracket] || Object.values(r)[0]?.[bracket];
+}
+export const TIER_ORDER = ['S+', 'S', 'A', 'B', 'C', 'D'];
+
 export const wikiUrl = (c: Champion) => `https://leagueoflegends.fandom.com/wiki/${encodeURIComponent(c.name.replace(/ /g, '_'))}/WR`;
 export const itemWikiUrl = (i: Item) => `https://leagueoflegends.fandom.com/wiki/${encodeURIComponent((i.name + ' (Wild Rift)').replace(/ /g, '_'))}`;

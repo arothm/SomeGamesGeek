@@ -2,11 +2,11 @@ import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import Img from '../../../components/Img';
 import { champions, championById, POSITIONS } from '../data';
-import type { Champion, Position } from '../types';
+import type { Champion, MetaRates, Position } from '../types';
 import { analyzeMatchup, type Matchup } from '../engine/matchup';
 import { ARCHETYPE_LABEL } from '../engine/kit';
 import ChampionPicker from '../components/ChampionPicker';
-import { ChampIcon, ItemIcon, RuneIcon, SpellIcon } from '../components/Icons';
+import { ChampIcon, ItemIcon, RuneIcon, SpellIcon, TierBadge, WinRate } from '../components/Icons';
 
 function ChampSelect({ value, onChange, label }: { value: string; onChange: (id: string) => void; label: string }) {
   const c = championById.get(value);
@@ -69,17 +69,20 @@ export default function MatchupPage() {
   );
 }
 
-function Side({ c, side }: { c: Champion; side: 'blue' | 'red' }) {
+function Side({ c, side, r }: { c: Champion; side: 'blue' | 'red'; r?: MetaRates }) {
   return (
     <Link to={`/wildrift/champions/${c.id}`} className={`wr-banner-side ${side}`}>
       <Img src={c.splash} alt={c.name} className="wr-banner-art" />
       <span className="wr-banner-name">
         <strong>{c.name}</strong>
         <small>{c.title}</small>
+        {r && <small className="wr-banner-meta"><TierBadge tier={r.tier} size="sm" /> <WinRate v={r.win} /> win</small>}
       </span>
     </Link>
   );
 }
+
+const THREAT_TXT = { minor: 'a minor threat', even: 'an even matchup', major: 'a major threat', extreme: 'an extreme threat' } as const;
 
 function Result({ m }: { m: Matchup }) {
   const [lvl, setLvl] = useState(0);
@@ -88,14 +91,21 @@ function Result({ m }: { m: Matchup }) {
   return (
     <div className="result">
       <section className="wr-banner">
-        <Side c={m.you} side="blue" />
+        <Side c={m.you} side="blue" r={m.meta.yourRates} />
         <div className="wr-banner-mid">
           <span className={`favor favor-${m.verdict.tone}`}>{m.verdict.label}</span>
           <div className="wr-favor-bar" title={`${pct}% / ${100 - pct}%`}><i style={{ width: `${pct}%` }} /></div>
           <p className="small">{m.headline}</p>
           <span className="muted small">{ARCHETYPE_LABEL[m.me.archetype]} vs {ARCHETYPE_LABEL[m.op.archetype]}{m.lane ? ` · ${m.lane}` : ''}</span>
+          {(m.meta.theyThreatenYou || m.meta.youThreatenThem) && (
+            <span className="small wr-banner-wrmeta">
+              <span className="wr-meta-badge">WR-META</span>{' '}
+              {m.meta.theyThreatenYou && <>{m.opp.name} is {THREAT_TXT[m.meta.theyThreatenYou]} for {m.you.name}. </>}
+              {m.meta.youThreatenThem && <>{m.you.name} is {THREAT_TXT[m.meta.youThreatenThem]} for {m.opp.name}.</>}
+            </span>
+          )}
         </div>
-        <Side c={m.opp} side="red" />
+        <Side c={m.opp} side="red" r={m.meta.oppRates} />
       </section>
 
       {m.warnings.map((w) => <p key={w} className="watch small">{w}</p>)}
@@ -223,14 +233,14 @@ function Result({ m }: { m: Matchup }) {
               return (
                 <tr key={r.label}>
                   {cell(r.you, 'blue', (r.you ?? 0) > (r.opp ?? 0))}
-                  <th>{r.label}{r.estimated && <sup title="From League of Legends PC data: the wiki has no Wild Rift value yet"> est.</sup>}</th>
+                  <th>{r.label}{r.estimated && <sup title="From League of Legends PC data: no Wild Rift value is listed yet"> est.</sup>}</th>
                   {cell(r.opp, 'red', (r.opp ?? 0) > (r.you ?? 0))}
                 </tr>
               );
             })}
           </tbody>
         </table>
-        <p className="muted small">— = not on the wiki yet. Its Wild Rift stat tables still have placeholders for many champions.</p>
+        <p className="muted small">Base stats from WR-META (current patch) where it lists them, else the wiki. — = not listed yet; est. = attack range/move speed from League of Legends PC data.</p>
       </section>
     </div>
   );

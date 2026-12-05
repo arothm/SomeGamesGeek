@@ -1,8 +1,8 @@
 // Champion vs champion analysis: verdict, lane plan, both sides' advantages, the opponent's weaknesses
 // and how to exploit them, abilities to respect, and an adapted build. Symmetric by construction:
 // analyze(a, b).score === -analyze(b, a).score.
-import type { Champion, Position } from '../types';
-import { championById, statAt } from '../data';
+import type { Champion, MetaRates, Position, ThreatLevel } from '../types';
+import { championById, ratesOf, statAt } from '../data';
 import { kitOf, ARCHETYPE_LABEL, isSquishy, isTanky, type AbilityTraits, type Archetype, type Kit } from './kit';
 import { buildFor, type BuildPlan } from './build';
 
@@ -30,6 +30,38 @@ export interface Matchup {
   build: BuildPlan;
   stats: { level: number; rows: StatRow[] }[];
   warnings: string[];
+  /** WR-META's view of the matchup, when it lists either side. */
+  meta: MetaView;
+}
+
+export interface MetaView {
+  /** How big a threat the opponent is to you, from your champion's WR-META counters page. */
+  theyThreatenYou?: ThreatLevel;
+  /** How big a threat you are to the opponent, from their page. */
+  youThreatenThem?: ThreatLevel;
+  /** -2..2, positive favours you (average of both pages). */
+  edge: number | null;
+  yourRates?: MetaRates;
+  oppRates?: MetaRates;
+}
+
+const THREAT_VALUE: Record<ThreatLevel, number> = { minor: 1, even: 0, major: -1, extreme: -2 };
+const countersIn = (c: Champion, lane?: Position) => c.meta?.counters.find((x) => x.role === lane) ?? c.meta?.counters[0];
+function threatLevel(c: Champion, otherId: string, lane?: Position): ThreatLevel | undefined {
+  const t = countersIn(c, lane)?.threats;
+  return t ? (Object.keys(t) as ThreatLevel[]).find((lv) => t[lv].includes(otherId)) : undefined;
+}
+
+/** WR-META's matchup data for this pair. Antisymmetric: metaView(a, b).edge === -metaView(b, a).edge. */
+export function metaView(you: Champion, opp: Champion, lane?: Position): MetaView {
+  const theyThreatenYou = threatLevel(you, opp.id, lane);
+  const youThreatenThem = threatLevel(opp, you.id, lane);
+  const vals = [theyThreatenYou && THREAT_VALUE[theyThreatenYou], youThreatenThem && -THREAT_VALUE[youThreatenThem]].filter((v): v is number => v != null);
+  return {
+    theyThreatenYou, youThreatenThem,
+    edge: vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null,
+    yourRates: ratesOf(you, lane), oppRates: ratesOf(opp, lane),
+  };
 }
 
 /** Classic class counters: archetype → archetypes it tends to beat. */
@@ -92,7 +124,12 @@ export function analyzeMatchup(youId: string, oppId: string, laneIn?: Position):
     (fm.cc - fo.cc) * 0.1 + (fm.sustain - fo.sustain) * 0.12 + (fm.tough - fo.tough) * 0.08 + (fm.damage - fo.damage) * 0.1 +
     counter(me.archetype, op.archetype) * 0.12;
   const gameScore = (fm.mid - fo.mid) * 0.6 + (fm.late - fo.late) * 0.8 + counter(me.archetype, op.archetype) * 0.1;
-  const score = clamp(laneScore * 0.65 + gameScore * 0.35, -1, 1);
+  // WR-META's real matchup data (threat lists from both champions' pages) and this patch's win rates
+  // weigh in alongside the kit analysis.
+  const mv = metaView(you, opp, lane);
+  const kitScore = laneScore * 0.65 + gameScore * 0.35;
+  const winGap = mv.yourRates?.win != null && mv.oppRates?.win != null ? mv.yourRates.win - mv.oppRates.win : 0;
+  const score = clamp(kitScore * (mv.edge == null ? 1 : 0.6) + (mv.edge ?? 0) * 0.12 + clamp(winGap * 0.012, -0.06, 0.06), -1, 1);
   const verdict: Matchup['verdict'] =
     score > 0.12 ? { label: 'Favoured', tone: 'up' } : score > 0.04 ? { label: 'Slightly favoured', tone: 'up' }
     : score < -0.12 ? { label: 'Unfavoured', tone: 'down' } : score < -0.04 ? { label: 'Slightly unfavoured', tone: 'down' }
@@ -154,6 +191,18 @@ export function analyzeMatchup(youId: string, oppId: string, laneIn?: Position):
   }
   const yourEdges = edges(me, op, fm, fo, 'you');
   const theirEdges = edges(op, me, fo, fm, 'them');
+  // WR-META points go first: they come from real match data, not from reading ability text.
+  const laneTxt = lane ? ` in ${lane}` : '';
+  const threatTxt = { minor: 'a minor threat', even: 'an even matchup', major: 'a major threat', extreme: 'an extreme threat' };
+  if (mv.theyThreatenYou === 'major' || mv.theyThreatenYou === 'extreme') theirEdges.unshift({ text: `WR-META lists ${opp.name} as ${threatTxt[mv.theyThreatenYou]} for ${you.name}${laneTxt}.`, weight: 1 });
+  if (mv.theyThreatenYou === 'minor') yourEdges.unshift({ text: `WR-META lists ${opp.name} as only ${threatTxt.minor} for ${you.name}${laneTxt}.`, weight: 1 });
+  if (mv.youThreatenThem === 'major' || mv.youThreatenThem === 'extreme') yourEdges.unshift({ text: `WR-META lists ${you.name} as ${threatTxt[mv.youThreatenThem]} for ${opp.name}${laneTxt}.`, weight: 1 });
+  if (mv.youThreatenThem === 'minor') theirEdges.unshift({ text: `WR-META lists ${you.name} as only ${threatTxt.minor} for ${opp.name}${laneTxt}.`, weight: 1 });
+  const rateTxt = (r: MetaRates) => `${r.win?.toFixed(2)}% win rate${r.tier ? `, ${r.tier} tier` : ''}`;
+  if (winGap >= 1.5) yourEdges.push({ text: `Stronger this patch: ${rateTxt(mv.yourRates!)} vs ${rateTxt(mv.oppRates!)} (Diamond+).`, weight: 0.7 });
+  if (winGap <= -1.5) theirEdges.push({ text: `Stronger this patch: ${rateTxt(mv.oppRates!)} vs ${rateTxt(mv.yourRates!)} (Diamond+).`, weight: 0.7 });
+  yourEdges.splice(7);
+  theirEdges.splice(7);
 
   // --- Weaknesses of the opponent ----------------------------------------------------------
   const weaknesses: Weakness[] = [];
@@ -221,7 +270,10 @@ export function analyzeMatchup(youId: string, oppId: string, laneIn?: Position):
   ];
 
   const warnings: string[] = [];
-  for (const k of [me, op]) if (k.incomplete) warnings.push(`The wiki only lists ${k.champ.abilities.length} of ${k.champ.name}'s abilities, so some of this analysis is based on class and stats.`);
+  for (const k of [me, op]) {
+    if (k.incomplete) warnings.push(`Only ${k.champ.abilities.length} of ${k.champ.name}'s abilities are listed, so some of this analysis is based on class and stats.`);
+    else if (k.champ.source === 'wr-meta') warnings.push(`The wiki has no Wild Rift page for ${k.champ.name} yet: abilities and stats come from WR-META, which doesn't list ability ranges, so poke range isn't compared.`);
+  }
 
   const headline = verdict.tone === 'up'
     ? `${you.name} has the edge${fm.early > fo.early ? ' in lane' : fm.late > fo.late ? ' if the game goes long' : ''}.`
@@ -232,6 +284,6 @@ export function analyzeMatchup(youId: string, oppId: string, laneIn?: Position):
   return {
     you, opp, me, op, lane, score, verdict, headline, phases, plan, yourEdges, theirEdges,
     weaknesses: weaknesses.slice(0, 6), threats: threats.slice(0, 5), build: buildFor(you, opp, lane),
-    stats: [1, 5, 15].map((level) => ({ level, rows: statRows(level) })), warnings,
+    stats: [1, 5, 15].map((level) => ({ level, rows: statRows(level) })), warnings, meta: mv,
   };
 }

@@ -1,5 +1,5 @@
 :root {
-  /* Home: neutral "geek" look. Each game section overrides these through [data-theme]. */
+  /* Base look (only seen on pages outside a game, like 404). Each game overrides these through [data-theme]. */
   --page-bg: radial-gradient(1000px 520px at 85% -10%, rgba(139, 124, 246, .22), transparent 60%),
     radial-gradient(900px 500px at -10% 10%, rgba(76, 201, 240, .12), transparent 60%), #0b0d12;
   --bg: #0b0d12;
@@ -163,15 +163,6 @@ img.rounded, .img-fallback.rounded { border-radius: 8px; }
   font-family: var(--display); font-weight: 700; font-size: .8rem; border: 1px solid var(--border);
   min-width: 28px; min-height: 28px;
 }
-
-/* Home */
-.game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1rem; }
-.game-card { display: block; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface); color: var(--text); }
-.game-card:hover { border-color: var(--accent); text-decoration: none; }
-.game-card.soon { opacity: .55; }
-.game-card-flags { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; background: #000; }
-.game-card-flags img, .game-card-flags .img-fallback { width: 100%; height: 44px; object-fit: cover; border: 0; border-radius: 0; }
-.game-card-body { padding: 1.1rem; }
 
 /* Civ grid */
 .civ-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: .75rem; }
@@ -366,37 +357,36 @@ img.rounded, .img-fallback.rounded { border-radius: 8px; }
 .pad-sm { padding: .75rem 0; }
 
 /* ============================================================================
-   Shared shell additions
+   Game switcher (header dropdown). Each menu entry renders in its own game's theme.
    ========================================================================== */
-.switch-game { margin-left: auto; color: var(--muted); font-size: .85rem; }
-.switch-game:hover { color: var(--text); }
-.theme-home .brand-mark { color: var(--accent-alt); }
-
-/* ============================================================================
-   Home — neutral "geek" theme; each game card renders in its own theme
-   ========================================================================== */
-.home-hero { padding: 3rem 0 1.5rem; }
-.home-prompt { font-family: var(--mono); color: var(--accent-alt); font-size: .9rem; margin-bottom: .8rem; }
-.home-prompt .caret { display: inline-block; width: .6em; height: 1.05em; background: var(--accent-alt); vertical-align: text-bottom; animation: blink 1.1s steps(1) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
-.home-hero h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); font-weight: 700; max-width: 900px; }
-.home-hero .grad { background: linear-gradient(90deg, var(--accent), var(--accent-alt)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.home .section-title { font-family: var(--mono); font-size: .95rem; text-transform: lowercase; color: var(--muted); }
-.home .section-title::before { content: '// '; color: var(--accent); }
-.game-card { font-family: var(--body-font); background: var(--surface); transition: transform .15s, border-color .15s, box-shadow .15s; }
-.game-card:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
-.game-card h3 { font-size: 1.3rem; color: var(--text); }
-.game-card .btn { margin-top: .4rem; }
-.game-card-body .eyebrow { margin-bottom: .4rem; }
-.game-aoe3 { background: linear-gradient(160deg, rgba(214, 168, 78, .1), transparent 55%), var(--surface); border-color: #3a3222; }
-.game-aoe3 h3 { color: var(--accent-2); }
-.game-wr {
-  border-radius: 2px; border-color: #1c3550;
-  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
-  background: linear-gradient(160deg, rgba(25, 211, 197, .1), transparent 55%), var(--surface);
+.game-switcher { position: relative; }
+.game-switcher-btn {
+  display: flex; align-items: center; gap: .5rem; padding: .35rem .75rem; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: var(--text);
 }
-.game-card-faces { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; background: #000; }
-.game-card-faces img, .game-card-faces .img-fallback { width: 100%; height: 56px; object-fit: cover; border-radius: 0; border: 0; }
+.game-switcher-btn:hover, .game-switcher-btn[aria-expanded='true'] { border-color: var(--accent); }
+.game-switcher-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.game-switcher-label { font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.game-switcher-current { font-weight: 600; white-space: nowrap; }
+.game-switcher-chevron { color: var(--accent); font-size: .8rem; }
+.game-menu {
+  position: absolute; top: calc(100% + .4rem); left: 0; z-index: 20; min-width: 320px; padding: .35rem;
+  display: flex; flex-direction: column; gap: .35rem;
+  background: #0b0d12; border: 1px solid #2a2f3a; border-radius: 10px; box-shadow: 0 14px 40px rgba(0, 0, 0, .55);
+}
+.game-menu-item {
+  display: flex; align-items: center; gap: .75rem; padding: .6rem .75rem; border-radius: 8px;
+  background: var(--page-bg, var(--bg)); border: 1px solid var(--border); color: var(--text); font-family: var(--body-font);
+}
+.game-menu-item:hover, .game-menu-item:focus-visible { text-decoration: none; border-color: var(--accent); outline: none; }
+.game-menu-item[aria-current] { box-shadow: inset 3px 0 0 var(--accent); }
+.game-menu-mark { font-size: 1.3rem; color: var(--accent); width: 1.6rem; text-align: center; }
+.game-menu-text { display: flex; flex-direction: column; flex: 1; }
+.game-menu-text strong { font-family: var(--display); text-transform: var(--heading-transform); letter-spacing: var(--heading-spacing); }
+.game-menu-text small { color: var(--muted); font-size: .78rem; }
+.game-menu-check { color: var(--accent); }
+[data-theme='wildrift'].game-menu-item { border-radius: 0; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); }
+@media (max-width: 700px) { .game-menu { min-width: min(320px, calc(100vw - 2rem)); } }
 
 /* ============================================================================
    AoE III flourishes (parchment & ornaments)
@@ -661,5 +651,56 @@ img.rounded, .img-fallback.rounded { border-radius: 8px; }
   .wr-hero-art { inset: 0; opacity: .25; }
   .wr-kit li { grid-template-columns: 1fr; gap: .2rem; }
 }
-.cover-ph { display: block; height: 44px; background: var(--surface-2); }
-.game-card-faces .cover-ph { height: 56px; }
+
+/* ============================================================================
+   Wild Rift — WR-META sections (tiers, rates, builds, counters)
+   ========================================================================== */
+.wr-tier {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-left: auto;
+  font-family: var(--display); font-weight: 800; color: #071018; letter-spacing: 0;
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+}
+.wr-tier-sm { min-width: 26px; height: 22px; font-size: .78rem; margin-left: 0; }
+.wr-tier-md { min-width: 34px; height: 30px; font-size: .95rem; }
+.wr-tier-lg { min-width: 44px; height: 38px; font-size: 1.2rem; margin-left: .4rem; vertical-align: middle; }
+.wr-tier-sp { background: linear-gradient(135deg, #ff5f6d, #ffc371); }
+.wr-tier-s { background: #ff8a5b; }
+.wr-tier-a { background: #f2c94c; }
+.wr-tier-b { background: #19d3c5; }
+.wr-tier-c { background: #6c8bd6; }
+.wr-tier-d { background: #6b7280; color: #e8eaf2; }
+.wr-winrate { font-weight: 700; font-variant-numeric: tabular-nums; }
+.wr-winrate.hi { color: #5fd38d; }
+.wr-winrate.lo { color: #ff7b7b; }
+.wr-card-rates { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wr-champ-rates { margin: .2rem 0 .6rem; }
+.wr-rates { width: 100%; border-collapse: collapse; margin-bottom: .6rem; font-variant-numeric: tabular-nums; }
+.wr-rates th { text-align: left; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: .3rem .4rem; }
+.wr-rates td { padding: .4rem; border-top: 1px solid var(--border); }
+.wr-rates td.up { color: #5fd38d; }
+.wr-rates td.down { color: #ff7b7b; }
+.wr-meta-build { display: grid; grid-template-columns: 3fr 2fr; gap: 1.2rem; margin-bottom: .6rem; }
+.wr-meta-stages { display: flex; flex-direction: column; gap: .8rem; }
+.wr-meta-stage h4, .wr-counter-group h4 {
+  margin: 0 0 .35rem; font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; color: var(--accent-2);
+}
+.wr-skill-max { display: inline-flex; align-items: center; gap: .35rem; }
+.wr-skill-max b {
+  display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center;
+  background: var(--surface-2); border: 1px solid var(--accent); color: var(--accent-2); font-family: var(--display);
+}
+.wr-skill-max i { font-style: normal; color: var(--muted); margin-right: .35rem; }
+.wr-counter-grid { display: flex; flex-direction: column; gap: .8rem; margin-bottom: .8rem; }
+.wr-counter-group.bad h4 { color: #ff8f8f; }
+.wr-counter-group.good h4 { color: #5fd38d; }
+.wr-counter-group { margin-bottom: .6rem; }
+.wr-meta-badge { font-size: .65rem; text-transform: uppercase; letter-spacing: .08em; padding: .05rem .35rem; border: 1px solid var(--accent); color: var(--accent-2); }
+.wr-banner-rates { display: flex; justify-content: space-between; gap: 1rem; font-size: .82rem; }
+@media (max-width: 800px) { .wr-meta-build { grid-template-columns: 1fr; } }
+.wr-banner-meta { display: inline-flex; align-items: center; gap: .35rem; margin-top: .2rem; }
+.wr-banner-wrmeta { display: block; margin-top: .4rem; }
+.wr-meta-lanes { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: .8rem; }
+.wr-meta-lane h3 { margin-bottom: .5rem; }
+.wr-meta-lane-row { display: grid; grid-template-columns: 34px 1fr auto auto; align-items: center; gap: .5rem; padding: .25rem 0; color: var(--text); }
+.wr-meta-lane-row:hover { text-decoration: none; color: var(--accent-2); }
+.wr-meta-lane-row span:nth-child(2) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

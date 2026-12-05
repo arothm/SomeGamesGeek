@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import Img from '../../../components/Img';
-import { champions, items, runes, spells, meta, POSITIONS } from '../data';
-import { ChampIcon } from '../components/Icons';
+import { champions, items, runes, spells, meta, POSITIONS, TIER_ORDER, metaInfo } from '../data';
+import { ChampIcon, TierBadge, WinRate } from '../components/Icons';
 
 const FEATURED = ['ahri', 'yasuo', 'jinx', 'lee-sin', 'thresh', 'darius', 'kaisa', 'lux'];
 
@@ -34,6 +34,36 @@ export default function Hub() {
         </div>
       </section>
 
+      {metaInfo.patch && (
+        <section>
+          <h2 className="section-title">Top picks · patch {metaInfo.patch}</h2>
+          <div className="wr-meta-lanes">
+            {POSITIONS.map((p) => {
+              const top = champions
+                .map((c) => ({ c, r: c.meta?.rates[p.id]?.['Diamond+'] }))
+                .filter((x) => x.r?.tier)
+                .sort((a, b) => TIER_ORDER.indexOf(a.r!.tier!) - TIER_ORDER.indexOf(b.r!.tier!) || (b.r!.score ?? 0) - (a.r!.score ?? 0))
+                .slice(0, 5);
+              return (
+                <div key={p.id} className="panel wr-panel wr-meta-lane">
+                  <h3>{p.label}</h3>
+                  {top.map(({ c, r }) => (
+                    <Link key={c.id} to={`/wildrift/champions/${c.id}`} className="wr-meta-lane-row">
+                      <ChampIcon c={c} size={34} />
+                      <span>{c.name}</span>
+                      <WinRate v={r!.win} />
+                      <TierBadge tier={r!.tier} size="sm" />
+                    </Link>
+                  ))}
+                  <Link to={`/wildrift/champions?pos=${encodeURIComponent(p.id)}`} className="small">All {p.short.toLowerCase()} champions →</Link>
+                </div>
+              );
+            })}
+          </div>
+          <p className="muted small">Diamond+ tiers and win rates from <a href="https://wr-meta.com/" target="_blank" rel="noreferrer">WR-META</a>, fetched {metaInfo.scraped}.</p>
+        </section>
+      )}
+
       <section>
         <h2 className="section-title">By position</h2>
         <div className="wr-lanes">
@@ -65,11 +95,14 @@ export default function Hub() {
         <div className="panel wr-panel">
           <h3>How the advisor works</h3>
           <p className="muted">
-            It reads each champion's kit from the wiki — crowd control, dashes, healing, range, power curve — compares the two champions
-            phase by phase, and adapts the recommended build, runes and summoner spells to your opponent.
+            It reads each champion's kit — crowd control, dashes, healing, range, power curve — and compares the two champions phase by
+            phase, weighed together with WR-META's real matchup data and this patch's win rates. It then adapts WR-META's current build,
+            runes and summoner spells to your opponent.
           </p>
           <p className="muted small">
-            Data from the League of Legends Wiki, scraped {meta.scraped}. {meta.withoutData.length > 0 && <>Not yet on the wiki's data pages: {meta.withoutData.join(', ')}.</>}
+            Abilities, items and runes from the League of Legends Wiki (scraped {meta.scraped}); tiers, rates, current base stats, builds
+            and counters from WR-META{metaInfo.patch ? ` (patch ${metaInfo.patch}, fetched ${metaInfo.scraped})` : ''}. Champions the wiki
+            doesn't cover yet use WR-META's ability descriptions.
           </p>
         </div>
       </section>

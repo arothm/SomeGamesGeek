@@ -1,6 +1,6 @@
 # SomeGamesGeek
 
-Game data, strategy and matchups — for geeks. Each game has its own section, theme and 1v1 advisor:
+Game data, strategy and matchups — for geeks. There's no landing page: the **Game** menu in the header switches games, and `/` opens the game you used last (stored in `localStorage`, first game otherwise). Each game has its own section, theme and 1v1 advisor:
 
 - [Age of Empires III: Definitive Edition](#age-of-empires-iii-definitive-edition) (`/aoe3de`) — parchment & gold theme
 - [League of Legends: Wild Rift](#league-of-legends-wild-rift) (`/wildrift`) — hextech navy & teal theme
@@ -56,8 +56,9 @@ Advice is a starting point. Balance patches change things, so update `profiles.t
 
 ## League of Legends: Wild Rift
 
-- **Champions** (`/wildrift/champions`): filter by lane and class; each page has abilities, base stats with a level slider, the wiki's recommended builds, a kit summary (crowd control, mobility, sustain, power curve) and the champion's best and worst matchups.
-- **Items** (`/wildrift/items`): the shop with stats, passives and build paths; search also matches effect text.
+- **Overview** (`/wildrift`): top picks per lane this patch, plus champions by lane.
+- **Champions** (`/wildrift/champions`): filter by lane and class, sort by tier, win, pick or ban rate, pick a rank bracket. Each page has this patch's tier and rates per lane, WR-META's current build (start, core, boots, full build, runes, spells, skill order), counters and the items to buy against the champion, abilities, base stats with a level slider, a kit summary and the advisor's best and worst matchups.
+- **Items** (`/wildrift/items`): the shop with stats, passives and build paths; search also matches effect text. Items newer than the wiki's list come from WR-META's tooltips.
 - **Runes & spells** (`/wildrift/runes`): all five rune paths and the summoner spells.
 - **1v1 Matchup** (`/wildrift/1v1?you=ahri&vs=yasuo&lane=Mid`): verdict, lane plan by phase, the opponent's abilities to respect and how to play around them, both sides' advantages, the opponent's weaknesses and how to exploit them, an adapted item build, runes and summoner spells, and a stat comparison.
 
@@ -77,23 +78,36 @@ Wiki gaps the site works around:
 
 Wild Rift isn't on PC, so there is no local install to extract icons from. Images load from the wiki's image CDN in the browser (`image-sources.json`). The scripts never download from it.
 
+#### WR-META
+
+`npm run scrape:wrmeta` reads the free champion guide pages of [WR-META](https://wr-meta.com/) (174 pages, one request every 2.5 s with an honest User-Agent, cached for 24 h in `scripts/.cache/wrmeta/`; `--cached` re-parses the cache without any request, and champion names as arguments limit the run). `robots.txt` allows these pages. It writes `src/games/wildrift/data/wrmeta.json`:
+
+- tier, win, pick and ban rate, trend and score per lane and rank bracket (Diamond+, Master+, Challenger, Legendary), and the patch;
+- current base stats (they replace the wiki's, which are often placeholders or outdated);
+- the build per lane: spells, start, core, boots, full build, runes and skill order;
+- counters: the free threat lists (minor, even) and duo synergies, plus counter items;
+- an item, rune and spell catalog from the icon tooltips, for things newer than the wiki's lists;
+- abilities for champions the wiki has no Wild Rift page for yet (34 of them), with title, subclass and range from the PC data. When the PC data contradicts WR-META's classes it's dropped (the wiki's PC entry for Ambessa is a copy of Mel's).
+
+What it doesn't take: the site's written guides (tips, strengths and weaknesses), and anything behind WR-META PRO: major and extreme threats, strong and ideal synergies, game plans, power spikes, the PRO tier list and analytics. Those are never requested and never inferred. Pages with no data (champions not in Wild Rift yet) are listed in `placeholders` and skipped. The site credits and links WR-META wherever its data shows. Its images (champion portraits, new items and runes) are hotlinked in the browser; the script downloads none.
+
 ### How the matchup advisor works
 
 - `engine/kit.ts` reads each kit from the ability text: hard and soft crowd control, dashes, healing, shields, stealth, cleanses, executes, true damage, minion-blockable skill shots, ranges and cooldowns. It also maps the champion to an archetype (marksman, burst mage, juggernaut, …) with a power curve (early, mid, late). `CURVE_TWEAKS` holds community knowledge about lane bullies and scalers.
-- `engine/matchup.ts` scores lane and game phases from the differences between the two kits (antisymmetric, so A vs B is the mirror of B vs A), adds the classic class counters, and writes the plan, the advantages, the weaknesses and the threats.
-- `engine/build.ts` starts from the wiki's best-fitting recommended loadout, or from an archetype template when the wiki has none or it's outdated. It then adapts the boots, enchant, anti-heal, defensive and penetration items, the secondary rune and the summoner spells to the opponent, explaining each change.
+- `engine/matchup.ts` scores lane and game phases from the differences between the two kits, adds the classic class counters, then weighs in WR-META: the threat level each champion's page gives the other (averaged from both pages) and the win-rate gap this patch. Every term is antisymmetric, so A vs B is the mirror of B vs A. It writes the plan, the advantages (WR-META's points first), the weaknesses and the threats.
+- `engine/build.ts` starts from WR-META's current build for the lane, else the wiki's best-fitting recommended loadout, else an archetype template. It then adapts the boots, enchant, anti-heal, defensive and penetration items, the secondary rune and the summoner spells to the opponent, explaining each change.
 
 ## Themes
 
-Every route section sets `data-theme` on `<html>` (see `src/components/Layout.tsx`). `src/styles.css` defines a variable set per theme: home ("geek" violet and cyan), `aoe3de` (parchment, gold, serif) and `wildrift` (navy, teal, angular cut corners, condensed caps). Theme-specific flourishes are scoped under `[data-theme=…]` or `.theme-…`. The home page's game cards each render in their own game's theme.
+Every game section sets `data-theme` on `<html>` (see `src/components/Layout.tsx`). `src/styles.css` defines a variable set per theme: `aoe3de` (parchment, gold, serif) and `wildrift` (navy, teal, angular cut corners, condensed caps), over a neutral base used only outside a game (404). Theme-specific flourishes are scoped under `[data-theme=…]` or `.theme-…`. Each entry in the header's Game menu renders in its own game's theme.
 
 ## Adding another game
 
-Put it under `src/games/<game-id>/` (data, pages, engine) and register its `image-sources.json` with `registerImageSources()` in its data module. Then add routes in `src/App.tsx`, a nav/credit entry in `GAMES` in `src/components/Layout.tsx`, a `[data-theme='<game-id>']` block in `src/styles.css` and a card on `src/pages/Home.tsx`. For a new wiki, create a client with `createWiki(api, cacheDir)` from `scripts/lib/wiki.mjs` and add the game to `scripts/resolve-images.mjs`.
+Put it under `src/games/<game-id>/` (data, pages, engine) and register its `image-sources.json` with `registerImageSources()` in its data module. Then add routes in `src/App.tsx`, an entry (title, genre, mark, nav, credit) in `GAMES` in `src/games/registry.tsx` — it appears in the header's Game menu — and a `[data-theme='<game-id>']` block in `src/styles.css`. For a new wiki, create a client with `createWiki(api, cacheDir)` from `scripts/lib/wiki.mjs` and add the game to `scripts/resolve-images.mjs`.
 
 ## Credits
 
 - Age of Empires data: Age of Empires Series Wiki (Fandom), CC BY-SA 3.0. Age of Empires and its images © Microsoft / World's Edge.
-- Wild Rift data: League of Legends Wiki (Fandom), CC BY-SA 3.0. League of Legends: Wild Rift and its images © Riot Games. SomeGamesGeek isn't endorsed by Riot Games.
+- Wild Rift data: League of Legends Wiki (Fandom), CC BY-SA 3.0; tiers, rates, current base stats, builds and counters from [WR-META](https://wr-meta.com/). League of Legends: Wild Rift and its images © Riot Games. SomeGamesGeek isn't endorsed by Riot Games.
 
 This is an unofficial fan project.

@@ -50,6 +50,36 @@ export interface Champion {
   builds: Build[];
   /** Position or subclass filled in by the site because the wiki leaves it blank. */
   estimated?: boolean;
+  /** 'wiki' = abilities etc. from the League of Legends Wiki; 'wr-meta' = the wiki has no page yet, everything from WR-META. */
+  source: 'wiki' | 'wr-meta';
+  /** Base stats come from WR-META (current patch) rather than the wiki. */
+  statsFromMeta?: boolean;
+  /** Live meta from WR-META, when it lists the champion. */
+  meta?: ChampionMeta;
+}
+
+export type Bracket = 'Diamond+' | 'Master+' | 'Challenger' | 'Legendary';
+export interface MetaRates { tier: string | null; win: number | null; pick: number | null; ban: number | null; trend: number | null; score: number | null }
+export interface MetaBuild {
+  role: Position | null;
+  spells: string[];
+  start: string[];
+  core: string[];
+  boots: string[];
+  example: string[];
+  runes: { keystone: string; primary: string[]; secondary: string } | null;
+  skillMax: string[];
+}
+export type ThreatLevel = 'minor' | 'even' | 'major' | 'extreme';
+export type SynergyLevel = 'low' | 'ok' | 'strong' | 'ideal';
+export interface MetaCounters { role: Position | null; threats: Record<ThreatLevel, string[]>; synergies: Record<SynergyLevel, string[]> }
+export interface ChampionMeta {
+  url: string;
+  updated: string | null;
+  rates: Partial<Record<Position, Partial<Record<Bracket, MetaRates>>>>;
+  builds: MetaBuild[];
+  counters: MetaCounters[];
+  counterItems: string[];
 }
 
 export interface ItemStat { key: string; label: string; value: number; percent: boolean }
@@ -68,6 +98,8 @@ export interface Item {
   cost: number | null;
   limit?: string;
   icon: string | null;
+  /** Newer than the wiki's item list: taken from WR-META's tooltips. */
+  source?: 'wr-meta';
 }
 
 export interface Rune {
@@ -78,6 +110,7 @@ export interface Rune {
   row: number;
   description: string;
   icon: string | null;
+  source?: 'wr-meta';
 }
 
 export interface Spell {
@@ -86,4 +119,5 @@ export interface Spell {
   cooldown?: number | string;
   effect: string;
   icon: string | null;
+  source?: 'wr-meta';
 }

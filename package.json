@@ -11,7 +11,8 @@
     "scrape:aoe3": "node scripts/scrape-aoe3.mjs && node scripts/resolve-images.mjs aoe3de",
     "check:aoe3": "node scripts/check-profiles.mjs",
     "icons:aoe3": "node scripts/extract-game-icons.mjs && node scripts/resolve-images.mjs aoe3de",
-    "scrape:wildrift": "node scripts/scrape-wildrift.mjs && node scripts/resolve-images.mjs wildrift"
+    "scrape:wildrift": "node scripts/scrape-wildrift.mjs && node scripts/resolve-images.mjs wildrift",
+    "scrape:wrmeta": "node scripts/scrape-wrmeta.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

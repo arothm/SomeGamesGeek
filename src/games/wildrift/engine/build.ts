@@ -1,8 +1,8 @@
 // Builds an item path, runes and summoner spells for a champion against a specific opponent.
-// Starts from the wiki's recommended loadout when there is one (its date is shown), otherwise from an
-// archetype template, then adapts boots, enchant, defensive items, anti-heal and spells to the opponent.
+// Starts from WR-META's current build for the lane, else the wiki's recommended loadout (its date is
+// shown), else an archetype template, then adapts boots, enchant, defensive items, anti-heal and spells.
 import type { Champion, Item, Position, Rune, Spell } from '../types';
-import { itemByName, runeByName, spellByName, runes } from '../data';
+import { itemByName, runeByName, spellByName, runes, metaInfo, canonRune } from '../data';
 import { kitOf, isSquishy, isTanky, type Archetype, type Kit } from './kit';
 
 export interface Pick<T> { value: T; why?: string; changed?: boolean }
@@ -117,26 +117,37 @@ export function buildFor(you: Champion, opp: Champion, lane: Position | undefine
   const op = kitOf(opp);
   const tpl = TEMPLATES[me.archetype];
 
-  // 1. Starting point: the best-fitting wiki loadout, else the archetype template.
+  // 1. Starting point: WR-META's build for this lane, else the best-fitting wiki loadout, else the template.
+  const mb = you.meta?.builds.find((b) => b.role === lane) ?? you.meta?.builds[0];
+  const metaItems = mb ? [...new Set([...mb.core, ...mb.example])].map((n) => itemByName.get(n)).filter((i): i is Item => !!i) : [];
+  const useMeta = !!mb && metaItems.filter((i) => !isBoots(i)).length >= 3;
   const wikiLoadouts = you.builds
     .map((b) => ({ b, items: b.items.map((n) => itemByName.get(n)).filter((i): i is Item => !!i) }))
     .filter((x) => x.items.length >= 4);
   wikiLoadouts.sort((a, b) => loadoutFit(b.items, op) - loadoutFit(a.items, op));
-  const chosen = wikiLoadouts[0];
-  const baseItems = chosen ? chosen.items : tpl.items.map((n) => itemByName.get(n)).filter((i): i is Item => !!i);
-  const source = chosen
-    ? `Wiki loadout “${chosen.b.title}”${you.buildDate ? ` (${you.buildDate})` : ''}, adapted to ${opp.name}`
-    : `${you.name}'s ${me.archetype.replace('-', ' ')} template, adapted to ${opp.name}`;
+  const chosen = useMeta ? undefined : wikiLoadouts[0];
+  const baseItems = useMeta ? metaItems : chosen ? chosen.items : tpl.items.map((n) => itemByName.get(n)).filter((i): i is Item => !!i);
+  const fromBase = useMeta ? 'From the WR-META build.' : chosen ? 'From the recommended loadout.' : 'Standard pick for this champion type.';
+  const source = useMeta
+    ? `WR-META ${mb!.role ?? ''} build${metaInfo.patch ? ` (patch ${metaInfo.patch})` : ''}, adapted to ${opp.name}`.replace('  ', ' ')
+    : chosen
+      ? `Wiki loadout “${chosen.b.title}”${you.buildDate ? ` (${you.buildDate})` : ''}, adapted to ${opp.name}`
+      : `${you.name}'s ${me.archetype.replace('-', ' ')} template, adapted to ${opp.name}`;
 
-  let boots = pick(baseItems.find(isBoots) ?? itemByName.get(tpl.boots), chosen ? 'From the recommended loadout.' : 'Standard for this champion type.');
-  let enchant = pick(baseItems.find(isEnchant) ?? itemByName.get(tpl.enchant), chosen ? 'From the recommended loadout.' : 'Standard for this champion type.');
+  // WR-META lists the boots and their upgrade (tier-3 boots replace enchants): take the final pair.
+  const metaBoots = useMeta ? mb!.boots.map((n) => itemByName.get(n)).filter((i): i is Item => !!i) : [];
+  let boots = pick(metaBoots.at(-1) ?? baseItems.find(isBoots) ?? itemByName.get(tpl.boots),
+    metaBoots.length ? (metaBoots.length > 1 ? `Upgrade from ${metaBoots[0].name} — the WR-META pick.` : fromBase) : chosen ? fromBase : 'Standard for this champion type.');
+  let enchant = useMeta
+    ? pick(baseItems.find(isEnchant), fromBase)
+    : pick(baseItems.find(isEnchant) ?? itemByName.get(tpl.enchant), chosen ? fromBase : 'Standard for this champion type.');
   const core: Pick<Item>[] = baseItems.filter((i) => !isBoots(i) && !isEnchant(i) && i.category === 'legendary')
-    .map((i, n) => ({ value: i, why: n < 2 ? 'Core item — your main power spike.' : chosen ? 'From the recommended loadout.' : 'Standard pick for this champion type.' }));
-  // Wiki loadouts sometimes name removed items: top up from the template.
+    .map((i, n) => ({ value: i, why: n < 2 ? 'Core item — your main power spike.' : fromBase }));
+  // Older loadouts sometimes name removed items: top up from the template.
   for (const n of tpl.items) {
     if (core.length >= 5) break;
     const i = itemByName.get(n);
-    if (i && !core.some((c) => c.value.name === n)) core.push({ value: i, why: 'Fills the build (an older recommendation listed an item that no longer exists).' });
+    if (i && !core.some((c) => c.value.name === n)) core.push({ value: i, why: useMeta ? 'Fills the build (standard pick for this champion type).' : 'Fills the build (an older recommendation listed an item that no longer exists).' });
   }
 
   // 2. Adapt to the opponent.
@@ -206,10 +217,12 @@ export function buildFor(you: Champion, opp: Champion, lane: Position | undefine
   const items = core.slice(0, 5);
 
   // 3. Runes: the chosen loadout's runes (or the template's), with the secondary adapted.
-  const wikiRunesValid = chosen?.b.runes.length === 5 && chosen.b.runes.every((n) => runeByName.has(n));
-  const runeNames = wikiRunesValid ? chosen!.b.runes : tpl.runes;
+  const metaRunes = useMeta && mb!.runes ? [mb!.runes.keystone, ...mb!.runes.primary, mb!.runes.secondary].map(canonRune) : [];
+  const metaRunesValid = metaRunes.length === 5 && metaRunes.every((n) => runeByName.has(n));
+  const wikiRunesValid = metaRunesValid || (chosen?.b.runes.length === 5 && chosen.b.runes.every((n) => runeByName.has(n)));
+  const runeNames = metaRunesValid ? metaRunes : wikiRunesValid ? chosen!.b.runes : tpl.runes;
   const rs = runeNames.map((n) => runeByName.get(n));
-  let keystone = pick(rs[0] ?? runeByName.get(tpl.runes[0]), 'Keystone from the ' + (wikiRunesValid ? 'recommended loadout.' : 'archetype template.'));
+  let keystone = pick(rs[0] ?? runeByName.get(tpl.runes[0]), 'Keystone from the ' + (metaRunesValid ? 'WR-META build.' : wikiRunesValid ? 'recommended loadout.' : 'archetype template.'));
   const primary = rs.slice(1, 4).filter((r): r is Rune => !!r).map((r) => ({ value: r }));
   let secondary = pick(rs[4]);
 
@@ -241,7 +254,7 @@ export function buildFor(you: Champion, opp: Champion, lane: Position | undefine
   }
 
   // 4. Summoner spells.
-  const spellNames = chosen?.b.spells.length === 2 ? [...chosen.b.spells] : [...tpl.spells];
+  const spellNames = useMeta && mb!.spells.length === 2 ? [...mb!.spells] : chosen?.b.spells.length === 2 ? [...chosen.b.spells] : [...tpl.spells];
   const sp: Pick<Spell>[] = spellNames.map((n) => ({ value: spellByName.get(n)! })).filter((s) => s.value);
   const setSecond = (name: string, why: string) => {
     const s = spellByName.get(name);

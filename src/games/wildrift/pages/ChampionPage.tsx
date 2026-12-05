@@ -2,11 +2,12 @@ import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Img from '../../../components/Img';
 import NotFound from '../../../pages/NotFound';
-import { champions, championById, itemByName, runeByName, spellByName, statAt, MAX_LEVEL, wikiUrl } from '../data';
+import { champions, championById, itemByName, runeByName, spellByName, statAt, MAX_LEVEL, wikiUrl, ratesOf, metaInfo } from '../data';
 import { kitOf, ARCHETYPE_LABEL } from '../engine/kit';
 import type { Champion } from '../types';
 import { analyzeMatchup } from '../engine/matchup';
-import { ChampIcon, ItemIcon, Pips, PositionBadge, RuneIcon, SpellIcon } from '../components/Icons';
+import { ChampIcon, ItemIcon, Pips, PositionBadge, RuneIcon, SpellIcon, TierBadge, WinRate } from '../components/Icons';
+import { MetaBuilds, MetaCounters, MetaRates } from '../components/MetaSections';
 
 function MatchChip({ you, o, label }: { you: string; o: Champion; label: string }) {
   return (
@@ -36,11 +37,12 @@ export default function ChampionPage() {
 
   if (!c || !kit) return <NotFound />;
   const s = c.stats;
+  const r = ratesOf(c);
   const stat = (label: string, base: number | null, growth: number | null, digits = 0) => (
     <tr key={label}>
       <th>{label}</th>
       <td>{base == null ? '—' : statAt(base, growth, level)!.toFixed(digits)}</td>
-      <td className="muted small">{base == null ? 'not on the wiki yet' : `${base}${growth ? ` + ${growth}/lvl` : ''}`}</td>
+      <td className="muted small">{base == null ? 'not listed yet' : `${base}${growth ? ` + ${growth}/lvl` : ''}`}</td>
     </tr>
   );
 
@@ -50,8 +52,9 @@ export default function ChampionPage() {
         <Img src={c.splash} alt={c.name} className="wr-champ-splash" />
         <div className="wr-champ-header-body">
           <div className="eyebrow">{c.classes.join(' · ')} · {ARCHETYPE_LABEL[kit.archetype]}</div>
-          <h1>{c.name}</h1>
+          <h1>{c.name} {r && <TierBadge tier={r.tier} size="lg" />}</h1>
           <p className="wr-champ-title">{c.title}</p>
+          {r && <p className="wr-champ-rates"><WinRate v={r.win} /> win rate · {r.pick?.toFixed(2)}% pick · {r.ban?.toFixed(2)}% ban <span className="muted small">({c.positions[0]}, Diamond+)</span></p>}
           <div className="wr-pos-row">
             {c.positions.map((p) => <PositionBadge key={p} p={p} />)}
             {c.estimated && <span className="muted small" title="The wiki leaves this champion's position or subclass blank; the site fills it in from community consensus.">estimated</span>}
@@ -70,7 +73,8 @@ export default function ChampionPage() {
           <div className="hero-actions">
             <Link to={`/wildrift/1v1?you=${c.id}`} className="btn btn-primary">Play {c.name} in a 1v1</Link>
             <Link to={`/wildrift/1v1?vs=${c.id}`} className="btn">How to beat {c.name}</Link>
-            <a className="btn" href={wikiUrl(c)} target="_blank" rel="noreferrer">Wiki ↗</a>
+            {c.source === 'wiki' && <a className="btn" href={wikiUrl(c)} target="_blank" rel="noreferrer">Wiki ↗</a>}
+            {c.meta && <a className="btn" href={c.meta.url} target="_blank" rel="noreferrer">WR-META ↗</a>}
           </div>
         </div>
       </section>
@@ -78,7 +82,7 @@ export default function ChampionPage() {
       <div className="grid-2">
         <section className="panel wr-panel">
           <div className="panel-head">
-            <h3>Base stats</h3>
+            <h3>Base stats {c.statsFromMeta && <span className="muted small">· WR-META{metaInfo.patch ? `, patch ${metaInfo.patch}` : ''}</span>}</h3>
             <label className="wr-level">
               Level <strong>{level}</strong>
               <input type="range" min={1} max={MAX_LEVEL} value={level} onChange={(e) => setLevel(+e.target.value)} />
@@ -111,9 +115,19 @@ export default function ChampionPage() {
               </span>
             </li>
           </ul>
-          {kit.incomplete && <p className="muted small">The wiki lists only {c.abilities.length} of this champion's abilities.</p>}
+          {kit.incomplete && <p className="muted small">Only {c.abilities.length} of this champion's abilities are listed.</p>}
         </section>
       </div>
+
+      {c.meta && (
+        <>
+          <div className="grid-2">
+            <MetaRates c={c} />
+            <MetaCounters c={c} />
+          </div>
+          <MetaBuilds c={c} />
+        </>
+      )}
 
       <section>
         <h2 className="section-title">Abilities</h2>
@@ -137,13 +151,14 @@ export default function ChampionPage() {
               </div>
             </article>
           ))}
-          {!c.abilities.length && <p className="muted">The wiki has no ability data for this champion yet.</p>}
+          {!c.abilities.length && <p className="muted">No ability data for this champion yet.</p>}
+          {c.source === 'wr-meta' && c.abilities.length > 0 && <p className="muted small">Abilities from WR-META — the wiki has no Wild Rift page for {c.name} yet.</p>}
         </div>
       </section>
 
       {c.builds.length > 0 && (
         <section>
-          <h2 className="section-title">Recommended builds {c.buildDate && <span className="muted small">· wiki, {c.buildDate}</span>}</h2>
+          <h2 className="section-title">Wiki builds {c.buildDate && <span className="muted small">· {c.buildDate}</span>}</h2>
           <div className="grid-2">
             {c.builds.map((b) => (
               <div key={b.title} className="panel wr-panel">
@@ -164,13 +179,13 @@ export default function ChampionPage() {
 
       <section className="grid-2">
         <div className="panel wr-panel good">
-          <h3>Strong against {matchups.lane && <span className="muted small">in {matchups.lane}</span>}</h3>
+          <h3>Advisor: strong against {matchups.lane && <span className="muted small">in {matchups.lane}</span>}</h3>
           <div className="chip-row">
             {matchups.best.map(({ o, m }) => <MatchChip key={o.id} you={c.id} o={o} label={m.verdict.label} />)}
           </div>
         </div>
         <div className="panel wr-panel bad">
-          <h3>Struggles against</h3>
+          <h3>Advisor: struggles against</h3>
           <div className="chip-row">
             {matchups.worst.map(({ o, m }) => <MatchChip key={o.id} you={c.id} o={o} label={m.verdict.label} />)}
           </div>

@@ -14,9 +14,10 @@ export function registerImageSources(sources: ImageSources) {
   registry.push({ local: new Set(sources.local), remote: sources.remote, base: sources.base });
 }
 
-/** Resolve an image path from the data: the file in /public (e.g. extracted from the game, as .webp) or the wiki URL. */
+/** Resolve an image path from the data: a full URL as is, else the file in /public (e.g. extracted from the game, as .webp) or the wiki URL. */
 export function resolveImage(path: string | null | undefined): string | undefined {
   if (!path) return undefined;
+  if (/^https?:\/\//.test(path)) return path;
   const webp = path.replace(/\.[a-z]+$/i, '.webp');
   for (const s of registry) {
     if (s.local.has(path)) return path;

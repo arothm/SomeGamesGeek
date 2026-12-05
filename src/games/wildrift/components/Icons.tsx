@@ -61,3 +61,15 @@ export function PositionBadge({ p }: { p: string }) {
   const short = p.replace(' lane', '');
   return <span className={`wr-pos pos-${short.toLowerCase()}`}>{short}</span>;
 }
+
+/** WR-META tier letter (S+ … D), coloured by rank. */
+export function TierBadge({ tier, size = 'md' }: { tier: string | null | undefined; size?: 'sm' | 'md' | 'lg' }) {
+  if (!tier) return null;
+  return <span className={`wr-tier wr-tier-${size} wr-tier-${tier.replace('+', 'p').toLowerCase()}`} title={`WR-META tier ${tier}`}>{tier}</span>;
+}
+
+/** Win rate with a colour cue around 50%. */
+export function WinRate({ v }: { v: number | null | undefined }) {
+  if (v == null) return null;
+  return <span className={`wr-winrate ${v >= 51 ? 'hi' : v <= 49 ? 'lo' : ''}`}>{v.toFixed(2)}%</span>;
+}
