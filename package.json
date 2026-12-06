@@ -11,6 +11,8 @@
     "scrape:aoe3": "node scripts/scrape-aoe3.mjs && node scripts/resolve-images.mjs aoe3de",
     "check:aoe3": "node scripts/check-profiles.mjs",
     "icons:aoe3": "node scripts/extract-game-icons.mjs && node scripts/resolve-images.mjs aoe3de",
+    "scrape:aoe4": "node scripts/scrape-aoe4.mjs && node scripts/resolve-images.mjs aoe4",
+    "icons:aoe4": "node scripts/extract-aoe4-icons.mjs && node scripts/resolve-images.mjs aoe4",
     "scrape:wildrift": "node scripts/scrape-wildrift.mjs && node scripts/resolve-images.mjs wildrift",
     "scrape:wrmeta": "node scripts/scrape-wrmeta.mjs"
   },

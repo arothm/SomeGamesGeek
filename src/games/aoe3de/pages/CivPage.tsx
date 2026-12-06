@@ -6,7 +6,7 @@ import { cardLabel, cardsByCiv, isTeamCard } from '../cards';
 import { profileById, OPENINGS } from '../profiles';
 import type { Unit } from '../types';
 import UnitChip from '../components/UnitChip';
-import RichText from '../components/RichText';
+import RichText from '../../../components/RichText';
 import Bars from '../components/Bars';
 import NotFound from '../../../pages/NotFound';
 

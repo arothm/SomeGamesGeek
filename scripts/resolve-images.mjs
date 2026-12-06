@@ -6,7 +6,7 @@
 // The site prefers the local file and falls back to the wiki image.
 // Wiki URLs come from batched, throttled API calls cached in scripts/.cache, so re-runs are instant.
 //
-//   node scripts/resolve-images.mjs [aoe3de|wildrift]     (default aoe3de)
+//   node scripts/resolve-images.mjs [aoe3de|aoe4|wildrift]     (default aoe3de)
 import fs from 'node:fs';
 import path from 'node:path';
 import { createWiki, getImageUrls as aoeImageUrls } from './lib/wiki.mjs';
@@ -16,6 +16,11 @@ const GAMES = {
     imageUrls: aoeImageUrls,
     base: 'https://static.wikia.nocookie.net/ageofempires/images/',
     manifest: 'scripts/.cache/images-needed.json',
+  },
+  aoe4: {
+    imageUrls: createWiki('https://ageofempires.fandom.com/api.php', 'scripts/.cache/aoe4').getImageUrls,
+    base: 'https://static.wikia.nocookie.net/ageofempires/images/',
+    manifest: 'scripts/.cache/aoe4/images-needed.json',
   },
   wildrift: {
     imageUrls: createWiki('https://leagueoflegends.fandom.com/api.php', 'scripts/.cache/wildrift').getImageUrls,

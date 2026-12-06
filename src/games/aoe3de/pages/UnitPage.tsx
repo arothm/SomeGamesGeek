@@ -4,7 +4,7 @@ import { civById, isLandMilitary, unitById, units, wikiUrl } from '../data';
 import { efficiency, explain, roleOf, ROLE_NAMES } from '../engine/counters';
 import Cost from '../components/Cost';
 import UnitChip from '../components/UnitChip';
-import RichText from '../components/RichText';
+import RichText from '../../../components/RichText';
 import NotFound from '../../../pages/NotFound';
 import type { Attack } from '../types';
 

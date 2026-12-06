@@ -37,6 +37,28 @@ export const GAMES: GameShell[] = [
     ),
   },
   {
+    id: 'aoe4',
+    title: 'AoE IV',
+    fullTitle: 'Age of Empires IV',
+    genre: 'Real-time strategy',
+    mark: '♜',
+    nav: [
+      { to: '/aoe4', label: 'Overview', end: true },
+      { to: '/aoe4/civs', label: 'Civilizations' },
+      { to: '/aoe4/units', label: 'Units' },
+      { to: '/aoe4/1v1', label: '1v1 Advisor', cta: true },
+    ],
+    credit: (
+      <>
+        Game data and text come from the{' '}
+        <a href="https://ageofempires.fandom.com/wiki/Age_of_Empires_IV" target="_blank" rel="noreferrer">
+          Age of Empires Series Wiki
+        </a>{' '}
+        (CC BY-SA). Age of Empires IV and its images are © Microsoft / World's Edge / Relic Entertainment.
+      </>
+    ),
+  },
+  {
     id: 'wildrift',
     title: 'Wild Rift',
     fullTitle: 'League of Legends: Wild Rift',

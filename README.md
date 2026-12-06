@@ -3,6 +3,7 @@
 Game data, strategy and matchups — for geeks. There's no landing page: the **Game** menu in the header switches games, and `/` opens the game you used last (stored in `localStorage`, first game otherwise). Each game has its own section, theme and 1v1 advisor:
 
 - [Age of Empires III: Definitive Edition](#age-of-empires-iii-definitive-edition) (`/aoe3de`) — parchment & gold theme
+- [Age of Empires IV](#age-of-empires-iv) (`/aoe4`) — heraldic night blue, azure & old gold theme
 - [League of Legends: Wild Rift](#league-of-legends-wild-rift) (`/wildrift`) — hextech navy & teal theme
 
 ## Run it
@@ -54,6 +55,42 @@ npm run icons:aoe3
 
 Advice is a starting point. Balance patches change things, so update `profiles.ts` as the meta moves.
 
+## Age of Empires IV
+
+- **Overview** (`/aoe4`): all 25 civilizations and variants, grouped by the release that added them.
+- **Civilizations** (`/aoe4/civs`): focus, difficulty and unique units. Each civ page has the wiki overview and strengths, civ bonuses, starting resources, landmarks per age (the Knights Templar's Commanderies too), the full unit roster by category with the age the civ gets each unit, and unique technologies with cost and effect.
+- **Units** (`/aoe4/units?civ=english&type=ranged`): every unit with cost, HP, attack, armor, range and speed; ranges such as `70–95` go from the first tier to Elite. Each unit page shows its stats per tier (Early, Regular, Veteran, Elite, or per age), bonus damage, the civs that have it, the wiki's tactics section, and computed "strong against / weak against" lists for the Feudal, Castle or Imperial Age.
+- **1v1 Advisor** (`/aoe4/1v1?you=english&vs=french`): edge per age, a recommended opening (Feudal aggression, Fast Castle, Feudal defence into Castle, or defend and out-scale) with a step-by-step plan, which landmark to build in each age, an army for the Feudal, Castle and Imperial Ages with reasons, what the opponent will likely field, their counters to your army, both sides' advantages, the opponent's roster gaps, and a unit-vs-unit efficiency matrix.
+
+### Data
+
+`npm run scrape:aoe4` reads the [AoE wiki](https://ageofempires.fandom.com/wiki/Age_of_Empires_IV) through its API (same throttling and caching, cache in `scripts/.cache/aoe4/`, about 20 requests from an empty cache) and writes `src/games/aoe4/data/*.json`:
+
+- `Template:4icons` is the wiki's registry of every AoE IV civ, unit, building, technology and landmark (name, icon file, page). It decides what gets fetched.
+- Units come from `{{Infobox AoE4 unit}}`: tiered stats (`70 <small>(Regular)</small><br />80 <small>(Veteran)</small>`), bonus damage, ranged resistance for siege, charge damage, the age per civ ("Dark Age for Mongols and Golden Horde"), and availability from `{{AoE4 Unit Availability}}` (civs listed there get a replacement unit instead).
+- Buildings and landmarks come from `{{Infobox building}}`, technologies from `{{Techbox}}`, and civs from `{{Infobox civilization}}` plus their page sections (bonuses, landmarks per age, unique units and technologies). Variant civs that only point at their parent's landmarks (`#lsth`) get the parent's.
+
+Icons come from the game itself: `scripts/extract-aoe4-icons.mjs` reads a local Age of Empires IV install (default `D:/SteamLibrary/steamapps/common/Age of Empires IV`, override with `--game="<path>"`). It:
+
+1. opens Relic's `.sga` archives in `cardinal/archives/` (`scripts/lib/sga.mjs`, versions 10 and 11, zlib entries),
+2. reads the attribute files in `Attrib.sga` (`scripts/lib/rgd.mjs`: squad, entity, upgrade and race blueprints). Each blueprint pairs an icon path with a display-name string, and `LocaleEnglish.sga` turns that string into the name the wiki uses, so "Longbowman" becomes `races/english/units/archer_2`. Civ flags come from the race blueprints,
+3. decodes the icons, which are BC7 textures (`.rrtex`) in `UIArt.sga` (`scripts/lib/rrtex.mjs`, pure JS), and writes small WebP files to `public/img/aoe4/` (about 5 MB).
+
+755 of the 768 images match. The rest are 3 generic ship classes, the Skâne Crossbowman, the House of Wisdom wings and two other techs, and they fall back to the wiki's image URL in the browser. The script skips files that already exist (`--force` re-extracts), `--report` lists every match, and `--dry-run` matches without writing. The scripts never download from the wiki's image CDN.
+
+```powershell
+npm run icons:aoe4
+```
+
+### How the 1v1 advisor works
+
+Unlike AoE III there are no hand-written civ profiles: everything comes from the scraped data.
+
+- `engine/combat.ts` estimates how cost-efficient unit A is against unit B at a given age. It uses the tier each unit is at in that age, damage per hit (base plus class bonuses, minus melee or ranged armor, with siege ranged resistance), rate of fire, HP and cost (batch-trained units are priced per unit). It then applies a Lanchester square-law estimate with free volleys for ranged units, contact limits for melee and area damage against infantry.
+- `engine/matchup.ts` builds each civ's field army per age from its real roster (no villagers, scouts, spies, wall-breaking siege or spawned militia). It guesses what the opponent fields from each unit's general strength (signature units first), then picks your main unit plus support units that cover its counters. The edge per age gives the opening, and landmark descriptions decide the landmark picks: military or economy, depending on the plan.
+
+It ignores technologies, blacksmith upgrades and micro, so treat it as a starting point.
+
 ## League of Legends: Wild Rift
 
 - **Overview** (`/wildrift`): top picks per lane this patch, plus champions by lane.
@@ -99,7 +136,7 @@ What it doesn't take: the site's written guides (tips, strengths and weaknesses)
 
 ## Themes
 
-Every game section sets `data-theme` on `<html>` (see `src/components/Layout.tsx`). `src/styles.css` defines a variable set per theme: `aoe3de` (parchment, gold, serif) and `wildrift` (navy, teal, angular cut corners, condensed caps), over a neutral base used only outside a game (404). Theme-specific flourishes are scoped under `[data-theme=…]` or `.theme-…`. Each entry in the header's Game menu renders in its own game's theme.
+Every game section sets `data-theme` on `<html>` (see `src/components/Layout.tsx`). `src/styles.css` defines a variable set per theme: `aoe3de` (parchment, gold, serif), `aoe4` (night blue, azure and old gold, engraved capitals, square banners) and `wildrift` (navy, teal, angular cut corners, condensed caps), over a neutral base used only outside a game (404). Theme-specific flourishes are scoped under `[data-theme=…]` or `.theme-…`. Each entry in the header's Game menu renders in its own game's theme.
 
 ## Adding another game
 
@@ -107,7 +144,7 @@ Put it under `src/games/<game-id>/` (data, pages, engine) and register its `imag
 
 ## Credits
 
-- Age of Empires data: Age of Empires Series Wiki (Fandom), CC BY-SA 3.0. Age of Empires and its images © Microsoft / World's Edge.
+- Age of Empires data: Age of Empires Series Wiki (Fandom), CC BY-SA 3.0. Age of Empires and its images © Microsoft / World's Edge; Age of Empires IV also © Relic Entertainment.
 - Wild Rift data: League of Legends Wiki (Fandom), CC BY-SA 3.0; tiers, rates, current base stats, builds and counters from [WR-META](https://wr-meta.com/). League of Legends: Wild Rift and its images © Riot Games. SomeGamesGeek isn't endorsed by Riot Games.
 
 This is an unofficial fan project.

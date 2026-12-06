@@ -1,0 +1,4927 @@
+[
+ {
+  "id": "abbasid-dynasty",
+  "name": "Abbasid Dynasty",
+  "wikiTitle": "Abbasid Dynasty",
+  "flag": "/img/aoe4/civs/abbasid-dynasty-aoe4.png",
+  "expansion": "Age of Empires IV",
+  "continent": "Asia",
+  "focus": "Technology, Camels and City Planning",
+  "difficulty": 2,
+  "period": "750 - 1517 CE",
+  "overview": "The Abbasid Dynasty is a playable Asian civilization in Age of Empires IV.\nTheir variant civilization are the Ayyubids.",
+  "civOverview": "",
+  "strengths": [
+   "The Abbasid Dynasty civilization is centered around their House of Wisdom, which provides unique upgrade opportunities and acts as the basis of their Golden Age mechanic.",
+   "As buildings are constructed around the House of Wisdom, the tier of their Golden Age increases, bringing with it increases to gather, research, and production rates.",
+   "Unique to their civilization, the Abbasid Dynasty receive Camel Archers and Camel Riders, which serve as unique anti-cavalry cavalry units.",
+   "The Abbasid Dynasty's unique ability to construct Landmarks and advance through the ages without needing to assign active villagers enables the Abbasid Dynasty to continue gathering resources, construct buildings, or perform other tasks allowing uninterrupted growth."
+  ],
+  "bonuses": [
+   {
+    "title": "",
+    "items": [
+     "Pursuit of Knowledge: Instead of building landmarks, Age up without the need for Villagers at the House of Wisdom by upgrading up to four wings - Economic, Military, Culture, and Trade. Each of these wings unlock unique technologies in each Age.",
+     "Camel Fighters: Camel units spook enemy horse cavalry with their presence, reducing damage of nearby enemy horse cavalry by -20%.",
+     "Siege Experts: Infantry units are able to construct Battering Rams and Siege Towers from the Dark Age without researching Siege Engineering. They can also construct Springalds and Mangonels from the Castle Age.",
+     "Grand Orchards: Constructing the Mill near Berry Bushes create Orchards, which increases the amount of food available per bush by 100 (from 250 to 350 Food per Berry Bush). Villagers gather from Berry Bushes 25% faster, but cannot gather from Boar. Villagers carry +3 food from Berry Bushes.",
+     "Trade Economy: Land Traders are 33% cheaper.",
+     "Dockyards: Docks are 50% cheaper.",
+     "Golden Age: Enter a Golden Age by building structures within the influence of the House of Wisdom, increasing resource gather rate, construction speed, trade income, and damage of various units as the number of buildings increases. Buildings within this influence gain +5 fire armor."
+    ]
+   }
+  ],
+  "startingResources": {
+   "food": 200,
+   "wood": 200,
+   "gold": 100
+  },
+  "landmarks": [
+   {
+    "age": null,
+    "items": [
+     {
+      "name": "House of Wisdom",
+      "icon": "/img/aoe4/buildings/aoe4-houseofwisdom.png",
+      "text": "Advances the builder to the next Age; Grants Golden Age bonuses",
+      "id": "house-of-wisdom"
+     }
+    ]
+   }
+  ],
+  "uniqueTechs": [
+   {
+    "id": "city-planning",
+    "name": "City Planning",
+    "at": "Increases the hit points and work rate of buildings for each adjacent identical building."
+   },
+   {
+    "id": "siege-directive",
+    "name": "Siege Directive",
+    "at": "Siege engines deal additional bonus damage and are field-constructed faster."
+   },
+   {
+    "id": "grand-bazaar",
+    "name": "Grand Bazaar",
+    "at": "Trade Caravans return an additional secondary resource."
+   },
+   {
+    "id": "preservation-of-knowledge",
+    "name": "Preservation of Knowledge",
+    "at": "Reduces the cost of all technologies."
+   },
+   {
+    "id": "algebra",
+    "name": "Algebra",
+    "at": "Provides a trickle of resources that increases with each military technology researched."
+   },
+   {
+    "id": "public-libraries",
+    "name": "Public Libraries",
+    "at": "Villagers and Trade Caravans gain additional hit points for every economic technology researched."
+   },
+   {
+    "id": "fertile-crescent-technology",
+    "name": "Fertile Crescent",
+    "at": "Reduces wood and stone cost of economic buildings and Houses."
+   },
+   {
+    "id": "agriculture",
+    "name": "Agriculture",
+    "at": "Villagers gather faster from Farms."
+   },
+   {
+    "id": "improved-processing",
+    "name": "Improved Processing",
+    "at": "Villagers drop off additional resources."
+   },
+   {
+    "id": "boot-camp",
+    "name": "Boot Camp",
+    "at": "Increases infantry hit points."
+   },
+   {
+    "id": "composite-bows",
+    "name": "Composite Bows",
+    "at": "Increases the rate of fire of Archers."
+   },
+   {
+    "id": "camel-support",
+    "name": "Camel Support",
+    "at": "Camel units boost armor of nearby infantry."
+   },
+   {
+    "id": "armored-caravans",
+    "name": "Armored Caravans",
+    "at": "Market) - Trade Caravans and Trade Ships gain increased armor."
+   },
+   {
+    "id": "camel-handling",
+    "name": "Camel Handling",
+    "at": "Blacksmith) - Camel units gain increased movement speed."
+   },
+   {
+    "id": "camel-rider-barding",
+    "name": "Camel Rider Barding",
+    "at": "Stable) - Camel Riders gain increased melee and ranged armor."
+   },
+   {
+    "id": "camel-rider-shields",
+    "name": "Camel Rider Shields",
+    "at": "Stable) - Camel Riders gain increased melee armor."
+   },
+   {
+    "id": "fresh-foodstuffs",
+    "name": "Fresh Foodstuffs",
+    "at": "Mill) - Reduces the cost of Villagers."
+   },
+   {
+    "id": "medical-centers",
+    "name": "Medical Centers",
+    "at": "Keep) - Keeps and Town Centers heal nearby friendly units."
+   },
+   {
+    "id": "phalanx",
+    "name": "Phalanx",
+    "at": "Barracks) - Spearmen gain additional attack range."
+   },
+   {
+    "id": "proselytization",
+    "name": "Proselytization",
+    "at": "Mosque) - Imams can convert single units without holding a Relic."
+   },
+   {
+    "id": "teak-masts",
+    "name": "Teak Masts",
+    "at": "Dock) - Military ships gain additional hit points."
+   }
+  ],
+  "uniqueUnits": [
+   "camel-rider",
+   "camel-archer",
+   "ghulam",
+   "trade-caravan"
+  ],
+  "uniqueBuildings": [],
+  "units": [
+   "villager",
+   "trade-caravan",
+   "monk",
+   "fishing-boat",
+   "trade-ship",
+   "transport-ship",
+   "archer-ship",
+   "springald-ship",
+   "incendiary-ship",
+   "warship",
+   "spearman",
+   "ghulam",
+   "archer",
+   "crossbowman",
+   "handcannoneer",
+   "camel-archer",
+   "scout",
+   "horseman",
+   "lancer",
+   "camel-rider",
+   "battering-ram",
+   "siege-tower",
+   "springald",
+   "mangonel",
+   "counterweight-trebuchet",
+   "culverin",
+   "wynguard-footman"
+  ]
+ },
+ {
+  "id": "chinese",
+  "name": "Chinese",
+  "wikiTitle": "Chinese (Age of Empires IV)",
+  "flag": "/img/aoe4/civs/chinese-aoe4.png",
+  "expansion": "Age of Empires IV",
+  "continent": "Asia",
+  "focus": "Dynasties, Gunpowder and Taxes",
+  "difficulty": 3,
+  "period": "907 - 1644 CE",
+  "overview": "The Chinese are a playable Asian civilization in Age of Empires IV. Much like their predecessors, the Chinese are one of the more complex and difficult civilizations to play, designed for more experienced players. Their civilization bonuses put emphasis on gunpowder and siege units.\nTheir variant civilizations are Zhu Xi's Legacy and Jin Dynasty.",
+  "civOverview": "",
+  "strengths": [
+   "City planning is an important growth strategy. A special trait of the Chinese civilization is their dynasty system, which offers several advantages when triggered, like unit bonuses and access to unique buildings. This gives several routes in strategy and ways to leverage all that the Chinese civilization has to offer.",
+   "The military prowess of the Chinese lies in their mighty gunpowder units. They have access to multiple unique gunpower units, making them a fierce civilization to go up against in battle."
+  ],
+  "bonuses": [
+   {
+    "title": "",
+    "items": [
+     "Great Dynasties: Enter a new Dynasty by building both Landmarks from an Age to provide access to special bonuses, unique units, and buildings.: Begin in the Tang Dynasty — increases Scout Line of Sight +30% and provides access to the Village. Song Dynasty — Build both Dark Age landmarks to increase villager production speed by +33% and provides access to the Granary and Zhuge Nu. Yuan Dynasty — Build both Feudal Age landmarks to increase human unit movement speed by +15% and provides access to the Pagoda and Fire Lancers. Ming Dynasty — Build both Castle Age landmarks to increase units' hit points by 15% and provides access to the Grenadier.",
+     "Rapid Fabrications: Villagers construct defenses 50% faster and all other buildings 100% faster. Docks work 10% faster.",
+     "Masters of Gunpowder: The Capital Town Center, Keeps, and Outposts use Handcannon Slits instead of Defensive Arrowslits. However, garrisoning units adds arrows like other civilizations. Chemistry is granted for free in the Dark Age (I)."
+    ]
+   },
+   {
+    "title": "Taxes",
+    "items": [
+     "Whenever resources are dropped off by a Villager, 8% of the resources dropped off is generated in tax.",
+     "Whenever resources are dropped off by a Fishing Boat, 4% of the resources dropped off is generated in tax.",
+     "Whenever a unit is produced, 2 gold is generated.",
+     "Whenever a research is completed, 24 gold is generated.",
+     "Exceptions to this are buildings with no way to generate taxes, Town Centers, and Outposts.",
+     "Influence: Construct buildings within the Imperial Academy Landmark's influence to generate increased tax gold at this building."
+    ]
+   }
+  ],
+  "startingResources": {
+   "food": 200,
+   "wood": 150,
+   "gold": 100
+  },
+  "landmarks": [
+   {
+    "age": "Dark Age",
+    "items": [
+     {
+      "name": "Imperial Academy",
+      "icon": "/img/aoe4/buildings/aoe4-imperialacademy.png",
+      "text": "- Buildings within its influence area produce increased tax gold. Can also train Imperial Officials at a discount. Serves as a Tax drop-off point for Imperial Officials.",
+      "id": "imperial-academy"
+     },
+     {
+      "name": "Barbican of the Sun",
+      "icon": "/img/aoe4/buildings/aoe4-barbicanofthesun.png",
+      "text": "- Acts as an improved Outpost with extra hit points, and a long range Handcannon Emplacement already installed. Can be upgraded with further Emplacements in later ages.",
+      "id": "barbican-of-the-sun"
+     }
+    ]
+   },
+   {
+    "age": "Feudal Age",
+    "items": [
+     {
+      "name": "Astronomical Clocktower",
+      "icon": "/img/aoe4/buildings/aoe4-astronomicalclocktower.png",
+      "text": "- Acts as a Siege Workshop. Produces siege engines with +50% hit points.",
+      "id": "astronomical-clocktower"
+     },
+     {
+      "name": "Imperial Palace",
+      "icon": "/img/aoe4/buildings/aoe4-imperialpalace.png",
+      "text": "- Possesses a large sight radius. Using the Imperial Spies ability, enemy Villagers, Traders, Trade Ships, Fishing Boats, and Officials are revealed for 10 seconds. Serves as a Tax drop-off point for Imperial Officials.",
+      "id": "imperial-palace"
+     }
+    ]
+   },
+   {
+    "age": "Castle Age",
+    "items": [
+     {
+      "name": "Great Wall Gatehouse",
+      "icon": "/img/aoe4/buildings/aoe4-greatwallgatehouse.png",
+      "text": "- Acts as an improved Stone Wall Gate with extra hit points, and a Nest of Bees Emplacement already installed. Also provides all troops on any Stone Wall a +25% increase in ranged damage.",
+      "id": "great-wall-gatehouse"
+     },
+     {
+      "name": "Spirit Way",
+      "icon": "/img/aoe4/buildings/aoe4-spiritway.png",
+      "text": "- Upgrades Dynasty units two and a half times as fast and at a 50% discount. Whenever a Dynasty unit dies, nearby friendly units receive a 20% attack speed bonus for 10 seconds, and heal 20 health over 10 seconds.",
+      "id": "spirit-way"
+     }
+    ]
+   }
+  ],
+  "uniqueTechs": [
+   {
+    "id": "battle-hardened",
+    "name": "Battle Hardened",
+    "at": "Barracks) - Palace Guards hit points +30."
+   },
+   {
+    "id": "thunderclap-bombs",
+    "name": "Thunderclap Bombs",
+    "at": "Dock) - Warships receive an additional Nest of Bees attack."
+   },
+   {
+    "id": "imperial-examinations",
+    "name": "Imperial Examinations",
+    "at": "Imperial Academy) - Imperial Officials' gold carry capacity +30."
+   },
+   {
+    "id": "extra-materials",
+    "name": "Extra Materials",
+    "at": "Keep) - Stone Wall Towers and Outposts repair nearby damaged Stone Wall sections."
+   },
+   {
+    "id": "reload-drills",
+    "name": "Reload Drills",
+    "at": "Siege Workshop, Astronomical Clocktower) - Bombards' reload time -25%."
+   },
+   {
+    "id": "additional-barrels",
+    "name": "Additional Barrels",
+    "at": "Siege Workshop, Astronomical Clocktower) - Nest of Bees +2 rocket per volley."
+   },
+   {
+    "id": "pyrotechnics",
+    "name": "Pyrotechnics",
+    "at": "Archery Range) - Handcannoneer attack range +1.5 tiles."
+   },
+   {
+    "id": "ancient-techniques",
+    "name": "Ancient Techniques",
+    "at": "University, Spirit Way) - Villagers' gather rate +5% per Dynasty."
+   },
+   {
+    "id": "handcannon-slits",
+    "name": "Handcannon Slits",
+    "at": "Outpost) - Adds projectile. Increases garrison arrow range to 7 tiles"
+   }
+  ],
+  "uniqueUnits": [
+   "palace-guard",
+   "fire-lancer",
+   "imperial-official",
+   "nest-of-bees",
+   "zhuge-nu",
+   "grenadier"
+  ],
+  "uniqueBuildings": [
+   "granary",
+   "village",
+   "pagoda"
+  ],
+  "units": [
+   "villager",
+   "imperial-official",
+   "trader",
+   "monk",
+   "fishing-boat",
+   "trade-ship",
+   "transport-ship",
+   "archer-ship",
+   "springald-ship",
+   "incendiary-ship",
+   "warship",
+   "spearman",
+   "palace-guard",
+   "archer",
+   "crossbowman",
+   "handcannoneer",
+   "zhuge-nu",
+   "grenadier",
+   "scout",
+   "horseman",
+   "lancer",
+   "fire-lancer",
+   "battering-ram",
+   "siege-tower",
+   "springald",
+   "counterweight-trebuchet",
+   "bombard",
+   "nest-of-bees",
+   "wynguard-footman"
+  ]
+ },
+ {
+  "id": "delhi-sultanate",
+  "name": "Delhi Sultanate",
+  "wikiTitle": "Delhi Sultanate",
+  "flag": "/img/aoe4/civs/delhi-sultanate-aoe4.png",
+  "expansion": "Age of Empires IV",
+  "continent": "Asia",
+  "focus": "Elephants, Research and Religion",
+  "difficulty": 3,
+  "period": "879 - 1526 CE",
+  "overview": "The Delhi Sultanate are a playable Asian civilization in Age of Empires IV. In addition to the namesake Delhi Sultanate, they are based on Islamic dynasties such as the Mamluk Dynasty, Ghaznavid dynasty, and Ghurid dynasty that covered different ethnic groups, including Punjabis and Pashtuns.\nTheir variant civilization is the Tughlaq Dynasty.",
+  "civOverview": "",
+  "strengths": [
+   "Strategic decisions in the early Ages of the match are essential for the Delhi Sultanate civilization, who emerges as a dominating force in the late game. The Delhi Sultanate army can be terrifying to encounter: the core of their army, the War Elephant, is a melee unit of staggering raw strength capable of high damage.",
+   "The Delhi Sultanate's specialty lies in research. Not only do they have access to several upgrade options throughout the Ages, but their unique Scholar Research System-with the valuable Scholar, essential to the system-provides an advantage in research that no other civilization has.",
+   "The Delhi Sultanate researches technology at no cost in resources, but at a greater time investment. To offset this, the Delhi Sultanate uses Scholars – each of which speeds up research. While biding their time growing their strength through the Ages, the Delhi Sultanate can tap into their defense through foot units' abilities to construct defensive structures. Once their military reaches full heights, the Delhi Sultanate's power is a force to be reckoned with."
+  ],
+  "bonuses": [
+   {
+    "title": "",
+    "items": [
+     "Scholarly Culture: Mosque, Scholar and religious technologies available in the Dark Age (I). Mosques cost -50%.",
+     "Scholastic Achievements: All technology is free but completes at a much slower rate. Technologies being researched can be paused and resumed.",
+     "Frontier Fortifications: Infantry units are able to construct Palisade Walls. Construct the Compound of the Defender to extend this ability to stone defenses. Walls are constructed at a 50% slower rate than Villagers (the Stone Wall Tower is constructed at the same rate).",
+     "Garden Bounty: Mills constructed near Berry Bushes create Orchards, increasing Food capacity by +100. Gather from Berry Bushes 25% faster, but cannot gather from Boar. Berry carry capacity increased +3.",
+     "Defensive Deckhands: Fishing Boats can defend themselves with a ranged attack and have 50% additional health.",
+     "Influence: Scholars garrisoned in a Mosque, Madrasa, or Dock will increase the research speed of buildings within their influence based on how many Scholars are garrisoned globally. Docks work an additional 20% faster for each Scholar garrisoned locally."
+    ]
+   }
+  ],
+  "startingResources": {
+   "food": 200,
+   "wood": 200,
+   "gold": 100
+  },
+  "landmarks": [
+   {
+    "age": "Dark Age",
+    "items": [
+     {
+      "name": "Dome of the Faith",
+      "icon": "/img/aoe4/buildings/aoe4-domeofthefaith.png",
+      "text": "- Acts as a Mosque that produces Scholars at a discount.",
+      "id": "dome-of-the-faith"
+     },
+     {
+      "name": "Tower of Victory",
+      "icon": "/img/aoe4/buildings/aoe4-towerofvictory.png",
+      "text": "- All infantry produced from Barracks and Archery Ranges within the Scholar influence area have a permanently increased attack speed.",
+      "id": "tower-of-victory"
+     }
+    ]
+   },
+   {
+    "age": "Feudal Age",
+    "items": [
+     {
+      "name": "Compound of the Defender",
+      "icon": "/img/aoe4/buildings/aoe4-compoundofthedefender.png",
+      "text": "- Enables infantry to build Stone Walls, Gates, and Towers. Also reduces the Stone cost of all buildings and Emplacements. Contains several defensive technologies, including ones that are normally only available in Imperial Age.",
+      "id": "compound-of-the-defender"
+     },
+     {
+      "name": "House of Learning",
+      "icon": "/img/aoe4/buildings/aoe4-houseoflearning.png",
+      "text": "- Contains many unique economic, military, and religious technologies.",
+      "id": "house-of-learning"
+     }
+    ]
+   },
+   {
+    "age": "Castle Age",
+    "items": [
+     {
+      "name": "Hisar Academy",
+      "icon": "/img/aoe4/buildings/aoe4-hisaracademy.png",
+      "text": "- Acts as a Madrasa, granting 3 free Scholars upon completion. Generates food based on the total number of technologies researched.",
+      "id": "hisar-academy"
+     },
+     {
+      "name": "Palace of the Sultan",
+      "icon": "/img/aoe4/buildings/aoe4-palaceofthesultan.png",
+      "text": "- Automatically produces Sultan's Elite Tower Elephants, a more powerful version of the normal Tower Elephant. Can garrison up to 4 Scholars to increase production speed.",
+      "id": "palace-of-the-sultan"
+     }
+    ]
+   }
+  ],
+  "uniqueTechs": [
+   {
+    "id": "sanctity",
+    "name": "Sanctity",
+    "at": "Mosque) - Scholars can capture Sacred sites in Feudal age, and sites generate +25% gold."
+   },
+   {
+    "id": "efficient-production",
+    "name": "Efficient Production",
+    "at": "Mosque) - Scholars can garrison in military buildings to increase the work rate by 100%."
+   },
+   {
+    "id": "all-seeing-eye",
+    "name": "All-Seeing Eye",
+    "at": "Mosque) - Scholar line of sight +100%."
+   },
+   {
+    "id": "swiftness",
+    "name": "Swiftness",
+    "at": "Mosque) - Scholar movement speed +50%."
+   },
+   {
+    "id": "zeal",
+    "name": "Zeal",
+    "at": "Mosque) - Units healed by Scholars gain +50% attack speed for 3 seconds."
+   },
+   {
+    "id": "forced-march",
+    "name": "Forced March",
+    "at": "Blacksmith) - Infantry units gain an ability to move faster for 10 seconds."
+   },
+   {
+    "id": "howdahs",
+    "name": "Howdahs",
+    "at": "Archery Range) - Serves as the elite upgrade for Tower Elephants."
+   },
+   {
+    "id": "armored-beasts",
+    "name": "Armored Beasts",
+    "at": "Stable) - Serves as the elite upgrade for War Elephants."
+   },
+   {
+    "id": "salvaged-materials",
+    "name": "Salvaged Materials",
+    "at": "Dock) - Baghlah heal 30 hit points when killing an enemy unit."
+   },
+   {
+    "id": "reinforced-foundations",
+    "name": "Reinforced Foundations",
+    "at": "House of Learning) - Houses +50% hit points. Villagers and infantry can garrison in houses and fire arrows."
+   },
+   {
+    "id": "tranquil-venue",
+    "name": "Tranquil Venue",
+    "at": "House of Learning) - Mosques generate an aura that heals nearby units for +4 hit points per second."
+   },
+   {
+    "id": "paiks",
+    "name": "Paiks",
+    "at": "House of Learning) - Archers and Crossbowmen +0.5 range."
+   },
+   {
+    "id": "mahouts",
+    "name": "Mahouts",
+    "at": "House of Learning) - Elephants +10% move speed."
+   },
+   {
+    "id": "hearty-rations",
+    "name": "Hearty Rations",
+    "at": "House of Learning) - Villagers +10 carry capacity."
+   },
+   {
+    "id": "honed-blades",
+    "name": "Honed Blades",
+    "at": "House of Learning) - Men-at-Arms and Lancers +3 damage."
+   },
+   {
+    "id": "village-fortresses",
+    "name": "Village Fortresses",
+    "at": "Keep, Compound of the Defender) - Keeps act like Town Centers."
+   },
+   {
+    "id": "slow-burning-defenses",
+    "name": "Slow-Burning Defenses",
+    "at": "Keep, Compound of the Defender) - Stone Wall Towers, Keeps, and Outposts +10 fire armor."
+   }
+  ],
+  "uniqueUnits": [
+   "scholar",
+   "war-elephant",
+   "tower-elephant",
+   "ghazi-raider"
+  ],
+  "uniqueBuildings": [],
+  "units": [
+   "villager",
+   "trader",
+   "monk",
+   "scholar",
+   "fishing-boat",
+   "trade-ship",
+   "transport-ship",
+   "archer-ship",
+   "springald-ship",
+   "incendiary-ship",
+   "warship",
+   "spearman",
+   "man-at-arms",
+   "archer",
+   "crossbowman",
+   "handcannoneer",
+   "tower-elephant",
+   "scout",
+   "lancer",
+   "war-elephant",
+   "ghazi-raider",
+   "battering-ram",
+   "siege-tower",
+   "springald",
+   "mangonel",
+   "counterweight-trebuchet",
+   "bombard",
+   "wynguard-footman"
+  ]
+ },
+ {
+  "id": "english",
+  "name": "English",
+  "wikiTitle": "English",
+  "flag": "/img/aoe4/civs/english-aoe4.png",
+  "expansion": "Age of Empires IV",
+  "continent": "Europe",
+  "focus": "Defense, Longbows and Farming",
+  "difficulty": 1,
+  "period": "850-1555 CE",
+  "overview": "The English are a playable European civilization in Age of Empires IV. They also appear in Age of Empires II: The Age of Kings as the Britons and in Age of Empires III as the British.\nTheir variant civilization is the House of Lancaster.",
+  "civOverview": "",
+  "strengths": [
+   "Playing as the English in Age IV opens the door to several key advantages, creating an exciting battlefield for resources and victory.",
+   "The English have access to cheaper farms compared to other civilizations, giving them a highly dependable source of food to greatly expand upgrades and armies throughout matches.",
+   "The English specialize in their network of castles: Town Centers, Outposts, Towers, and Keeps trigger an alarm when an enemy approaches—prompting nearby units and defensive structures to fire faster for a short period. Their Keeps can produce all units, allowing for the English defense to reign supreme in a match.",
+   "The Longbowman is a special English unit and a civ-specific improvement of the Archer in other civilizations. The Longbowman has longer range, thus an advantage in ranged combat, with access to significant upgrades."
+  ],
+  "bonuses": [
+   {
+    "title": "",
+    "items": [
+     "Island of Agriculture: Farms cost -50%.",
+     "Call to Arms: Vanguard Man-at-Arms available in the Dark Age (I). Men-at-Arms are produced 40% faster.",
+     "Setup Camp: Scouts and Men-at-Arms have the Setup Camp ability to build campfires.",
+     "Defensive Byrig: Villagers wield short bows when attacking enemy units. The Capital Town Center fires an extra arrow with its base attack.",
+     "Network of Castles: Town Centers, Outposts, Towers, and Keeps provide the Network of Castles bonus, increasing attack speed of nearby units by +20% when enemies are in range.",
+     "Shipwrights: Ships cost -10%.",
+     "Keep Production: Keeps can produce all land military units.",
+     "Influence: Farms within the influence of Mills gather (20%/25%/30%/30%) faster per Age."
+    ]
+   }
+  ],
+  "startingResources": {
+   "food": 200,
+   "wood": 200,
+   "gold": 100
+  },
+  "landmarks": [
+   {
+    "age": "Dark Age",
+    "items": [
+     {
+      "name": "Abbey of Kings",
+      "icon": "/img/aoe4/buildings/aoe4-abbeyofkings.png",
+      "text": "Heals out-of-combat friendly units within a 7.5 tile radius at a rate of 6 hit points per second. Can also crown a King, a cavalry unit with a lesser version of the Abbey's aura.",
+      "id": "abbey-of-kings"
+     },
+     {
+      "name": "Council Hall",
+      "icon": "/img/aoe4/buildings/aoe4-councilhall.png",
+      "text": "Acts as an Archery Range with a +100% production speed bonus.",
+      "id": "council-hall"
+     }
+    ]
+   },
+   {
+    "age": "Feudal Age",
+    "items": [
+     {
+      "name": "King's Palace",
+      "icon": "/img/aoe4/buildings/aoe4-kingspalace.png",
+      "text": "Acts as a faster Town Center with increased hit points and garrison space.",
+      "id": "kings-palace"
+     },
+     {
+      "name": "The White Tower",
+      "icon": "/img/aoe4/buildings/aoe4-thewhitetower.png",
+      "text": "Acts as a Keep with a production speed bonus.",
+      "id": "the-white-tower"
+     }
+    ]
+   },
+   {
+    "age": "Castle Age",
+    "items": [
+     {
+      "name": "Berkshire Palace",
+      "icon": "/img/aoe4/buildings/aoe4-berkshirepalace.png",
+      "text": "Acts as an improved Keep with increased health and a stronger incendiary arrow attack. All weapons have 14.5 tiles of range.",
+      "id": "berkshire-palace"
+     },
+     {
+      "name": "Wynguard Palace",
+      "icon": "/img/aoe4/buildings/aoe4-wynguardpalace.png",
+      "text": "Trains a variety of units in batches at a reduced cost, including the unique Wynguard Rangers and Wynguard Footmen.",
+      "id": "wynguard-palace"
+     }
+    ]
+   }
+  ],
+  "uniqueTechs": [
+   {
+    "id": "armor-clad",
+    "name": "Armor Clad",
+    "at": "Barracks"
+   },
+   {
+    "id": "network-of-citadels",
+    "name": "Network of Citadels",
+    "at": "Keep"
+   },
+   {
+    "id": "admiralty",
+    "name": "Admiralty",
+    "at": "Dock"
+   },
+   {
+    "id": "enclosures",
+    "name": "Enclosures",
+    "at": "Mill"
+   },
+   {
+    "id": "arrow-volley",
+    "name": "Arrow Volley",
+    "at": "Archery Range"
+   },
+   {
+    "id": "shattering-projectiles",
+    "name": "Shattering Projectiles",
+    "at": "Siege Workshop"
+   }
+  ],
+  "uniqueUnits": [
+   "longbowman",
+   "king",
+   "wynguard-ranger",
+   "wynguard-footman"
+  ],
+  "uniqueBuildings": [],
+  "units": [
+   "villager",
+   "trader",
+   "monk",
+   "fishing-boat",
+   "trade-ship",
+   "transport-ship",
+   "archer-ship",
+   "springald-ship",
+   "incendiary-ship",
+   "warship",
+   "spearman",
+   "man-at-arms",
+   "crossbowman",
+   "handcannoneer",
+   "longbowman",
+   "scout",
+   "horseman",
+   "lancer",
+   "battering-ram",
+   "siege-tower",
+   "springald",
+   "mangonel",
+   "counterweight-trebuchet",
+   "bombard",
+   "ribauldequin",
+   "king",
+   "wynguard-ranger",
+   "wynguard-footman"
+  ]
+ },
+ {
+  "id": "french",
+  "name": "French",
+  "wikiTitle": "French (Age of Empires IV)",
+  "flag": "/img/aoe4/civs/french-aoe4.png",
+  "expansion": "Age of Empires IV",
+  "continent": "Europe",
+  "focus": "Trade, Cavalry and Keeps",
+  "difficulty": 1,
+  "period": "840 - 1559 CE",
+  "overview": "The French are a playable European civilization in Age of Empires IV.\nTheir variant civilizations are Jeanne d'Arc and Knights Templar.",
+  "civOverview": "",
+  "strengths": [
+   "The French civilization's strength lies in their formidable army of knights, gunpowder siege weapons, and advantages in trade. French Traders have the unique ability to bring back any resources needed, a valuable trait during a resource shortage.",
+   "French cavalry charges can break enemy lines and give bonus damage, useful for hit-and-run tactics. French units also have access to several upgrades, ranging from special health to defense bonuses available only for certain French units.",
+   "The French have a unique Influence system, where units cost less from Archery Ranges and Stables around the Keep. Their Town Center can produce units quicker with each Age, a key advantage in hastening their economy."
+  ],
+  "bonuses": [
+   {
+    "title": "",
+    "items": [
+     "Royal Stallions: Get access to the Royal Knight, the French version of the heavy cavalry unit, in the Feudal Age",
+     "Mainland Economy: Resource drop-off buildings 50% cheaper Economic technologies are 35% cheaper. Town Centers work 15%, 15%, 20%, 25% faster per Age.",
+     "Trade Economy: Trade Posts are fully revealed on the map (and minimap) at the start of the game. Traders and Trade Ships can return any combination of Food, Wood, or Gold to Markets, split evenly between the resources selected. Trade Ships return a 20% bonus consisting of all resources.",
+     "Smithy's Grace: Melee damage techs are researched for free at the Blacksmith after each age up.",
+     "Influence: Keeps cost -10% and reduce the cost of units produced from Archery Ranges and Stables within their influence by 20%",
+     "The springald ship (called War Cog) costs -35 food and has +1 ranged armor",
+     "Docks provide 10 population space*"
+    ]
+   }
+  ],
+  "startingResources": {
+   "food": 200,
+   "wood": 150,
+   "gold": 100
+  },
+  "landmarks": [
+   {
+    "age": "Dark Age",
+    "items": [
+     {
+      "name": "Chamber of Commerce",
+      "icon": "/img/aoe4/buildings/aoe4-chamberofcommerce.png",
+      "text": "- Acts as a Market. Trains one free Trader for every economic technology researched.",
+      "id": "chamber-of-commerce"
+     },
+     {
+      "name": "School of Cavalry",
+      "icon": "/img/aoe4/buildings/aoe4-schoolofcavalry.png",
+      "text": "- Acts as a Stable. All Stables produce units 20% faster.",
+      "id": "school-of-cavalry"
+     }
+    ]
+   },
+   {
+    "age": "Feudal Age",
+    "items": [
+     {
+      "name": "Guild Hall",
+      "icon": "/img/aoe4/buildings/aoe4-guildhall.png",
+      "text": "- Generates and stores resources over time. The more resources stored, the faster they are generated. The rate is reset when a resource is collected.",
+      "id": "guild-hall"
+     },
+     {
+      "name": "Royal Institute",
+      "icon": "/img/aoe4/buildings/aoe4-royalinstitute.png",
+      "text": "- Houses all technologies unique to the civilization. Research at the Landmark is 30% cheaper and ignores Age requirements.",
+      "id": "royal-institute"
+     }
+    ]
+   },
+   {
+    "age": "Castle Age",
+    "items": [
+     {
+      "name": "College of Artillery",
+      "icon": "/img/aoe4/buildings/aoe4-collegeofartillery.png",
+      "text": "- Trains Royal variants of gunpowder siege units, which cost 25% less gold, deal 30% more damage, and have additional abilities compared to their regular versions. It can also research gunpowder and siege technologies, and trains units and researches technologies 50% faster.",
+      "id": "college-of-artillery"
+     },
+     {
+      "name": "Red Palace",
+      "icon": "/img/aoe4/buildings/aoe4-redpalace.png",
+      "text": "- Acts as an improved Keep, with high-damage Arbalest Emplacements already installed. Garrisoned units add additional arbalests. Also unlocks Arbalest Emplacements on all Town Centers and Keeps.",
+      "id": "red-palace"
+     }
+    ]
+   }
+  ],
+  "uniqueTechs": [
+   {
+    "id": "chivalry",
+    "name": "Chivalry",
+    "at": "Stable"
+   },
+   {
+    "id": "cantled-saddles",
+    "name": "Cantled Saddles",
+    "at": "Stable"
+   },
+   {
+    "id": "gambesons",
+    "name": "Gambesons",
+    "at": "Archery Range"
+   },
+   {
+    "id": "crossbow-stirrups",
+    "name": "Crossbow Stirrups",
+    "at": "Archery Range"
+   },
+   {
+    "id": "enlistment-incentives",
+    "name": "Enlistment Incentives",
+    "at": "Keep"
+   },
+   {
+    "id": "royal-bloodlines",
+    "name": "Royal Bloodlines",
+    "at": "University"
+   },
+   {
+    "id": "long-guns",
+    "name": "Long Guns",
+    "at": "Dock"
+   },
+   {
+    "id": "merchant-guilds",
+    "name": "Merchant Guilds",
+    "at": "Market"
+   }
+  ],
+  "uniqueUnits": [
+   "royal-knight",
+   "arbaletrier",
+   "galleass",
+   "cannon"
+  ],
+  "uniqueBuildings": [],
+  "units": [
+   "villager",
+   "trader",
+   "monk",
+   "fishing-boat",
+   "trade-ship",
+   "transport-ship",
+   "archer-ship",
+   "springald-ship",
+   "incendiary-ship",
+   "warship",
+   "galleass",
+   "spearman",
+   "man-at-arms",
+   "archer",
+   "handcannoneer",
+   "arbaletrier",
+   "scout",
+   "horseman",
+   "royal-knight",
+   "battering-ram",
+   "siege-tower",
+   "springald",
+   "mangonel",
+   "counterweight-trebuchet",
+   "ribauldequin",
+   "cannon",
+   "wynguard-footman"
+  ]
+ },
+ {
+  "id": "holy-roman-empire",
+  "name": "Holy Roman Empire",
+  "wikiTitle": "Holy Roman Empire",
+  "flag": "/img/aoe4/civs/hre-aoe4.png",
+  "expansion": "Age of Empires IV",
+  "continent": "Europe",
+  "focus": "Infantry, Religion and Defense",
+  "difficulty": 2,
+  "period": "936 - 1517 CE",
+  "overview": "The Holy Roman Empire (colloquially known as HRE) is a playable European civilization in Age of Empires IV. It appears in Age of Empires II: The Age of Kings as the Teutons, and in Age of Empires III as the Germans.\nTheir variant civilization is the Order of the Dragon.",
+  "civOverview": "",
+  "strengths": [
+   "The Holy Roman Empire is a powerful infantry-based civilization, able to fend off opponents with several options for defensive turtling. Facing them in battle will require careful consideration: the Holy Roman Empire can recover quickly from attacks and their Landsknechte's devastating area-of-effect capability is sure to make advances against them difficult.",
+   "Economically, the Holy Roman Empire has a keen advantage: their Prelate, a unique religious unit, can increase villagers' gather rate and help ramp up their economy quickly.",
+   "Defeating the Holy Roman Empire is no easy task. Their structures are highly durable and difficult to destroy, further enhanced by upgrades improving their strength. Outposts, Towers and Keeps can garrison Relics for bonus armor and damage, making the Holy Roman Empire a truly impenetrable civilization."
+  ],
+  "bonuses": [
+   {
+    "title": "",
+    "items": [
+     "Start the game with a Prelate but 0 gold.",
+     "Army of the Empire: The early Man-at-Arms is available in the Feudal Age (II). Infantry move 5% faster in the Dark Age, 10% in other ages.",
+     "Religious Zeal: Prelates can place Relics in Outposts, Keeps, and Stone Wall Towers to improve their armor and damage by 25%*, and range and Line of Sight by 20%. Relics placed in Docks increase ship attack speed by +5% per Relic (Max +25%). Relics in these buildings generate gold at the normal rate as if they were placed in a Monastery.",
+     "Emplacement Architecture: Emplacements are 20% cheaper. Outpost Line of Sight increased by 20%.",
+     "Pushcarts: Villagers carry 40% more resources.",
+     "Influence: Town Centers give the Emergency Repairs ability to buildings under influence.",
+     "Bursae: Universities provide +30 population space University technologies are 10% cheaper"
+    ]
+   }
+  ],
+  "startingResources": {
+   "food": 200,
+   "wood": 150
+  },
+  "landmarks": [
+   {
+    "age": "Dark Age",
+    "items": [
+     {
+      "name": "Aachen Chapel",
+      "icon": "/img/aoe4/buildings/aoe4-aachenchapel.png",
+      "text": "- Serves as a drop-off location for all resources, and extends the Holy Inspiration buff across a 6.5 tile radius as long as a Prelate is garrisoned inside.",
+      "id": "aachen-chapel"
+     },
+     {
+      "name": "Meinwerk Palace",
+      "icon": "/img/aoe4/buildings/aoe4-meinwerkpalace.png",
+      "text": "- Acts as a Blacksmith. Technologies researched at the Landmark cost 50% less and research 50% faster. Also contains several technologies unique to the Palace.",
+      "id": "meinwerk-palace"
+     }
+    ]
+   },
+   {
+    "age": "Feudal Age",
+    "items": [
+     {
+      "name": "Burgrave Palace",
+      "icon": "/img/aoe4/buildings/aoe4-burgravepalace.png",
+      "text": "- Acts as a Barracks with a +400% production speed bonus.",
+      "id": "burgrave-palace"
+     },
+     {
+      "name": "Regnitz Cathedral",
+      "icon": "/img/aoe4/buildings/aoe4-regnitzcathedral.png",
+      "text": "- Acts as a Monastery. Relics garrisoned in buildings generate 100% more gold.",
+      "id": "regnitz-cathedral"
+     }
+    ]
+   },
+   {
+    "age": "Castle Age",
+    "items": [
+     {
+      "name": "Elzbach Palace",
+      "icon": "/img/aoe4/buildings/aoe4-elzbachpalace.png",
+      "text": "- Acts as an improved Keep with 50% more hit points. All friendly buildings within its influence take 33% less damage.",
+      "id": "elzbach-palace"
+     },
+     {
+      "name": "Palace of Swabia",
+      "icon": "/img/aoe4/buildings/aoe4-palaceofswabia.png",
+      "text": "- Acts as a Town Center. Produces Villagers 200% faster and with a 66% discount. The cost to build this Landmark is reduced by 10%.",
+      "id": "palace-of-swabia"
+     }
+    ]
+   }
+  ],
+  "uniqueTechs": [
+   {
+    "id": "awl-pikes",
+    "name": "Awl Pikes",
+    "at": "Meinwerk Palace"
+   },
+   {
+    "id": "cistercian-churches",
+    "name": "Cistercian Churches",
+    "at": "Monastery"
+   },
+   {
+    "id": "concave-lens",
+    "name": "Concave Lens",
+    "at": "University"
+   },
+   {
+    "id": "devoutness",
+    "name": "Devoutness",
+    "at": "Monastery"
+   },
+   {
+    "id": "fire-stations",
+    "name": "Fire Stations",
+    "at": "Dock"
+   },
+   {
+    "id": "heavy-maces",
+    "name": "Heavy Maces",
+    "at": "Barracks"
+   },
+   {
+    "id": "inspired-warriors",
+    "name": "Inspired Warriors",
+    "at": "Monastery"
+   },
+   {
+    "id": "reinforced-defenses",
+    "name": "Reinforced Defenses",
+    "at": "Keep"
+   },
+   {
+    "id": "slate-and-stone-construction",
+    "name": "Slate and Stone Construction",
+    "at": "Keep"
+   },
+   {
+    "id": "steel-barding",
+    "name": "Steel Barding",
+    "at": "Meinwerk Palace"
+   },
+   {
+    "id": "two-handed-weapons",
+    "name": "Two-Handed Weapons",
+    "at": "Barracks"
+   }
+  ],
+  "uniqueUnits": [
+   "prelate",
+   "landsknecht",
+   "black-rider"
+  ],
+  "uniqueBuildings": [],
+  "units": [
+   "villager",
+   "trader",
+   "monk",
+   "prelate",
+   "fishing-boat",
+   "trade-ship",
+   "transport-ship",
+   "archer-ship",
+   "springald-ship",
+   "incendiary-ship",
+   "warship",
+   "spearman",
+   "man-at-arms",
+   "landsknecht",
+   "archer",
+   "crossbowman",
+   "handcannoneer",
+   "black-rider",
+   "scout",
+   "horseman",
+   "lancer",
+   "battering-ram",
+   "siege-tower",
+   "springald",
+   "mangonel",
+   "counterweight-trebuchet",
+   "culverin",
+   "wynguard-footman"
+  ]
+ },
+ {
+  "id": "mongols",
+  "name": "Mongols",
+  "wikiTitle": "Mongols (Age of Empires IV)",
+  "flag": "/img/aoe4/civs/mongols-aoe4.png",
+  "expansion": "Age of Empires IV",
+  "continent": "Asia",
+  "focus": "Aggression, Cavalry, and Nomadic",
+  "difficulty": 3,
+  "period": "1000 - 1500 CE",
+  "overview": "The Mongols are a playable Asian civilization in Age of Empires IV. They also appear in Age of Empires II: The Age of Kings under the same name.\nTheir variant civilization is the Golden Horde.",
+  "civOverview": "",
+  "strengths": [
+   "The Mongols civilization is a fearsome force. Because of their high mobility, one may not meet them in massive throngs—but even in small numbers, their army can outmaneuver enemies with ease. Their aggressive military production capabilities force the opponent to be on the defensive early.",
+   "The Mongols are a nomadic civilization with the ability to move their bases. Combined with early access to cavalry units and speed granted from Outposts, the Mongols reign supreme in flanking enemies and retreating quickly before enemies have a chance to catch up.",
+   "They build up their economy with unique buildings, like the stone-mining Ovoo. The Mongols' need for resources for their army can trigger a dramatic battle for resources as they pursue total domination."
+  ],
+  "bonuses": [
+   {
+    "title": "",
+    "items": [
+     "Great Dominion: All buildings can be packed up and redeployed to a new location. Start the game with a packed Ger. Forgo the need to build Houses and begin the game with maximum population. Outposts increase move speed of nearby cavalry and Traders by +15%. Town Centers do not cost stone, costing 750 wood instead.",
+     "Khanate: Starts the game with a Khan instead of a Scout Khans and Scouts have the Scouting Falcon ability to maintain visibility over an area for a period of time",
+     "Expert Horsemen: Stables and Early Horsemen are available in the Dark Age. Horsemen are produced 25% faster.",
+     "Nomadic Harvesters: Construct Pastures instead of Farms to raise Sheep for Food.",
+     "Raid Bounty: Plunder 25 food, 25 gold by igniting enemy buildings or destroying enemy buildings under construction.",
+     "Augmented Transports: Transport ships have +50% health and move +15% faster.",
+     "Silk Road: Traders generate +10% additional Food, Wood, and Gold, with 5/10/15 active Traders respectively.",
+     "Influence: Use stone to double produce units or research improved versions of technologies from buildings within the influence of an Ovoo.",
+     "The Mongols do not have access to walls."
+    ]
+   }
+  ],
+  "startingResources": {
+   "food": 200,
+   "wood": 150,
+   "gold": 100
+  },
+  "landmarks": [
+   {
+    "age": "Dark Age",
+    "items": [
+     {
+      "name": "Deer Stones",
+      "icon": "/img/aoe4/buildings/aoe4-deerstones.png",
+      "text": "- Provides the Yam Network bonus, granting +15% speed to all units (except siege) within a 12.5 tile radius of the Landmark and any Outposts. Unlocks Khan's Hunters.",
+      "id": "deer-stones"
+     },
+     {
+      "name": "The Silver Tree",
+      "icon": "/img/aoe4/buildings/aoe4-thesilvertree.png",
+      "text": "- Acts as a Market. Builds Traders 40% faster and at a 40% reduced gold cost.",
+      "id": "the-silver-tree"
+     }
+    ]
+   },
+   {
+    "age": "Feudal Age",
+    "items": [
+     {
+      "name": "Kurultai",
+      "icon": "/img/aoe4/buildings/aoe4-kurultai.png",
+      "text": "- Provides a 20% damage bonus and heals all damaged units at a rate of 1 hit point per second within a 10 tile radius.",
+      "id": "kurultai"
+     },
+     {
+      "name": "Steppe Redoubt",
+      "icon": "/img/aoe4/buildings/aoe4-stepperedoubt.png",
+      "text": "- Acts as a Ger. Gold dropped off at this Landmark is increased by 50%.",
+      "id": "steppe-redoubt"
+     }
+    ]
+   },
+   {
+    "age": "Castle Age",
+    "items": [
+     {
+      "name": "The White Stupa",
+      "icon": "/img/aoe4/buildings/aoe4-thewhitestupa.png",
+      "text": "- Acts as an Ovoo without the need to be placed on a stone outcropping. Produces 240 stone per minute and reduces the stone cost of unit production by 50%.",
+      "id": "the-white-stupa"
+     },
+     {
+      "name": "Khaganate Palace",
+      "icon": "/img/aoe4/buildings/aoe4-khaganatepalace.png",
+      "text": "- Regularly spawns a pseudo-randomly chosen group of units, most of which are not otherwise available to the Mongols.",
+      "id": "khaganate-palace"
+     }
+    ]
+   }
+  ],
+  "uniqueTechs": [
+   {
+    "id": "superior-mobility",
+    "name": "Superior Mobility",
+    "at": "Ovoo"
+   },
+   {
+    "id": "whistling-arrows",
+    "name": "Whistling Arrows",
+    "at": "Ovoo"
+   },
+   {
+    "id": "raid-bounty",
+    "name": "Raid Bounty",
+    "at": "Ovoo"
+   },
+   {
+    "id": "additional-torches",
+    "name": "Additional Torches",
+    "at": "Ovoo"
+   },
+   {
+    "id": "stone-bounty",
+    "name": "Stone Bounty",
+    "at": "Ovoo"
+   },
+   {
+    "id": "pax-mongolica",
+    "name": "Pax Mongolica",
+    "at": "Ovoo"
+   },
+   {
+    "id": "piracy",
+    "name": "Piracy",
+    "at": "Dock"
+   },
+   {
+    "id": "yam-network",
+    "name": "Yam Network",
+    "at": "Outpost"
+   },
+   {
+    "id": "stone-commerce",
+    "name": "Stone Commerce",
+    "at": "Market"
+   },
+   {
+    "id": "siha-bow-limbs",
+    "name": "Siha Bow Limbs",
+    "at": "Archery Range"
+   },
+   {
+    "id": "monastic-shrines",
+    "name": "Monastic Shrines",
+    "at": "Monastery"
+   },
+   {
+    "id": "steppe-lancers",
+    "name": "Steppe Lancers",
+    "at": "Stable"
+   },
+   {
+    "id": "fertilization",
+    "name": "Fertilization",
+    "at": ""
+   },
+   {
+    "id": "precision-cross-breeding",
+    "name": "Precision Cross-Breeding",
+    "at": ""
+   },
+   {
+    "id": "shaft-mining",
+    "name": "Shaft Mining",
+    "at": ""
+   },
+   {
+    "id": "cupellation",
+    "name": "Cupellation",
+    "at": ""
+   },
+   {
+    "id": "lumber-preservation",
+    "name": "Lumber Preservation",
+    "at": ""
+   },
+   {
+    "id": "crosscut-saw",
+    "name": "Crosscut Saw",
+    "at": ""
+   },
+   {
+    "id": "incendiary-arrows",
+    "name": "Incendiary Arrows",
+    "at": ""
+   },
+   {
+    "id": "chemistry",
+    "name": "Chemistry",
+    "at": ""
+   },
+   {
+    "id": "court-architects",
+    "name": "Court Architects",
+    "at": ""
+   },
+   {
+    "id": "serpentine-powder",
+    "name": "Serpentine Powder",
+    "at": ""
+   },
+   {
+    "id": "silk-bowstrings",
+    "name": "Silk Bowstrings",
+    "at": ""
+   },
+   {
+    "id": "spyglass",
+    "name": "Spyglass",
+    "at": ""
+   },
+   {
+    "id": "adjustable-crossbars",
+    "name": "Adjustable Crossbars",
+    "at": ""
+   },
+   {
+    "id": "monastic-shrines",
+    "name": "Monastic Shrines",
+    "at": ""
+   },
+   {
+    "id": "pax-mongolica",
+    "name": "Pax Mongolica",
+    "at": ""
+   }
+  ],
+  "uniqueUnits": [
+   "khan",
+   "keshik",
+   "mangudai",
+   "khans-hunter",
+   "traction-trebuchet",
+   "huihui-pao"
+  ],
+  "uniqueBuildings": [
+   "ovoo",
+   "ger",
+   "pasture"
+  ],
+  "units": [
+   "villager",
+   "trader",
+   "monk",
+   "fishing-boat",
+   "trade-ship",
+   "transport-ship",
+   "archer-ship",
+   "springald-ship",
+   "incendiary-ship",
+   "warship",
+   "spearman",
+   "man-at-arms",
+   "archer",
+   "crossbowman",
+   "handcannoneer",
+   "mangudai",
+   "khans-hunter",
+   "khan",
+   "scout",
+   "horseman",
+   "keshik",
+   "battering-ram",
+   "siege-tower",
+   "springald",
+   "mangonel",
+   "bombard",
+   "traction-trebuchet",
+   "wynguard-footman",
+   "huihui-pao"
+  ]
+ },
+ {
+  "id": "rus",
+  "name": "Rus",
+  "wikiTitle": "Rus",
+  "flag": "/img/aoe4/civs/rus-aoe4.png",
+  "expansion": "Age of Empires IV",
+  "continent": "Europe",
+  "focus": "Expansion, Cavalry and Hunting",
+  "difficulty": 2,
+  "period": "882 - 1547 CE",
+  "overview": "The Rus are a playable European civilization in Age of Empires IV.\nThey feature in Age of Empires II as the Slavs, and as the Russians in Age of Empires III.",
+  "civOverview": "",
+  "strengths": [
+   "As skilled hunters, playing the Rus means the wilderness is yours to command. They reap key benefits from their surroundings, particularly in gathering resources to build up a strong economy quickly.",
+   "Enemies facing the Rus will find it difficult to disrupt their growth. They gain steady incomes of Gold from the Hunting Cabin, which acts as a standard mill, and the unique Bounty score when killing Gaia animals. With the Bounty system, players earn Gold when killing any animal on the map. This contributes to the player's Bounty total – as it increases, food harvest and Hunting Cabins' gold rate also increase.",
+   "The Rus' powerful early game defense capabilities make them a commendable foe in early Ages. They have stronger Palisades in place of early access Walls, access to Knights starting in Age II, and Wooden Fortresses — improved Outposts — with unique technologies. Their unique Influence provides them with more Wood when Lumber Camps are built near Wooden Fortresses.",
+   "Battle-wise, the Rus are known for their mounted Warrior Monk that can buff surrounding units; and the Streltsy, a powerful gunpowder unit. The Rus civilization's unique attributes provide a lively challenge to those eager to leverage its advantages."
+  ],
+  "bonuses": [
+   {
+    "title": "",
+    "items": [
+     "Woodland Federation: Outposts and Palisade Walls are replaced by the sturdier Wooden Fortresses and Fortified Palisade Walls.",
+     "Hunter Princes: Mills are replaced by Hunting Cabins, which can train Scouts, see into Stealth Forests, and generate Gold based on the number of surrounding trees",
+     "Druzhina Retinue: Early Knight available in the Feudal Age (II).",
+     "Bounty Rewards: Villagers drop off 1 bonus gold for every 10 food gathered from Sheep, Deer, and Boar. This bonus gold contributes to the total collected bounty. Certain thresholds of total bounty provides economic bonuses to Villagers and Hunting Cabins.: 100 Bounty: +10% food gather rate. Hunting Cabins generate +10% gold. 400 Bounty: +15% food gather rate. Hunting Cabins generate +25% gold. 1,000 Bounty: +20% food gather rate. Hunting Cabins generate +40% gold. Global income caps out at 420 gold/min for all Hunting Cabins.",
+     "Lodya Reconstitution: Rus Lodya ships can convert into any other type of ship for a cost Lodya Fishing Boats don't have to return to a dock to drop off Food.",
+     "Influence: The Wooden Fortress comes with an influence aura, which can be extended by Lumber Camps and Town Centers. Villagers drop off +20% wood to Lumber Camps and Town Centers within the influence aura."
+    ]
+   }
+  ],
+  "startingResources": {
+   "food": 200,
+   "wood": 200,
+   "gold": 100
+  },
+  "landmarks": [
+   {
+    "age": "Dark Age",
+    "items": [
+     {
+      "name": "Kremlin",
+      "icon": "/img/aoe4/buildings/aoe4-kremlin.png",
+      "text": "- Acts as an improved Wooden Fortress with more hit points, and with Arrowslits, Castle Turret, and Castle Watch emplacements already installed. Produces \"Supply Points\" every 80 seconds, which can be used to deploy Militia Halberdier at a cost of 55 food each.",
+      "id": "kremlin"
+     },
+     {
+      "name": "The Golden Gate",
+      "icon": "/img/aoe4/buildings/aoe4-thegoldengate.png",
+      "text": "- Produces \"Supply Points\" every 50 seconds, which can be used to trade resources like a Market, but at a fixed rate. Each point spent can sell 100 // for 150 gold, or buy 150 // for 100 gold.",
+      "id": "the-golden-gate"
+     }
+    ]
+   },
+   {
+    "age": "Feudal Age",
+    "items": [
+     {
+      "name": "Abbey of the Trinity",
+      "icon": "/img/aoe4/buildings/aoe4-abbeyofthetrinity.png",
+      "text": "- Acts as a Monastery. Reduces Warrior Monk cost by 50% and contains unique technologies that benefit the Warrior Monk.",
+      "id": "abbey-of-the-trinity"
+     },
+     {
+      "name": "High Trade House",
+      "icon": "/img/aoe4/buildings/aoe4-hightradehouse.png",
+      "text": "- Generates Gold like a Hunting Cabin with the value increased by 400%. Spawns a Deer every 60 seconds. Villagers can drop off Food at this Landmark.",
+      "id": "high-trade-house"
+     }
+    ]
+   },
+   {
+    "age": "Castle Age",
+    "items": [
+     {
+      "name": "High Armory",
+      "icon": "/img/aoe4/buildings/aoe4-higharmory.png",
+      "text": "- Reduces the cost of siege engines created by Siege Workshops within a 7.5 tile radius by 20%. Also contains several unique technologies that benefit siege units.",
+      "id": "high-armory"
+     },
+     {
+      "name": "Spasskaya Tower",
+      "icon": "/img/aoe4/buildings/aoe4-spasskayatower.png",
+      "text": "- Acts as an improved Keep with double hit points, and with Springald and Cannon Emplacements already installed. Also unlocks the building of Stone Walls, Gates, and Towers.",
+      "id": "spasskaya-tower"
+     }
+    ]
+   }
+  ],
+  "uniqueTechs": [
+   {
+    "id": "adaptable-hulls",
+    "name": "Adaptable Hulls",
+    "at": "Dock"
+   },
+   {
+    "id": "castle-turret",
+    "name": "Castle Turret",
+    "at": "Wooden Fortress"
+   },
+   {
+    "id": "castle-watch",
+    "name": "Castle Watch",
+    "at": "Wooden Fortress"
+   },
+   {
+    "id": "mounted-training",
+    "name": "Mounted Training",
+    "at": "Archery Range"
+   },
+   {
+    "id": "boyars-fortitude",
+    "name": "Boyar's Fortitude",
+    "at": "Blacksmith"
+   },
+   {
+    "id": "knight-poleaxes",
+    "name": "Knight Sabers",
+    "at": "Stable"
+   },
+   {
+    "id": "fervor",
+    "name": "Fervor",
+    "at": "Abbey of the Trinity"
+   },
+   {
+    "id": "saints-veneration",
+    "name": "Saint's Veneration",
+    "at": "Abbey of the Trinity"
+   },
+   {
+    "id": "divine-light",
+    "name": "Divine Light",
+    "at": "Monastery"
+   },
+   {
+    "id": "wandering-town",
+    "name": "Wandering Town",
+    "at": "High Armory"
+   },
+   {
+    "id": "siege-crew-training",
+    "name": "Siege Crew Training",
+    "at": "High Armory"
+   },
+   {
+    "id": "fine-tuned-guns",
+    "name": "Fine Tuned Guns",
+    "at": "High Armory"
+   },
+   {
+    "id": "banded-arms",
+    "name": "Banded Arms",
+    "at": "High Armory"
+   }
+  ],
+  "uniqueUnits": [
+   "streltsy",
+   "horse-archer",
+   "warrior-monk",
+   "militia-halberdier",
+   "militia-handcannoneer"
+  ],
+  "uniqueBuildings": [
+   "hunting-cabin",
+   "wooden-fortress",
+   "fortified-palisade-gate",
+   "fortified-palisade-wall"
+  ],
+  "units": [
+   "villager",
+   "trader",
+   "monk",
+   "warrior-monk",
+   "trade-ship",
+   "transport-ship",
+   "lodya-fishing-boat",
+   "archer-ship",
+   "springald-ship",
+   "incendiary-ship",
+   "spearman",
+   "man-at-arms",
+   "archer",
+   "crossbowman",
+   "streltsy",
+   "horse-archer",
+   "scout",
+   "horseman",
+   "lancer",
+   "battering-ram",
+   "siege-tower",
+   "springald",
+   "mangonel",
+   "counterweight-trebuchet",
+   "bombard",
+   "wynguard-footman",
+   "militia-halberdier",
+   "militia-handcannoneer"
+  ]
+ },
+ {
+  "id": "malians",
+  "name": "Malians",
+  "wikiTitle": "Malians (Age of Empires IV)",
+  "flag": "/img/aoe4/civs/malians-aoe4.png",
+  "expansion": "Anniversary Edition",
+  "continent": "Africa",
+  "focus": "Gold Economy, Infantry, Cattle",
+  "difficulty": 3,
+  "period": "1235 - 1670 CE",
+  "overview": "The Malians are a playable African civilization in Age of Empires IV: Anniversary Edition.\nThey also appear in Age of Empires II with the same name.",
+  "civOverview": "The Malians focus on strong economic play, making gold and spending gold, and prefer strategic hit-and-run tactics with their unique infantry units instead of prolonged military battles.\nIn Age of Empires IV, the civilization of the Malians spans the years from the pre-imperial Mali Empire period in the 11th century AD to the early 16th century AD. Uniting from a collection of independent kingdoms, the Malian civilization coalesced into one of the most influential West African empires in history, as well as one of the richest trading nations of all-time.\n\nThe civilization of the Malians leverages their influence and economic prowess to empower their civilization on the road to victory.\nThey're able to construct Pit Mines on top of Gold Deposits to automatically generate a steady stream of gold over time and can invest that gold back into their unique Cattle food source.\nThrough their military units, the Malians skew towards those looking for gameplay that focuses on ambush or hit-and-run style combat, avoiding lengthy battles whenever possible because of their lack of heavy armor.",
+  "strengths": [
+   "The Malians have unique strengths in both their economy and military. Their large amount of passive income through their Pit Mines and Cattle Ranches is the backbone of their economy, granting them the resources and freeing up the population space for additional military units. With a lack of bulky units, the Malians rely primarily on numbers and tactics to overcome their opponents.",
+   "The Malians' completely unique military roster (except for the traditional Archers) and unit counters force opponents to approach combat differently. Javelin Throwers and Musofadi Warriors, which counter ranged and heavy units respectively, fall outside of the standard counter triangles and can defeat common unit combinations. The Malian Archers can also perform well even against heavy units through their Poisoned Arrows technology. Musofadi Warriors and Gunners (their unique Handcannoneer replacement) can use stealth tactics to launch surprise attacks."
+  ],
+  "bonuses": [
+   {
+    "title": "",
+    "items": [
+     "Pit Mines : Wield a superior Gold economy by constructing pit mines over top of Gold Veins to generate Gold without depleting them, even if the Gold Vein is completely exhausted",
+     "Influence - Mining Communities: Each House and Mining Camp constructed within the influence of Pit Mines increases its Gold generation Houses construct twice as fast and are half the cost, but have fewer hit points and provide half the amount of Population. Town Centers cost gold instead of stone to construct (400 wood, 350 gold)",
+     "Cattle & Ranches: Produce Cattle from Mills which can be harvested for a fast food source or garrisoned in a Cattle Ranch to generate Food over time. Cannot harvest Boar.",
+     "Musofadi Pathfinders: Musofadi units can use the unique Stealth ability to sneak around and create ambush opportunities",
+     "Farari's Knowledge: Veteran unit technologies are researched at half the time and cost.",
+     "Toll Outposts: Trade units that pass by the unique Toll Outpost building instantly provide bonus resources.",
+     "Manuscript Trade: Gold collected from completed Trader routes lower the research time of future technologies.",
+     "Fish Processing: Fishing Boats drop off 10% of their Food as Gold.",
+     "Coastal Navigation: Ships move 15% faster when near Docks.",
+     "Landing Parties: Transport Ships attack with Javelins for each garrisoned unit.",
+     "A completely unique military unit roster with a different take on the counter system."
+    ]
+   }
+  ],
+  "startingResources": {
+   "food": 200,
+   "wood": 150,
+   "gold": 100
+  },
+  "landmarks": [
+   {
+    "age": "Dark Age",
+    "items": [
+     {
+      "name": "Saharan Trade Network",
+      "icon": "/img/aoe4/buildings/aoe4-saharantradenetwork.png",
+      "text": "- Acts as an improved Toll Outpost with extra hit points and Javelin Emplacement. Enables all Toll Outposts to generate Food in addition to Gold. Unlocks Javelin Emplacements on Toll Outposts.",
+      "id": "saharan-trade-network"
+     },
+     {
+      "name": "Mansa Quarry",
+      "icon": "/img/aoe4/buildings/aoe4-mansaquarry.png",
+      "text": "- Slowly generates 75 Gold or Stone per minute.",
+      "id": "mansa-quarry"
+     }
+    ]
+   },
+   {
+    "age": "Feudal Age",
+    "items": [
+     {
+      "name": "Grand Fulani Corral",
+      "icon": "/img/aoe4/buildings/aoe4-grandfulanicorral.png",
+      "text": "- Generates 18 food per minute for every Cattle within a 6.5 tile radius.",
+      "id": "grand-fulani-corral"
+     },
+     {
+      "name": "Farimba Garrison",
+      "icon": "/img/aoe4/buildings/aoe4-farimbagarrison.png",
+      "text": "- Unlocks new or improved versions of infantry units.",
+      "id": "farimba-garrison"
+     }
+    ]
+   },
+   {
+    "age": "Castle Age",
+    "items": [
+     {
+      "name": "Fort of the Huntress",
+      "icon": "/img/aoe4/buildings/aoe4-fortofthehuntress.png",
+      "text": "- Acts as a Keep. Applies stealth to all friendly infantry units within an 8 tile radius. Musofadi Warriors and Musofadi Gunners gain the First Strike ability, causing them to deal more damage when breaking stealth with an attack.",
+      "id": "fort-of-the-huntress"
+     },
+     {
+      "name": "Griot Bara",
+      "icon": "/img/aoe4/buildings/aoe4-griotbara.png",
+      "text": "- Enables the activation of a Festival which provides temporary benefits for a cost of 300 gold. Festivals provide global enhancements to Food gather rates, production speed, or damage of torches and siege attacks.",
+      "id": "griot-bara"
+     }
+    ]
+   }
+  ],
+  "uniqueTechs": [
+   {
+    "id": "canoe-tactics",
+    "name": "Canoe Tactics",
+    "at": ""
+   },
+   {
+    "id": "banco-repairs",
+    "name": "Banco Repairs",
+    "at": ""
+   },
+   {
+    "id": "local-knowledge",
+    "name": "Local Knowledge",
+    "at": ""
+   },
+   {
+    "id": "imported-armor",
+    "name": "Imported Armor",
+    "at": ""
+   },
+   {
+    "id": "farima-leadership",
+    "name": "Farima Leadership",
+    "at": ""
+   },
+   {
+    "id": "precision-training",
+    "name": "Precision Training",
+    "at": ""
+   },
+   {
+    "id": "poisoned-arrows",
+    "name": "Poisoned Arrows",
+    "at": ""
+   },
+   {
+    "id": "javelin-emplacement",
+    "name": "Javelin Emplacement",
+    "at": ""
+   }
+  ],
+  "uniqueUnits": [
+   "javelin-thrower",
+   "musofadi-warrior",
+   "musofadi-gunner",
+   "donso",
+   "sofa",
+   "warrior-scout",
+   "freeborn-warrior",
+   "cattle"
+  ],
+  "uniqueBuildings": [
+   "pit-mine",
+   "outpost",
+   "cattle-ranch"
+  ],
+  "units": [
+   "villager",
+   "cattle",
+   "trader",
+   "monk",
+   "fishing-boat",
+   "trade-ship",
+   "transport-ship",
+   "archer-ship",
+   "springald-ship",
+   "incendiary-ship",
+   "donso",
+   "musofadi-warrior",
+   "freeborn-warrior",
+   "archer",
+   "javelin-thrower",
+   "musofadi-gunner",
+   "warrior-scout",
+   "sofa",
+   "battering-ram",
+   "siege-tower",
+   "springald",
+   "mangonel",
+   "counterweight-trebuchet",
+   "bombard",
+   "wynguard-footman"
+  ]
+ },
+ {
+  "id": "ottomans",
+  "name": "Ottomans",
+  "wikiTitle": "Ottomans (Age of Empires IV)",
+  "flag": "/img/aoe4/civs/ottomans-aoe4.png",
+  "expansion": "Anniversary Edition",
+  "continent": "Eurasia",
+  "focus": "Imperial Council, Military School, Siege",
+  "difficulty": 2,
+  "period": "990-1566 CE",
+  "overview": "The Ottomans are a playable Euroasian civilization in Age of Empires IV: Anniversary Edition. Like their Age of Empires II counterpart, they focus on cavalry and gunpowder units, having access to gunpowder one Age earlier than other civilizations.\nThey also appear in Age of Empires II: The Age of Kings as the Turks and in Age of Empires III as the Ottomans.",
+  "civOverview": "The Ottoman civilization benefits strongly from their military prowess, their Imperial Council system, as well as their unique Military School system. In Age of Empires IV, the civilization of the Ottomans spans the years from the pre-imperial Ottoman Empire period in the 11th century CE to the mid-16th century CE. Originating in Anatolia, the Ottomans rose to become one of the longest lasting empires in history with its effective and stable government, supported by a famously well-trained and regimented military.\n\nThe Ottoman civilization is heavily dependent on their military expertise, gaining the upper hand in battle with production bonuses, and the largest gunpowder siege weapons available. The Ottomans can appoint powerful Viziers to their Imperial Council which give them access to 12 unique technologies. Each Vizier is earned over time by increasing production, and strategic decisions must be made when choosing which technologies to unlock. Their unique Military School system changes how military units are produced and even allows certain military units to be produced without cost. This unique system allows the Ottomans to have a larger army than is typical amongst other civilizations.",
+  "strengths": [
+   "The Ottomans are a civilization who mostly depend on their military prowess through various bonuses, which can be found in their unique Imperial Council system and with their military schools.",
+   "Their Imperial Council system helps them to catch up with other civilizations in terms of bonuses. By producing military units or Villagers, or by aging up, players gain vizier points (a maximum of five vizier points can be earned and spent, but with the Istanbul Imperial Palace, the limit is increased to 8).",
+   "As a civilization, the Ottomans do not have any special economic bonuses, but a unique military school system where they can produce military units for free at a much slower rate. With Blacksmith bonuses and a Imperial Council technology (Advanced Academy), the production speed can be boosted.",
+   "Blacksmiths boost military production buildings, which allows the Ottomans to produce military units much faster than other civilizations, and field the battle with a large military.",
+   "One of the key powers of the Ottomans is the Mehter, a unique unit that boosts the attack speed, melee armor, or ranged armor of military units."
+  ],
+  "bonuses": [
+   {
+    "title": "",
+    "items": [
+     "Imperial Council: Training units and advancing through the ages grants experience toward Vizier Points, the higher the cost of the action, the more experience is earned. Gain up to five Vizier Points and spend them to unlock powerful unique Ottoman bonuses at the Imperial Council.",
+     "Shipping Routes: Fishing Boats, Trade Ships and Transport Ships move 10% faster.",
+     "Military Inducement: Military and Technology buildings are 30% cheaper.",
+     "Influence: Military buildings within the influence of Blacksmiths and Universities provide +20%/+30%/+40% unit production speeds per Age starting in the Feudal Age.",
+     "Cannot harvest Boar.",
+     "Start with +50 wood, +50 stone."
+    ]
+   }
+  ],
+  "startingResources": {
+   "food": 200,
+   "wood": 200,
+   "gold": 100,
+   "stone": 50
+  },
+  "landmarks": [
+   {
+    "age": "Dark Age",
+    "items": [
+     {
+      "name": "Twin Minaret Medrese",
+      "icon": "/img/aoe4/buildings/aoe4-twinminaretmedrese.png",
+      "text": "- Acts as a Mill. Spawns 4 Berry Bushes, which replenish after 120 seconds if depleted. Villagers gather from these Berry Bushes 50% faster.",
+      "id": "twin-minaret-medrese"
+     },
+     {
+      "name": "Sultanhani Trade Network",
+      "icon": "/img/aoe4/buildings/aoe4-sultanhanitradenetwork.png",
+      "text": "- Acts as a Market. Can garrison Traders, which generate gold while garrisoned. Starts with 3 Traders already garrisoned.",
+      "id": "sultanhani-trade-network"
+     }
+    ]
+   },
+   {
+    "age": "Feudal Age",
+    "items": [
+     {
+      "name": "Istanbul Imperial Palace",
+      "icon": "/img/aoe4/buildings/aoe4-instanbulimperialpalace.png",
+      "text": "- Doubles the amount of Imperial Council experience earned globally and increases the maximum amount of Vizier Points.",
+      "id": "istanbul-imperial-palace"
+     },
+     {
+      "name": "Mehmed Imperial Armory",
+      "icon": "/img/aoe4/buildings/aoe4-mehmedimperialarmory.png",
+      "text": "- Produces siege units for free, but with a longer training time, in a similar fashion to the Military School.",
+      "id": "mehmed-imperial-armory"
+     }
+    ]
+   },
+   {
+    "age": "Castle Age",
+    "items": [
+     {
+      "name": "Istanbul Observatory",
+      "icon": "/img/aoe4/buildings/aoe4-istanbulobservatory.png",
+      "text": "- Acts as a University with a larger influence radius. Significantly improves Blacksmith and University production bonus.",
+      "id": "istanbul-observatory"
+     },
+     {
+      "name": "Sea Gate Castle",
+      "icon": "/img/aoe4/buildings/aoe4-seagatecastle.png",
+      "text": "- Acts as a Keep. Traders gain a movement speed bonus and significantly more armor while near any Keep. Increases the damage of all defensive structures.",
+      "id": "sea-gate-castle"
+     }
+    ]
+   }
+  ],
+  "uniqueTechs": [
+   {
+    "id": "janissary-guns",
+    "name": "Janissary Guns",
+    "at": "Archery Range"
+   },
+   {
+    "id": "great-bombard-emplacement",
+    "name": "Great Bombard Emplacement",
+    "at": "Keep"
+   },
+   {
+    "id": "imperial-fleet",
+    "name": "Imperial Fleet",
+    "at": "Dock"
+   },
+   {
+    "id": "field-work",
+    "name": "Field Work",
+    "at": ""
+   },
+   {
+    "id": "mehter-drums",
+    "name": "Mehter Drums",
+    "at": ""
+   },
+   {
+    "id": "anatolian-hills",
+    "name": "Anatolian Hills",
+    "at": ""
+   },
+   {
+    "id": "military-campus",
+    "name": "Military Campus",
+    "at": ""
+   },
+   {
+    "id": "akinji-system",
+    "name": "Akinji System",
+    "at": ""
+   },
+   {
+    "id": "extensive-fortifications",
+    "name": "Extensive Fortifications",
+    "at": ""
+   },
+   {
+    "id": "advanced-academy",
+    "name": "Advanced Academy",
+    "at": ""
+   },
+   {
+    "id": "janissary-company",
+    "name": "Janissary Company",
+    "at": ""
+   },
+   {
+    "id": "pax-ottomana",
+    "name": "Pax Ottomana",
+    "at": ""
+   },
+   {
+    "id": "siege-crews",
+    "name": "Siege Crews",
+    "at": ""
+   },
+   {
+    "name": "Great Bombard",
+    "at": ""
+   },
+   {
+    "id": "trade-bags",
+    "name": "Trade Bags",
+    "at": ""
+   }
+  ],
+  "uniqueUnits": [
+   "mehter",
+   "sipahi",
+   "akinji",
+   "janissary",
+   "great-bombard",
+   "grand-galley"
+  ],
+  "uniqueBuildings": [
+   "military-school"
+  ],
+  "units": [
+   "villager",
+   "trader",
+   "monk",
+   "fishing-boat",
+   "trade-ship",
+   "transport-ship",
+   "archer-ship",
+   "springald-ship",
+   "incendiary-ship",
+   "warship",
+   "grand-galley",
+   "spearman",
+   "man-at-arms",
+   "archer",
+   "crossbowman",
+   "akinji",
+   "janissary",
+   "scout",
+   "lancer",
+   "mehter",
+   "sipahi",
+   "battering-ram",
+   "siege-tower",
+   "springald",
+   "mangonel",
+   "counterweight-trebuchet",
+   "ribauldequin",
+   "great-bombard",
+   "wynguard-footman"
+  ]
+ },
+ {
+  "id": "byzantines",
+  "name": "Byzantines",
+  "wikiTitle": "Byzantines (Age of Empires IV)",
+  "flag": "/img/aoe4/civs/byzantines-aoe4.png",
+  "expansion": "The Sultans Ascend",
+  "continent": "Europe",
+  "focus": "City planning, mercenaries, and defense",
+  "difficulty": 3,
+  "period": "330 - 1453 CE",
+  "overview": "The Byzantines are a playable European civilization in Age of Empires IV: The Sultans Ascend based on the Byzantine Empire, the common name given to the medieval Eastern Roman Empire.\nTheir variant civilization is the Macedonian Dynasty.",
+  "civOverview": "",
+  "strengths": [
+   "The Byzantines bolster their forces by using Olive Oil, a fifth resource unique to this civilization, to hire a vast array of mercenary forces. The civilization gains access to Olive Oil over time by gathering from the unique Olive Grove that replaces the standard Farm. With access to such a broad roster of units and mercenaries, the Byzantine's highly varied army is capable of adapting to whatever they encounter.",
+   "Additionally, networks of Aqueducts and Cisterns provide water to all corners of the Byzantines' empire, providing a variety of enhancements to all nearby Villagers and buildings. As more Cisterns are connected, the water level increases, improving their effectiveness.",
+   "Engulf your opponents in fire and flame by spreading Greek Fire with Trebuchets, Dromons, and Cheirosiphons. First invented by the Byzantines in 672, the Cheirosiphon was a hand-held Greek Fire projector used to great effect on both water and land, creating lasting patches of sticky burning ground wherever it landed."
+  ],
+  "bonuses": [
+   {
+    "title": "",
+    "items": [
+     "Field Stones: Whenever a building is constructed, a small amount of stone is generated, with larger buildings providing a larger bonus. The amount of stone generated per building is given by 2*n^2where n is the length of the building side in tiles. This corresponds to the following stone amounts: 2 x 2 building: 8 stone 3 x 3 building: 18 stone 4 x 4 building: 32 stone 6 x 6 building (Wonder): 72 stone",
+     "Olive Oil: Collect Olive Oil that is used to hire mercenary units.: Villagers generate +50% olive oil when gathering from Berry Bushes, +15% from Olive Groves, and +10% from Shore Fish. Fishing Boats generate +20% olive oil. Traders provide +20% olive oil on trades. Olive Oil can be traded at the Market, just like common resources.",
+     "Mercenaries: Purchase contracts or establish control of Trade Posts to recruit unique units from other civilizations with Olive Oil at the Mercenary House.",
+     "Cisterns and Aqueducts: Cisterns provide nearby Villagers with boosted gather rates and an influence that enhances nearby buildings, improving unit production speed, research speed, or building defense. Construct an Aqueduct network and connect them to Cisterns to increase its bonus output.",
+     "Greek Fire: Cheirosiphons along with upgraded Dromons and Trebuchets fling Greek Fire with their attacks, engulfing the area in flames for damage over time.",
+     "Mangonel Emplacements: Outposts and Keeps can be upgraded with the unique Mangonel Emplacement instead of Springald Emplacement, which excel against tightly packed enemies. Stone Wall Towers come equipped with this emplacement by default instead of Springalds.",
+     "Transport Ships temporarily increase the move speed of units when unloading."
+    ]
+   }
+  ],
+  "startingResources": {
+   "food": 200,
+   "wood": null,
+   "gold": 100,
+   "stone": 100,
+   "olive oil": 100
+  },
+  "landmarks": [
+   {
+    "age": "Dark Age",
+    "items": [
+     {
+      "name": "Grand Winery",
+      "icon": "/img/aoe4/buildings/aoe4-grandwinery.png",
+      "text": "- Acts as a Mill and Monastery. Provides a +60% Olive Oil production boost to farming Villagers within a 6.25 tile radius. Garrisoned Relics generate Olive Oil instead of Gold.",
+      "id": "grand-winery"
+     },
+     {
+      "name": "Imperial Hippodrome",
+      "icon": "/img/aoe4/buildings/aoe4-imperialhippodrome.png",
+      "text": "- Acts as a Stable. Produces \"Supply Points\" every 30 seconds, up to a maximum of 45. Supply Points can be spent to activate the unique Triumph ability for one second per point collected. Triumph boosts the move speed and damage of all cavalry, while also granting them regeneration.",
+      "id": "imperial-hippodrome"
+     }
+    ]
+   },
+   {
+    "age": "Feudal Age",
+    "items": [
+     {
+      "name": "Cistern of the First Hill",
+      "icon": "/img/aoe4/buildings/aoe4-cisternofthefirsthill.png",
+      "text": "- Acts as a Cistern. Provides a powerful healing effect via the Pilgrim Flask ability.",
+      "id": "cistern-of-the-first-hill"
+     },
+     {
+      "name": "Golden Horn Tower",
+      "icon": "/img/aoe4/buildings/aoe4-goldenhorntower.png",
+      "text": "- Automatically recruits unlocked mercenaries at no cost, but with a longer training time.",
+      "id": "golden-horn-tower"
+     }
+    ]
+   },
+   {
+    "age": "Castle Age",
+    "items": [
+     {
+      "name": "Foreign Engineering Company",
+      "icon": "/img/aoe4/buildings/aoe4-foreignengineeringcompany.png",
+      "text": "- Allows the training of siege engines not normally available to the Byzantines by purchasing them with Olive Oil. Also provides unique upgrades to mercenaries from their original civilizations.",
+      "id": "foreign-engineering-company"
+     },
+     {
+      "name": "Palatine School",
+      "icon": "/img/aoe4/buildings/aoe4-palatineschool.png",
+      "text": "- Has a 30% chance to generate an additional, free unit from the core Byzantine roster of unique units when they are trained elsewhere.",
+      "id": "palatine-school"
+     }
+    ]
+   }
+  ],
+  "uniqueTechs": [
+   {
+    "id": "teardrop-shields",
+    "name": "Teardrop Shields",
+    "at": "Blacksmith) - Cataphract: +1 armor, Limitanei: +15% move speed, Varangian Guard: +15% attack speed."
+   },
+   {
+    "id": "expilatores",
+    "name": "Expilatores",
+    "at": "Stable) - Horseman: +2 damage vs. Workers. Workers killed by Horsemen award +30 gold."
+   },
+   {
+    "id": "numeri",
+    "name": "Numeri",
+    "at": "Stable) - Enemy units damaged by Cataphract Trample receive +15% damage for 12 seconds."
+   },
+   {
+    "id": "trapezites",
+    "name": "Trapezites",
+    "at": "Stable) - Scouts increase the torch damage of nearby units by 25%."
+   },
+   {
+    "id": "greek-fire-projectiles",
+    "name": "Greek Fire Projectiles",
+    "at": "Siege Workshop - replaces Geometry) - Counterweight Trebuchet: +30% damage; their projectiles spread Greek Fire, dealing area damage."
+   },
+   {
+    "id": "border-settlements",
+    "name": "Border Settlements",
+    "at": "House) - House: +7 tiles Line of Sight, +500% build speed."
+   },
+   {
+    "id": "ferocious-speed",
+    "name": "Ferocious Speed",
+    "at": "Barracks) - Varangian Guard: +30% move speed while Berserking"
+   },
+   {
+    "id": "heavy-dromon",
+    "name": "Heavy Dromon",
+    "at": "Dock - replaces Springald Crews and Swivel Cannon) - Dromons leave burning Area of Effect with attack. Man the Sails cooldown reduced to 20 seconds."
+   },
+   {
+    "id": "liquid-explosives",
+    "name": "Liquid Explosives",
+    "at": "Dock) - incendiary ship: Deal full damage to all enemies within explosion radius."
+   }
+  ],
+  "uniqueUnits": [
+   "limitanei",
+   "cheirosiphon",
+   "cataphract",
+   "varangian-guard",
+   "dromon"
+  ],
+  "uniqueBuildings": [
+   "cistern",
+   "aqueduct",
+   "olive-grove",
+   "mercenary-house"
+  ],
+  "units": [
+   "villager",
+   "trader",
+   "monk",
+   "fishing-boat",
+   "trade-ship",
+   "transport-ship",
+   "archer-ship",
+   "incendiary-ship",
+   "warship",
+   "dromon",
+   "limitanei",
+   "varangian-guard",
+   "archer",
+   "crossbowman",
+   "handcannoneer",
+   "scout",
+   "horseman",
+   "cataphract",
+   "siege-tower",
+   "springald",
+   "mangonel",
+   "counterweight-trebuchet",
+   "bombard",
+   "cheirosiphon",
+   "wynguard-footman",
+   "huihui-pao"
+  ]
+ },
+ {
+  "id": "japanese",
+  "name": "Japanese",
+  "wikiTitle": "Japanese (Age of Empires IV)",
+  "flag": "/img/aoe4/civs/japanese-aoe4.png",
+  "expansion": "The Sultans Ascend",
+  "continent": "Asia",
+  "focus": "Agriculture, bannermen, infantry",
+  "difficulty": 2,
+  "period": "794-1616 CE",
+  "overview": "The Japanese are a playable Asian civilization in Age of Empires IV: The Sultans Ascend.\nTheir variant civilization is the Sengoku Daimyo.",
+  "civOverview": "",
+  "strengths": [
+   "The Japanese civilization begin Age 1 with multi-purpose buildings that offer unique options for early strategy and are excellent at producing Fishing Ships quickly.",
+   "They focus on localized economy supported by Daimyo from Town Centers. Once upgraded into a Daimyo Manor, villagers working farms in the surrounding area will receive a large bonus and Samurai Bannermen become available to produce.",
+   "A vast roster of infantry, primarily focused on the Samurai, defend the territory and lead the battle with Samurai Bannermen. Bannermen support infantry and cavalry with attack bonuses and the Samurai offer excellent front-line support with their Deflective Armor, an ability which periodically blocks attacks."
+  ],
+  "bonuses": [
+   {
+    "title": "",
+    "items": [
+     "Daimyo: Town Centers can be upgraded into special buildings called the Daimyo Manor, Daimyo Palace, and Shogunate Castle sequentially. Respectively, these buildings: Increase the gather rate from Farms of nearby Villagers by 20%, 40%, 60%, Increase the capacity of Samurai Bannerman by +1, +2, +3, Grant +1000 hit points each and add an extra projectile",
+     "Hatamoto Samurai: Field elite melee infantry, ranged infantry, and cavalry Samurai Bannermen that provide +15% bonus damage to nearby units of the same type. Bannermen Samurai drop their banners when killed, providing the same effect for a duration.",
+     "Farmhouse & Forge: The Forge is a Gold and Stone drop-off and replaces the Mining Camp and Blacksmith. Additionally, it provides an extra melee damage technology in the Dark Age (I).",
+     "Calm of Mind: Produce Samurai in the Dark Age (I). Samurai have the Deflective Armor ability which can periodically block melee or ranged attacks.",
+     "Oda's Fortress: Access a more powerful Keep (called Castle) in the Imperial Age (IV) that comes with increased health and Rocket Emplacements for a higher cost. Rockets attack quickly and deal massive damage to single targets.",
+     "Silver Mining: 20% of Gold dropped-off is received as bonus Stone, and vice versa.",
+     "Religious Choice: Select between Shinto and Buddhism with your choice of Age III Landmark. If choosing Shinto, you unlock the Shinto Priest. If choosing Buddhism, you unlock the Buddhist Monk. These religious units offer unique bonuses.",
+     "Fishing Village: Fishing Boats cost -25% (56 wood).",
+     "Samurai Districts: Barracks cost -50% wood*"
+    ]
+   }
+  ],
+  "startingResources": {
+   "food": 200,
+   "wood": 150,
+   "gold": 100
+  },
+  "landmarks": [
+   {
+    "age": "Dark Age",
+    "items": [
+     {
+      "name": "Koka Township",
+      "icon": "/img/aoe4/buildings/aoe4-kokatownship.png",
+      "text": "- Allows training of Shinobi.",
+      "id": "koka-township"
+     },
+     {
+      "name": "Kura Storehouse",
+      "icon": "/img/aoe4/buildings/aoe4-kurastorehouse.png",
+      "text": "- Serves as a drop-off location for all resources, can garrison units, and contains all economic technologies available at the Farmhouse, Forge, and Lumber Camp. Periodically generates free Farms in the surrounding area. When Farms can no longer be created, the Storehouse generates Wood instead.",
+      "id": "kura-storehouse"
+     }
+    ]
+   },
+   {
+    "age": "Feudal Age",
+    "items": [
+     {
+      "name": "Floating Gate",
+      "icon": "/img/aoe4/buildings/aoe4-floatinggate.png",
+      "text": "- Allows training Shinto Priests, and unlocks the Shinto Shrine, which contains unique technologies. Periodically produces Shinto Priests holding a Yorishiro, including one when constructed.",
+      "id": "floating-gate"
+     },
+     {
+      "name": "Temple of Equality",
+      "icon": "/img/aoe4/buildings/aoe4-templeofequality.png",
+      "text": "- Acts as a Buddhist Temple. Allows training Buddhist Monks, and unlocks the Buddhist Temple, which contains unique technologies.",
+      "id": "temple-of-equality"
+     }
+    ]
+   },
+   {
+    "age": "Castle Age",
+    "items": [
+     {
+      "name": "Castle of the Crow",
+      "icon": "/img/aoe4/buildings/aoe4-castleofthecrow.png",
+      "text": "- Acts as a Castle. Periodically generates Treasure Caravans from neutral Trade Posts, which deliver a shipment of all resources.",
+      "id": "castle-of-the-crow"
+     },
+     {
+      "name": "Tanegashima Gunsmith",
+      "icon": "/img/aoe4/buildings/aoe4-tanegashimagunsmith.png",
+      "text": "- Can train various gunpowder units, including the Ozutsu and the Ribauldequin. Produces \"stockpiles\" every 30 seconds, which can be used to instantly produce units at no cost.",
+      "id": "tanegashima-gunsmith"
+     }
+    ]
+   }
+  ],
+  "uniqueTechs": [
+   {
+    "id": "odachi",
+    "name": "Odachi",
+    "at": "Equips Samurai with an Odachi, a long sword that deals +4 bonus damage against infantry. (Barracks"
+   },
+   {
+    "id": "nagae-yari",
+    "name": "Nagae Yari",
+    "at": "Equips Spearmen with a stronger spear that increases weapon range by +20% and damage against cavalry by +15%. (Barracks"
+   },
+   {
+    "id": "kabura-ya-whistling-arrow",
+    "name": "Kabura-ya Whistling Arrow",
+    "at": "Grants ability to Onna-Musha: Fire a whistling arrow when an enemy is detected, increases move speed for 10 seconds. (Archery Range"
+   },
+   {
+    "id": "do-maru-armor",
+    "name": "Do-maru Armor",
+    "at": "Mounted Samurai move 10% faster as long as their Deflective Armor charge is full. (Stable"
+   },
+   {
+    "id": "elite-army-tactics",
+    "name": "Oda Tactics",
+    "at": "Increases the health and damage of melee infantry by 15%, and torch damage of melee infantry by 20%. (University"
+   },
+   {
+    "id": "copper-plating",
+    "name": "Copper Plating",
+    "at": "Improves the fire armor and ranged armor of ships. (Dock"
+   },
+   {
+    "id": "tawara",
+    "name": "Tawara",
+    "at": "Increases the carry capacity of Villagers by +3, movement speed by +7%, and grant +25% gather rate from Berry Bushes. (1/3"
+   },
+   {
+    "id": "takezaiku",
+    "name": "Takezaiku",
+    "at": "Increases the carry capacity of Villagers by +3, movement speed by +7%, and grant +25% gather rate from Berry Bushes. (2/3"
+   },
+   {
+    "id": "fudasashi",
+    "name": "Fudasashi",
+    "at": "Increases the carry capacity of Villagers by +3, movement speed by +7%, and grant +25% gather rate from Berry Bushes. (3/3"
+   },
+   {
+    "id": "tatara",
+    "name": "Tatara",
+    "at": "Dark Age research. Melee damage +1"
+   },
+   {
+    "id": "hizukuri",
+    "name": "Hizukuri",
+    "at": "Feudal Age research. Melee damage +1"
+   },
+   {
+    "id": "kobuse-gitae",
+    "name": "Kobuse-gitae",
+    "at": "Castle Age research. Melee damage +1"
+   },
+   {
+    "id": "yaki-ire",
+    "name": "Yaki-ire",
+    "at": "Imperial Age research. Melee damage +1"
+   },
+   {
+    "id": "zen",
+    "name": "Zen",
+    "at": "Buddhist Monks generate +25 gold every 60 seconds"
+   },
+   {
+    "id": "nehan",
+    "name": "Nehan",
+    "at": "Upgrades Buddhist Conversion to Nehan Conversion, which has 25% shorter cooldown and additionally improves nearby allied units' movement speed by +25% when cast"
+   },
+   {
+    "id": "five-mountain-ministries",
+    "name": "Five Mountain Ministries",
+    "at": "Buddhist Temples automatically cast Sohai's Sutra on a nearby enemy every 6 seconds"
+   },
+   {
+    "id": "shinto-rituals",
+    "name": "Shinto Rituals",
+    "at": "Increases the Shinto Priest's healing rate by +60%, health by +40, and move speed by +15%"
+   },
+   {
+    "id": "gion-festival",
+    "name": "Gion Festival",
+    "at": "All buildings gain +2 Line of Sight. Every 3 minutes all economic units heal for 100% of their max health over 3 seconds"
+   },
+   {
+    "id": "bunrei",
+    "name": "Bunrei",
+    "at": "Increases the maximum number of Yorishiro by +2. Immediately spawns 2 Yorishiro at the Floating Gate"
+   },
+   {
+    "id": "daimyo-manor",
+    "name": "Daimyo Manor",
+    "at": "Costs 175 stone. +1 limit to Samurai Bannermen. Additionally adds another arrowslit."
+   },
+   {
+    "id": "daimyo-palace",
+    "name": "Daimyo Palace",
+    "at": "Costs 600 stone. +2 limit to Samurai Bannermen. Additionally adds +2 fire armor."
+   },
+   {
+    "id": "shogunate-castle",
+    "name": "Shogunate Castle",
+    "at": "Costs 1,200 stone. +3 limit to Samurai Bannermen. Additionally adds +3 fire armor, and equips a rocket emplacement."
+   }
+  ],
+  "uniqueUnits": [
+   "yumi-ashigaru",
+   "shinobi",
+   "onna-musha",
+   "onna-bugeisha",
+   "ozutsu",
+   "shinto-priest",
+   "buddhist-monk",
+   "treasure-caravan",
+   "atakebune",
+   "samurai",
+   "mounted-samurai",
+   "katana-bannerman",
+   "yumi-bannerman",
+   "uma-bannerman"
+  ],
+  "uniqueBuildings": [
+   "farmhouse",
+   "forge",
+   "shinto-shrine",
+   "buddhist-temple",
+   "castle"
+  ],
+  "units": [
+   "villager",
+   "trader",
+   "monk",
+   "shinto-priest",
+   "buddhist-monk",
+   "fishing-boat",
+   "trade-ship",
+   "transport-ship",
+   "archer-ship",
+   "springald-ship",
+   "incendiary-ship",
+   "atakebune",
+   "spearman",
+   "onna-bugeisha",
+   "samurai",
+   "katana-bannerman",
+   "handcannoneer",
+   "yumi-ashigaru",
+   "onna-musha",
+   "yumi-bannerman",
+   "scout",
+   "horseman",
+   "mounted-samurai",
+   "uma-bannerman",
+   "battering-ram",
+   "siege-tower",
+   "springald",
+   "mangonel",
+   "counterweight-trebuchet",
+   "bombard",
+   "ribauldequin",
+   "wynguard-footman",
+   "shinobi",
+   "treasure-caravan",
+   "ozutsu"
+  ]
+ },
+ {
+  "id": "ayyubids",
+  "name": "Ayyubids",
+  "wikiTitle": "Ayyubids",
+  "flag": "/img/aoe4/civs/ayyubids-aoe4.png",
+  "parent": "abbasid-dynasty",
+  "expansion": "The Sultans Ascend",
+  "continent": "Asia (Middle East), Africa (North)",
+  "focus": "Adaptable, Camels, City planning",
+  "difficulty": 2,
+  "period": "750 - 1517 CE",
+  "overview": "The Ayyubids are a variant of the Abbasid Dynasty in Age of Empires IV: The Sultans Ascend. The civilization is based on the Ayyubid dynasty established by Saladin in 1171.",
+  "civOverview": "",
+  "strengths": [
+   "The House of Wisdom for the Ayyubids selects between two powerful bonuses at each wing when advancing to the next Age. The remaining wings will then increase their bonuses for the next Age selection, offering endless strategic possibilities. Some present immediate value, while others bring long-term investment opportunities. The major strength of the Ayyubids is the ability to adapt their House of Wisdom to fit their needs.",
+   "The Ayyubids features a unit roster brimming with tricky abilities. Early on, the Desert Raider causes confusion in the enemy ranks with its mastery of both melee and ranged combat. With the Infantry Support technology, their camels gain increased durability when supported by nearby infantry. Later, their unique mangonel – the Manjaniq – can switch to a fire projectile mode, dealing devastating damage to buildings and units in a large area."
+  ],
+  "bonuses": [
+   {
+    "title": "",
+    "items": [
+     "Adaptable Commander: Instead of building landmarks, Age up without the need for Villagers at the House of Wisdom by upgrading up to four wings - Economic, Military, Culture, and Trade - with two unique choices per wing. Each of these choices grants immediate bonuses which grow more powerful when constructed in later ages.",
+     "Camel Fighters: Camel units spook enemy horse cavalry with their presence, reducing damage of nearby enemy horse cavalry by -20%.",
+     "Siegecraft Masters: Infantry units are able to construct Battering Rams and Siege Towers from the Dark Age without researching Siege Engineering. They can also construct Springalds and Manjaniqs from the Castle Age. The Ayyubids have access to two unique siege weapons and one unique siege upgrade.",
+     "Grand Orchards: Constructing the Mill near Berry Bushes create Orchards, which increases the amount of food available per bush by 100 (from 250 to 350 Food per Berry Bush). Villagers gather from Berry Bushes 25% faster, but cannot gather from Boar. Villagers carry +3 food from Berry Bushes.",
+     "Trade Economy: Land Traders are 33% cheaper.",
+     "Dockyards: Docks are 50% cheaper.",
+     "Golden Age: Enter a Golden Age by building structures within the influence of the House of Wisdom, increasing resource gather rate, research times, and production speed. Buildings within this influence gain +5 fire armor."
+    ]
+   }
+  ],
+  "startingResources": {
+   "food": 200,
+   "wood": 200,
+   "gold": 100
+  },
+  "landmarks": [
+   {
+    "age": null,
+    "items": [
+     {
+      "name": "House of Wisdom",
+      "icon": "/img/aoe4/buildings/aoe4-houseofwisdom.png",
+      "text": "- Used to Age up through the Economic Wing, Trade Wing, Military Wing or Culture Wing.",
+      "id": "house-of-wisdom"
+     }
+    ]
+   }
+  ],
+  "uniqueTechs": [
+   {
+    "id": "sultans-mamluks",
+    "name": "Sultan's Mamluks",
+    "at": "Blacksmith"
+   },
+   {
+    "id": "infantry-support",
+    "name": "Infantry Support",
+    "at": "Blacksmith"
+   },
+   {
+    "id": "siege-carpentry",
+    "name": "Siege Carpentry",
+    "at": "Siege Workshop"
+   },
+   {
+    "id": "phalanx",
+    "name": "Phalanx",
+    "at": "Barracks"
+   },
+   {
+    "id": "teak-masts",
+    "name": "Teak Masts",
+    "at": "Dock"
+   }
+  ],
+  "uniqueUnits": [
+   "desert-raider",
+   "tower-of-the-sultan",
+   "camel-lancer",
+   "dervish",
+   "mangonel",
+   "ghulam",
+   "trade-caravan",
+   "atabeg",
+   "bedouin-skirmisher",
+   "bedouin-swordsman"
+  ],
+  "uniqueBuildings": [],
+  "units": [
+   "villager",
+   "trade-caravan",
+   "monk",
+   "dervish",
+   "fishing-boat",
+   "trade-ship",
+   "transport-ship",
+   "archer-ship",
+   "springald-ship",
+   "incendiary-ship",
+   "warship",
+   "spearman",
+   "ghulam",
+   "archer",
+   "crossbowman",
+   "handcannoneer",
+   "scout",
+   "horseman",
+   "desert-raider",
+   "camel-lancer",
+   "battering-ram",
+   "siege-tower",
+   "springald",
+   "mangonel",
+   "counterweight-trebuchet",
+   "culverin",
+   "tower-of-the-sultan",
+   "atabeg",
+   "bedouin-skirmisher",
+   "bedouin-swordsman",
+   "wynguard-footman"
+  ]
+ },
+ {
+  "id": "jeanne-darc",
+  "name": "Jeanne d'Arc",
+  "wikiTitle": "Jeanne d'Arc",
+  "flag": "/img/aoe4/civs/jeanne-d-arc-aoe4.png",
+  "parent": "french",
+  "expansion": "The Sultans Ascend",
+  "continent": "Europe",
+  "focus": "Trade, Cavalry and Hero",
+  "difficulty": 3,
+  "period": "1412 - 1431 CE",
+  "overview": "Jeanne d'Arc is a variant of Age of Empires IV's French civilization and available with The Sultans Ascend. She has a campaign dedicated to her and also appears as a hero in Age of Empires II.",
+  "civOverview": "",
+  "strengths": [
+   "Jeanne d'Arc's presence on the battlefield is far reaching, featuring abilities that deal damage, heal allies, and inspire villagers and soldiers alike. Progress Jeanne through four levels, with each tier offering a new choice that enables Jeanne d'Arc to support her army.",
+   "In the Dark Age, Jeanne takes the role of a villager who gains experience by constructing buildings and gathering resources. Once level 2 is reached, Jeanne d'Arc must choose her path – equipping a sword or bow to fight with and unlocking several new abilities which can turn the tides of battle.",
+   "From Level 2 and on, Jeanne d'Arc gains experience by engaging in combat. By late game, Jeanne has completed the Journey of a Hero and is fielding large armies supported by her powerful abilities and companions."
+  ],
+  "bonuses": [
+   {
+    "title": "",
+    "items": [
+     "Journey of a Hero: Players control the hero Jeanne d'Arc. She gains experience for completing tasks such as gathering resources, constructing buildings, and participating in combat. With enough experience she can level up to improve her statistics and unlock powerful economic and combat abilities.",
+     "Royal Stallions: Get access to the Royal Knight, the French version of the heavy cavalry unit, in the Feudal Age",
+     "Galvanized Economy: Economic technologies are 35% cheaper.",
+     "Trade Economy: Trade Posts are fully revealed on the map (and minimap) at the start of the game. Traders and Trade Ships can return any combination of Food, Wood, or Gold to Markets and Docks, split evenly between the resources selected. Trade Ships return a 20% bonus consisting of all resources. Docks provide 10 population space.*",
+     "The springald ship (called War Cog) costs -35 food and has +1 ranged armor"
+    ]
+   }
+  ],
+  "startingResources": {
+   "food": 200,
+   "wood": 150,
+   "gold": 100
+  },
+  "landmarks": [
+   {
+    "age": "Dark Age",
+    "items": [
+     {
+      "name": "Chamber of Commerce",
+      "icon": "/img/aoe4/buildings/aoe4-chamberofcommerce.png",
+      "text": "- Acts as a Market. Trains one free Trader for every economic technology researched.",
+      "id": "chamber-of-commerce"
+     },
+     {
+      "name": "School of Cavalry",
+      "icon": "/img/aoe4/buildings/aoe4-schoolofcavalry.png",
+      "text": "- Acts as a Stable. All Stables produce units 20% faster.",
+      "id": "school-of-cavalry"
+     }
+    ]
+   },
+   {
+    "age": "Feudal Age",
+    "items": [
+     {
+      "name": "Guild Hall",
+      "icon": "/img/aoe4/buildings/aoe4-guildhall.png",
+      "text": "- Generates and stores resources over time. The more resources stored, the faster they are generated. The rate is reset when a resource is collected.",
+      "id": "guild-hall"
+     },
+     {
+      "name": "Royal Institute",
+      "icon": "/img/aoe4/buildings/aoe4-royalinstitute.png",
+      "text": "- Houses all technologies unique to the civilization. Research at the Landmark is 30% cheaper and ignores Age requirements.",
+      "id": "royal-institute"
+     }
+    ]
+   },
+   {
+    "age": "Castle Age",
+    "items": [
+     {
+      "name": "College of Artillery",
+      "icon": "/img/aoe4/buildings/aoe4-collegeofartillery.png",
+      "text": "- Trains Royal variants of gunpowder siege units, which cost 25% less gold, deal 30% more damage, and have additional abilities compared to their regular versions. It can also research gunpowder and siege technologies, and trains units and researches technologies 50% faster.",
+      "id": "college-of-artillery"
+     },
+     {
+      "name": "Red Palace",
+      "icon": "/img/aoe4/buildings/aoe4-redpalace.png",
+      "text": "- Acts as an improved Keep, with high-damage Arbalest Emplacements already installed. Garrisoned units add additional arbalests. Also unlocks Arbalest Emplacements on all Town Centers and Keeps.",
+      "id": "red-palace"
+     }
+    ]
+   }
+  ],
+  "uniqueTechs": [
+   {
+    "id": "companion-equipment",
+    "name": "Companion Equipment",
+    "at": "Barracks/Stable"
+   },
+   {
+    "id": "ordinance-company",
+    "name": "Ordinance Company",
+    "at": "Blacksmith"
+   },
+   {
+    "id": "chivalry",
+    "name": "Chivalry",
+    "at": "Stable"
+   },
+   {
+    "id": "cantled-saddles",
+    "name": "Cantled Saddles",
+    "at": "Stable"
+   },
+   {
+    "id": "gambesons",
+    "name": "Gambesons",
+    "at": "Archery Range"
+   },
+   {
+    "id": "crossbow-stirrups",
+    "name": "Crossbow Stirrups",
+    "at": "Archery Range"
+   },
+   {
+    "id": "royal-bloodlines",
+    "name": "Royal Bloodlines",
+    "at": "University"
+   },
+   {
+    "id": "long-guns",
+    "name": "Long Guns",
+    "at": "Dock"
+   },
+   {
+    "id": "merchant-guilds",
+    "name": "Merchant Guilds",
+    "at": "Market"
+   }
+  ],
+  "uniqueUnits": [
+   "royal-knight",
+   "arbaletrier",
+   "galleass",
+   "cannon",
+   "jeannes-champion",
+   "jeannes-rider"
+  ],
+  "uniqueBuildings": [],
+  "units": [
+   "villager",
+   "trader",
+   "monk",
+   "fishing-boat",
+   "trade-ship",
+   "transport-ship",
+   "archer-ship",
+   "springald-ship",
+   "incendiary-ship",
+   "warship",
+   "galleass",
+   "spearman",
+   "man-at-arms",
+   "jeannes-champion",
+   "archer",
+   "handcannoneer",
+   "arbaletrier",
+   "scout",
+   "horseman",
+   "jeannes-rider",
+   "royal-knight",
+   "battering-ram",
+   "siege-tower",
+   "springald",
+   "mangonel",
+   "counterweight-trebuchet",
+   "ribauldequin",
+   "cannon",
+   "wynguard-footman"
+  ]
+ },
+ {
+  "id": "order-of-the-dragon",
+  "name": "Order of the Dragon",
+  "wikiTitle": "Order of the Dragon",
+  "flag": "/img/aoe4/civs/order-of-the-dragon-aoe4.png",
+  "parent": "holy-roman-empire",
+  "expansion": "The Sultans Ascend",
+  "continent": "Europe",
+  "focus": "Quality, infantry, defense",
+  "difficulty": 1,
+  "period": "1408-1437 CE",
+  "overview": "Order of the Dragon are a variant civilization of Age of Empires IV's Holy Roman Empire and available with The Sultans Ascend. They are based on the chivalric order founded in 1408 by Sigismund of Luxembourg, who was then King of Hungary and Croatia (r. 1387–1437) and later became Holy Roman Emperor (r. 1433–1437).",
+  "civOverview": "",
+  "strengths": [
+   "Although more expensive than other civilizations, the soldiers of the Order of the Dragon stand without equal. Playing the Order of the Dragon means commanding a small, elite force that is not to be underestimated.",
+   "Equipped with superior armor, weaponry, and training, the Order of the Dragon's military lives longer, hits harder, and attacks from greater range than their counterparts. Each unit has specific traits that enhance its capabilities, allowing players to employ a variety of powerful military compositions and counters to thwart their enemies.",
+   "A focus on quality carries over into the Order of the Dragon's economy. Villagers are more expensive, but are hardier, gather faster, and construct buildings more quickly."
+  ],
+  "bonuses": [
+   {
+    "title": "",
+    "items": [
+     "Efficient Villagers: Gilded Villagers gather 27% quicker, construct and repair buildings 20% faster, but cost 20% more food to produce. Start out with 5 Gilded Villagers.",
+     "Religious Zeal: Prelates can place Relics in Outposts, Keeps, and Stone Wall Towers to improve their armor and damage by 25%*, and range and Line of Sight by 20%. Relics placed in Docks increase ship attack speed by +5% per Relic (Max +25%). Relics in these buildings generate gold at the normal rate as if they were placed in a Monastery.",
+     "Emplacement Architecture: Emplacements are 20% cheaper. Outpost Line of Sight increased by 20%.",
+     "Pushcarts: Gilded Villagers carry 40% more resources than other civilizations.",
+     "Influence: Town Centers grant the Emergency Repairs ability to buildings under its influence.",
+     "Gilded Units: All Order of the Dragon units have improved stats compared to their standard counterparts, with compensatory penalties in cost, population space, and/or training time. The Gilded Man-at-Arms is available in the Feudal Age."
+    ]
+   }
+  ],
+  "startingResources": {
+   "food": 200,
+   "wood": 200,
+   "gold": 100
+  },
+  "landmarks": [
+   {
+    "age": "Dark Age",
+    "items": [
+     {
+      "name": "Aachen Chapel",
+      "icon": "/img/aoe4/buildings/aoe4-aachenchapel.png",
+      "text": "- Serves as a drop-off location for all resources, and provides a +15% gather rate bonus to Villagers within a 7.5 tile radius.",
+      "id": "aachen-chapel"
+     },
+     {
+      "name": "Meinwerk Palace",
+      "icon": "/img/aoe4/buildings/aoe4-meinwerkpalace.png",
+      "text": "- Acts as a Blacksmith. Technologies researched at the Landmark cost 50% less and research 50% faster. Also contains several technologies unique to the Palace.",
+      "id": "meinwerk-palace"
+     }
+    ]
+   },
+   {
+    "age": "Feudal Age",
+    "items": [
+     {
+      "name": "Burgrave Palace",
+      "icon": "/img/aoe4/buildings/aoe4-burgravepalace.png",
+      "text": "- Acts as a Barracks. Produces units 35% faster and with a 35% discount. Also researches technologies 35% faster.",
+      "id": "burgrave-palace"
+     },
+     {
+      "name": "Regnitz Cathedral",
+      "icon": "/img/aoe4/buildings/aoe4-regnitzcathedral.png",
+      "text": "- Acts as a Monastery. Relics garrisoned in buildings generate 100% more gold.",
+      "id": "regnitz-cathedral"
+     }
+    ]
+   },
+   {
+    "age": "Castle Age",
+    "items": [
+     {
+      "name": "Elzbach Palace",
+      "icon": "/img/aoe4/buildings/aoe4-elzbachpalace.png",
+      "text": "- Acts as an improved Keep with 50% more hit points. All friendly buildings within its influence take 33% less damage.",
+      "id": "elzbach-palace"
+     },
+     {
+      "name": "Palace of Swabia",
+      "icon": "/img/aoe4/buildings/aoe4-palaceofswabia.png",
+      "text": "- Acts as a Town Center. Produces Villagers 200% faster and with a 66% discount. The cost to build this Landmark is reduced by 10%.",
+      "id": "palace-of-swabia"
+     }
+    ]
+   }
+  ],
+  "uniqueTechs": [
+   {
+    "id": "war-horses",
+    "name": "War Horses",
+    "at": "Stable"
+   },
+   {
+    "id": "heavy-torches",
+    "name": "Dragon Fire",
+    "at": "Barracks"
+   },
+   {
+    "id": "scale-armor",
+    "name": "Scale Armor",
+    "at": "Archery Range"
+   },
+   {
+    "id": "golden-cuirass",
+    "name": "Golden Cuirass",
+    "at": "Meinwerk Palace"
+   },
+   {
+    "id": "zornhau",
+    "name": "Zornhau",
+    "at": "Meinwerk Palace"
+   },
+   {
+    "id": "bodkin-bolts",
+    "name": "Bodkin Bolts",
+    "at": "Meinwerk Palace"
+   },
+   {
+    "id": "inspired-warriors",
+    "name": "Inspired Warriors",
+    "at": "Monastery"
+   },
+   {
+    "id": "slate-and-stone-construction",
+    "name": "Slate and Stone Construction",
+    "at": "Keep"
+   },
+   {
+    "id": "reinforced-defenses",
+    "name": "Reinforced Defenses",
+    "at": "Keep"
+   },
+   {
+    "id": "fire-stations",
+    "name": "Fire Stations",
+    "at": "Dock"
+   }
+  ],
+  "uniqueUnits": [
+   "gilded-villager",
+   "prelate",
+   "gilded-landsknecht"
+  ],
+  "uniqueBuildings": [],
+  "units": [
+   "gilded-villager",
+   "trader",
+   "monk",
+   "prelate",
+   "fishing-boat",
+   "trade-ship",
+   "transport-ship",
+   "archer-ship",
+   "springald-ship",
+   "incendiary-ship",
+   "warship",
+   "gilded-spearman",
+   "gilded-landsknecht",
+   "gilded-man-at-arms",
+   "gilded-crossbowman",
+   "gilded-archer",
+   "gilded-handcannoneer",
+   "scout",
+   "gilded-horseman",
+   "gilded-knight",
+   "battering-ram",
+   "siege-tower",
+   "springald",
+   "mangonel",
+   "counterweight-trebuchet",
+   "culverin",
+   "wynguard-footman"
+  ]
+ },
+ {
+  "id": "zhu-xis-legacy",
+  "name": "Zhu Xi's Legacy",
+  "wikiTitle": "Zhu Xi's Legacy",
+  "flag": "/img/aoe4/civs/zhu-xis-legacy-aoe4.png",
+  "parent": "chinese",
+  "expansion": "The Sultans Ascend",
+  "continent": "Asia",
+  "focus": "Dynasties, Taxes, Technology",
+  "difficulty": 3,
+  "period": "907 - 1644 CE",
+  "overview": "Zhu Xi's Legacy is a variant of Age of Empires IV's Chinese and available with The Sultans Ascend. The civilization is based on the teachings of Song Dynasty politician and neo-Confucian philosopher Zhu Xi (1130-1200).",
+  "civOverview": "",
+  "strengths": [
+   "Zhu Xi's Legacy is a technological powerhouse. The early bonuses in the Tang and Song Dynasties help the civilization advance faster and build toward a bountiful economic foundation. With a strong industrial framework, they can field vast amounts of Dynasty units early in the game. Combined with the Palace Guard being available in the Feudal Age, Zhu Xi's Legacy can amass great armies of unique units with ease.",
+   "There are many options for improving the Zhu Xi's Legacy's Imperial Officials with unique upgrades, such as faster movement, higher build limits, and improving the Supervise ability. With Imperial Officials catapulting Zhu Xi's Legacy into the midgame, the Yuan Dynasty synergizes with a strong economy by helping produce more military units.",
+   "In the Imperial Age, Zhu Xi's Legacy offers strategic choices for unit upgrades available via Landmarks. The Ming Dynasty improves unique units, making the Zhu Xi's Legacy a force to be reckoned with in the late game."
+  ],
+  "bonuses": [
+   {
+    "title": "",
+    "items": [
+     "Great Dynasties: Enter a new Dynasty by building both Landmarks from an Age to provide access to special bonuses and buildings.: Begin in the Tang Dynasty — Landmark costs are reduced by 15% and the Village is unlocked. Song Dynasty — Build both Dark Age landmarks to reduce the wood cost of all economy and population buildings by 30%. Also unlocks construction of the Granary. Yuan Dynasty — Build both Feudal Age landmarks to provide a 10% discount on all units. Also unlocks construction of the Pagoda Ming Dynasty — Build both Castle Age landmarks to increase damage dealt by unique units by 20%.",
+     "Dynasty Units: Access the Zhuge Nu and the Grenadier without establishing dynasties. Landmarks can unlock powerful Shaolin Monks, Yuan Raiders, and Imperial Guards. Early Palace Guards can be trained in the Feudal Age and Early Grenadiers in the Castle Age.",
+     "Imperial Officials: Zhu Xi's Legacy starts out with only five Villagers instead of the typical six, and also starts out with an Imperial Official. Zhu Xi's Legacy has access to several unique technologies at the Mount Lu Academy and Zhu Xi's Library which vastly improve Imperial Officials.",
+     "Rapid Fabrications: Villagers construct defenses 50% faster and all other buildings 100% faster. Docks work 10% faster.",
+     "Masters of Gunpowder: The Capital Town Center, Keeps, and Outposts use Handcannon Slits instead of Defensive Arrowslits. However, garrisoning units adds arrows like other civilizations. Chemistry is granted for free in the Dark Age (I)."
+    ]
+   },
+   {
+    "title": "Taxes",
+    "items": [
+     "Whenever resources are dropped off by a Villager, 8% of the resources dropped off is generated in tax.",
+     "Whenever resources are dropped off by a Fishing Boat, 4% of the resources dropped off is generated in tax.",
+     "Whenever a unit is produced, 2 gold is generated.",
+     "Whenever a research is completed, 24 gold is generated.",
+     "Exceptions to this are buildings with no way to generate taxes, Town Centers, and Outposts."
+    ]
+   }
+  ],
+  "startingResources": {
+   "food": 150,
+   "wood": 200,
+   "gold": 50
+  },
+  "landmarks": [
+   {
+    "age": "Dark Age",
+    "items": [
+     {
+      "name": "Meditation Gardens",
+      "icon": "/img/aoe4/buildings/aoe4-meditationgardens.png",
+      "text": "- Gradually increases amount resources in nearby Berry Bushes, Gold Veins, Stone Outcroppings, and trees. After a time, generates a one-time boon of resources proportional to surrounding resources remaining.",
+      "id": "meditation-gardens"
+     },
+     {
+      "name": "Jiangnan Tower",
+      "icon": "/img/aoe4/buildings/aoe4-jiangnantower.png",
+      "text": "- Military production buildings constructed within the influence, as well as units produced from these buildings, generate progress towards the production of a free army of units from the landmark.",
+      "id": "jiangnan-tower"
+     }
+    ]
+   },
+   {
+    "age": "Feudal Age",
+    "items": [
+     {
+      "name": "Shaolin Monastery",
+      "icon": "/img/aoe4/buildings/aoe4-shaolinmonastery.png",
+      "text": "- Acts as a Monastery, but trains Shaolin Monks instead of regular Monks.",
+      "id": "shaolin-monastery"
+     },
+     {
+      "name": "Mount Lu Academy",
+      "icon": "/img/aoe4/buildings/aoe4-mountluacademy.png",
+      "text": "- Imperial Officials collect Tax twice as often and also collect an extra 20% of Taxes as food. Contains unique technologies that improve the Imperial Official.",
+      "id": "mount-lu-academy"
+     }
+    ]
+   },
+   {
+    "age": "Castle Age",
+    "items": [
+     {
+      "name": "Zhu Xi's Library",
+      "icon": "/img/aoe4/buildings/aoe4-zhuxislibrary.png",
+      "text": "- Contains five powerful unique technologies, out of which only two can be researched.",
+      "id": "zhu-xis-library"
+     },
+     {
+      "name": "Temple of the Sun",
+      "icon": "/img/aoe4/buildings/aoe4-templeofthesun.png",
+      "text": "- Provides one of four passive global military or defensive bonuses, which can be toggled freely.",
+      "id": "temple-of-the-sun"
+     }
+    ]
+   }
+  ],
+  "uniqueTechs": [
+   {
+    "id": "dali-horses",
+    "name": "Dali Horses",
+    "at": "Blacksmith"
+   },
+   {
+    "id": "bolt-magazines",
+    "name": "Bolt Magazines",
+    "at": "Archery Range"
+   },
+   {
+    "id": "hard-cased-bombs",
+    "name": "Hard Cased Bombs",
+    "at": "Archery Range"
+   },
+   {
+    "id": "regional-inspection",
+    "name": "Regional Inspection",
+    "at": "Mount Lu Academy"
+   },
+   {
+    "id": "single-whip-reform",
+    "name": "Single Whip Reform",
+    "at": "Mount Lu Academy"
+   },
+   {
+    "id": "imperial-red-seals",
+    "name": "Imperial Red Seals",
+    "at": "Mount Lu Academy"
+   },
+   {
+    "id": "military-affairs-bureau",
+    "name": "Military Affairs Bureau",
+    "at": "Mount Lu Academy"
+   },
+   {
+    "id": "advanced-administration",
+    "name": "Advanced Administration",
+    "at": "Zhu Xi's Library"
+   },
+   {
+    "id": "cloud-of-terror",
+    "name": "Cloud of Terror",
+    "at": "Zhu Xi's Library"
+   },
+   {
+    "id": "roar-of-the-dragon",
+    "name": "Roar of the Dragon",
+    "at": "Zhu Xi's Library"
+   },
+   {
+    "id": "10000-bolts",
+    "name": "10000 Bolts",
+    "at": "Zhu Xi's Library"
+   },
+   {
+    "id": "dynastic-protectors",
+    "name": "Dynastic Protectors",
+    "at": "Zhu Xi's Library"
+   },
+   {
+    "id": "additional-barrels",
+    "name": "Additional Barrels",
+    "at": "Siege Workshop"
+   },
+   {
+    "id": "thunderclap-bombs",
+    "name": "Thunderclap Bombs",
+    "at": "Dock"
+   }
+  ],
+  "uniqueUnits": [
+   "palace-guard",
+   "imperial-guard",
+   "yuan-raider",
+   "shaolin-monk",
+   "imperial-official",
+   "zhuge-nu",
+   "nest-of-bees",
+   "grenadier"
+  ],
+  "uniqueBuildings": [
+   "granary",
+   "village",
+   "pagoda"
+  ],
+  "units": [
+   "villager",
+   "imperial-official",
+   "trader",
+   "monk",
+   "fishing-boat",
+   "trade-ship",
+   "transport-ship",
+   "archer-ship",
+   "springald-ship",
+   "incendiary-ship",
+   "warship",
+   "spearman",
+   "palace-guard",
+   "crossbowman",
+   "zhuge-nu",
+   "grenadier",
+   "scout",
+   "horseman",
+   "lancer",
+   "imperial-guard",
+   "yuan-raider",
+   "battering-ram",
+   "siege-tower",
+   "springald",
+   "counterweight-trebuchet",
+   "bombard",
+   "nest-of-bees",
+   "wynguard-footman",
+   "shaolin-monk"
+  ]
+ },
+ {
+  "id": "knights-templar",
+  "name": "Knights Templar",
+  "wikiTitle": "Knights Templar",
+  "flag": "/img/aoe4/civs/knights-templar-aoe4.png",
+  "expansion": "Knights of Cross and Rose",
+  "continent": "Europe",
+  "focus": "Pilgrims, Commanderies, Knights",
+  "difficulty": 2,
+  "period": "1119 - 1307 CE",
+  "overview": "The Knights Templar is a playable variant civilization introduced in Age of Empires IV: Knights of Cross and Rose. They are based on the French military order founded in 1118 to defend pilgrims on their way to the Holy Land that were also heavily involved in the Crusades.\nWhile officially considered a variant of the French, they effectively play as a unique civilization, with no shared traits, bonuses, units or upgrades between the two civilizations. They only share cosmetic elements such as some generic unit models, building templates with a modified color palette, and French dialogue lines.",
+  "civOverview": "",
+  "strengths": [
+   "The Knights Templar begins the Dark Age with one goal: prepare to defend Pilgrims journeying to nearby Sacred Sites. They do this by foraging for additional food provisions in nearby forests and establishing commanderies as they advance through the ages using the Templar Headquarters—the Templar Town Center.",
+   "Each Commanderie grants the Knights Templar access to a unique bonus and unit, tailoring both economy and military to the situation.",
+   "Constructing powerful Fortresses cements their control over the map, while providing inspiration to military troops and acting as Landmarks to guide Pilgrims in their travels."
+  ],
+  "bonuses": [
+   {
+    "title": "",
+    "items": [
+     "Templar Headquarters replaces the Capital Town Center.",
+     "Establish Commanderies: The Knights Templar Age-up with the unique commanderie system, which grants the player a choice of three allies per Age to choose from, each of which provide a permanent unique bonus and enable training of a unique unit.: Ageing up is similar to researching a technology at the Templar Headquarters, instead of constructing a landmark.",
+     "Frankish Defensive Schemes: Can build Fortresses in the Feudal Age. Ranged units positioned near a Fortress have +15% attack range, and Stone Walls placed within the influence of a Fortress or the Templar Headquarters have +25% increased health and gain a default arrow.",
+     "Pilgrimage: Upon reaching the Feudal Age, the player may research Safe Passage to enable Pilgrims to begin traveling to Sacred Sites. Once Safe Passage is researched, every 60 seconds a Pilgrim will travel from the Templar Headquarters to the selected Sacred Site, generating gold upon arrival based on the distance traveled. The size of the group of Pilgrims increases by 1 for each active Fortress, up to a maximum of 10. This mechanic replaces Traders.: All Sacred Sites and Relics are revealed at the start of the game.",
+     "Victory Through Steel: Has powerful technologies to improve their melee units, but cannot train gunpowder units.",
+     "Coastal Harbors: Build Harbors instead of Docks, which are more expensive but have increased health, a stronger emplacement, more garrison space, and increase the health of nearby ships.",
+     "Landscape Preservation: Villagers gather an additional 20% of their wood income as food, and do not need to drop off wood at Lumber Camps. Their wood gather rate is automatically increased by +20%/+15%/+15% per Age-up.: This bonus is partially compensated by Templar Villagers having a lower base gather rate for wood, at 0.60 wood/second compared to the standard 0.75.",
+     "Siege Experts: Counterweight Trebuchets fire an additional projectile and can be deployed atop Fortresses with a unique emplacement. Siege Workshops and siege engines cost 25% less wood."
+    ]
+   },
+   {
+    "title": "Technology tree misses",
+    "items": [
+     "They do not have traditional landmarks: For the purpose of Landmark Victory, the Fortresses count as landmarks. The selection of choice for Ageing up is handled by the commanderie system.",
+     "They do not have access to the Lumber Camp and Forestry.",
+     "They do not have access to gunpowder units, Chemistry, and Serpentine Powder.",
+     "They do not have access to Traders."
+    ]
+   }
+  ],
+  "startingResources": {
+   "food": 200,
+   "wood": 100,
+   "gold": 100
+  },
+  "landmarks": [
+   {
+    "age": "Dark Age",
+    "items": [
+     {
+      "name": "Knights Hospitaller",
+      "icon": "/img/aoe4/techs/knights-hospitaller-commanderie-aoe4.png",
+      "text": "Civilians +25% hit points, +8%\nAll unit are healed +30% faster"
+     },
+     {
+      "name": "Kingdom of France",
+      "icon": "/img/aoe4/techs/kingdom-of-france-aoe4.png",
+      "text": "Land military units produced +15% faster and cost -5% gold"
+     },
+     {
+      "name": "Principality of Antioch",
+      "icon": "/img/aoe4/techs/principality-of-antioch-aoe4.png",
+      "text": "Melee units +15% damage"
+     }
+    ]
+   },
+   {
+    "age": "Feudal Age",
+    "items": [
+     {
+      "name": "Angevin Empire",
+      "icon": "/img/aoe4/techs/angevin-empire-aoe4.png",
+      "text": "Fortresses and Docks +30% HP"
+     },
+     {
+      "name": "Republic of Genoa",
+      "icon": "/img/aoe4/techs/republic-of-genoa-aoe4.png",
+      "text": "Pilgrim: generate +20% gold"
+     },
+     {
+      "name": "Kingdom of Castile",
+      "icon": "/img/aoe4/techs/kingdom-of-castile-aoe4.png",
+      "text": "Units except siege engines near Sacred Sites gain +20% damage and regenerate 1 HP/s"
+     }
+    ]
+   },
+   {
+    "age": "Castle Age",
+    "items": [
+     {
+      "name": "Kingdom of Poland",
+      "icon": "/img/aoe4/techs/kingdom-of-poland-aoe4.png",
+      "text": "Cavalry +10% HP, +50% charge damage"
+     },
+     {
+      "name": "Teutonic Order",
+      "icon": "/img/aoe4/techs/teutonic-order-aoe4.png",
+      "text": "Human units which cost gold +2 melee armor"
+     },
+     {
+      "name": "Republic of Venice",
+      "icon": "/img/aoe4/techs/republic-of-venice-aoe4.png",
+      "text": "Reduces change of exchange rate at Market by 75%"
+     }
+    ]
+   }
+  ],
+  "uniqueTechs": [
+   {
+    "id": "brigandine",
+    "name": "Brigandine",
+    "at": "University"
+   },
+   {
+    "id": "counterweight-defenses",
+    "name": "Counterweight Defenses",
+    "at": "University"
+   },
+   {
+    "id": "cranequins",
+    "name": "Cranequins",
+    "at": "University"
+   },
+   {
+    "id": "crusader-fleets",
+    "name": "Crusader Fleets",
+    "at": "Dock"
+   },
+   {
+    "id": "desert-citadels",
+    "name": "Desert Citadels",
+    "at": "Fortress"
+   },
+   {
+    "id": "fanaticism",
+    "name": "Fanaticism",
+    "at": "Monastery"
+   },
+   {
+    "id": "iron-clamps",
+    "name": "Iron Clamps",
+    "at": "Fortress"
+   },
+   {
+    "id": "lettre-de-change",
+    "name": "Lettre de Change",
+    "at": "Market"
+   },
+   {
+    "id": "rule-of-templars",
+    "name": "Rule of Templars",
+    "at": "Stable"
+   },
+   {
+    "id": "sanctuary",
+    "name": "Sanctuary",
+    "at": "Templar Headquarters"
+   },
+   {
+    "id": "safe-passage",
+    "name": "Safe Passage",
+    "at": "Templar Headquarters"
+   },
+   {
+    "id": "treasure-towers",
+    "name": "Treasure Towers",
+    "at": "Fortress"
+   },
+   {
+    "id": "trebuchet-emplacement",
+    "name": "Trebuchet Emplacement",
+    "at": "Fortress"
+   }
+  ],
+  "uniqueUnits": [
+   "templar-brother",
+   "hospitaller-knight",
+   "chevalier-confrere",
+   "serjeant",
+   "heavy-spearman",
+   "genoese-crossbowman",
+   "genitour",
+   "szlachta-cavalry",
+   "teutonic-knight",
+   "condottiero",
+   "venetian-trader",
+   "venetian-galley"
+  ],
+  "uniqueBuildings": [
+   "fortress"
+  ],
+  "units": [
+   "villager",
+   "venetian-trader",
+   "monk",
+   "fishing-boat",
+   "transport-ship",
+   "archer-ship",
+   "springald-ship",
+   "incendiary-ship",
+   "venetian-galley",
+   "spearman",
+   "man-at-arms",
+   "heavy-spearman",
+   "serjeant",
+   "hospitaller-knight",
+   "teutonic-knight",
+   "condottiero",
+   "archer",
+   "crossbowman",
+   "genoese-crossbowman",
+   "genitour",
+   "scout",
+   "horseman",
+   "szlachta-cavalry",
+   "templar-brother",
+   "chevalier-confrere",
+   "battering-ram",
+   "siege-tower",
+   "springald",
+   "mangonel",
+   "counterweight-trebuchet",
+   "wynguard-footman"
+  ]
+ },
+ {
+  "id": "house-of-lancaster",
+  "name": "House of Lancaster",
+  "wikiTitle": "House of Lancaster",
+  "flag": "/img/aoe4/civs/house-of-lancaster-aoe4.png",
+  "parent": "english",
+  "expansion": "Knights of Cross and Rose",
+  "continent": "Europe",
+  "focus": "Manors, Defense, Economy",
+  "difficulty": 1,
+  "period": "1267 - 1471 CE",
+  "overview": "The House of Lancaster is a playable variant civilization introduced in Age of Empires IV: Knights of Cross and Rose. They are based on the royal House of England which ruled during periods of the Hundred Years War and the Wars of the Roses. They are a variant of the English.",
+  "civOverview": "",
+  "strengths": [
+   "The House of Lancaster focuses on defense and economy. Their early game is centered around Manors, which generate resources. Advancing to the Feudal Age opens up use of the Lancaster Castle, a Landmark capable of turning the tides of battle due to its access to powerful Levies that may be called once all Manors have been built, or even earlier if the situation is dire.",
+   "In the late game, the Red Rose of Lancaster is in full bloom with resources pouring in from Manors and robust heavy infantry bolstered by Keeps. Strengthen the rest of the military using a host of unique technologies from the King’s College to ensure tactical supremacy on the battlefield."
+  ],
+  "bonuses": [
+   {
+    "title": "",
+    "items": [
+     "Feudalism: Can construct Manors starting in the Feudal Age, which generate resources over time and provide population space. They can gain defensive bonuses if the Lancaster Castle is built.",
+     "Wool Industries: Start with +4 Sheep. Additional Town Centers spawn 4 Sheep when completed. Villagers gather from Sheep +20% faster.",
+     "Defensive Byrig: The Capital Town Center fires an extra arrow and Villagers wield short bows when attacking enemy units.",
+     "A House Unified: Keeps grants 3 free Earl's Guards upon being built. Each Active Keep grants +1 damage to Demilancers and Earl's Guards, to a maximum of +4. This bonus can be increased to +6 with the Berkshire Palace.",
+     "Shipwrights: Ships are -10% cheaper to produce."
+    ]
+   }
+  ],
+  "startingResources": {
+   "food": 200,
+   "wood": 200,
+   "gold": 100
+  },
+  "landmarks": [
+   {
+    "age": "Dark Age",
+    "items": [
+     {
+      "name": "Abbey of Kings",
+      "icon": "/img/aoe4/buildings/aoe4-abbeyofkings.png",
+      "text": "- Heals out-of-combat friendly units within a 7.5 tile radius at a rate of 6 hit points per second. Ordain up to 4 Lords of Lancaster, melee leaders which increase the max health of nearby units.",
+      "id": "abbey-of-kings"
+     },
+     {
+      "name": "Lancaster Castle",
+      "icon": "/img/aoe4/buildings/lancaster-castle-aoe4.png",
+      "text": "- Defensive landmark that can do a one-time muster of units in each age. Comes with a default arrowslit and grants all Manors +500 HP and a slightly weaker arrow.",
+      "id": "lancaster-castle"
+     }
+    ]
+   },
+   {
+    "age": "Feudal Age",
+    "items": [
+     {
+      "name": "King's College",
+      "icon": "/img/aoe4/buildings/kings-college-aoe4.png",
+      "text": "- All technologies cost reduced by -20%. Contains unique military technologies for the House of Lancaster.",
+      "id": "kings-college"
+     },
+     {
+      "name": "The White Tower",
+      "icon": "/img/aoe4/buildings/aoe4-thewhitetower.png",
+      "text": "- Acts as a Keep with increased garrison space and a +75% production speed bonus.",
+      "id": "the-white-tower"
+     }
+    ]
+   },
+   {
+    "age": "Castle Age",
+    "items": [
+     {
+      "name": "Berkshire Palace",
+      "icon": "/img/aoe4/buildings/aoe4-berkshirepalace.png",
+      "text": "- Acts as an improved Keep with increased health and a stronger incendiary arrow attack. All weapons have 14.5 tiles of range. Increases the maximum damage granted by the A House Unified bonus to +6.",
+      "id": "berkshire-palace"
+     },
+     {
+      "name": "Wynguard Palace",
+      "icon": "/img/aoe4/buildings/aoe4-wynguardpalace.png",
+      "text": "- Trains a variety of units in batches at a reduced cost, including the Demilancer and Ribauldequin.",
+      "id": "wynguard-palace"
+     }
+    ]
+   }
+  ],
+  "uniqueTechs": [
+   {
+    "id": "billmen",
+    "name": "Billmen",
+    "at": "Barracks"
+   },
+   {
+    "id": "burgundian-imports",
+    "name": "Burgundian Imports",
+    "at": "King's College"
+   },
+   {
+    "id": "collar-of-esses",
+    "name": "Collar of Esses",
+    "at": "King's College"
+   },
+   {
+    "id": "condensed-land-practices",
+    "name": "Condensed Land Practices",
+    "at": "Manor"
+   },
+   {
+    "id": "hill-training",
+    "name": "Hill Training",
+    "at": "King's College"
+   },
+   {
+    "id": "military-tactics-training",
+    "name": "Military Tactics Training",
+    "at": "King's College"
+   },
+   {
+    "id": "open-field-system",
+    "name": "Open Field System",
+    "at": "Manor"
+   },
+   {
+    "id": "padded-jack",
+    "name": "Padded Jack",
+    "at": "Blacksmith"
+   },
+   {
+    "id": "scutage",
+    "name": "Scutage",
+    "at": "Manor"
+   },
+   {
+    "id": "ships-of-the-crown",
+    "name": "Ships of the Crown",
+    "at": "King's College"
+   },
+   {
+    "id": "synchronized-shot",
+    "name": "Synchronized Shot",
+    "at": "Archery Range"
+   },
+   {
+    "id": "throwing-dagger-drills",
+    "name": "Throwing Dagger Drills",
+    "at": "Barracks"
+   },
+   {
+    "id": "warwolf-trebuchet",
+    "name": "Warwolf Trebuchet",
+    "at": "King's College"
+   },
+   {
+    "id": "admiralty",
+    "name": "Admiralty",
+    "at": "Dock"
+   }
+  ],
+  "uniqueUnits": [
+   "demilancer",
+   "earls-guard",
+   "hobelar",
+   "lord-of-lancaster",
+   "yeoman"
+  ],
+  "uniqueBuildings": [
+   "manor"
+  ],
+  "units": [
+   "villager",
+   "trader",
+   "monk",
+   "fishing-boat",
+   "trade-ship",
+   "transport-ship",
+   "archer-ship",
+   "springald-ship",
+   "incendiary-ship",
+   "warship",
+   "spearman",
+   "earls-guard",
+   "crossbowman",
+   "handcannoneer",
+   "yeoman",
+   "scout",
+   "lancer",
+   "hobelar",
+   "battering-ram",
+   "siege-tower",
+   "springald",
+   "mangonel",
+   "counterweight-trebuchet",
+   "culverin",
+   "ribauldequin",
+   "lord-of-lancaster",
+   "demilancer",
+   "wynguard-footman"
+  ]
+ },
+ {
+  "id": "golden-horde",
+  "name": "Golden Horde",
+  "wikiTitle": "Golden Horde",
+  "flag": "/img/aoe4/civs/golden-horde-aoe4.png",
+  "parent": "mongols",
+  "expansion": "Dynasties of the East",
+  "continent": "Asia, Europe",
+  "focus": "Aggression, Cavalry, horde",
+  "difficulty": 2,
+  "period": "1000 - 1500 CE",
+  "overview": "The Golden Horde is a playable variant civilization introduced in Age of Empires IV: Dynasties of the East. They are based on the northwestern splinter state which formed after the Mongol Empire shattered.\nIn the series, they previously appeared as the Tatars in Age of Empires II: Definitive Edition - The Last Khans.",
+  "civOverview": "",
+  "strengths": [
+   "The Golden Horde is a civilization of conquest. Forgoing their nomadic roots as part of the Mongolian empire, they solidify their control of conquered lands. The great Golden Tent is a focal point of this new empire, dispatching edicts to Fortified Outposts on the frontier, which changes how their influence is projected. When The Golden Horde Khan is called into battle, you will often find Torguud bodyguards nearby, protecting the Khan and inspiring the horde to victory.",
+   "The Golden Horde looks to expand rapidly by recruiting most units in groups of two or more at once. The unique Stockyard helps provide abundant food for this growing force, allowing multiple Villagers to work and drop resources at a single location."
+  ],
+  "bonuses": [
+   {
+    "title": "Unique",
+    "items": [
+     "Golden Tent: The Golden Tent is the only landmark for the Golden Horde, at which upgrades are chosen to advance to the next Age and increase the health of the building. An edict can be chosen that changes the influence or aura provided by Fortified Outposts. Batu Khan and Torguuds can be recruited from the Golden Tent",
+     "Hordes: Most units are produced in batches of two. This includes Villagers, Traders, and military units. Batu Khan, Shamans, siege engines, ships, and Scouts are excluded. Technologies can be researched that improve batch production of military buildings.",
+     "Stockyard: The Golden Horde builds Stockyards instead of Farms or Pastures. Stockyards are a unique building where up to four Villagers can gather from Sheep carcasses and drop off Food directly.",
+     "Fortified Outposts: Fortified Outposts have more health and provide influence or aura bonuses depending on the edict chosen at the Golden Tent.",
+     "Stone Tech and Ovoos: Construct Ovoos over Stone Outcroppings to harvest Stone without the need for Villagers. The maximum number of Ovoos that can be build is increased by +1 per Age-up. The Golden Horde has access to many unique technologies that cost only Stone.",
+     "The Golden Horde cannot build Keeps or Stone Walls."
+    ]
+   },
+   {
+    "title": "Shared with Mongols",
+    "items": [
+     "Augmented Transports: Transport ships have +50% health and +15% move speed.",
+     "Silk Road: Traders generate +10% additional Food/Wood/Gold with 5/10/15 active Traders.",
+     "Scouting Falcon: Scouts can deploy the Scouting Falcon ability to keep watch over the surrounding area.",
+     "Great Dominion: Forgo the need to build Houses and begin the game with maximum population. Stables and Early Horsemen are available in the Dark Age. Town Centers do not cost stone, costing 750 wood instead."
+    ]
+   }
+  ],
+  "startingResources": {
+   "food": 200,
+   "wood": null,
+   "gold": 150,
+   "stone": 50
+  },
+  "landmarks": [
+   {
+    "age": null,
+    "items": [
+     {
+      "name": "Golden Tent",
+      "icon": "/img/aoe4/buildings/golden-tent-aoe4.png",
+      "text": "Similar to the Abbasid Dynasty, the Golden Horde has only a single landmark (other than the Capital Town Center) - the Golden Tent. From this building, the player can research different Age-up options, as well as train units and unlock other bonuses.",
+      "id": "golden-tent"
+     }
+    ]
+   }
+  ],
+  "uniqueTechs": [
+   {
+    "id": "rotation-grazing",
+    "name": "Rotation Grazing",
+    "at": "Ger) - Increases food gather rate of Stockyards by 10%."
+   },
+   {
+    "id": "over-grazing",
+    "name": "Over Grazing",
+    "at": "Ger) - Increases food gather rate of Stockyards by 10%."
+   },
+   {
+    "id": "ovoo-offering",
+    "name": "Ovoo Offering",
+    "at": "Ger) - Increases stone gather rate of Ovoos by 30%."
+   },
+   {
+    "id": "ovoo-ceremony",
+    "name": "Ovoo Ceremony",
+    "at": "Ger) - Increases stone gather rate of Ovoos by 30%."
+   },
+   {
+    "id": "earthen-core-walls",
+    "name": "Earthen Core Walls",
+    "at": "Fortified Outpost) - Increases Fortified Outpost and Palisade fire armor by +3 and health by +300."
+   },
+   {
+    "id": "glorious-charge",
+    "name": "Glorious Charge",
+    "at": "Fortified Outpost) - Begin a charge at a Fortified Outpost. After a short timer, nearby units gain +50% move speed and take -15% less damage for 30 seconds."
+   },
+   {
+    "id": "khan-debuff-arrow",
+    "name": "Khan Debuff Arrow",
+    "at": "Golden Tent) - Unlocks the ability for Batu Khan to fire an arrow that reveals an area and makes enemies receive +10% damage for 15 seconds."
+   },
+   {
+    "id": "unlock-kharash-edict",
+    "name": "Unlock Kharash Edict",
+    "at": "Golden Tent) - Results in the production of an additional Kharash whenever a military building within the Fortified Outpost influence trains a unit."
+   },
+   {
+    "id": "unlock-stockyard-edict",
+    "name": "Unlock Stockyard Edict",
+    "at": "Golden Tent) - Allows gold to be generated from Stockyards within the influence of Fortified Outposts that are being worked."
+   },
+   {
+    "id": "ovoo-tithe",
+    "name": "Ovoo Tithe",
+    "at": "Monastery) - Ovoos generate 60 food, 60 wood, 10 gold per minute."
+   },
+   {
+    "id": "battlefield-salvage",
+    "name": "Battlefield Salvage",
+    "at": "Barracks) - Increases the armor and hit points of the Kharash"
+   },
+   {
+    "id": "triple-shot",
+    "name": "Triple Shot",
+    "at": "Archery Range) - Kipchak Archers fire 2 additional arrows that each deal 50% less damage."
+   },
+   {
+    "id": "padded-armor",
+    "name": "Padded Armor",
+    "at": "Stable) - Increases Torguud and Horseman melee and ranged armor by +2, and health by +20."
+   },
+   {
+    "id": "sarai-lancers",
+    "name": "Sarai Lancers",
+    "at": "Stable) - Increases Keshik regeneration by +1 hit point per attack, and increases attack speed by 10%. Also grants +4 health regeneration on hit to Torguuds."
+   },
+   {
+    "id": "beachhead",
+    "name": "Beachhead",
+    "at": "Siege Workshop) - Gives Battering Rams the ability to open side arrowslits and unleash a torrent of arrows from each unit in the hold."
+   },
+   {
+    "id": "piracy",
+    "name": "Piracy",
+    "at": "Dock) - Gain 25 wood, 25 gold upon killing enemy ships."
+   },
+   {
+    "id": "stone-commerce",
+    "name": "Stone Commerce",
+    "at": "Market) - Traders generate 10% of their return in stone."
+   }
+  ],
+  "uniqueUnits": [
+   "batu-khan",
+   "keshik",
+   "kharash",
+   "kipchak-archer",
+   "rus-tribute",
+   "torguud",
+   "traction-trebuchet"
+  ],
+  "uniqueBuildings": [
+   "golden-tent",
+   "fortified-outpost",
+   "ger",
+   "ovoo",
+   "stockyard"
+  ],
+  "units": [
+   "villager",
+   "trader",
+   "monk",
+   "kharash",
+   "rus-tribute",
+   "torguud",
+   "batu-khan",
+   "fishing-boat",
+   "trade-ship",
+   "transport-ship",
+   "archer-ship",
+   "springald-ship",
+   "incendiary-ship",
+   "warship",
+   "spearman",
+   "man-at-arms",
+   "archer",
+   "crossbowman",
+   "handcannoneer",
+   "kipchak-archer",
+   "scout",
+   "horseman",
+   "keshik",
+   "battering-ram",
+   "siege-tower",
+   "springald",
+   "mangonel",
+   "bombard",
+   "traction-trebuchet",
+   "wynguard-footman"
+  ]
+ },
+ {
+  "id": "macedonian-dynasty",
+  "name": "Macedonian Dynasty",
+  "wikiTitle": "Macedonian Dynasty",
+  "flag": "/img/aoe4/civs/macedonian-dynasty-aoe4.png",
+  "parent": "byzantines",
+  "expansion": "Dynasties of the East",
+  "continent": "Europe",
+  "focus": "Varangians, Silver, Technology",
+  "difficulty": 1,
+  "period": "867 - 1056 CE",
+  "overview": "The Macedonian Dynasty is a playable variant civilization introduced in Age of Empires IV: Dynasties of the East. They are based on the dynasty of the Macedonian line of emperors, such as Basil the Bulgar Slayer, that ruled the Eastern Roman Empire for a time.",
+  "civOverview": "",
+  "strengths": [
+   "Villagers discover abundant Silver deposits as they mine Gold and Stone; this fifth resource can be used for researching unique technologies at the new Varangian Arsenal. With arms and armor paid with Silver, the mighty Varangian warriors step forth onto the battlefield from their fortified strongholds. As losses from combat begin to pile up, construct the Varangian Warcamp and receive free reinforcements of Varangians from distant lands.",
+   "Command three new Varangian units and leverage their unique berserk abilities, carve legendary runestones to celebrate past victories in battle — inspiring them to fight harder while protecting the empire."
+  ],
+  "bonuses": [
+   {
+    "title": "",
+    "items": [
+     "Galena Gathering: Villagers discover abundant galena deposits among Gold Veins and Stone Outcroppings and extract Silver as a unique resource when mining from them. Silver gathered is equal to 40% of Gold or Stone mined.",
+     "Influence - Silver Minting: Varangian Arsenals generate influence for Mining Camps and Town Centers to begin processing Silver over time. The amount of Silver processed is based on the total amount of Silver deposited by Villagers.",
+     "Varangian Smithing: Research unique military technologies at the Varangian Arsenal for Silver. Replaces the Blacksmith and University. Macedonian Dynasty can exceed three tiers of military upgrades per category.",
+     "Strongholds: Fortify the empire with Varangian Strongholds that can produce all Varangian units and defend with arrows.",
+     "Warcamp: Choose reinforcements at the Varangian Warcamp. Once enough warriors fall in battle, free Varangian warriors arrive at the warcamp to bolster missing ranks. If adjacent to water, boats can be selected as reinforcements.",
+     "Varangian Runestones: Carve Runestones to honor past victories in combat. After enough enemies have fallen to Varangians, a Runestone may be created that inspires nearby Varangians with combat bonuses in an area.",
+     "Greek Fire: Cheirosiphons along with upgraded Dromons, Springalds, and Trebuchets fling Greek Fire with their attacks, engulfing the area in flames for damage over time.",
+     "Mangonel Emplacements: Outposts and Keeps can be upgraded with the unique Mangonel Emplacement instead of Springald Emplacement, which excel against tightly packed enemies. Stone Wall Towers come equipped with this emplacement by default instead of Springalds.",
+     "Transport Ships temporarily increase the move speed of units when unloading"
+    ]
+   }
+  ],
+  "startingResources": {
+   "food": 200,
+   "wood": 200,
+   "gold": 100,
+   "silver": 100
+  },
+  "landmarks": [
+   {
+    "age": "Dark Age",
+    "items": [
+     {
+      "name": "Grand Winery",
+      "icon": "/img/aoe4/buildings/aoe4-grandwinery.png",
+      "text": "- Acts as a Mill and Monastery. Villagers gather Food 30% faster when affected by its aura. Relics garrisoned generate Silver instead of Gold.",
+      "id": "grand-winery"
+     },
+     {
+      "name": "Imperial Hippodrome",
+      "icon": "/img/aoe4/buildings/aoe4-imperialhippodrome.png",
+      "text": "- Acts as a Stable. Automatically spawns Champion units, which provide auras that increase damage of torches, damage of cavalry, and move speed of infantry respectively.",
+      "id": "imperial-hippodrome"
+     }
+    ]
+   },
+   {
+    "age": "Feudal Age",
+    "items": [
+     {
+      "name": "Cistern of the First Hill",
+      "icon": "/img/aoe4/buildings/aoe4-cisternofthefirsthill.png",
+      "text": "- Charges an ability used for either boosting the work rate of military and research buildings, or granting a passive resource trickle to resource collection buildings.",
+      "id": "cistern-of-the-first-hill"
+     },
+     {
+      "name": "Golden Horn Tower",
+      "icon": "/img/aoe4/buildings/aoe4-goldenhorntower.png",
+      "text": "- Defensive landmark equipped with Crossbow emplacements and large line of sight which reveals units in stealth or disguise. Trains batches of Crossbowmen for free over time.",
+      "id": "golden-horn-tower"
+     }
+    ]
+   },
+   {
+    "age": "Castle Age",
+    "items": [
+     {
+      "name": "Foreign Engineering Company",
+      "icon": "/img/aoe4/buildings/aoe4-foreignengineeringcompany.png",
+      "text": "- Spend Silver to hire foreign mercenary siege engines.",
+      "id": "foreign-engineering-company"
+     },
+     {
+      "name": "Palatine School",
+      "icon": "/img/aoe4/buildings/aoe4-palatineschool.png",
+      "text": "- Spend Silver to train Cataphracts in batches.",
+      "id": "palatine-school"
+     }
+    ]
+   }
+  ],
+  "uniqueTechs": [
+   {
+    "id": "roman-fire",
+    "name": "Roman Fire",
+    "at": "Siege Workshop) - Springalds gain increased attack speed and their projectiles create a patch of Greek Fire after impact."
+   },
+   {
+    "id": "prolonged-siege",
+    "name": "Prolonged Siege",
+    "at": "Siege Workshop) - Siege units deal additional damage based on the amount of time they are set up."
+   },
+   {
+    "id": "border-settlements",
+    "name": "Border Settlements",
+    "at": "House) - Houses +7 tiles Line of Sight, +500% build speed."
+   },
+   {
+    "id": "greek-fire-projectiles",
+    "name": "Greek Fire Projectiles",
+    "at": "Siege Workshop) - Counterweight Trebuchets +30% damage; their projectiles spread Greek Fire, dealing area damage."
+   },
+   {
+    "id": "heavy-dromon",
+    "name": "Heavy Dromon",
+    "at": "Dock) - Dromons leave a burning Area of Effect with attacks."
+   },
+   {
+    "id": "liquid-explosives",
+    "name": "Liquid Explosives",
+    "at": "Dock) - Deal full damage to all enemies within explosion radius."
+   }
+  ],
+  "uniqueUnits": [
+   "atgeirmadr",
+   "bogmadr",
+   "cataphract",
+   "cheirosiphon",
+   "dromon",
+   "riddari",
+   "varangian-guard",
+   "hippodrome-horseman",
+   "hippodrome-riddari",
+   "hippodrome-scout"
+  ],
+  "uniqueBuildings": [
+   "varangian-arsenal",
+   "varangian-stronghold",
+   "varangian-warcamp"
+  ],
+  "units": [
+   "villager",
+   "trader",
+   "monk",
+   "fishing-boat",
+   "trade-ship",
+   "transport-ship",
+   "archer-ship",
+   "springald-ship",
+   "incendiary-ship",
+   "warship",
+   "dromon",
+   "atgeirmadr",
+   "varangian-guard",
+   "crossbowman",
+   "handcannoneer",
+   "bogmadr",
+   "scout",
+   "horseman",
+   "cataphract",
+   "riddari",
+   "siege-tower",
+   "springald",
+   "mangonel",
+   "counterweight-trebuchet",
+   "bombard",
+   "cheirosiphon",
+   "hippodrome-horseman",
+   "hippodrome-riddari",
+   "hippodrome-scout",
+   "wynguard-footman",
+   "huihui-pao"
+  ]
+ },
+ {
+  "id": "sengoku-daimyo",
+  "name": "Sengoku Daimyo",
+  "wikiTitle": "Sengoku Daimyo",
+  "flag": "/img/aoe4/civs/sengoku-daimyo-aoe4.png",
+  "parent": "japanese",
+  "expansion": "Dynasties of the East",
+  "continent": "Asia",
+  "focus": "Agriculture, Daimyo, City Planning",
+  "difficulty": 3,
+  "period": "794-1616 CE",
+  "overview": "The Sengoku Daimyo is a playable variant civilization introduced in Age of Empires IV: Dynasties of the East. They are based on the various Daimyos of the Sengoku Jidai period of Japan which vied for power in the interregnum between the Shogunates.",
+  "civOverview": "",
+  "strengths": [
+   "The Sengoku Daimyo civilization begins with a versatile economic building called the Matsuri, which boosts food income in the early ages and becomes the heart of a booming economy as it is built up.",
+   "In Age 2, choosing which clans are supported by building their Daimyo Estates will shape your armies for the coming conflicts. Each Daimyo Estate will provide bonuses and unlock technologies for a different class of unit. The Daimyo can be called into service as well, inspiring nearby troops to fight with relentless fervor."
+  ],
+  "bonuses": [
+   {
+    "title": "",
+    "items": [
+     "Daimyo Estate: Unique buildings dedicated to one of three clans that provides specific bonuses depending on the clan chosen: The Hojo clan focuses on melee infantry The Oda clan focuses on ranged infantry The Takeda clan focuses on cavalry.",
+     "Yatai and Matsuri: The Matsuri is a unique early Market that can produce Yatai. It generates an aura that improves the gather rate of nearby Villagers. Yatai can generate food from nearby sources without depleting them and send Food Traders back to the Matsuri.",
+     "Deer and Boar Reveal: The location of all Deer and Huntable Boars are revealed at game start."
+    ]
+   },
+   {
+    "title": "Shared with Japanese",
+    "items": [
+     "Farmhouse & Forge: The Forge is a Gold and Stone drop-off and replaces the Mining Camp and Blacksmith. Additionally, it provides an extra melee damage technology in the Dark Age (I). The Farmhouse both provides population and replaces the Mill as a Food drop-off.",
+     "Oda's Fortress: Access a more powerful Keep (called Castle) in the Imperial Age (IV) that comes with increased health and Rocket Emplacements for a higher cost. Rockets attack quickly and deal massive damage to single targets.",
+     "Fishing Village: Fishing Boats cost -25%.",
+     "Silver Mining: When Villagers deposit Gold, 20% extra Stone is also produced and vice versa."
+    ]
+   }
+  ],
+  "startingResources": {
+   "food": 200,
+   "wood": 150,
+   "gold": 100
+  },
+  "landmarks": [
+   {
+    "age": "Dark Age",
+    "items": [
+     {
+      "name": "Koka Township",
+      "icon": "/img/aoe4/buildings/aoe4-kokatownship.png",
+      "text": "- Can reveal locations anywhere on the map and deploy Shinobi ambushes.",
+      "id": "koka-township"
+     },
+     {
+      "name": "Ryokan",
+      "icon": "/img/aoe4/buildings/ryokan-aoe4.png",
+      "text": "- Increases population by +60 and grants nearby units a permanent out of combat healing buff.",
+      "id": "ryokan"
+     }
+    ]
+   },
+   {
+    "age": "Feudal Age",
+    "items": [
+     {
+      "name": "Temple of Equality",
+      "icon": "/img/aoe4/buildings/aoe4-templeofequality.png",
+      "text": "- Acts as a Buddhist Temple. Reduces Ikko-Ikki Monk cost by 25% and contains unique technologies that benefit the Ikko-Ikki Monk.",
+      "id": "temple-of-equality"
+     },
+     {
+      "name": "Sake Brewery",
+      "icon": "/img/aoe4/buildings/sake-brewery-aoe4.png",
+      "text": "- Creates up to 5 Toko-Koji mats which villagers can work to generate gold. Villagers can drop off Stone and Gold at this Landmark.",
+      "id": "sake-brewery"
+     }
+    ]
+   },
+   {
+    "age": "Castle Age",
+    "items": [
+     {
+      "name": "Castle of the Crow",
+      "icon": "/img/aoe4/buildings/aoe4-castleofthecrow.png",
+      "text": "- Acts as a Castle. Reduces the cost of Castles by 33%. Siege engines near Castles gain +10% damage and +1 range.",
+      "id": "castle-of-the-crow"
+     },
+     {
+      "name": "Sword Hunt Statue",
+      "icon": "/img/aoe4/buildings/sword-hunt-statue-aoe4.png",
+      "text": "- Reduces the cost of Daimyo by 50% and increases their attack speed aura bonus by 15%. Level 3 Daimyo Estates will generate levies 100% faster.",
+      "id": "sword-hunt-statue"
+     }
+    ]
+   }
+  ],
+  "uniqueTechs": [
+   {
+    "id": "elite-army-tactics",
+    "name": "Oda Tactics",
+    "at": ""
+   }
+  ],
+  "uniqueUnits": [
+   "daimyo",
+   "ikko-ikki-monk",
+   "kanabo-samurai",
+   "naginata-samurai",
+   "ozutsu",
+   "tanegashima-ashigaru",
+   "yari-cavalry",
+   "yatai",
+   "yumi-ashigaru"
+  ],
+  "uniqueBuildings": [
+   "buddhist-temple",
+   "castle",
+   "farmhouse",
+   "forge",
+   "matsuri"
+  ],
+  "units": [
+   "villager",
+   "yatai",
+   "trader",
+   "monk",
+   "ikko-ikki-monk",
+   "daimyo",
+   "fishing-boat",
+   "trade-ship",
+   "transport-ship",
+   "archer-ship",
+   "springald-ship",
+   "incendiary-ship",
+   "atakebune",
+   "spearman",
+   "naginata-samurai",
+   "kanabo-samurai",
+   "yumi-ashigaru",
+   "tanegashima-ashigaru",
+   "scout",
+   "yari-cavalry",
+   "mounted-samurai",
+   "battering-ram",
+   "siege-tower",
+   "springald",
+   "mangonel",
+   "counterweight-trebuchet",
+   "bombard",
+   "wynguard-footman",
+   "ozutsu"
+  ]
+ },
+ {
+  "id": "tughlaq-dynasty",
+  "name": "Tughlaq Dynasty",
+  "wikiTitle": "Tughlaq Dynasty",
+  "flag": "/img/aoe4/civs/tughlaq-dynasty-aoe4.png",
+  "parent": "delhi-sultanate",
+  "expansion": "Dynasties of the East",
+  "continent": "Asia",
+  "focus": "Elephants, Forts, Governors",
+  "difficulty": 2,
+  "period": "1320 - 1413 CE",
+  "overview": "The Tughlaq Dynasty is a playable variant civilization introduced in Age of Empires IV: Dynasties of the East. They are based on the dynasty of the same name of the Delhi Sultanate.",
+  "civOverview": "",
+  "strengths": [
+   "Worker Elephants and Villagers have a great working relationship and Tughlaq Dynasty economy kicks off with a bonus to resources when Villagers drop off at Worker Elephants. As Villager walking time becomes too great, the Worker Elephants can freely move around to help take the load off.",
+   "The Tughlaq Dynasty provides near instantaneous research times on most technologies for a higher price. Stay ahead of enemies by researching quickly and trampling through defensive lines with Raider Elephants. Produce the Healer Elephant from Mosques to reinforce the front line and heal two units simultaneously. Tear through multiple lines of enemies with Ballista Elephants from the Siege Workshop.",
+   "Establish Tughlaqabad Forts in key locations and assume region control by appointing governors that unlock special bonuses to economy, military, and religion."
+  ],
+  "bonuses": [
+   {
+    "title": "",
+    "items": [
+     "Working Companions: Worker Elephants replace the Mill, Lumber Camp, and Mining Camp, while acting as a mobile, universal drop-off site. Town Centers, Worker Elephants, and Docks provide bonus resources when Villagers (but not Fishing Boats) drop off.",
+     "Erudition: All technologies except emplacements are researched in five seconds, but are 20% costlier.",
+     "Legendary Forts: Tughlaqabad Forts can appoint one of six Governors to provide various civilization bonuses. One Governor may be active per fort.",
+     "Frontier Fortifications: Infantry units are able to construct Palisade Walls 50% slower than Villagers.",
+     "Basketry: Villagers gather from Berry Bushes +30% faster but cannot gather from Boar. Villagers carry +3 food from Berry Bushes,",
+     "Defensive Deckhands: Fishing Boats can defend themselves with a ranged attack and have 50% additional health."
+    ]
+   },
+   {
+    "title": "Governors",
+    "items": [
+     "Governor of Ajmer (defensive) - Provides free Amir Warriors to defend Tughlaqabad Forts.",
+     "Governor of Bhakkar (food) - Generates food based on nearby houses and farms.",
+     "Governor of Jalor (tempo) - Allows training of cavalry with more hit points.",
+     "Governor of Multan (economic) - Increases the production speed of Town Centers.",
+     "Governor of Sehwan (religious) - Boosts gold from Relics and Sacred sites, and improves Healer Elephants.",
+     "Governor of Uch (technology) - Reduces the cost of all technologies."
+    ]
+   }
+  ],
+  "startingResources": {
+   "food": 200,
+   "wood": 150,
+   "gold": 100
+  },
+  "landmarks": [
+   {
+    "age": "Dark Age",
+    "items": [
+     {
+      "name": "Dome of the Faith",
+      "icon": "/img/aoe4/buildings/aoe4-domeofthefaith.png",
+      "text": "- Acts as a Mosque. Unlocks the Healer Elephant an Age earlier. Produces Imams and Healer Elephants at a discount.",
+      "id": "dome-of-the-faith"
+     },
+     {
+      "name": "Tower of Victory",
+      "icon": "/img/aoe4/buildings/aoe4-towerofvictory.png",
+      "text": "- All elephants produced from buildings within the Tower of Victory influence area have a permanently increased attack speed.",
+      "id": "tower-of-victory"
+     }
+    ]
+   },
+   {
+    "age": "Feudal Age",
+    "items": [
+     {
+      "name": "Compound of the Defender",
+      "icon": "/img/aoe4/buildings/aoe4-compoundofthedefender.png",
+      "text": "- Reduces the stone cost of buildings. Unlocks an additional fourth tier Governor upgrade to each Tughlaqabad Fort with enhanced bonuses.",
+      "id": "compound-of-the-defender"
+     },
+     {
+      "name": "House of Learning",
+      "icon": "/img/aoe4/buildings/aoe4-houseoflearning.png",
+      "text": "- Contains many unique military technologies, most of which benefit elephants.",
+      "id": "house-of-learning"
+     }
+    ]
+   },
+   {
+    "age": "Castle Age",
+    "items": [
+     {
+      "name": "Hisar Academy",
+      "icon": "/img/aoe4/buildings/aoe4-hisaracademy.png",
+      "text": "- Acts as a Madrasa. Generates a trickle of food and gold for every active Governor.",
+      "id": "hisar-academy"
+     },
+     {
+      "name": "Palace of the Sultan",
+      "icon": "/img/aoe4/buildings/aoe4-palaceofthesultan.png",
+      "text": "- Can appoint a Governor of choice with an immediate tier four bonus.",
+      "id": "palace-of-the-sultan"
+     }
+    ]
+   }
+  ],
+  "uniqueTechs": [
+   {
+    "id": "woven-baskets",
+    "name": "Woven Baskets",
+    "at": "Worker Elephant) - Villagers gather 5% faster (10% overall) and drop off a total of 10% more resources."
+   },
+   {
+    "id": "carrying-frame",
+    "name": "Carrying Frame",
+    "at": "Worker Elephant) - Villagers gather 5% faster (15% overall) and drop off a total of 15% more resources."
+   },
+   {
+    "id": "elephant-harness",
+    "name": "Elephant Harness",
+    "at": "Worker Elephant) - Villagers gather 5% faster (20% overall) and drop off a total of 20% more resources."
+   },
+   {
+    "id": "field-repair-site",
+    "name": "Field Repair Site",
+    "at": "Worker Elephant) - Worker Elephants can set up a Field Repair Site, healing siege engines for 4 hit points every 2 seconds."
+   },
+   {
+    "id": "shahi-walls",
+    "name": "Shahi Walls",
+    "at": "Tughlaqabad Fort) - Add +1500 hit points, +3 fire armor, an additional arrowslit, +2 arrow damage, +1 range, and upgrade appointed Governor to level 2."
+   },
+   {
+    "id": "red-brick-bastions",
+    "name": "Red Brick Bastions",
+    "at": "Tughlaqabad Fort) - Add +1500 hit points, +5 fire armor, an additional arrowslit, +2 arrow damage, +1 range, and upgrade appointed Governor to level 3."
+   },
+   {
+    "id": "tughlaqabad-fort-benefactor",
+    "name": "Tughlaqabad Fort Benefactor",
+    "at": "Tughlaqabad Fort) - Add +1500 hit points and upgrade appointed Governor to level 4."
+   },
+   {
+    "id": "curse-of-auliya",
+    "name": "Curse of Auliya",
+    "at": "Tughlaqabad Fort) - Units targeting the fort attack 30% slower."
+   },
+   {
+    "id": "elephant-caretakers",
+    "name": "Elephant Caretakers",
+    "at": "House of Learning) - Elephants regenerate +2 hit points every 2 seconds when out of combat."
+   },
+   {
+    "id": "collateral-damage",
+    "name": "Collateral Damage",
+    "at": "House of Learning) - Elephants deal +30% bonus damage."
+   },
+   {
+    "id": "khanda-drills",
+    "name": "Khanda Drills",
+    "at": "House of Learning) - Adds 3 seconds to Man-at-Arms charge duration and increases their charge damage by 100%."
+   },
+   {
+    "id": "neza-training",
+    "name": "Neza Training",
+    "at": "House of Learning) - Spearman damage vs cavalry increased by 35% and production speed increased by 50%."
+   },
+   {
+    "name": "Reinforced Arm Ballista",
+    "at": "Siege Workshop) - Serves as the elite upgrade for Ballista Elephants."
+   },
+   {
+    "id": "tughlaqabad-fort-overwatch",
+    "name": "Tughlaqabad Fort Overwatch",
+    "at": "Dock) - Tughlaqabad Forts increase the production speed of nearby Docks by 30%, arrowslit damage by 2, and weapon range by 1 tile."
+   },
+   {
+    "id": "armored-beasts",
+    "name": "Armored Beasts",
+    "at": "Stable) - Effectively serves as the elite upgrade for War Elephants."
+   },
+   {
+    "id": "mahouts",
+    "name": "Mahouts",
+    "at": "House of Learning) - Elephants +10% move speed."
+   }
+  ],
+  "uniqueUnits": [
+   "amir-warrior",
+   "ballista-elephant",
+   "healer-elephant",
+   "raider-elephant",
+   "war-elephant"
+  ],
+  "uniqueBuildings": [
+   "tughlaqabad-fort"
+  ],
+  "units": [
+   "villager",
+   "trader",
+   "monk",
+   "healer-elephant",
+   "fishing-boat",
+   "trade-ship",
+   "transport-ship",
+   "archer-ship",
+   "springald-ship",
+   "incendiary-ship",
+   "warship",
+   "spearman",
+   "man-at-arms",
+   "amir-warrior",
+   "archer",
+   "crossbowman",
+   "handcannoneer",
+   "scout",
+   "lancer",
+   "war-elephant",
+   "raider-elephant",
+   "battering-ram",
+   "siege-tower",
+   "mangonel",
+   "counterweight-trebuchet",
+   "bombard",
+   "ballista-elephant",
+   "wynguard-footman"
+  ]
+ },
+ {
+  "id": "jin-dynasty",
+  "name": "Jin Dynasty",
+  "wikiTitle": "Jin Dynasty",
+  "flag": "/img/aoe4/civs/jin-dynasty-aoe4.png",
+  "parent": "chinese",
+  "expansion": "Yue Fei's Legacy",
+  "continent": "Asia",
+  "focus": "Cavalry, Mounted Villagers, Tributaries",
+  "difficulty": 3,
+  "period": "1115 - 1234 CE",
+  "overview": "The Jin Dynasty is a variant civilization of the Chinese introduced in Age of Empires IV: Yue Fei's Legacy. They are based on the historical Jin Dynasty established by the Jurchens in northern China.\nIn the series, they previously appeared as the Jurchens in Age of Empires II: Definitive Edition - The Three Kingdoms and were also represented by the Manchu unit in Age of Empires III (their descendants in the early modern period).",
+  "civOverview": "",
+  "strengths": [
+   "The Jin Dynasty excels with mobility, both economically and militarily. Their Mounted Villager is a faster moving and faster gathering villager that can gather resources quickly. They also field a powerful cavalry army featuring Mohe Tribesman – a mounted Archer replacement – and their imperious heavy cavalry, the Iron Pagoda.",
+   "The Jin supports their army with Grasslands, a unique building that spawns horses, which passively improves the health of their cavalry. These horses can also be used to spawn cavalry instantly at a discount should the need arise.",
+   "Their Emissaries can establish Tributary States at Trade Posts to gather food, improve trade, and increase their Mounted Villager limit. Emissaries can also be used to bribe enemy units to defect and fight for themselves.",
+   "If their aggressive play style falters, the Jin can fall back on their defensive bonuses and units. Mengan Mouke Emplacements enable them to defend their sprawling empire; these emplacements spawn cavalry defenders when opposing forces come into range. They can also utilize the Bed Crossbow – a siege weapon that fires two large bolts and is available in the Feudal Age."
+  ],
+  "bonuses": [
+   {
+    "title": "",
+    "items": [
+     "Grasslands: Select from three locations upon completing a landmark to build Grasslands, which gradually spawn Horses. Each horse increases the health of all cavalry units or can be used by Stables within the Grassland's influence to quickly train a mounted unit.",
+     "Jurchen Legacy: Create up to 20 Mounted Villagers that gather, construct, and move significantly faster but cost more. Establish Tributary States with Trade Posts to increase the maximum build limit by +3.",
+     "Meng'an Mouke: Upgrade defensive structure with the Meng'an Mouke emplacement, which sends out defenders to protect nearby lands. Emplacements also slowly produce defenders to replenish losses.",
+     "Emissaries: Train up to two Emissaries that come equipped with two powerful abilities Establish Tributaries on neutral Trade Posts to gain a loyal ally, which will gather food, increase the Mounted Villager build limit by +3, and increase the income of Traders. Cast Bribe on groups of enemy units, turning foes into neutral fighters.",
+     "Siege Expertise: Build the Machine Workshop in the Feudal Age that grants early access to Bed Crossbows. Bed Crossbow Emplacements replace Springald Emplacements at all defensive structures.",
+     "Spawn with two Reindeer under their Town Center."
+    ]
+   }
+  ],
+  "startingResources": {
+   "food": 200,
+   "wood": 150,
+   "gold": 100
+  },
+  "landmarks": [
+   {
+    "age": "Dark Age",
+    "items": [
+     {
+      "name": "Flower Pagoda",
+      "icon": "/img/aoe4/buildings/flower-pagoda-aoe4.png",
+      "text": "- Grants the ability to plant a Flower Garden that improves the gather rate of Villagers and the attack speed of military units within.",
+      "id": "flower-pagoda"
+     },
+     {
+      "name": "Great Pasture",
+      "icon": "/img/aoe4/buildings/great-pasture-aoe4.png",
+      "text": "- Acts as a War Stable and Grassland.",
+      "id": "great-pasture"
+     }
+    ]
+   },
+   {
+    "age": "Feudal Age",
+    "items": [
+     {
+      "name": "Dragon Pavilion",
+      "icon": "/img/aoe4/buildings/dragon-pavilion-aoe4.png",
+      "text": "- Grants a free Meng'an Mouke emplacement to all Town Centers and comes with a Meng'an Mouke emplacement. Trains Emissaries at a discount.",
+      "id": "dragon-pavilion"
+     },
+     {
+      "name": "Mountain Hall",
+      "icon": "/img/aoe4/buildings/mountain-hall-aoe4.png",
+      "text": "- Acts as a Monastery and reduces the cost of Monasteries. Generates Karma when Villagers gather resources next to Monasteries and decreases Karma when units are lost. Grants a powerful bonus after max Karma has been achieved.",
+      "id": "mountain-hall"
+     }
+    ]
+   },
+   {
+    "age": "Castle Age",
+    "items": [
+     {
+      "name": "Great Wall Bastion",
+      "icon": "/img/aoe4/buildings/great-wall-bastion-aoe4.png",
+      "text": "- Acts as a Keep with four mounted Bed Crossbow weapons instead of regular emplacements. Increases the damage of Bed Crossbow projectiles.",
+      "id": "great-wall-bastion"
+     },
+     {
+      "name": "Pagoda Forest",
+      "icon": "/img/aoe4/buildings/pagoda-forest-aoe4.png",
+      "text": "- Spawns small Pagoda Forests that generate wood and slow enemy unit movements speed. May garrison Monks to cast a large cascading area conversion that grows larger for every Monk garrisoned.",
+      "id": "pagoda-forest"
+     }
+    ]
+   }
+  ],
+  "uniqueTechs": [
+   {
+    "id": "bed-crossbow-emplacement",
+    "name": "Bed Crossbow Emplacement",
+    "at": "Replaces the Springald Emplacement."
+   },
+   {
+    "id": "handcannon-slits",
+    "name": "Handcannon Slits",
+    "at": "Shared with the Chinese and Zhu Xi's Legacy. Replaces Arrowslits."
+   },
+   {
+    "id": "mengan-mouke-emplacement",
+    "name": "Mengan Mouke Emplacement",
+    "at": "Unit emplacement that spawns AI-controlled Defenders when enemies come into range."
+   },
+   {
+    "id": "alliance-conducted-at-sea",
+    "name": "Alliance Conducted at Sea",
+    "at": "Each Tributary Subject provides additional income to Traders."
+   },
+   {
+    "id": "collective-hunting",
+    "name": "Collective Hunting",
+    "at": "Spawns four Reindeer under the Town Center."
+   },
+   {
+    "id": "draft-horses",
+    "name": "Draft Horses",
+    "at": "Increase Villager wood gather rate and carry capacity."
+   },
+   {
+    "id": "flying-fire-battalions",
+    "name": "Flying Fire Battalions",
+    "at": "Increases the number of global Meng'an Mouke Defenders and also causes the Emplacement to spawn Mounted Grenadiers."
+   },
+   {
+    "id": "heaven-shaking-thunder",
+    "name": "Heaven Shaking Thunder ",
+    "at": "Grants Eruptors and Storm Lance Spearmen the ability to reduce the damage of nearby cavalry. Replaces Serpentine Powder."
+   },
+   {
+    "id": "naval-crossbows",
+    "name": "Naval Crossbows",
+    "at": "Springald ships gain an extra projectile and deal pass-through damage."
+   },
+   {
+    "id": "padded-lamellar",
+    "name": "Padded Lamellar ",
+    "at": "Increases the health of all cavalry and melee infantry. Replaces Biology and Elite Army Tactics."
+   },
+   {
+    "id": "pili-pao",
+    "name": "Pili Pao",
+    "at": "Grants Nests of Bees and Trebuchets +1 range. Buildings under attack by these units deal reduced damage."
+   },
+   {
+    "id": "porcupine-defense",
+    "name": "Porcupine Defense",
+    "at": "Nest of Bees damage enemy melee units that are attacking them."
+   },
+   {
+    "id": "quilted-armor",
+    "name": "Quilted Armor",
+    "at": "Reduces bonus damage taken by Mohe Tribesmen."
+   },
+   {
+    "id": "rain-of-fire",
+    "name": "Rain of Fire",
+    "at": "Grants Keeps and Stone Wall Towers a grenade attack that deals explosive damage. Replaces Boiling Oil."
+   },
+   {
+    "id": "storm-lances",
+    "name": "Storm Lances",
+    "at": "Spearmen gain an explosive ranged attack with a cooldown."
+   },
+   {
+    "id": "tower-shields",
+    "name": "Tower Shields",
+    "at": "Men-at-Arms more resistant to ranged attacks."
+   }
+  ],
+  "uniqueUnits": [
+   "bed-crossbow",
+   "eruptor",
+   "iron-pagoda",
+   "mengan-mouke-defender",
+   "mohe-tribesman",
+   "mounted-grenadier",
+   "mounted-villager",
+   "reindeer-trader",
+   "zhanma-swordsman",
+   "traction-trebuchet",
+   "nest-of-bees"
+  ],
+  "uniqueBuildings": [
+   "grassland",
+   "machine-workshop",
+   "tributary-state",
+   "war-stable"
+  ],
+  "units": [
+   "villager",
+   "mounted-villager",
+   "trader",
+   "reindeer-trader",
+   "monk",
+   "fishing-boat",
+   "trade-ship",
+   "transport-ship",
+   "archer-ship",
+   "springald-ship",
+   "incendiary-ship",
+   "warship",
+   "spearman",
+   "man-at-arms",
+   "zhanma-swordsman",
+   "crossbowman",
+   "scout",
+   "horseman",
+   "iron-pagoda",
+   "mohe-tribesman",
+   "battering-ram",
+   "siege-tower",
+   "bombard",
+   "nest-of-bees",
+   "traction-trebuchet",
+   "bed-crossbow",
+   "eruptor",
+   "wynguard-footman",
+   "mounted-grenadier",
+   "mengan-mouke-defender"
+  ]
+ },
+ {
+  "id": "vikings",
+  "name": "Vikings",
+  "wikiTitle": "Vikings (Age of Empires IV)",
+  "flag": "/img/aoe4/civs/vikings-aoe4.png",
+  "expansion": "Raiders of the North",
+  "continent": "Europe",
+  "focus": "Longhouses, Infantry, Sagas",
+  "difficulty": 1,
+  "period": "793 - 1523 CE",
+  "overview": "The Vikings are a civilization introduced in Age of Empires IV: Raiders of the North.\nIn the series, they previously appeared under the same name in Age of Empires II: The Age of Kings and as Danes and Varangians in Age of Empires II: Definitive Edition - The Viking Sagas, as the Norse in Age of Mythology, and as several early modern Scandinavian states in Age of Empires III.",
+  "civOverview": "",
+  "strengths": [
+   "The Viking Villagers are not recruited normally, instead they are automatically recruited at no cost until the Villager capacity is reached. Longhouses increase the Villager capacity and can also be upgraded with economic attachments.",
+   "Sagas are quests that can be completed at any time to earn powerful economic or military bonuses. Seven Sagas can be completed by raiding enemy buildings, hunting wild animals, trading, and more. Plus, completed Sagas are commemorated by carved pillars near the Capital Town Center.",
+   "The Völur is a unique religious unit that can boost the production of Longhouses or can be sacrificed to establish Sacred Groves on Relics. Sacred Groves will periodically produce Berserkers, a fierce dual axe wielding infantry that will enrage at low health, healing and doing more damage for a time. Melee infantry is a particular focus of the Vikings with Bondi spearmen, Berserkers and Hirdman forming the core of the army."
+  ],
+  "bonuses": [
+   {
+    "title": "",
+    "items": [
+     "Living off the Land: Infantry can heal themselves by gathering Food from deposits such as Berry Bushes, Deer, or Boar.",
+     "Northern Migration: Town Centers automatically recruit Villagers at no cost up to the Villager capacity (at a slower rate than standard Villagers). The Villager capacity is increased by +10 for each Longhouse constructed.",
+     "Influence: Each Longhouse constructed within the influence of a Dock reduces the cost of all ships by 4%, up to a maximum of 16%."
+    ]
+   }
+  ],
+  "landmarks": [
+   {
+    "age": "Dark Age",
+    "items": [
+     {
+      "name": "Konungr Hall",
+      "icon": "/img/aoe4/buildings/konungr-hall-aoe4.png",
+      "text": "- Periodically produces food and can train Shield Maidens based on the amount of built Longhouses. Can perform a one-time rally of Shield Maidens.",
+      "id": "konungr-hall"
+     },
+     {
+      "name": "Baugr Fort",
+      "icon": "/img/aoe4/buildings/baugr-fort-aoe4.png",
+      "text": "- Acts as a Barracks. Increases Barracks' work rate and reduces their technology costs. Immediately upgrades Bondi and Berserkers.",
+      "id": "baugr-fort"
+     }
+    ]
+   },
+   {
+    "age": "Feudal Age",
+    "items": [
+     {
+      "name": "Valdemar Castle",
+      "icon": "/img/aoe4/buildings/valdemar-castle-aoe4.png",
+      "text": "- Acts as a Keep and grants the Danevirke Wall technology. Increases the gold returned by Jylland Knights when they are killed.",
+      "id": "valdemar-castle"
+     },
+     {
+      "name": "Gullínn Temple",
+      "icon": "/img/aoe4/buildings/gullinn-temple-aoe4.png",
+      "text": "- Acts as a Sacred Grove. Allows Völur to establish Sacred Groves on Sacred Sites and unlocks Dreki's Temple Saga",
+      "id": "gullinn-temple"
+     }
+    ]
+   },
+   {
+    "age": "Castle Age",
+    "items": [
+     {
+      "name": "Kongens Dør Cathedral",
+      "icon": "/img/aoe4/buildings/kongens-dor-cathedral-aoe4.png",
+      "text": "- Acts as a Monastery. Increases population and maximum population by +10. Periodically generates gold for each Longhouse within its slowly expanding ability aura.",
+      "id": "kongens-dor-cathedral"
+     },
+     {
+      "name": "Ríkets Nyckel Castle",
+      "icon": "/img/aoe4/buildings/rikets-nyckel-castle-aoe4.png",
+      "text": "- Acts as a Keep that fires volleys of arrows and recruits Skåne Crossbowman upon completion. Increases population and maximum population by +10. Reduces the cost of all unit tier technologies.",
+      "id": "rikets-nyckel-castle"
+     }
+    ]
+   }
+  ],
+  "uniqueTechs": [
+   {
+    "id": "bondi-forester",
+    "name": "Bondi Forester",
+    "at": "Each Bondi generates a passive trickle of wood."
+   },
+   {
+    "id": "danevirke",
+    "name": "Danevirke",
+    "at": "Upgrades Palisade Walls to Danevirke Walls, which have increased hit points and fire armor."
+   },
+   {
+    "id": "farmathr",
+    "name": "Farmathr",
+    "at": "Increases Trader and Trade Ship health and movement speed."
+   },
+   {
+    "id": "folkekirken",
+    "name": "Folkekirken",
+    "at": "Increases population and maximum population."
+   },
+   {
+    "id": "hagl-brodda",
+    "name": "Hagl Brodda",
+    "at": "Archers fire two additional arrows at random when attacking"
+   },
+   {
+    "id": "hamrammr",
+    "name": "Hamrammr",
+    "at": "The Berserker's Berserkergang triggers at a higher health threshold and heals additional hit points."
+   },
+   {
+    "id": "leikr-training",
+    "name": "Leikr Training",
+    "at": "Increase the damage, health, and range of melee infantry. Replaces Elite Army Tactics."
+   },
+   {
+    "id": "turnshoes",
+    "name": "Turnshoes",
+    "at": "Increases melee infantry movement speed and charge damage."
+   },
+   {
+    "id": "ulfberht-swords",
+    "name": "Ulfberht Swords",
+    "at": "Increase the damage of Hirdmen"
+   },
+   {
+    "id": "extra-oars",
+    "name": "Extra Oars",
+    "at": "Increases the transport capacity and weapon damage of Longships."
+   },
+   {
+    "id": "leding",
+    "name": "Leding",
+    "at": "Causes the Dock influence bonus to also increase ship production speed for each Longhouse in its influence area."
+   },
+   {
+    "id": "reinforced-keel",
+    "name": "Reinforced Keel",
+    "at": "Increases the health and ranged armor of all military ships"
+   },
+   {
+    "id": "ship-barding",
+    "name": "Ship Barding",
+    "at": "Increases the health and ranged armor of all military ships"
+   },
+   {
+    "id": "snaerisspjot",
+    "name": "Snaerisspjot",
+    "at": "Changes the Drakkar weapon to throwing spears, which have increased ranged and damage."
+   },
+   {
+    "id": "sunstones",
+    "name": "Sunstones",
+    "at": "Increases the movement speed and line of sight of ships"
+   },
+   {
+    "id": "bee-skeps",
+    "name": "Bee Skeps",
+    "at": "Generates passive gold income."
+   },
+   {
+    "id": "farmstead",
+    "name": "Farmstead",
+    "at": "Spawns two improved Farms and the Longhouse becomes food dropoff site."
+   },
+   {
+    "id": "pasture-and-loom",
+    "name": "Pasture and Loom",
+    "at": "Automatically researches melee and ranged armor technologies."
+   },
+   {
+    "id": "smithy",
+    "name": "Smithy",
+    "at": "Automatically researches melee and ranged attack technologies."
+   }
+  ],
+  "uniqueUnits": [
+   "berserker",
+   "bondi",
+   "hirdman",
+   "jylland-knight",
+   "shield-maiden",
+   "skane-crossbowman",
+   "volur",
+   "drakkar",
+   "fishing-knarr",
+   "longship"
+  ],
+  "uniqueBuildings": [
+   "longhouse",
+   "sacred-grove"
+  ],
+  "units": [
+   "villager",
+   "trader",
+   "monk",
+   "volur",
+   "trade-ship",
+   "fishing-knarr",
+   "archer-ship",
+   "incendiary-ship",
+   "warship",
+   "longship",
+   "drakkar",
+   "berserker",
+   "bondi",
+   "hirdman",
+   "archer",
+   "handcannoneer",
+   "skane-crossbowman",
+   "scout",
+   "horseman",
+   "jylland-knight",
+   "battering-ram",
+   "siege-tower",
+   "springald",
+   "mangonel",
+   "counterweight-trebuchet",
+   "bombard",
+   "wynguard-footman",
+   "shield-maiden"
+  ]
+ },
+ {
+  "id": "scots",
+  "name": "Scots",
+  "wikiTitle": "Scots",
+  "flag": "/img/aoe4/civs/scots-aoe4.png",
+  "expansion": "Raiders of the North",
+  "continent": "Europe",
+  "focus": "Infantry, Defense, Mustering",
+  "difficulty": 2,
+  "period": "843 - 1707 CE",
+  "overview": "The Scots are a civilization introduced in Age of Empires IV: Raiders of the North.\nIn the series, they previously appeared as the Celts in Age of Empires II: The Age of Kings and the House of Stuart in Age of Empires III: Definitive Edition - The Baltic Powers.",
+  "civOverview": "",
+  "strengths": [
+   "The Scots build a thriving Food economy through Highland Cattle grazing Berry Bushes. Tower Houses produce and shelter these important cattle, making them vital for the Scots economy and a prime target for enemy raids. Form the legendary Scottish schiltron with Pikemen, supported by Lochaber Axe equipped Men-at-Arms, and the fearless Gallowglass. Together these warriors create a formidable infantry force capable of holding ground and repelling attacks. Construct the Mustering Hall and begin mustering forces rapidly to respond to enemy advances. The Mustering Hall holds powerful technologies from the Lowlands and Highlands of Scotland that greatly reduce in cost when constructing a Landmark from that region. Whether you favor highland aggression, lowland defense, or a mixture of both, the Mustering Hall meets the needs of war."
+  ],
+  "bonuses": [
+   {
+    "title": "",
+    "items": [
+     "Noble Houses: Tower Houses replace Outposts, produce Highland Cattle, Ghillies, and increase population.",
+     "Highland Wealth: Start the game with a Highland Cattle, which generates food over time as it grazes at Berry Bushes. Cattle capacity increases with each Highland Landmark built.",
+     "Highland Ambush: Infantry gain increased movement speed while in Stealth Forests and do not receive any vision penalty.",
+     "Scottish Schiltron: Gallowglass can brace for cavalry charges by default, and Men-at-Arms can brace after Lochaber Axes is researched.",
+     "Lowlands and Highlands: Choose between Highland or Lowland Landmarks. Choice reduces the cost of associated technologies at the Mustering Hall.",
+     "Answer the Call: Muster warriors quickly at the Mustering Hall.",
+     "Monastic Fishponds: Create harvestable Fishponds with Kirkmen to gather Gold. Villagers near Fishponds gather faster. Fishpond capacity increases with each Lowland Landmark built.",
+     "Castle Ruins: Upon destruction, Keeps debuff nearby enemies, and can be rebuilt.",
+     "Loch Defensive Network: Dock defensive arrowslits are 50% cheaper."
+    ]
+   }
+  ],
+  "landmarks": [
+   {
+    "age": "Dark Age",
+    "items": [
+     {
+      "name": "Stone of Destiny",
+      "icon": "/img/aoe4/buildings/stone-of-destiny-aoe4.png",
+      "text": "(Lowlands) - Buildings constructed nearby have part of their construction cost refunded as gold. Grants early access to Kirkmen.",
+      "id": "stone-of-destiny"
+     },
+     {
+      "name": "Abbey of the Isles",
+      "icon": "/img/aoe4/buildings/abbey-of-the-isles-aoe4.png",
+      "text": "(Highlands) - Contains a Saint's Relic that provides an area healing bonus. The relic, along with its healing aura, can be transferred to other buildings to additionally provide increased research and production speed for that building.",
+      "id": "abbey-of-the-isles"
+     }
+    ]
+   },
+   {
+    "age": "Feudal Age",
+    "items": [
+     {
+      "name": "Snowdoun Gate",
+      "icon": "/img/aoe4/buildings/snowdoun-gate-aoe4.png",
+      "text": "(Lowlands) - Produces infantry for free.",
+      "id": "snowdoun-gate"
+     },
+     {
+      "name": "Tower of Skye",
+      "icon": "/img/aoe4/buildings/tower-of-skye-aoe4.png",
+      "text": "(Highlands) - Acts as a Tower House with added emplacements and generates a surrounding Stealth Forest. Also grants other Tower Houses the ability to generate Stealth Forests and increases infantry damage by 15% in Stealth Forest.",
+      "id": "tower-of-skye"
+     }
+    ]
+   },
+   {
+    "age": "Castle Age",
+    "items": [
+     {
+      "name": "Dhùn Èideann",
+      "icon": "/img/aoe4/buildings/dhun-eideann-aoe4.png",
+      "text": "(Lowlands) - Defensive landmark equipped with seven cannon attacks. Produces gunpowder siege engines at a lower cost, and with increased range.",
+      "id": "dhun-eideann"
+     },
+     {
+      "name": "Three Loch Lookout",
+      "icon": "/img/aoe4/buildings/three-loch-lookout-aoe4.png",
+      "text": "(Highlands) - Acts as a Mustering Hall with a large line of sight. Adds extra muster charges and increases the number of warriors received from mustering. Also grants the ability to muster ships if constructed near the water.",
+      "id": "three-loch-lookout"
+     }
+    ]
+   }
+  ],
+  "uniqueTechs": [
+   {
+    "id": "barmkins",
+    "name": "Barmkins",
+    "at": "Tower Houses gain increased garrison slots for Highland Cattle"
+   },
+   {
+    "id": "basket-hilted-broadswords",
+    "name": "Basket Hilted Broadswords",
+    "at": "Increases the attack speed and melee armor of Caterans."
+   },
+   {
+    "id": "birlinn-crews",
+    "name": "Birlinn Crews",
+    "at": "Galleys gain increased movement speed and attack speed."
+   },
+   {
+    "id": "fermtouns-and-pastures",
+    "name": "Fermtouns and Pastures",
+    "at": "Villagers and Highland Cattle gather faster from Farms and Berry Bushes respectively."
+   },
+   {
+    "id": "lochaber-axes",
+    "name": "Lochaber Axes",
+    "at": "Men-at-Arms gain increased damage and can brace against cavalry charges."
+   },
+   {
+    "id": "snaphance-locks",
+    "name": "Snaphance Locks",
+    "at": "Replacement for Serpentine Powder that has the same effect but also affects Border Reivers."
+   },
+   {
+    "id": "wallaces-rally",
+    "name": "Wallaces Rally",
+    "at": "Increases infantry production speed and grants them a large, temporary movement speed buff when created."
+   },
+   {
+    "id": "fortified-tower-houses",
+    "name": "Fortified Tower Houses",
+    "at": "Grants Tower Houses increased fire armor."
+   },
+   {
+    "id": "caterans-trail",
+    "name": "Caterans Trail",
+    "at": "Caterans gain the ability to increase the movement speed of nearby infantry. Infantry heal while out of combat and in Stealth Forests."
+   },
+   {
+    "id": "clan-traditions",
+    "name": "Clan Traditions",
+    "at": "Increases melee infantry damage and the duration of their Highland Ambush bonus."
+   },
+   {
+    "id": "feuds-aside",
+    "name": "Feuds Aside",
+    "at": "Increases the attack speed of gunpowder units."
+   },
+   {
+    "id": "lions-duty",
+    "name": "Lions Duty",
+    "at": "Grants infantry increased armor while near landmarks and defensive buildings"
+   },
+   {
+    "id": "stew-ponds",
+    "name": "Stew Ponds",
+    "at": "Instantly spawns a Kirkman and increases Fishpond limit. Also further increases gather rates of workers near Fishponds."
+   },
+   {
+    "id": "we-stand-alone",
+    "name": "We Stand Alone",
+    "at": "Increases building health and emplacement attack speed, and grants buildings the ability to regenerate hit points."
+   }
+  ],
+  "uniqueUnits": [
+   "cateran",
+   "gallowglass",
+   "highland-archer",
+   "tacksman",
+   "border-reiver",
+   "ghillie",
+   "highland-cattle",
+   "kirkman",
+   "pikeman"
+  ],
+  "uniqueBuildings": [
+   "fishpond",
+   "mustering-hall",
+   "tower-house"
+  ],
+  "units": [
+   "villager",
+   "trader",
+   "monk",
+   "kirkman",
+   "highland-cattle",
+   "fishing-boat",
+   "trade-ship",
+   "transport-ship",
+   "archer-ship",
+   "springald-ship",
+   "incendiary-ship",
+   "warship",
+   "man-at-arms",
+   "pikeman",
+   "cateran",
+   "gallowglass",
+   "crossbowman",
+   "highland-archer",
+   "tacksman",
+   "border-reiver",
+   "scout",
+   "horseman",
+   "lancer",
+   "ghillie",
+   "battering-ram",
+   "siege-tower",
+   "springald",
+   "mangonel",
+   "counterweight-trebuchet",
+   "culverin",
+   "ribauldequin",
+   "wynguard-footman"
+  ]
+ }
+]
