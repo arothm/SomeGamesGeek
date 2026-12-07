@@ -7,7 +7,6 @@ const FEATURED = ['ahri', 'yasuo', 'jinx', 'lee-sin', 'thresh', 'darius', 'kaisa
 
 export default function Hub() {
   const featured = FEATURED.map((id) => champions.find((c) => c.id === id)).filter((c) => !!c);
-  const newest = [...champions].filter((c) => c.released).sort((a, b) => (b.released ?? '').localeCompare(a.released ?? '')).slice(0, 8);
   return (
     <div className="page">
       <section className="wr-hero">
@@ -81,18 +80,7 @@ export default function Hub() {
         </div>
       </section>
 
-      <section className="grid-2">
-        <div className="panel wr-panel">
-          <h3>Latest champions</h3>
-          <div className="wr-icon-row">
-            {newest.map((c) => (
-              <Link key={c.id} to={`/wildrift/champions/${c.id}`} className="wr-icon-link" title={`${c.name} — ${c.released}`}>
-                <ChampIcon c={c} size={56} />
-                <span>{c.name}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
+      <section>
         <div className="panel wr-panel">
           <h3>How the advisor works</h3>
           <p className="muted">

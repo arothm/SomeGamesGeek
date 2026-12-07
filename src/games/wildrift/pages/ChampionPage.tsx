@@ -69,7 +69,7 @@ export default function ChampionPage() {
             <span>{c.rangeType || (kit.ranged ? 'Ranged' : 'Melee')}</span>
             {c.adaptive && <span>{c.adaptive} damage</span>}
             <span>{c.resource || 'No resource'}</span>
-            {c.released && <span>Released {c.released}</span>}
+            {/^\d{4}-\d{2}-\d{2}$/.test(c.released ?? '') && <span>Released {c.released}</span>}
           </div>
           <div className="hero-actions">
             <Link to={`/wildrift/1v1?you=${c.id}`} className="btn btn-primary">Play {c.name} in a matchup</Link>
