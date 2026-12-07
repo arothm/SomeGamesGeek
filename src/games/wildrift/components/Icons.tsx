@@ -65,7 +65,7 @@ export function PositionBadge({ p }: { p: string }) {
 /** WR-META tier letter (S+ … D), coloured by rank. */
 export function TierBadge({ tier, size = 'md' }: { tier: string | null | undefined; size?: 'sm' | 'md' | 'lg' }) {
   if (!tier) return null;
-  return <span className={`wr-tier wr-tier-${size} wr-tier-${tier.replace('+', 'p').toLowerCase()}`} title={`WR-META tier ${tier}`}>{tier}</span>;
+  return <span className={`wr-tier wr-tier-${size} wr-tier-${tier.replace('+', 'p').toLowerCase()}`} title={`Tier ${tier}`}>{tier}</span>;
 }
 
 /** Win rate with a colour cue around 50%. */

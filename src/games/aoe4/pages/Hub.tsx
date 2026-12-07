@@ -40,7 +40,7 @@ export default function Hub() {
           </div>
         </section>
       ))}
-      <p className="muted small">Data last pulled from the wiki on {new Date(meta.scraped).toLocaleDateString()}.</p>
+      <p className="muted small">Data last updated {new Date(meta.scraped).toLocaleDateString()}.</p>
     </div>
   );
 }

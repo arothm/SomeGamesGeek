@@ -101,7 +101,7 @@ export const PROFILES: CivProfile[] = [
     ],
     gameplan: 'Builds Banks so coin flows without many Merchants, then masses Skirmishers with Pikemen/Halberdiers, Hussars and Ruyters.',
     exploit: [
-      'Hit them early with Hussars plus anti-infantry infantry — the wiki notes this can beat the Dutch in the early game.',
+      'Hit them early with Hussars plus anti-infantry infantry — this can beat the Dutch in the early game.',
       'Kill Merchants: they cost coin, so losses hurt their army as well as their economy.',
       'Banks keep paying while Merchants hide, so split your siege between Banks and the Town Center.',
     ],

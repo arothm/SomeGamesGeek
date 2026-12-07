@@ -3,6 +3,7 @@
 // shown), else an archetype template, then adapts boots, enchant, defensive items, anti-heal and spells.
 import type { Champion, Item, Position, Rune, Spell } from '../types';
 import { itemByName, runeByName, spellByName, runes, metaInfo, canonRune } from '../data';
+import { itemWhy } from './itemReasons';
 import { kitOf, isSquishy, isTanky, type AbilityTraits, type Archetype, type Kit } from './kit';
 
 export interface Pick<T> { value: T; why?: string; changed?: boolean }
@@ -264,27 +265,26 @@ export function buildAgainst(you: Champion, x: Opposition, lane: Position | unde
   wikiLoadouts.sort((a, b) => loadoutFit(b.items, x) - loadoutFit(a.items, x));
   const chosen = useMeta ? undefined : wikiLoadouts[0];
   const baseItems = useMeta ? metaItems : chosen ? chosen.items : tpl.items.map((n) => itemByName.get(n)).filter((i): i is Item => !!i);
-  const fromBase = useMeta ? 'From the WR-META build.' : chosen ? 'From the recommended loadout.' : 'Standard pick for this champion type.';
   const source = useMeta
-    ? `WR-META ${mb!.role ?? ''} build${metaInfo.patch ? ` (patch ${metaInfo.patch})` : ''}, adapted to ${x.name}`.replace('  ', ' ')
+    ? `Current ${mb!.role ?? ''} build${metaInfo.patch ? ` (patch ${metaInfo.patch})` : ''}, adapted to ${x.name}`.replace('  ', ' ')
     : chosen
-      ? `Wiki loadout “${chosen.b.title}”${you.buildDate ? ` (${you.buildDate})` : ''}, adapted to ${x.name}`
+      ? `Recommended loadout “${chosen.b.title}”${you.buildDate ? ` (${you.buildDate})` : ''}, adapted to ${x.name}`
       : `${you.name}'s ${me.archetype.replace('-', ' ')} template, adapted to ${x.name}`;
 
-  // WR-META lists the boots and their upgrade (tier-3 boots replace enchants): take the final pair.
+  // The current build lists the boots and their upgrade (tier-3 boots replace enchants): take the final pair.
   const metaBoots = useMeta ? mb!.boots.map((n) => itemByName.get(n)).filter((i): i is Item => !!i) : [];
-  let boots = pick(metaBoots.at(-1) ?? baseItems.find(isBoots) ?? itemByName.get(tpl.boots),
-    metaBoots.length ? (metaBoots.length > 1 ? `Upgrade from ${metaBoots[0].name} — the WR-META pick.` : fromBase) : chosen ? fromBase : 'Standard for this champion type.');
-  let enchant = useMeta
-    ? pick(baseItems.find(isEnchant), fromBase)
-    : pick(baseItems.find(isEnchant) ?? itemByName.get(tpl.enchant), chosen ? fromBase : 'Standard for this champion type.');
+  const why = (i: Item | undefined) => i && itemWhy(i);
+  const bootsItem = metaBoots.at(-1) ?? baseItems.find(isBoots) ?? itemByName.get(tpl.boots);
+  let boots = pick(bootsItem, why(bootsItem));
+  const enchantItem = useMeta ? baseItems.find(isEnchant) : baseItems.find(isEnchant) ?? itemByName.get(tpl.enchant);
+  let enchant = pick(enchantItem, why(enchantItem));
   const core: Pick<Item>[] = baseItems.filter((i) => !isBoots(i) && !isEnchant(i) && i.category === 'legendary')
-    .map((i, n) => ({ value: i, why: n < 2 ? 'Core item — your main power spike.' : fromBase }));
+    .map((i) => ({ value: i, why: itemWhy(i) }));
   // Older loadouts sometimes name removed items: top up from the template.
   for (const n of tpl.items) {
     if (core.length >= 5) break;
     const i = itemByName.get(n);
-    if (i && !core.some((c) => c.value.name === n)) core.push({ value: i, why: useMeta ? 'Fills the build (standard pick for this champion type).' : 'Fills the build (an older recommendation listed an item that no longer exists).' });
+    if (i && !core.some((c) => c.value.name === n)) core.push({ value: i, why: itemWhy(i) });
   }
 
   // 2. Adapt to the opposition.
@@ -340,18 +340,19 @@ export function buildAgainst(you: Champion, x: Opposition, lane: Position | unde
   }
 
   // Defensive slot (third item onwards), only when not already covered.
+  const defWhy = (name: string) => { const it = itemByName.get(name); return it ? itemWhy(it) : ''; };
   const hasArmor = core.some((c) => hasStat(c.value, 'armor'));
   const hasMR = core.some((c) => hasStat(c.value, 'mr'));
   if (physicalThreat && !hasArmor) {
     const choice = me.archetype === 'marksman' ? 'Guardian Angel'
       : me.damageType === 'magic' ? 'Crystalline Reflector'
       : isTanky(me) ? (autoAttacker ? "Randuin's Omen" : 'Thornmail') : "Death's Dance";
-    swapIn(choice, x.team ? `Armor: most of their damage is physical (${names(x.physical)}).` : `Armor against ${opp.name}'s physical damage.`, 3);
+    swapIn(choice, `${x.team ? `Most of their damage is physical (${names(x.physical)}).` : `${opp.name} deals physical damage.`} ${defWhy(choice)}`, 3);
   } else if (magicThreat && !hasMR) {
     const choice = me.archetype === 'marksman' ? 'Wit\'s End'
       : me.damageType === 'magic' ? 'Mantle of the Twelfth Hour'
       : isTanky(me) ? 'Force of Nature' : squishy ? 'Maw of Malmortius' : 'Spirit Visage';
-    swapIn(choice, x.team ? `Magic resist: most of their damage is magic (${names(x.magic)}).` : `Magic resist against ${opp.name}'s magic damage.`, 3);
+    swapIn(choice, `${x.team ? `Most of their damage is magic (${names(x.magic)}).` : `${opp.name} deals magic damage.`} ${defWhy(choice)}`, 3);
   }
 
   // Penetration against tanky opponents (a team needs two or more tanks for it to pay off).
@@ -370,9 +371,8 @@ export function buildAgainst(you: Champion, x: Opposition, lane: Position | unde
   const wikiRunesValid = metaRunesValid || (chosen?.b.runes.length === 5 && chosen.b.runes.every((n) => runeByName.has(n)));
   const runeNames = metaRunesValid ? metaRunes : wikiRunesValid ? chosen!.b.runes : tpl.runes;
   const rs = runeNames.map((n) => runeByName.get(n));
-  const runeSource = metaRunesValid ? 'WR-META build' : wikiRunesValid ? 'recommended loadout' : 'standard page for this champion type';
   const ks0 = rs[0] ?? runeByName.get(tpl.runes[0]);
-  let keystone = pick(ks0, ks0 && `${runeGist(ks0)} (From the ${runeSource}.)`);
+  let keystone = pick(ks0, ks0 && runeGist(ks0));
   const primary = rs.slice(1, 4).filter((r): r is Rune => !!r).map((r) => ({ value: r, why: runeGist(r) }));
   let secondary = pick(rs[4], rs[4] && runeGist(rs[4]));
 

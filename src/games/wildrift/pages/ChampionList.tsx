@@ -80,8 +80,8 @@ export default function ChampionList() {
         ))}
       </div>
       <p className="muted small">
-        Tiers and rates: <a href="https://wr-meta.com/meta/" target="_blank" rel="noreferrer">WR-META</a>, {bracket}
-        {pos ? `, ${pos}` : ', each champion’s main lane'}{metaInfo.scraped && ` · fetched ${metaInfo.scraped}`}.
+        Tiers and rates: {bracket}
+        {pos ? `, ${pos}` : ', each champion’s main lane'}{metaInfo.scraped && ` · updated ${metaInfo.scraped}`}.
       </p>
     </div>
   );

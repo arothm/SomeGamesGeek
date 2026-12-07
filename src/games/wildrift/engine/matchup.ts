@@ -6,7 +6,8 @@ import { championById, ratesOf, statAt } from '../data';
 import { kitOf, ARCHETYPE_LABEL, isSquishy, isTanky, type AbilityTraits, type Archetype, type Kit } from './kit';
 import { buildFor, type BuildPlan } from './build';
 
-export interface Point { text: string; weight: number }
+/** `meta`: a point from match results rather than the kits. */
+export interface Point { text: string; weight: number; meta?: boolean }
 export interface Weakness { text: string; exploit: string }
 export interface Threat { a: AbilityTraits; tags: string[]; advice: string }
 export interface PhaseRow { label: string; levels: string; you: number; opp: number; note: string }
@@ -194,10 +195,10 @@ export function analyzeMatchup(youId: string, oppId: string, laneIn?: Position):
   // WR-META points go first: they come from real match data, not from reading ability text.
   const laneTxt = lane ? ` in ${lane}` : '';
   const threatTxt = { minor: 'a minor threat', even: 'an even matchup', major: 'a major threat', extreme: 'an extreme threat' };
-  if (mv.theyThreatenYou === 'major' || mv.theyThreatenYou === 'extreme') theirEdges.unshift({ text: `WR-META lists ${opp.name} as ${threatTxt[mv.theyThreatenYou]} for ${you.name}${laneTxt}.`, weight: 1 });
-  if (mv.theyThreatenYou === 'minor') yourEdges.unshift({ text: `WR-META lists ${opp.name} as only ${threatTxt.minor} for ${you.name}${laneTxt}.`, weight: 1 });
-  if (mv.youThreatenThem === 'major' || mv.youThreatenThem === 'extreme') yourEdges.unshift({ text: `WR-META lists ${you.name} as ${threatTxt[mv.youThreatenThem]} for ${opp.name}${laneTxt}.`, weight: 1 });
-  if (mv.youThreatenThem === 'minor') theirEdges.unshift({ text: `WR-META lists ${you.name} as only ${threatTxt.minor} for ${opp.name}${laneTxt}.`, weight: 1 });
+  if (mv.theyThreatenYou === 'major' || mv.theyThreatenYou === 'extreme') theirEdges.unshift({ text: `Match results rate ${opp.name} ${threatTxt[mv.theyThreatenYou]} for ${you.name}${laneTxt}.`, weight: 1, meta: true });
+  if (mv.theyThreatenYou === 'minor') yourEdges.unshift({ text: `Match results rate ${opp.name} only ${threatTxt.minor} for ${you.name}${laneTxt}.`, weight: 1, meta: true });
+  if (mv.youThreatenThem === 'major' || mv.youThreatenThem === 'extreme') yourEdges.unshift({ text: `Match results rate ${you.name} ${threatTxt[mv.youThreatenThem]} for ${opp.name}${laneTxt}.`, weight: 1, meta: true });
+  if (mv.youThreatenThem === 'minor') theirEdges.unshift({ text: `Match results rate ${you.name} only ${threatTxt.minor} for ${opp.name}${laneTxt}.`, weight: 1, meta: true });
   const rateTxt = (r: MetaRates) => `${r.win?.toFixed(2)}% win rate${r.tier ? `, ${r.tier} tier` : ''}`;
   if (winGap >= 1.5) yourEdges.push({ text: `Stronger this patch: ${rateTxt(mv.yourRates!)} vs ${rateTxt(mv.oppRates!)} (Diamond+).`, weight: 0.7 });
   if (winGap <= -1.5) theirEdges.push({ text: `Stronger this patch: ${rateTxt(mv.oppRates!)} vs ${rateTxt(mv.yourRates!)} (Diamond+).`, weight: 0.7 });
@@ -272,7 +273,7 @@ export function analyzeMatchup(youId: string, oppId: string, laneIn?: Position):
   const warnings: string[] = [];
   for (const k of [me, op]) {
     if (k.incomplete) warnings.push(`Only ${k.champ.abilities.length} of ${k.champ.name}'s abilities are listed, so some of this analysis is based on class and stats.`);
-    else if (k.champ.source === 'wr-meta') warnings.push(`The wiki has no Wild Rift page for ${k.champ.name} yet: abilities and stats come from WR-META, which doesn't list ability ranges, so poke range isn't compared.`);
+    else if (k.champ.source === 'wr-meta') warnings.push(`${k.champ.name}'s ability ranges aren't listed yet, so poke range isn't compared.`);
   }
 
   const headline = verdict.tone === 'up'

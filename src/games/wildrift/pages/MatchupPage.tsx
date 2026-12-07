@@ -287,8 +287,7 @@ function TeamResult({ report, mode }: { report: TeamReport; mode: Mode }) {
         </div>
         {report.synergies.map((s) => (
           <p key={s.side} className="small">
-            <span className="wr-meta-badge">WR-META</span>{' '}
-            {s.level === 'ok' ? `rates ${s.a.name} + ${s.b.name} as a good duo` : `rates ${s.a.name} + ${s.b.name} as a weak duo`}
+            {s.level === 'ok' ? `${s.a.name} + ${s.b.name} is a good duo` : `${s.a.name} + ${s.b.name} is a weak duo`}
             {s.side === 'blue' ? '.' : ' (their side).'}
           </p>
         ))}
@@ -367,7 +366,6 @@ function Result({ m }: { m: Matchup }) {
           <span className="muted small">{ARCHETYPE_LABEL[m.me.archetype]} vs {ARCHETYPE_LABEL[m.op.archetype]}{m.lane ? ` · ${m.lane}` : ''}</span>
           {(m.meta.theyThreatenYou || m.meta.youThreatenThem) && (
             <span className="small wr-banner-wrmeta">
-              <span className="wr-meta-badge">WR-META</span>{' '}
               {m.meta.theyThreatenYou && <>{m.opp.name} is {THREAT_TXT[m.meta.theyThreatenYou]} for {m.you.name}. </>}
               {m.meta.youThreatenThem && <>{m.you.name} is {THREAT_TXT[m.meta.youThreatenThem]} for {m.opp.name}.</>}
             </span>
@@ -462,14 +460,14 @@ function Result({ m }: { m: Matchup }) {
               return (
                 <tr key={r.label}>
                   {cell(r.you, 'blue', (r.you ?? 0) > (r.opp ?? 0))}
-                  <th>{r.label}{r.estimated && <sup title="From League of Legends PC data: no Wild Rift value is listed yet"> est.</sup>}</th>
+                  <th>{r.label}{r.estimated && <sup title="Estimated: no Wild Rift value is listed yet"> est.</sup>}</th>
                   {cell(r.opp, 'red', (r.opp ?? 0) > (r.you ?? 0))}
                 </tr>
               );
             })}
           </tbody>
         </table>
-        <p className="muted small">Base stats from WR-META (current patch) where it lists them, else the wiki. — = not listed yet; est. = attack range/move speed from League of Legends PC data.</p>
+        <p className="muted small">Base stats for the current patch. — = not listed yet; est. = estimated attack range or move speed.</p>
       </section>
     </div>
   );

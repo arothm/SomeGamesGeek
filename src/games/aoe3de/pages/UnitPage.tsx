@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import Img from '../../../components/Img';
-import { civById, isLandMilitary, unitById, units, wikiUrl } from '../data';
+import { civById, isLandMilitary, unitById, units } from '../data';
 import { efficiency, explain, roleOf, ROLE_NAMES } from '../engine/counters';
 import Cost from '../components/Cost';
 import UnitChip from '../components/UnitChip';
@@ -50,7 +50,6 @@ export default function UnitPage() {
           {u.description && <p className="lead">“{u.description}”</p>}
           <div className="meta-row">
             {u.types.map((t) => <span key={t} className="tag">{t}</span>)}
-            <a href={wikiUrl(u.wikiTitle)} target="_blank" rel="noreferrer">Wiki ↗</a>
           </div>
         </div>
       </section>

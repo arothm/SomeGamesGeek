@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import Img from '../../../components/Img';
 import RichText from '../../../components/RichText';
 import NotFound from '../../../pages/NotFound';
-import { AGES, at, categoryOf, CATEGORY_NAMES, civById, isFieldArmy, tierAt, unitById, units, wikiUrl } from '../data';
+import { AGES, at, categoryOf, CATEGORY_NAMES, civById, isFieldArmy, tierAt, unitById, units } from '../data';
 import type { Attack, Tiered, Unit } from '../types';
 import { efficiency, explain } from '../engine/combat';
 import { AgeBadge, CivLink, Cost, UnitChip } from '../components/Bits';
@@ -63,7 +63,6 @@ export default function UnitPage() {
             <Cost cost={u.cost} />
             {u.pop != null && <span>{u.pop} pop</span>}
             {u.trainTime != null && <span>{u.trainTime}s</span>}
-            <a href={wikiUrl(u.wikiTitle)} target="_blank" rel="noreferrer">Wiki page ↗</a>
           </div>
         </div>
       </section>
@@ -132,7 +131,7 @@ export default function UnitPage() {
                 </div>
               </div>
               <p className="muted small">
-                Equal-resource fights at the {AGES[evalAge - 1]}{tiers.length > 1 ? ` (${u.name}: ${tiers[tierAt(u, evalAge)]})` : ''}, from wiki stats. Above 1.0 means {u.name} wins.
+                Equal-resource fights at the {AGES[evalAge - 1]}{tiers.length > 1 ? ` (${u.name}: ${tiers[tierAt(u, evalAge)]})` : ''}. Above 1.0 means {u.name} wins.
               </p>
               <h4>Strong against</h4>
               <div className="stack-sm">
@@ -148,7 +147,6 @@ export default function UnitPage() {
             <section className="panel">
               <h3>{u.tactics ? 'Tactics' : 'Overview'}</h3>
               <RichText text={u.tactics || u.overview || ''} />
-              <p className="muted small">From the <a href={wikiUrl(u.wikiTitle)} target="_blank" rel="noreferrer">wiki</a> (CC BY-SA).</p>
             </section>
           )}
         </div>

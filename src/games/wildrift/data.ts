@@ -187,7 +187,7 @@ export const runes: Rune[] = [
   ...Object.values(catalog.runes).filter((c) => !wikiRuneNames.has(canonRune(c.name))).map((c): Rune => ({
     id: slugify(c.name), name: canonRune(c.name),
     path: (c.keystone ? 'Keystone' : c.path ?? pathForTone(c.tone) ?? 'Domination') as Rune['path'],
-    slot: 'New (WR-META)', row: c.keystone ? 1 : 4, description: c.summary ? `${c.summary}. ${c.description}` : c.description, icon: c.icon, source: 'wr-meta',
+    slot: 'New', row: c.keystone ? 1 : 4, description: c.summary ? `${c.summary}. ${c.description}` : c.description, icon: c.icon, source: 'wr-meta',
   })),
 ];
 

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Img from '../../../components/Img';
 import NotFound from '../../../pages/NotFound';
-import { champions, championById, itemByName, runeByName, spellByName, statAt, MAX_LEVEL, wikiUrl, ratesOf, metaInfo } from '../data';
+import { champions, championById, itemByName, runeByName, spellByName, statAt, MAX_LEVEL, ratesOf, metaInfo } from '../data';
 import { kitOf, ARCHETYPE_LABEL } from '../engine/kit';
 import type { Champion, Position } from '../types';
 import { analyzeMatchup } from '../engine/matchup';
@@ -58,7 +58,7 @@ export default function ChampionPage() {
           {r && <p className="wr-champ-rates"><WinRate v={r.win} /> win rate · {r.pick?.toFixed(2)}% pick · {r.ban?.toFixed(2)}% ban <span className="muted small">({c.positions[0]}, Diamond+)</span></p>}
           <div className="wr-pos-row">
             {c.positions.map((p) => <PositionBadge key={p} p={p} />)}
-            {c.estimated && <span className="muted small" title="The wiki leaves this champion's position or subclass blank; the site fills it in from community consensus.">estimated</span>}
+            {c.estimated && <span className="muted small" title="This champion's position or subclass is estimated from community consensus.">estimated</span>}
           </div>
           <div className="wr-ratings">
             {(['damage', 'toughness', 'utility', 'difficulty'] as const).map((k) => (
@@ -74,8 +74,6 @@ export default function ChampionPage() {
           <div className="hero-actions">
             <Link to={`/wildrift/1v1?you=${c.id}`} className="btn btn-primary">Play {c.name} in a matchup</Link>
             <Link to={`/wildrift/counters?c=${c.id}`} className="btn">Who counters {c.name}?</Link>
-            {c.source === 'wiki' && <a className="btn" href={wikiUrl(c)} target="_blank" rel="noreferrer">Wiki ↗</a>}
-            {c.meta && <a className="btn" href={c.meta.url} target="_blank" rel="noreferrer">WR-META ↗</a>}
           </div>
         </div>
       </section>
@@ -83,7 +81,7 @@ export default function ChampionPage() {
       <div className="grid-2">
         <section className="panel wr-panel">
           <div className="panel-head">
-            <h3>Base stats {c.statsFromMeta && <span className="muted small">· WR-META{metaInfo.patch ? `, patch ${metaInfo.patch}` : ''}</span>}</h3>
+            <h3>Base stats {c.statsFromMeta && metaInfo.patch && <span className="muted small">· patch {metaInfo.patch}</span>}</h3>
             <label className="wr-level">
               Level <strong>{level}</strong>
               <input type="range" min={1} max={MAX_LEVEL} value={level} onChange={(e) => setLevel(+e.target.value)} />
@@ -153,13 +151,12 @@ export default function ChampionPage() {
             </article>
           ))}
           {!c.abilities.length && <p className="muted">No ability data for this champion yet.</p>}
-          {c.source === 'wr-meta' && c.abilities.length > 0 && <p className="muted small">Abilities from WR-META — the wiki has no Wild Rift page for {c.name} yet.</p>}
         </div>
       </section>
 
       {c.builds.length > 0 && (
         <section>
-          <h2 className="section-title">Wiki builds {c.buildDate && <span className="muted small">· {c.buildDate}</span>}</h2>
+          <h2 className="section-title">Recommended builds {c.buildDate && <span className="muted small">· {c.buildDate}</span>}</h2>
           <div className="grid-2">
             {c.builds.map((b) => (
               <div key={b.title} className="panel wr-panel">

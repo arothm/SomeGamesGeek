@@ -26,15 +26,7 @@ export const GAMES: GameShell[] = [
       { to: '/aoe3de/units', label: 'Units' },
       { to: '/aoe3de/1v1', label: '1v1 Advisor', cta: true },
     ],
-    credit: (
-      <>
-        Game data and text come from the{' '}
-        <a href="https://ageofempires.fandom.com/wiki/Age_of_Empires_III:_Definitive_Edition" target="_blank" rel="noreferrer">
-          Age of Empires Series Wiki
-        </a>{' '}
-        (CC BY-SA). Age of Empires and its images are © Microsoft / World's Edge.
-      </>
-    ),
+    credit: <>Age of Empires and its images are © Microsoft / World's Edge.</>,
   },
   {
     id: 'aoe4',
@@ -48,15 +40,7 @@ export const GAMES: GameShell[] = [
       { to: '/aoe4/units', label: 'Units' },
       { to: '/aoe4/1v1', label: '1v1 Advisor', cta: true },
     ],
-    credit: (
-      <>
-        Game data and text come from the{' '}
-        <a href="https://ageofempires.fandom.com/wiki/Age_of_Empires_IV" target="_blank" rel="noreferrer">
-          Age of Empires Series Wiki
-        </a>{' '}
-        (CC BY-SA). Age of Empires IV and its images are © Microsoft / World's Edge / Relic Entertainment.
-      </>
-    ),
+    credit: <>Age of Empires IV and its images are © Microsoft / World's Edge / Relic Entertainment.</>,
   },
   {
     id: 'wildrift',
@@ -72,17 +56,7 @@ export const GAMES: GameShell[] = [
       { to: '/wildrift/counters', label: 'Counters' },
       { to: '/wildrift/1v1', label: 'Matchups', cta: true },
     ],
-    credit: (
-      <>
-        Abilities, items and runes come from the{' '}
-        <a href="https://leagueoflegends.fandom.com/wiki/Wild_Rift" target="_blank" rel="noreferrer">
-          League of Legends Wiki
-        </a>{' '}
-        (CC BY-SA); tiers, win rates, current base stats, builds and counters from{' '}
-        <a href="https://wr-meta.com/" target="_blank" rel="noreferrer">WR-META</a>. League of Legends: Wild Rift and its images are © Riot
-        Games. Not endorsed by Riot Games.
-      </>
-    ),
+    credit: <>League of Legends: Wild Rift and its images are © Riot Games. Not endorsed by Riot Games.</>,
   },
 ];
 

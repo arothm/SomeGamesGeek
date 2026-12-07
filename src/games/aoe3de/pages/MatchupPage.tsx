@@ -171,7 +171,7 @@ function Result({ r, onSwap }: { r: MatchupResult; onSwap: () => void }) {
         </div>
       </section>
       <p className="muted small center">
-        Advice is generated from unit stats on the wiki plus our civ profiles. Balance patches change things — treat it as a starting point, not gospel.
+        Advice is generated from unit stats and civ profiles. Balance patches change things — treat it as a starting point, not gospel.
       </p>
     </div>
   );

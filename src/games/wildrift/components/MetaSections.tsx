@@ -13,8 +13,7 @@ const pct = (v: number | null | undefined, d = 2) => (v == null ? '—' : `${v.t
 function Source({ c }: { c: Champion }) {
   return (
     <span className="muted small">
-      <a href={c.meta!.url} target="_blank" rel="noreferrer">WR-META</a>
-      {metaInfo.patch && ` · patch ${metaInfo.patch}`}{c.meta!.updated && ` · guide updated ${c.meta!.updated.toLowerCase()}`}
+      {metaInfo.patch && `Patch ${metaInfo.patch}`}{c.meta!.updated && `${metaInfo.patch ? ' · ' : ''}updated ${c.meta!.updated.toLowerCase()}`}
     </span>
   );
 }
@@ -169,9 +168,6 @@ export function MetaCounters({ c }: { c: Champion }) {
               <Chips ids={k.threats[t.lv]} you={c.id} vs lane={k.role} />
             </div>
           ))}
-          {!k.threats.major.length && !k.threats.extreme.length && (
-            <p className="muted small">Major and extreme threats are WR-META PRO content and aren't shown here — the 1v1 advisor covers them from the kits.</p>
-          )}
           {synergy && (
             <div className="wr-counter-group">
               <h4>{synergy.label}</h4>

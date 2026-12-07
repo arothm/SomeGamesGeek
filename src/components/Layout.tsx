@@ -37,7 +37,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       <footer className="footer">
         <p>
           SomeGamesGeek is an unofficial fan project.{' '}
-          {game ? game.credit : 'Each game’s data comes from its community sources; game names and images belong to their publishers.'}
+          {game ? game.credit : 'Game names and images belong to their publishers.'}
         </p>
       </footer>
     </div>

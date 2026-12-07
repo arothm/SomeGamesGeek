@@ -46,8 +46,8 @@ export function findCounters(targetId: string, lane: Position): CounterPick[] {
   return pool
     .map((c) => {
       const m = analyzeMatchup(c.id, targetId, lane)!;
-      // WR-META points are shown as a badge; the reasons explain the kit side.
-      const reasons = m.yourEdges.filter((p) => !p.text.startsWith('WR-META')).slice(0, 2).map((p) => p.text);
+      // Match-result points are shown separately; the reasons explain the kit side.
+      const reasons = m.yourEdges.filter((p) => !p.meta).slice(0, 2).map((p) => p.text);
       return { c, m, reasons: reasons.length ? reasons : [m.headline] };
     })
     .sort((a, b) => b.m.score - a.m.score);

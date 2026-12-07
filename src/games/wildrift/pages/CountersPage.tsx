@@ -13,10 +13,10 @@ function Row({ p, rank, target, lane, weak }: { p: CounterPick; rank: number; ta
   const pct = Math.round(50 + p.m.score * 50);
   const t = championById.get(target)!;
   // Free WR-META lists only: the counter's page rating the target a minor threat, or the target's page rating the counter one.
-  const metaNote = p.m.meta.theyThreatenYou === 'minor' ? `rates ${t.name} only a minor threat for ${p.c.name}`
-    : p.m.meta.youThreatenThem === 'minor' ? `rates ${p.c.name} only a minor threat for ${t.name}`
-    : p.m.meta.theyThreatenYou === 'even' || p.m.meta.youThreatenThem === 'even' ? 'rates this an even matchup' : null;
-  const reasons = weak ? p.m.theirEdges.filter((e) => !e.text.startsWith('WR-META')).slice(0, 2).map((e) => e.text) : p.reasons;
+  const metaNote = p.m.meta.theyThreatenYou === 'minor' ? `Match results: ${t.name} is only a minor threat for ${p.c.name}`
+    : p.m.meta.youThreatenThem === 'minor' ? `Match results: ${p.c.name} is only a minor threat for ${t.name}`
+    : p.m.meta.theyThreatenYou === 'even' || p.m.meta.youThreatenThem === 'even' ? 'Match results: an even matchup' : null;
+  const reasons = weak ? p.m.theirEdges.filter((e) => !e.meta).slice(0, 2).map((e) => e.text) : p.reasons;
   return (
     <Link to={duelHref(p.c.id, target, lane)} className="wr-counter-row" title={`Open the full ${p.c.name} vs ${t.name} analysis`}>
       <span className="rank">{rank}</span>
@@ -29,7 +29,7 @@ function Row({ p, rank, target, lane, weak }: { p: CounterPick; rank: number; ta
       <div className="right">
         <span className={`favor favor-${p.m.verdict.tone}`}>{p.m.verdict.label}</span>
         <div className="wr-favor-bar" title={`${pct}% / ${100 - pct}%`}><i style={{ width: `${pct}%` }} /></div>
-        {metaNote && <span className="small"><span className="wr-meta-badge">WR-META</span> {metaNote}</span>}
+        {metaNote && <span className="small muted">{metaNote}</span>}
       </div>
     </Link>
   );
@@ -82,7 +82,7 @@ export default function CountersPage() {
               <h2>Best picks against {c.name} <span className="muted small">· {laneLabel(lane)}</span></h2>
             </div>
             <p className="muted small">
-              Champions played in {laneLabel(lane)}, ranked by the matchup engine: both kits, WR-META's free matchup lists and this patch's
+              Champions played in {laneLabel(lane)}, ranked by the matchup engine: both kits, real matchup results and this patch's
               Diamond+ win rates. The reasons are what each pick has over {c.name}. Click one for the full matchup with an adapted build and runes.
             </p>
             <div className="wr-counter-list">
@@ -102,7 +102,7 @@ export default function CountersPage() {
 
           {items.length > 0 && (
             <section className="panel wr-panel">
-              <h3>Buy against {c.name} <span className="wr-meta-badge">WR-META</span></h3>
+              <h3>Buy against {c.name}</h3>
               <div className="wr-build-row">{items.map((i) => <ItemIcon key={i!.id} i={i!} size={44} label />)}</div>
             </section>
           )}

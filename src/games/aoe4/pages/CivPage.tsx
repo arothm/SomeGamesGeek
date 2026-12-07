@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Img from '../../../components/Img';
 import RichText from '../../../components/RichText';
-import { AGES, ageFor, buildingById, categoryOf, CATEGORY_NAMES, civById, civs, techById, unitById, wikiUrl, type Category } from '../data';
+import { AGES, ageFor, buildingById, categoryOf, CATEGORY_NAMES, civById, civs, techById, unitById, type Category } from '../data';
 import type { Civ, Unit } from '../types';
 import { AgeBadge, Cost, UnitChip } from '../components/Bits';
 import NotFound from '../../../pages/NotFound';
@@ -36,7 +36,6 @@ export default function CivPage() {
         </div>
         <div className="civ-header-cta">
           <Link className="btn btn-primary" to={`/aoe4/1v1?you=${civ.id}`}>Plan a 1v1 as {civ.name} →</Link>
-          <a className="btn" href={wikiUrl(civ.wikiTitle)} target="_blank" rel="noreferrer">Wiki page ↗</a>
         </div>
       </section>
 
@@ -99,7 +98,7 @@ function BonusItem({ text }: { text: string }) {
 }
 
 function Landmarks({ civ }: { civ: Civ }) {
-  if (!civ.landmarks.length) return <p className="muted">The wiki lists no landmarks for this civilization.</p>;
+  if (!civ.landmarks.length) return <p className="muted">No landmarks are listed for this civilization.</p>;
   return (
     <div className="stack">
       {civ.landmarks.map((g, i) => (
@@ -115,7 +114,7 @@ function Landmarks({ civ }: { civ: Civ }) {
                 <div key={it.name} className="a4-landmark">
                   <Img src={it.icon ?? b?.icon} alt={it.name} size={64} className="a4-icon" />
                   <div>
-                    <strong>{b ? <a href={wikiUrl(b.wikiTitle)} target="_blank" rel="noreferrer">{it.name}</a> : it.name}</strong>
+                    <strong>{it.name}</strong>
                     <p className="small">{it.text}</p>
                     {b && <p className="small muted">{b.hp ? `${b.hp.toLocaleString()} HP · ` : ''}<Cost cost={b.cost} /></p>}
                   </div>
@@ -150,7 +149,7 @@ function Units({ civ }: { civ: Civ }) {
           </section>
         );
       })}
-      <p className="muted small">Rosters come from each unit’s availability table on the wiki; units another civ trains through a landmark or event may be missing.</p>
+      <p className="muted small">Units another civ trains through a landmark or event may be missing from its roster.</p>
     </div>
   );
 }
@@ -169,7 +168,7 @@ function Techs({ civ }: { civ: Civ }) {
                 <td>
                   <span className="row-link">
                     <Img src={tech?.icon} alt={t.name} size={36} className="a4-icon" />
-                    {tech ? <a href={wikiUrl(tech.wikiTitle)} target="_blank" rel="noreferrer">{t.name}</a> : t.name}
+                    {t.name}
                   </span>
                 </td>
                 <td><AgeBadge age={tech?.age} /></td>

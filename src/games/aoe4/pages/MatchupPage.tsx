@@ -168,7 +168,7 @@ function Result({ r, onSwap }: { r: MatchupResult; onSwap: () => void }) {
         </div>
       </section>
       <p className="muted small center">
-        Worked out from wiki unit stats (damage, bonus damage, armor, HP, cost, range), each civ’s roster and landmark descriptions. It ignores technologies and micro, so treat it as a starting point.
+        Worked out from unit stats (damage, bonus damage, armor, HP, cost, range), each civ’s roster and landmark descriptions. It ignores technologies and micro, so treat it as a starting point.
       </p>
     </div>
   );

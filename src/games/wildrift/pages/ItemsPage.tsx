@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import Img from '../../../components/Img';
-import { items, itemById, itemByName, itemWikiUrl } from '../data';
+import { items, itemById, itemByName } from '../data';
 import type { Item } from '../types';
 import { ItemIcon } from '../components/Icons';
 
@@ -95,9 +95,6 @@ function ItemDetail({ i }: { i: Item }) {
       {i.limit && <p className="muted small">{i.limit}</p>}
       {from.length > 0 && <div><div className="eyebrow">Builds from</div><div className="wr-build-row">{from.map((x) => <ItemIcon key={x.id} i={x} size={36} />)}</div></div>}
       {into.length > 0 && <div><div className="eyebrow">Builds into</div><div className="wr-build-row">{into.map((x) => <ItemIcon key={x.id} i={x} size={36} />)}</div></div>}
-      {i.source === 'wr-meta'
-        ? <p className="muted small">Newer than the wiki's item list — stats and effects from WR-META's tooltips.</p>
-        : <a href={itemWikiUrl(i)} target="_blank" rel="noreferrer" className="small">Open on the wiki ↗</a>}
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import Img from '../../../components/Img';
-import { civById, civs, isLandMilitary, unitAge, unitById, wikiUrl } from '../data';
+import { civById, civs, isLandMilitary, unitAge, unitById } from '../data';
 import { cardLabel, cardsByCiv, cardTags } from '../cards';
 import { profileById, OPENINGS } from '../profiles';
 import type { Unit } from '../types';
@@ -32,7 +32,6 @@ export default function CivPage() {
           <div className="meta-row">
             {civ.homeCity && <span>🏛 {civ.homeCity}</span>}
             {civ.architecture && <span>🏗 {civ.architecture}</span>}
-            <a href={wikiUrl(civ.wikiTitle)} target="_blank" rel="noreferrer">Wiki ↗</a>
           </div>
         </div>
         <div className="civ-header-cta">
@@ -71,14 +70,13 @@ export default function CivPage() {
             </div>
           )}
           {civ.strategyIntro && <div className="panel"><RichText text={civ.strategyIntro} /></div>}
-          {civ.strategy.length === 0 && <p className="muted">The wiki has no strategy page for this civilization yet.</p>}
+          {civ.strategy.length === 0 && <p className="muted">No strategy guide for this civilization yet.</p>}
           {civ.strategy.map((s, i) => (
             <div key={i} className="panel">
               {s.level <= 2 ? <h3>{s.title}</h3> : <h4>{s.title}</h4>}
               <RichText text={s.text} />
             </div>
           ))}
-          <p className="muted small">Strategy text: Age of Empires Series Wiki, <a href={wikiUrl(civ.wikiTitle + '/Strategy')} target="_blank" rel="noreferrer">{civ.name}/Strategy</a> (CC BY-SA).</p>
         </div>
       )}
     </div>

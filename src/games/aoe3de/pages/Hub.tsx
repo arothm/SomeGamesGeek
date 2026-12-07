@@ -10,7 +10,7 @@ export default function Hub() {
         <p className="eyebrow">Game database</p>
         <h1>Age of Empires III: Definitive Edition</h1>
         <p className="lead">
-          All 24 civilizations with their units and Home City cards from the wiki, plus a 1v1 advisor that tells you how to play any matchup.
+          All 24 civilizations with their units and Home City cards, plus a 1v1 advisor that tells you how to play any matchup.
         </p>
         <div className="hero-stats">
           <div><strong>{civs.length}</strong><span>Civilizations</span></div>
@@ -39,7 +39,7 @@ export default function Hub() {
           </div>
         </section>
       ))}
-      <p className="muted small">Data last pulled from the wiki on {new Date(meta.scrapedAt).toLocaleDateString()}.</p>
+      <p className="muted small">Data last updated {new Date(meta.scrapedAt).toLocaleDateString()}.</p>
     </div>
   );
 }

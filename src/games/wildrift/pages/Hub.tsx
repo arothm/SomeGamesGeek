@@ -61,7 +61,7 @@ export default function Hub() {
               );
             })}
           </div>
-          <p className="muted small">Diamond+ tiers and win rates from <a href="https://wr-meta.com/" target="_blank" rel="noreferrer">WR-META</a>, fetched {metaInfo.scraped}.</p>
+          <p className="muted small">Diamond+ tiers and win rates, updated {metaInfo.scraped}.</p>
         </section>
       )}
 
@@ -97,13 +97,11 @@ export default function Hub() {
           <h3>How the advisor works</h3>
           <p className="muted">
             It reads each champion's kit — crowd control, dashes, healing, range, power curve — and compares the two champions phase by
-            phase, weighed together with WR-META's real matchup data and this patch's win rates. It then adapts WR-META's current build,
+            phase, weighed together with real matchup results and this patch's win rates. It then adapts the current build,
             runes and summoner spells to your opponent.
           </p>
           <p className="muted small">
-            Abilities, items and runes from the League of Legends Wiki (scraped {meta.scraped}); tiers, rates, current base stats, builds
-            and counters from WR-META{metaInfo.patch ? ` (patch ${metaInfo.patch}, fetched ${metaInfo.scraped})` : ''}. Champions the wiki
-            doesn't cover yet use WR-META's ability descriptions.
+            Data updated {metaInfo.scraped || meta.scraped}{metaInfo.patch ? ` (patch ${metaInfo.patch})` : ''}.
           </p>
         </div>
       </section>
