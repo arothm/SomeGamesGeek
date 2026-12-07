@@ -27,12 +27,12 @@ export default function BuildPanel({ b, title = 'Your build', note }: { b: Build
       {note}
       <div className="wr-build">
         <div className="wr-build-items">
-          {[b.boots, b.enchant].map((p, k) => p && (
-            <div key={k} className={`wr-build-pick ${p.changed ? 'changed' : ''}`}>
-              <ItemIcon i={p.value} size={48} />
-              <div><strong>{p.value.name}</strong><small>{k === 0 ? 'Boots' : 'Enchant (boots upgrade)'} · {p.why}</small></div>
+          {b.boots && (
+            <div className={`wr-build-pick ${b.boots.changed ? 'changed' : ''}`}>
+              <ItemIcon i={b.boots.value} size={48} />
+              <div><strong>{b.boots.value.name}</strong><small>Boots · {b.boots.why}</small></div>
             </div>
-          ))}
+          )}
           {b.items.map((p, k) => (
             <div key={p.value.id} className={`wr-build-pick ${p.changed ? 'changed' : ''}`}>
               <span className="wr-build-n">{k + 1}</span>

@@ -156,7 +156,7 @@ export function analyzeMatchup(youId: string, oppId: string, laneIn?: Position):
     let advice: string;
     if (t.hardCC.length && t.blockable) advice = `Stand behind your minions — it stops at the first enemy hit. Once it's down you have ${cd(t)} to trade.`;
     else if (t.hardCC.length && t.skillshot) advice = `A skill shot: keep moving sideways and don't walk into its ${t.range ?? ''} range in a straight line. After it misses you have ${cd(t)} to punish.`.replace('  ', ' ');
-    else if (t.hardCC.length) advice = `Can't be dodged once you're in range${t.range ? ` (${t.range})` : ''} — respect it, or hold a cleanse${me.archetype === 'marksman' ? ' (Quicksilver Enchant)' : ''} for it.`;
+    else if (t.hardCC.length) advice = `Can't be dodged once you're in range${t.range ? ` (${t.range})` : ''} — respect it, or hold a cleanse${me.archetype === 'marksman' ? ' (Mercurial Scimitar)' : ''} for it.`;
     else if (t.dash && (t.cooldown ?? 99) < 3) advice = 'A near-spammable dash — they chain it through minions. Fight away from the wave so they have nothing to dash through.';
     else if (t.dash) advice = `Their ${t.ability.key === 'R' ? 'all-in' : 'engage/escape'} tool. Trade right after they use it (${cd(t)} cooldown).`;
     else if (t.stealth) advice = 'Ward the bushes near lane and keep Sweeping Lens or a Control Ward ready.';

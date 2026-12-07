@@ -115,13 +115,17 @@ function fromMeta(raw: WrMetaChampion): Champion {
     ratings: { damage: rating(m.ratings.damage), toughness: rating(m.ratings.toughness), utility: rating(m.ratings.utility), difficulty: rating(m.ratings.difficulty) },
     stats, estimatedStats: ['range'], price: {},
     icon: m.portrait, splash: m.splash,
-    abilities: m.abilities.map((a) => ({
-      key: a.key, name: a.name, icon: a.icon, description: a.description,
-      cooldown: a.cooldown ?? undefined, cost: a.cost ?? undefined,
-      damageType: a.effects.filter((e) => /magic|physical|true/i.test(e)).join(', ') || undefined,
-    })),
+    abilities: metaAbilities(m),
     builds: [], source: 'wr-meta', statsFromMeta: true, meta: toMeta(m),
   };
+}
+
+function metaAbilities(m: WrMetaChampion): Champion['abilities'] {
+  return (m.abilities ?? []).map((a) => ({
+    key: a.key, name: a.name, icon: a.icon, description: a.description,
+    cooldown: a.cooldown ?? undefined, cost: a.cost ?? undefined,
+    damageType: a.effects.filter((e) => /magic|physical|true/i.test(e)).join(', ') || undefined,
+  }));
 }
 
 const wikiChampions = (championsJson as unknown as Champion[]).map((c): Champion => {
@@ -134,6 +138,8 @@ const wikiChampions = (championsJson as unknown as Champion[]).map((c): Champion
   const estimatedRole = !c.roles.length && !!fb;
   return {
     ...c,
+    // A few new champions have no ability write-ups on the wiki yet.
+    abilities: c.abilities.length || !m ? c.abilities : metaAbilities(m),
     positions,
     roles: estimatedRole ? [fb[1]] : c.roles,
     classes: c.classes.length ? c.classes : m?.classes.length ? m.classes : fb?.[1] === 'Marksman' ? ['Marksman'] : c.classes,
@@ -152,9 +158,15 @@ export const champions: Champion[] = [
 
 // --- Items, runes and spells: the wiki's, plus newer ones WR-META builds use ----------------------
 const norm = (n: string) => n.replace(/[’‘]/g, "'").trim();
-const RUNE_ALIAS: Record<string, string> = { 'Eyeball Collection': 'Eyeball Collector', 'Grasp of Undying': 'Grasp of the Undying' };
+const RUNE_ALIAS: Record<string, string> = { 'Eyeball Collector': 'Eyeball Collection', 'Grasp of Undying': 'Grasp of the Undying' };
 /** WR-META's spelling of a rune → the name used here. */
 export const canonRune = (n: string) => RUNE_ALIAS[norm(n)] ?? norm(n);
+/** WR-META's spelling (or older name) of an item → the name used here. */
+const ITEM_ALIAS: Record<string, string> = {
+  'Hextech Roketbelt': 'Hextech Rocketbelt', 'Immortal Treds': 'Immortal Treads',
+  "Dominik's Regards": "Lord Dominik's Regards", Soulstealer: 'Awakened Soulstealer',
+};
+export const canonItem = (n: string) => ITEM_ALIAS[norm(n)] ?? norm(n);
 const slugify = (n: string) => norm(n).toLowerCase().replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const catalog = wrmeta.catalog ?? { items: {}, runes: {}, spells: {} };
 
@@ -162,7 +174,7 @@ const wikiItems = itemsJson as unknown as Item[];
 const wikiItemNames = new Set(wikiItems.map((i) => i.name));
 export const items: Item[] = [
   ...wikiItems,
-  ...Object.values(catalog.items).filter((c) => !wikiItemNames.has(norm(c.name)) && c.cost).map((c): Item => ({
+  ...Object.values(catalog.items).filter((c) => !wikiItemNames.has(canonItem(c.name)) && c.cost).map((c): Item => ({
     id: slugify(c.name), name: norm(c.name),
     category: c.boots || /(boots|shoes|greaves|treads|steelcaps|crushers)/i.test(c.name) ? 'boots' : (c.cost ?? 0) >= 2000 ? 'legendary' : (c.cost ?? 0) >= 1000 ? 'epic' : 'basic',
     tier: null, menu: [], stats: c.stats, effects: c.effects, recipe: [], buildsInto: [], cost: c.cost, icon: c.icon, source: 'wr-meta',
@@ -205,6 +217,17 @@ export const championById = new Map(champions.map((c) => [c.id, c]));
 export const itemByName = new Map(items.map((i) => [i.name, i]));
 export const itemById = new Map(items.map((i) => [i.id, i]));
 export const runeByName = new Map(runes.map((r) => [r.name, r]));
+// Also find items and runes by WR-META's spelling (curly apostrophes, older names, typos).
+for (const c of Object.values(catalog.items)) {
+  const i = itemByName.get(canonItem(c.name));
+  if (i && !itemByName.has(c.name)) itemByName.set(c.name, i);
+}
+for (const [from, to] of Object.entries(ITEM_ALIAS)) {
+  const i = itemByName.get(to);
+  if (i) for (const k of [from, from.replace(/'/g, '’')]) if (!itemByName.has(k)) itemByName.set(k, i);
+}
+for (const i of items) if (i.name.includes("'")) itemByName.set(i.name.replace(/'/g, '’'), i);
+for (const [from, to] of Object.entries(RUNE_ALIAS)) { const r = runeByName.get(to); if (r && !runeByName.has(from)) runeByName.set(from, r); }
 export const spellByName = new Map(spells.map((s) => [s.name, s]));
 
 export const POSITIONS: { id: Position; label: string; short: string }[] = [
@@ -228,5 +251,3 @@ export function ratesOf(c: Champion, lane?: Position, bracket: keyof NonNullable
 }
 export const TIER_ORDER = ['S+', 'S', 'A', 'B', 'C', 'D'];
 
-export const wikiUrl = (c: Champion) => `https://leagueoflegends.fandom.com/wiki/${encodeURIComponent(c.name.replace(/ /g, '_'))}/WR`;
-export const itemWikiUrl = (i: Item) => `https://leagueoflegends.fandom.com/wiki/${encodeURIComponent((i.name + ' (Wild Rift)').replace(/ /g, '_'))}`;

@@ -3,15 +3,22 @@
   "id": "barrier",
   "name": "Barrier",
   "cooldown": 100,
-  "effect": "Shield your champion for 110–450 (by level) for 2 seconds.",
+  "effect": "Shield your champion for 120–560 (by level) for 2.5 seconds.",
   "icon": "/img/wildrift/spells/barrier.png"
  },
  {
   "id": "chilling-smite",
   "name": "Chilling Smite",
   "cooldown": 15,
-  "effect": "Deal 800 true damage to the target large or epic monster or minion and heal for 70 + (10% maximum health).\nChilling Smite can be cast on enemy champions, dealing 38–184 (by level) true damage and slowing the target by 25% for 2 seconds, while also granting you 25% bonus movement speed for the same duration.\nPassive - Jungle Expertise:Earn 20% bonus experience and gold from monsters. Earn 60% reduced experience and gold from minions until 07:00 elapse.Deal 10% bonus damage and 15% bonus ability damage to monsters. Attacking monsters restores 40 health over 5 seconds.Restore 4 mana per second while in jungle or river.",
+  "effect": "Deal 1000 true damage to the target large or epic monster or minion and heal for 70 + (10% maximum health).\nChilling Smite can be cast on enemy champions, dealing 40 true damage and slowing the target by 25% for 2 seconds, while also granting you 25% bonus movement speed for the same duration.\nPassive - Jungle Expertise:Earn 20% bonus experience and gold from monsters; bonus gold is disabled after 11:00 elapse. Earn 60% reduced experience and gold from minions until 06:00 elapse.Against monsters, your attacks deal 15% bonus physical damage, and your abilities deal 30% bonus physical damage.Attacking monsters restores 40 health over 5 seconds.Gain 20 mana regen while in jungle or river.",
   "icon": "/img/wildrift/spells/chilling-smite.png"
+ },
+ {
+  "id": "cleanse",
+  "name": "Cleanse",
+  "cooldown": 110,
+  "effect": "Removes all disables (excluding Nearsight, and Suppression) and debuffs (excluding Mark) affecting your champion, and grants Crowd control immunity for 0.25 seconds.",
+  "icon": "/img/wildrift/spells/cleanse.png"
  },
  {
   "id": "dash",
@@ -30,14 +37,14 @@
  {
   "id": "execute-smite",
   "name": "Execute Smite",
-  "effect": "Passive: If you would damage an epic monster within 800 health, or a large monster within 400 health, you deal true damage equal to that amount and heal for 8% maximum health. This will not trigger from persistent damage.\nPassive - Jungle Expertise:Earn 20% bonus experience and gold from monsters. Earn 60% reduced experience and gold from minions until 07:00 elapse.Deal 10% bonus damage and 15% bonus ability damage to monsters. Attacking monsters restores 40 health over 5 seconds.Restore 4 mana per second while in jungle or river.",
+  "effect": "Passive: If you would damage an epic monster within 800 health, or a large monster within 400 health, you deal true damage equal to that amount and heal for 8% maximum health. This will not trigger from persistent damage.\nPassive - Jungle Expertise:Earn 20% bonus experience and gold from monsters. Bonus gold is disabled after 7:30. Earn 60% reduced experience and gold from minions until 07:00 elapse.Against monsters, your attacks deal 15% bonus physical damage, and your abilities deal 30% bonus physical damage. Bonus attack damage decays from decays from 15–0% (levels 2:00 / 2:12 / 2:24 / 2:36 / 2:48 / 3:00 / 3:12 / 3:24 / 3:36 / 3:48 / 4:00 / 4:12 / 4:24 / 4:36 / 4:48 / 5:00).Attacking monsters restores 40 health over 5 seconds.Gain 20 mana regen while in jungle or river.",
   "icon": "/img/wildrift/spells/execute-smite.png"
  },
  {
   "id": "exhaust",
   "name": "Exhaust",
   "cooldown": 100,
-  "effect": "Exhaust the target enemy champion for 2.5 seconds, reducing their damage dealt by 40% and slowing them by 60% decaying over the duration.",
+  "effect": "Exhaust the target enemy champion for 2.5 seconds, reducing their damage dealt by 40% and slowing them by 35% decaying over the duration.",
   "icon": "/img/wildrift/spells/exhaust.png"
  },
  {
@@ -57,8 +64,8 @@
  {
   "id": "heal",
   "name": "Heal",
-  "cooldown": 110,
-  "effect": "Heal for 100–390 (by level) to you and the most wounded nearby ally champion, and both of you gain 30% bonus movement speed for 1 second.\nChampions affected by Heal within X seconds cause subsequent Heal casts on them to restore 50% less health.",
+  "cooldown": 100,
+  "effect": "Heal for 110–400 (by level) to you and the most wounded nearby ally champion, and both of you gain 30% bonus movement speed for 1 second.\nChampions affected by Heal within 35 seconds will receive 50% heal amount.",
   "icon": "/img/wildrift/spells/heal.png"
  },
  {
@@ -71,7 +78,7 @@
  {
   "id": "hexflash",
   "name": "Hexflash",
-  "cooldown": "{{Rune data Hextech Flashtraption (Wild Rift)|pst2|cooldown}}",
+  "cooldown": "{{WR Rune data Hexflash|pst2|cooldown}}",
   "effect": "",
   "icon": "/img/wildrift/spells/hexflash.png"
  },
@@ -86,7 +93,14 @@
   "id": "smite",
   "name": "Smite",
   "cooldown": 10,
-  "effect": "Deal 600 true damage to the target large or epic monster or minion and heal for 70 + (10% maximum health).\nTransforms into Chilling Smite after 3 uses.\nPassive - Jungle Expertise:Earn 20% bonus experience and gold from monsters. Earn 60% reduced experience and gold from minions until 07:00 elapse.Deal 10% bonus damage and 15% bonus ability damage to monsters. Attacking monsters restores 40 health over 5 seconds.Restore 4 mana per second while in jungle or river.",
+  "effect": "Deal 600 true damage to the target large or epic monster or minion and heal for 70 + (10% maximum health).\nTransforms into Chilling Smite after 3 uses.\nPassive - Jungle Expertise:Earn 20% bonus experience and gold from monsters; bonus gold is disabled after 11:00 elapse. Earn 60% reduced experience and gold from minions until 06:00 elapse.Against monsters, your attacks deal 15% bonus physical damage, and your abilities deal 30% bonus physical damage.Attacking monsters restores 40 health over 5 seconds.Gain 20 mana regen while in jungle or river.",
   "icon": "/img/wildrift/spells/smite.png"
+ },
+ {
+  "id": "teleport",
+  "name": "Teleport",
+  "cooldown": 150,
+  "effect": "Active: After channeling for 3 seconds, remove any homestart or homeguard buff and blink to the target champion or ward. Your destination will be visibly marked.\nPassive - [0–6:00 elapse]: You can also target allied turrets.",
+  "icon": "/img/wildrift/spells/teleport.png"
  }
 ]

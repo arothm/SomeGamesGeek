@@ -1,6 +1,7 @@
 // Builds an item path, runes and summoner spells for a champion against a specific opponent.
 // Starts from WR-META's current build for the lane, else the wiki's recommended loadout (its date is
-// shown), else an archetype template, then adapts boots, enchant, defensive items, anti-heal and spells.
+// shown), else an archetype template, then adapts boots, defensive items, anti-heal and spells.
+// (Boot enchantments left the game in patch 7.2: tier-3 boots and full items such as Zhonya's Hourglass replace them.)
 import type { Champion, Item, Position, Rune, Spell } from '../types';
 import { itemByName, runeByName, spellByName, runes, metaInfo, canonRune } from '../data';
 import { itemWhy } from './itemReasons';
@@ -11,7 +12,6 @@ export interface Pick<T> { value: T; why?: string; changed?: boolean }
 export interface BuildPlan {
   source: string;
   boots: Pick<Item> | undefined;
-  enchant: Pick<Item> | undefined;
   items: Pick<Item>[];
   keystone: Pick<Rune> | undefined;
   primary: Pick<Rune>[];
@@ -19,79 +19,79 @@ export interface BuildPlan {
   spells: Pick<Spell>[];
 }
 
-interface Template { boots: string; enchant: string; items: string[]; runes: string[]; spells: [string, string] }
+interface Template { boots: string; items: string[]; runes: string[]; spells: [string, string] }
 
-/** Archetype starting points (names must exist in items.json / runes.json; missing ones are skipped). */
+/** Archetype starting points (names must exist in the item / rune data; missing ones are skipped). */
 const TEMPLATES: Record<Archetype, Template> = {
   marksman: {
-    boots: "Berserker's Greaves", enchant: 'Quicksilver Enchant',
+    boots: "Berserker's Greaves",
     items: ['Infinity Edge', 'Navori Quickblades', 'Bloodthirster', 'Phantom Dancer', 'Guardian Angel', 'Mortal Reminder'],
     runes: ['Lethal Tempo', 'Brutal', 'Coup de Grace', 'Legend: Alacrity', 'Bone Plating'], spells: ['Flash', 'Heal'],
   },
   burst: {
-    boots: 'Boots of Mana', enchant: 'Stasis Enchant',
-    items: ["Luden's Echo", 'Infinity Orb', "Rabadon's Deathcap", 'Horizon Focus', 'Cosmic Drive', 'Crown of the Shattered Queen'],
-    runes: ['Electrocute', 'Sudden Impact', 'Mark of the Weak', 'Eyeball Collector', 'Transcendence'], spells: ['Flash', 'Ignite'],
+    boots: 'Boots of Mana',
+    items: ["Luden's Echo", 'Infinity Orb', "Rabadon's Deathcap", 'Horizon Focus', 'Cosmic Drive', "Zhonya's Hourglass"],
+    runes: ['Electrocute', 'Sudden Impact', 'Chain Assault', 'Eyeball Collection', 'Transcendence'], spells: ['Flash', 'Ignite'],
   },
   artillery: {
-    boots: 'Boots of Mana', enchant: 'Stasis Enchant',
+    boots: 'Boots of Mana',
     items: ["Luden's Echo", 'Horizon Focus', "Rabadon's Deathcap", 'Infinity Orb', 'Cosmic Drive', "Archangel's Staff"],
-    runes: ['Arcane Comet', 'Scorch', 'Mark of the Weak', 'Eyeball Collector', 'Manaflow Band'], spells: ['Flash', 'Ignite'],
+    runes: ['Arcane Comet', 'Scorch', 'Chain Assault', 'Eyeball Collection', 'Manaflow Band'], spells: ['Flash', 'Ignite'],
   },
   battlemage: {
-    boots: 'Ionian Boots of Lucidity', enchant: 'Stasis Enchant',
+    boots: 'Ionian Boots of Lucidity',
     items: ["Liandry's Torment", "Rylai's Crystal Scepter", 'Riftmaker', "Rabadon's Deathcap", 'Morellonomicon', 'Infinity Orb'],
-    runes: ['Arcane Comet', 'Scorch', 'Mark of the Weak', 'Eyeball Collector', 'Transcendence'], spells: ['Flash', 'Ignite'],
+    runes: ['Arcane Comet', 'Scorch', 'Chain Assault', 'Eyeball Collection', 'Transcendence'], spells: ['Flash', 'Ignite'],
   },
   'assassin-ad': {
-    boots: 'Boots of Dynamism', enchant: 'Stasis Enchant',
+    boots: 'Boots of Dynamism',
     items: ["Youmuu's Ghostblade", 'Duskblade of Draktharr', 'Edge of Night', "Serylda's Grudge", 'Hubris', 'The Collector'],
-    runes: ['Electrocute', 'Sudden Impact', 'Cheap Shot', 'Eyeball Collector', 'Coup de Grace'], spells: ['Flash', 'Ignite'],
+    runes: ['Electrocute', 'Sudden Impact', 'Cheap Shot', 'Eyeball Collection', 'Coup de Grace'], spells: ['Flash', 'Ignite'],
   },
   'assassin-ap': {
-    boots: 'Boots of Mana', enchant: 'Stasis Enchant',
+    boots: 'Boots of Mana',
     items: ['Lich Bane', 'Infinity Orb', "Rabadon's Deathcap", 'Awakened Soulstealer', 'Cosmic Drive', 'Riftmaker'],
-    runes: ['Electrocute', 'Sudden Impact', 'Cheap Shot', 'Eyeball Collector', 'Coup de Grace'], spells: ['Flash', 'Ignite'],
+    runes: ['Electrocute', 'Sudden Impact', 'Cheap Shot', 'Eyeball Collection', 'Coup de Grace'], spells: ['Flash', 'Ignite'],
   },
   juggernaut: {
-    boots: 'Plated Steelcaps', enchant: 'Glorious Enchant',
-    items: ['Black Cleaver', "Sterak's Gage", "Death's Dance", 'Sundered Sky', 'Spirit Visage', "Dead Man's Plate"],
+    boots: 'Plated Steelcaps',
+    items: ['Black Cleaver', "Sterak's Gage", "Death's Dance", 'Sundered Sky', 'Kaenic Rookern', "Dead Man's Plate"],
     runes: ['Conqueror', 'Triumph', 'Last Stand', 'Legend: Bloodline', 'Bone Plating'], spells: ['Flash', 'Ignite'],
   },
   diver: {
-    boots: 'Plated Steelcaps', enchant: 'Glorious Enchant',
+    boots: 'Plated Steelcaps',
     items: ['Trinity Force', 'Black Cleaver', "Sterak's Gage", "Death's Dance", 'Guardian Angel', 'Maw of Malmortius'],
-    runes: ['Conqueror', 'Triumph', 'Last Stand', 'Legend: Tenacity', 'Bone Plating'], spells: ['Flash', 'Ignite'],
+    runes: ['Conqueror', 'Triumph', 'Last Stand', 'Legend: Haste', 'Bone Plating'], spells: ['Flash', 'Ignite'],
   },
   skirmisher: {
-    boots: "Berserker's Greaves", enchant: 'Quicksilver Enchant',
+    boots: "Berserker's Greaves",
     items: ['Blade of the Ruined King', 'Trinity Force', "Sterak's Gage", "Death's Dance", 'Guardian Angel', 'Maw of Malmortius'],
     runes: ['Conqueror', 'Triumph', 'Coup de Grace', 'Legend: Alacrity', 'Bone Plating'], spells: ['Flash', 'Ignite'],
   },
   'fighter-ap': {
-    boots: 'Mercury\'s Treads', enchant: 'Stasis Enchant',
-    items: ['Riftmaker', "Liandry's Torment", "Rabadon's Deathcap", 'Crystalline Reflector', 'Infinity Orb', 'Mantle of the Twelfth Hour'],
-    runes: ['Conqueror', 'Triumph', 'Last Stand', 'Legend: Tenacity', 'Bone Plating'], spells: ['Flash', 'Ignite'],
+    boots: 'Mercury\'s Treads',
+    items: ['Riftmaker', "Liandry's Torment", "Rabadon's Deathcap", "Zhonya's Hourglass", 'Infinity Orb', 'Mantle of the Twelfth Hour'],
+    runes: ['Conqueror', 'Triumph', 'Last Stand', 'Legend: Haste', 'Bone Plating'], spells: ['Flash', 'Ignite'],
   },
   tank: {
-    boots: 'Plated Steelcaps', enchant: 'Gargoyle Enchant',
+    boots: 'Plated Steelcaps',
     items: ['Sunfire Aegis', 'Heartsteel', "Dead Man's Plate", 'Force of Nature', "Randuin's Omen", "Amaranth's Twinguard"],
-    runes: ['Grasp of the Undying', 'Font of Life', 'Bone Plating', 'Revitalize', 'Legend: Tenacity'], spells: ['Flash', 'Ignite'],
+    runes: ['Grasp of the Undying', 'Font of Life', 'Bone Plating', 'Revitalize', 'Legend: Haste'], spells: ['Flash', 'Ignite'],
   },
   catcher: {
-    boots: 'Ionian Boots of Lucidity', enchant: 'Locket Enchant',
-    items: ["Zeke's Convergence", "Protector's Vow", 'Dawnshroud', 'Thornmail', 'Force of Nature', "Randuin's Omen"],
+    boots: 'Ionian Boots of Lucidity',
+    items: ["Zeke's Convergence", 'Locket of the Iron Solari', 'Dawnshroud', 'Thornmail', 'Force of Nature', "Randuin's Omen"],
     runes: ['Aftershock', 'Courage of the Colossus', 'Bone Plating', 'Revitalize', 'Cheap Shot'], spells: ['Flash', 'Exhaust'],
   },
   enchanter: {
-    boots: 'Ionian Boots of Lucidity', enchant: 'Locket Enchant',
+    boots: 'Ionian Boots of Lucidity',
     items: ['Ardent Censer', 'Harmonic Echo', 'Staff of Flowing Waters', 'Redemption', 'Imperial Mandate', 'Mantle of the Twelfth Hour'],
-    runes: ['Aery', 'Font of Life', 'Loyalty', 'Revitalize', 'Manaflow Band'], spells: ['Flash', 'Exhaust'],
+    runes: ['Aery', 'Font of Life', 'Second Wind', 'Revitalize', 'Manaflow Band'], spells: ['Flash', 'Exhaust'],
   },
   specialist: {
-    boots: 'Boots of Mana', enchant: 'Stasis Enchant',
+    boots: 'Boots of Mana',
     items: ["Liandry's Torment", "Rylai's Crystal Scepter", "Rabadon's Deathcap", 'Infinity Orb', 'Morellonomicon', 'Riftmaker'],
-    runes: ['Arcane Comet', 'Scorch', 'Mark of the Weak', 'Eyeball Collector', 'Transcendence'], spells: ['Flash', 'Ignite'],
+    runes: ['Arcane Comet', 'Scorch', 'Chain Assault', 'Eyeball Collection', 'Transcendence'], spells: ['Flash', 'Ignite'],
   },
 };
 
@@ -99,7 +99,6 @@ const pick = <T,>(value: T | undefined, why?: string, changed?: boolean): Pick<T
   value ? { value, why, changed } : undefined;
 
 const isBoots = (i: Item) => i.category === 'boots';
-const isEnchant = (i: Item) => i.category === 'enchant';
 const hasStat = (i: Item, ...keys: string[]) => i.stats.some((s) => keys.includes(s.key));
 const list = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 const names = (ks: Kit[]) => list(ks.map((k) => k.champ.name));
@@ -116,43 +115,51 @@ const RUNE_GIST: Record<string, string> = {
   Aftershock: 'Locking down a champion makes you much tankier for 2.5 s, then releases a damaging shockwave.',
   'Lethal Tempo': 'Attack speed that stacks with each basic attack, plus extra range at full stacks — wins long auto-attack fights.',
   'First Strike': 'Hitting first gives bonus true damage and turns it into gold.',
-  'Glacial Augment': 'Your crowd control leaves icy zones that slow enemies and cut their damage.',
+  'Glacial Augment': 'Your attacks slow, and locking down a champion leaves icy zones that slow enemies and cut their damage.',
+  'Ice Overlord': 'Locking down a champion leaves icy zones that slow enemies around them.',
+  'Dark Harvest': 'Bonus damage on champions below 50% health, growing with every stack — a snowballing finisher.',
+  Guardian: 'When you or a nearby ally would take a big hit, you both get a shield.',
   'Arcane Comet': 'Hitting a champion with an ability drops a comet on them — poke on every spell.',
-  Scorch: 'Your next damaging ability burns for bonus magic damage — stronger early poke.',
-  'Shield Bash': 'After a heal or shield, your next attack deals bonus damage.',
+  Scorch: 'Your abilities burn champions for bonus magic damage — stronger early poke.',
   'Sudden Impact': 'Armor and magic penetration right after a dash, blink or leaving stealth.',
-  'Psychic Wave': 'An attack plus an ability within 4 seconds triggers a damaging explosion.',
   'Empowered Attack': 'Your next basic attack against a champion deals bonus damage.',
   'Cheap Shot': 'Bonus true damage against crowd-controlled champions.',
-  'Mark of the Weak': 'Your abilities mark targets so they take more ability damage.',
-  'Eyeball Collector': 'Takedowns permanently add attack damage or ability power.',
-  'Ingenious Hunter': 'Item haste, more with each unique takedown — active items come back sooner.',
+  'Chain Assault': 'Hitting a champion with an ability makes your next two hits on them deal bonus damage.',
+  Tyrant: 'Bonus damage against champions below 50% health.',
+  Hubris: 'Takedowns give a burst of attack damage or ability power that grows with every kill.',
+  'Eyeball Collection': 'Takedowns permanently add damage (adaptive force).',
+  'Relentless Hunter': 'Move speed out of combat, more with each takedown — roam faster.',
   'Zombie Ward': 'Destroyed enemy wards become your wards and give damage.',
   Brutal: 'Bonus damage on every basic attack against champions.',
   Triumph: 'Takedowns heal you and restore mana — survive the fight you just won.',
+  'Battle Zeal': 'Your basic abilities deal more damage the longer a fight lasts.',
   'Gathering Storm': 'Attack damage or ability power that grows the longer the game goes.',
+  'Absolute Focus': 'Bonus attack damage or ability power while above 70% health.',
   'Last Stand': 'More damage against champions when you are low on health.',
-  'Giant Slayer': 'More damage against champions with more health than you.',
+  'Cut Down': 'More damage against champions above 60% health — strong opening hits.',
   'Coup de Grace': 'More damage against champions below 40% health — finishes kills.',
   'Legend: Alacrity': 'Attack speed that grows with takedowns and farm.',
-  'Legend: Tenacity': 'Tenacity and slow resist that grow with takedowns and farm — shorter crowd control.',
+  'Legend: Haste': 'Ability haste that grows with takedowns and farm.',
   'Legend: Bloodline': 'Omnivamp that grows with takedowns and objectives.',
   'Font of Life': 'Marks enemies you hit; allies heal when they damage them.',
   'Courage of the Colossus': 'A shield whenever you lock down a champion.',
+  Unshakeable: 'Armor and magic resist that grow over the game, plus slow resist at full stacks.',
   'Nullifying Orb': 'A shield when burst would drop you below 35% health.',
   'Second Wind': 'Regenerate health after taking champion damage — sustain through poke.',
-  Loyalty: 'Armor and magic resist for you and your closest ally.',
   'Bone Plating': 'Cuts the damage of the next three hits of an enemy combo.',
   Overgrowth: 'Permanent health from nearby minion and monster deaths.',
   Revitalize: 'Stronger heals and shields, more so on low-health targets.',
   Perseverance: 'Tenacity, plus armor and magic resist while you are crowd-controlled.',
-  Onslaught: 'Tenacity — shorter crowd control.',
   'Sweet Tooth': 'Honeyfruit heals more and gives gold.',
-  'Hextech Flashtraption': 'A chargeable Hexflash while Flash is on cooldown.',
-  'Item Crafting': 'Buy upgrades and enchants away from the fountain.',
+  Botanist: 'Destroying plants gives gold and stronger plant effects.',
+  Hexflash: 'A chargeable short blink while Flash is on cooldown.',
+  'Hextech Flashtraption': 'A chargeable short blink while Flash is on cooldown.',
+  'Item Crafting': 'Buy upgraded items away from the fountain.',
   Transcendence: 'Ability haste at levels 1 and 6, and cooldown refunds from level 11.',
   "Future's Market": 'Buy items on credit to hit spikes sooner.',
-  Pathfinder: 'Move speed in the river, plus regeneration out of combat.',
+  Celerity: 'Every move speed bonus is stronger, plus a little extra move speed.',
+  'Axiom Arcanist': 'A stronger ultimate, and takedowns refund part of its cooldown.',
+  'Ixtali Seedjar': 'Hitting plants gives seeds you can plant again where you need them.',
   'Nimbus Cloak': 'A burst of speed after casting a summoner spell.',
   Demolish: 'A charged attack that deals heavy damage to turrets.',
   'Manaflow Band': 'Hitting champions with abilities permanently adds max mana.',
@@ -271,14 +278,12 @@ export function buildAgainst(you: Champion, x: Opposition, lane: Position | unde
       ? `Recommended loadout “${chosen.b.title}”${you.buildDate ? ` (${you.buildDate})` : ''}, adapted to ${x.name}`
       : `${you.name}'s ${me.archetype.replace('-', ' ')} template, adapted to ${x.name}`;
 
-  // The current build lists the boots and their upgrade (tier-3 boots replace enchants): take the final pair.
+  // The current build lists the boots and their tier-3 upgrade: take the final pair.
   const metaBoots = useMeta ? mb!.boots.map((n) => itemByName.get(n)).filter((i): i is Item => !!i) : [];
   const why = (i: Item | undefined) => i && itemWhy(i);
   const bootsItem = metaBoots.at(-1) ?? baseItems.find(isBoots) ?? itemByName.get(tpl.boots);
   let boots = pick(bootsItem, why(bootsItem));
-  const enchantItem = useMeta ? baseItems.find(isEnchant) : baseItems.find(isEnchant) ?? itemByName.get(tpl.enchant);
-  let enchant = pick(enchantItem, why(enchantItem));
-  const core: Pick<Item>[] = baseItems.filter((i) => !isBoots(i) && !isEnchant(i) && i.category === 'legendary')
+  const core: Pick<Item>[] = baseItems.filter((i) => !isBoots(i) && i.category === 'legendary')
     .map((i) => ({ value: i, why: itemWhy(i) }));
   // Older loadouts sometimes name removed items: top up from the template.
   for (const n of tpl.items) {
@@ -291,7 +296,8 @@ export function buildAgainst(you: Champion, x: Opposition, lane: Position | unde
   const swapIn = (name: string, why: string, at: number, avoid: (i: Item) => boolean = () => false) => {
     const it = itemByName.get(name);
     if (!it || core.some((c) => c.value.name === name)) return;
-    const idx = core.findIndex((c, k) => k >= at && !avoid(c.value));
+    // Never replace an item an earlier adaptation put in.
+    const idx = core.findIndex((c, k) => k >= at && !c.changed && !avoid(c.value));
     const entry = { value: it, why, changed: true };
     if (idx === -1) core.push(entry);
     else core.splice(idx, 1, entry);
@@ -315,17 +321,24 @@ export function buildAgainst(you: Champion, x: Opposition, lane: Position | unde
     }
   }
 
-  // Enchant (boots upgrade)
-  if (heavyCC && me.archetype === 'marksman' && enchant?.value.name !== 'Quicksilver Enchant') {
-    enchant = pick(itemByName.get('Quicksilver Enchant'), `Cleanse ${ccText(x.team ? 3 : 9)}${x.team ? ' and the rest of their lockdown' : ''} and survive the follow-up.`.replace(/ ,/g, ','), true);
-  } else if (squishy && me.archetype !== 'marksman' && x.divers.length && enchant?.value.name !== 'Stasis Enchant') {
-    enchant = pick(itemByName.get('Stasis Enchant'), x.team
-      ? `Stasis dodges the burst of ${names(x.divers)} — use it the moment they dive you.`
-      : `Stasis dodges ${opp.name}'s burst — use it the moment they commit their ultimate.`, true);
-  } else if (isTanky(me) && x.bursters.length && enchant?.value.name !== 'Gargoyle Enchant') {
-    enchant = pick(itemByName.get('Gargoyle Enchant'), x.team
+  // Survival item against their engage (what boot enchants used to do before patch 7.2).
+  if (heavyCC && me.archetype === 'marksman') {
+    swapIn('Mercurial Scimitar', `Cleanse ${ccText(x.team ? 3 : 9)}${x.team ? ' and the rest of their lockdown' : ''} and survive the follow-up.`.replace(/ ,/g, ','), 3);
+  } else if (squishy && me.archetype !== 'marksman' && x.divers.length) {
+    if (me.damageType === 'magic') {
+      swapIn("Zhonya's Hourglass", x.team
+        ? `Stasis dodges the burst of ${names(x.divers)} — use it the moment they dive you.`
+        : `Stasis dodges ${opp.name}'s burst — use it the moment they commit their ultimate.`, 3);
+    } else {
+      swapIn('Edge of Night', x.team
+        ? `A spell shield that blocks the first ability ${names(x.divers)} open with.`
+        : `A spell shield that blocks the first ability ${opp.name} opens with.`, 3);
+    }
+  } else if (isTanky(me) && x.bursters.length && core.some((c) => hasStat(c.value, 'hp') && hasStat(c.value, 'armor', 'mr'))) {
+    // Only for a tank build (an AP Malphite in mid keeps his damage items).
+    swapIn('Gargoyle Stoneplate', x.team
       ? `A burst shield as ${names(x.bursters)} dive${x.bursters.length > 1 ? '' : 's'} in lets you absorb the combo and turn the fight.`
-      : `A burst shield as ${opp.name} dives in lets you absorb the combo and turn the fight.`, true);
+      : `A burst shield as ${opp.name} dives in lets you absorb the combo and turn the fight.`, 3);
   }
 
   // Anti-heal
@@ -345,13 +358,13 @@ export function buildAgainst(you: Champion, x: Opposition, lane: Position | unde
   const hasMR = core.some((c) => hasStat(c.value, 'mr'));
   if (physicalThreat && !hasArmor) {
     const choice = me.archetype === 'marksman' ? 'Guardian Angel'
-      : me.damageType === 'magic' ? 'Crystalline Reflector'
+      : me.damageType === 'magic' ? "Zhonya's Hourglass"
       : isTanky(me) ? (autoAttacker ? "Randuin's Omen" : 'Thornmail') : "Death's Dance";
     swapIn(choice, `${x.team ? `Most of their damage is physical (${names(x.physical)}).` : `${opp.name} deals physical damage.`} ${defWhy(choice)}`, 3);
   } else if (magicThreat && !hasMR) {
     const choice = me.archetype === 'marksman' ? 'Wit\'s End'
       : me.damageType === 'magic' ? 'Mantle of the Twelfth Hour'
-      : isTanky(me) ? 'Force of Nature' : squishy ? 'Maw of Malmortius' : 'Spirit Visage';
+      : isTanky(me) ? 'Force of Nature' : squishy ? 'Maw of Malmortius' : 'Kaenic Rookern';
     swapIn(choice, `${x.team ? `Most of their damage is magic (${names(x.magic)}).` : `${opp.name} deals magic damage.`} ${defWhy(choice)}`, 3);
   }
 
@@ -396,11 +409,11 @@ export function buildAgainst(you: Champion, x: Opposition, lane: Position | unde
   const secPref = x.bursters.length ? ['Bone Plating', ...(magicBursters.length ? ['Nullifying Orb'] : [])]
     : op.damageType === 'magic' && op.ranged ? ['Nullifying Orb', 'Second Wind']
     : op.ranged && op.longestPoke >= 800 ? ['Second Wind', 'Revitalize']
-    : heavyCC ? ['Legend: Tenacity', 'Bone Plating'] : [];
+    : heavyCC ? ['Perseverance', 'Bone Plating'] : [];
   const secWhy = (n: string, r: Rune) => n === 'Bone Plating' ? `Reduces ${burstWho}'s burst combo.`
     : n === 'Nullifying Orb' ? `A shield against ${x.bursters.length ? names(magicBursters) : opp.name}'s magic burst.`
     : n === 'Second Wind' ? `Regenerate after ${opp.name}'s poke.`
-    : n === 'Legend: Tenacity' ? `Shorter crowd control from ${x.team ? 'their lockdown' : opp.name}.` : runeGist(r);
+    : n === 'Perseverance' ? `Shorter crowd control from ${x.team ? 'their lockdown' : opp.name}.` : runeGist(r);
   for (const n of secPref) {
     // Already the build's pick: keep it, with the reason it fits.
     if (secondary?.value.name === n) { secondary = { ...secondary, why: secWhy(n, secondary.value) }; break; }
@@ -434,7 +447,7 @@ export function buildAgainst(you: Champion, x: Opposition, lane: Position | unde
   if (!sp.some((y) => y.value.name === 'Flash') && spellByName.get('Flash')) sp.unshift({ value: spellByName.get('Flash')! });
   for (const s of sp) s.why ??= SPELL_GIST[s.value.name] ?? s.value.effect.split(/(?<=\.)\s/)[0];
 
-  return { source, boots, enchant, items, keystone, primary, secondary, spells: sp.slice(0, 2) };
+  return { source, boots, items, keystone, primary, secondary, spells: sp.slice(0, 2) };
 }
 
 /** Why a summoner spell is taken when nothing about the opposition changed it. */

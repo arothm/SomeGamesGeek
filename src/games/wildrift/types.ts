@@ -88,7 +88,7 @@ export interface ItemEffect { kind: 'Active' | 'Passive'; name: string; unique: 
 export interface Item {
   id: string;
   name: string;
-  category: 'basic' | 'epic' | 'legendary' | 'boots' | 'enchant' | 'trinket';
+  category: 'basic' | 'epic' | 'legendary' | 'boots' | 'trinket';
   tier: number | null;
   menu: string[];
   stats: ItemStat[];

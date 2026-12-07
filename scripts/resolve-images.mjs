@@ -23,8 +23,8 @@ const GAMES = {
     manifest: 'scripts/.cache/aoe4/images-needed.json',
   },
   wildrift: {
-    imageUrls: createWiki('https://leagueoflegends.fandom.com/api.php', 'scripts/.cache/wildrift').getImageUrls,
-    base: 'https://static.wikia.nocookie.net/leagueoflegends/images/',
+    imageUrls: createWiki('https://wiki.leagueoflegends.com/en-us/api.php', 'scripts/.cache/lolwiki').getImageUrls,
+    base: 'https://wiki.leagueoflegends.com/en-us/images/',
     manifest: 'scripts/.cache/wildrift/images-needed.json',
   },
 };

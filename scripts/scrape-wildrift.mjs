@@ -1,5 +1,5 @@
-// Scrapes League of Legends: Wild Rift data from the League of Legends wiki (Fandom) through its
-// MediaWiki API (throttled, cached in scripts/.cache/wildrift) and writes src/games/wildrift/data/*.json.
+// Scrapes League of Legends: Wild Rift data from the League of Legends Wiki (wiki.leagueoflegends.com) through its
+// MediaWiki API (throttled, cached in scripts/.cache/lolwiki) and writes src/games/wildrift/data/*.json.
 //
 //   node scripts/scrape-wildrift.mjs
 //
@@ -8,14 +8,14 @@
 //   <Champion>/WR                abilities (inline or via Template:WR Data <Champion>/<n>) and recommended builds
 //   Module:WRItemData/data       items (Lua table)
 //   Module:SpellDataWR/data      summoner spells (Lua table)
-//   Template:WR rune path infobox/<Path> + Template:Rune data <Rune> (Wild Rift)   runes
+//   Template:WR rune path infobox/<Path> + Template:WR Rune data <Rune>   runes
 import fs from 'node:fs';
 import path from 'node:path';
 import { createWiki } from './lib/wiki.mjs';
 import { parseLuaTable } from './lib/lua-table.mjs';
 import { findTemplates, parseTemplate, clean as cleanBase, splitTop } from './lib/wikitext.mjs';
 
-const wiki = createWiki('https://leagueoflegends.fandom.com/api.php', 'scripts/.cache/wildrift');
+const wiki = createWiki('https://wiki.leagueoflegends.com/en-us/api.php', 'scripts/.cache/lolwiki');
 const OUT = 'src/games/wildrift/data';
 const IMG = 'img/wildrift';
 fs.mkdirSync(OUT, { recursive: true });
@@ -61,6 +61,25 @@ function renderWR(n, pos, params) {
       return `${range(p0, false)}${key} (levels ${lv})`;
     }
     case 'rd': return `${p0} (melee) / ${pos[1] ?? p0} (ranged)`;
+    case 'dv': return pos.filter(Boolean).join(' / ');
+    case 'adaptive': return `${range(p0, / to /.test(p0))} adaptive force`;
+    case 'unique': return pos[1] ? `${p0}: ${pos[1]}` : p0;
+    case 'column': return pos[1] ?? '';
+    case 'wrb': return pos[1] || p0;
+    case 'ccs': case 'wrui': return p0;
+    case 'cci': return pos[2] || pos[1] || '';
+    case 'ccib': case 'anchor': return '';
+    case 'equals': return '=';
+    case 'degree': return '°';
+    case 'times': return '×';
+    case 'rutngt': return `${p0} seconds`;
+    case 'critical damage': return p0 ? `${range(p0, false)}%` : 'critical damage';
+    case 'cwrcd': case 'ccd': {
+      // Champion data lookups: {{CWRcd|Hecarim|crit_base}} (Wild Rift), {{ccd|Viego|as_base}} (PC)
+      const d = (n === 'cwrcd' ? champData : pcData)?.[p0];
+      const v = d?.stats?.[pos[1]] ?? d?.[pos[1]];
+      return v == null || typeof v === 'object' ? '' : String(v);
+    }
     case 'st': {
       const out = [];
       for (let i = 0; i < pos.length; i += 2) out.push(`${pos[i]}: ${pos[i + 1] ?? ''}`);
@@ -70,6 +89,17 @@ function renderWR(n, pos, params) {
     case 'stub': case 'references':
       return '';
     default:
+      if (n.startsWith('#expr:')) {
+        // {{#expr: 20*2.1 round 3}} → 42
+        const m = n.slice(6).trim().match(/^(.*?)(?:\s+round\s+(\d+))?$/);
+        if (m && /^[\d.\s*+\-/()]+$/.test(m[1])) {
+          try {
+            const v = Function(`"use strict";return (${m[1]})`)();
+            if (Number.isFinite(v)) return String(+v.toFixed(m[2] ? +m[2] : 2));
+          } catch { /* fall through */ }
+        }
+      }
+      if (n.startsWith('#var:')) return '';
       unknownTemplates.set(n, (unknownTemplates.get(n) ?? 0) + 1);
       return undefined;
   }
@@ -98,12 +128,19 @@ const champData = await module('Module:ChampionDataWR/data');
 const rosterPage = await wiki.getPage('Champion (Wild Rift)');
 const roster = [...new Set([...rosterPage.wikitext.matchAll(/\{\{WRc\|([^}|]+)/g)].map((m) => m[1].trim()))];
 const names = Object.keys(champData).sort();
-const pages = await wiki.getPages(names.map((n) => `${n}/WR`));
+// Each champion's Wild Rift page is "WR:<Champion>" (older ones also redirect from "<Champion>/WR").
+const pages = await wiki.getPages(names.map((n) => `WR:${n}`));
+const champPage = (n) => pages.get(`WR:${n}`)?.wikitext ?? '';
 
 const SKILL_KEY = { I: 'P', P: 'P', 1: 'Q', 2: 'W', 3: 'E', 4: 'R', Q: 'Q', W: 'W', E: 'E', R: 'R' };
-const abilityTitles = new Set();
-for (const n of names) {
-  for (const m of (pages.get(`${n}/WR`)?.wikitext ?? '').matchAll(/\{\{\s*(WR Data [^|}]+?)\s*\|\s*WR Ability\s*\}\}/g)) abilityTitles.add('Template:' + m[1]);
+/** The ability data templates a champion page shows, in page order: {{WR Data X/1|WR Ability}} and {{Grouped ability/WR|X|1}}. */
+const abilityRefs = (wikitext) => [...wikitext.matchAll(/\{\{\s*(?:(WR Data [^|}]+?)\s*\|\s*WR Ability|Grouped ability\/WR\s*\|\s*([^|}]+?)\s*\|\s*([^|}]+?))\s*\}\}/g)]
+  .map((m) => 'Template:' + (m[1] ?? `WR Data ${m[2]}/${m[3]}`));
+const abilityTitles = new Set(names.flatMap((n) => abilityRefs(champPage(n))));
+/** Fill in a data template's own {{#vardefine:x|v}} values wherever it uses {{#var:x}}. */
+function withVars(wikitext) {
+  const vars = new Map([...wikitext.matchAll(/\{\{\s*#vardefine:\s*([^|}]+?)\s*\|([^{}]*)\}\}/g)].map((m) => [m[1].toLowerCase(), m[2].trim()]));
+  return wikitext.replace(/\{\{\s*#var:\s*([^|}]+?)\s*\}\}/g, (all, k) => vars.get(k.toLowerCase()) ?? all);
 }
 const abilityPages = await wiki.getPages([...abilityTitles]);
 
@@ -170,15 +207,17 @@ const estimatedStats = (s, name) => {
   return [bogus(s.range, 1) && pc.range ? 'range' : null, bogus(s.ms, 1) && pc.ms ? 'ms' : null].filter(Boolean);
 };
 
+const list = (v) => (Array.isArray(v) ? v : v ? String(v).split(',').map((x) => x.trim()) : []).filter(Boolean);
 const champions = [];
 for (const name of names) {
   const d = champData[name];
   const id = slug(name);
-  const page = pages.get(`${name}/WR`)?.wikitext ?? '';
+  const page = champPage(name);
   const abilities = [];
-  for (const m of page.matchAll(/\{\{\s*(WR Data [^|}]+?)\s*\|\s*WR Ability\s*\}\}/g)) {
-    const ap = abilityPages.get('Template:' + m[1]);
-    const t = ap && findTemplates(ap.wikitext)[0];
+  for (const title of abilityRefs(page)) {
+    const ap = abilityPages.get(title);
+    // Some data templates set variables ({{#vardefine:…}}) before the ability itself.
+    const t = ap && findTemplates(withVars(ap.wikitext)).find((x) => x.params.skill != null || x.params.champion != null);
     if (!t) continue;
     // "{{{{{1|WR Ability data}}}|Orb of Deception|..." – the ability name is the first positional
     const a = abilityFrom({ ...t, positional: t.positional, params: { name: t.positional[0], ...t.params } }, name);
@@ -196,9 +235,9 @@ for (const name of names) {
   champions.push({
     id, name,
     title: d.title ?? '',
-    classes: (d.herotype ?? []).filter(Boolean),
-    roles: (d.role ?? []).filter(Boolean),
-    positions: (d.position ?? []).filter(Boolean),
+    classes: list(d.herotype),
+    roles: list(d.role),
+    positions: list(d.position),
     rangeType: d.rangetype ?? '',
     adaptive: d.adaptivetype ?? '',
     resource: d.resource ?? '',
@@ -224,16 +263,25 @@ const STAT_NAMES = {
   ad: 'Attack Damage', ap: 'Ability Power', as: 'Attack Speed', crit: 'Critical Rate', hp: 'Health', mana: 'Mana',
   armor: 'Armor', mr: 'Magic Resist', ah: 'Ability Haste', ms: 'Move Speed', msflat: 'Move Speed', mp5: 'Mana Regen',
   hp5: 'Health Regen', pvamp: 'Physical Vamp', omnivamp: 'Omnivamp', mpen: 'Magic Pen', mpenflat: 'Magic Pen',
+  armpen: 'Armor Pen', armpenflat: 'Armor Pen', lifesteal: 'Life Steal', tenacity: 'Tenacity', hsp: 'Heal & Shield Power',
 };
-const PERCENT = new Set(['as', 'crit', 'ms', 'pvamp', 'omnivamp', 'mpen']);
+const PERCENT = new Set(['as', 'crit', 'ms', 'pvamp', 'omnivamp', 'mpen', 'armpen', 'lifesteal', 'tenacity', 'hsp']);
+// An upgraded item (e.g. tier-3 boots) writes "=>Gluttonous Greaves" for a stat or effect it keeps from that item.
+const inherit = (field, key, v, depth = 0) => {
+  const m = typeof v === 'string' && v.match(/^=>\s*(.+)$/);
+  if (!m || depth >= 5) return v;
+  const from = itemData[m[1].trim()];
+  return inherit(field, key, field ? from?.[field]?.[key] : from?.[key], depth + 1);
+};
 const items = [];
 for (const [name, it] of Object.entries(itemData)) {
   if (it.modes && !it.modes.classic && it.modes.classic !== undefined) continue;
   const type = (it.type ?? [])[0] ?? null;
   const tier = it.tier ?? null;
-  const category = type === 'Boots' ? 'boots' : type === 'Enchantment' ? 'enchant' : type === 'Trinket' ? 'trinket'
+  if (type === 'Enchantment') continue; // boot enchantments left the game in patch 7.2
+  const category = type === 'Boots' ? 'boots' : type === 'Trinket' ? 'trinket'
     : tier === 1 ? 'basic' : tier === 2 ? 'epic' : 'legendary';
-  const effects = Object.entries(it.effects ?? {}).map(([k, e]) => ({
+  const effects = Object.entries(it.effects ?? {}).map(([k, e]) => [k, inherit('effects', k, e)]).filter(([, e]) => e && typeof e === 'object').map(([k, e]) => ({
     kind: k.startsWith('act') ? 'Active' : 'Passive',
     name: clean(e.name ?? ''),
     unique: !!e.unique,
@@ -243,10 +291,11 @@ for (const [name, it] of Object.entries(itemData)) {
   items.push({
     id: slug(name), name, category, tier,
     menu: Object.entries(it.menu ?? {}).filter(([, v]) => v).map(([k]) => k),
-    stats: Object.entries(it.stats ?? {}).map(([k, v]) => ({ key: k, label: STAT_NAMES[k] ?? k, value: v, percent: PERCENT.has(k) })),
+    stats: Object.entries(it.stats ?? {}).map(([k, v]) => ({ key: k, label: STAT_NAMES[k] ?? k, value: inherit('stats', k, v), percent: PERCENT.has(k) }))
+      .filter((st) => typeof st.value === 'number'),
     effects,
     recipe: it.recipe ?? [],
-    cost: it.buy ?? null,
+    cost: typeof inherit(null, 'buy', it.buy) === 'number' ? inherit(null, 'buy', it.buy) : null,
     limit: it.limit ? clean(it.limit) : undefined,
     icon: image(`${name} WR item.png`, 'items', name, 64),
   });
@@ -275,18 +324,18 @@ for (const p of PATHS) {
   const t = findTemplates(pathPages.get(`Template:WR rune path infobox/${p}`)?.wikitext ?? '')[0];
   if (!t) continue;
   for (let i = 1; t.params[`slot${i}`]; i++) {
-    for (const r of splitTop(t.params[`slot${i}`], ',').map((x) => x.trim()).filter(Boolean)) {
+    for (const r of splitTop(t.params[`slot${i}`].replace(/<!--[\s\S]*?-->/g, ''), ',').map((x) => x.trim()).filter(Boolean)) {
       runeSlots.push({ name: r, path: p, slot: p === 'Keystone' ? 'Keystone' : clean(t.params[`name${i}`] ?? `Slot ${i}`), row: i });
     }
   }
 }
-const runePages = await wiki.getPages(runeSlots.map((r) => `Template:Rune data ${r.name} (Wild Rift)`));
+const runePages = await wiki.getPages(runeSlots.map((r) => `Template:WR Rune data ${r.name}`));
 const runes = runeSlots.map((r) => {
-  const t = findTemplates(runePages.get(`Template:Rune data ${r.name} (Wild Rift)`)?.wikitext ?? '')[0];
+  const t = findTemplates(withVars(runePages.get(`Template:WR Rune data ${r.name}`)?.wikitext ?? '')).find((x) => x.params.description != null);
   return {
     id: slug(r.name), name: r.name, path: r.path, slot: r.slot, row: r.row,
-    description: t ? ['description', 'description2', 'description3'].map((k) => clean(t.params[k])).filter(Boolean).join('\n') : '',
-    icon: image(`${r.name.replace(/:/g, '-')} (Wild Rift) rune.png`, 'runes', r.name, 64),
+    description: t ? ['description', 'description2', 'description3'].map((k) => clean(t.params[k]).replace(/^(Passive:\s*){2,}/, 'Passive: ')).filter(Boolean).join('\n') : '',
+    icon: image(`${r.name.replace(/:/g, '-')} WR rune.png`, 'runes', r.name, 64),
   };
 });
 
@@ -297,7 +346,7 @@ write('items.json', items);
 write('spells.json', spells);
 write('runes.json', runes);
 write('meta.json', {
-  source: 'https://leagueoflegends.fandom.com/wiki/Wild_Rift',
+  source: 'https://wiki.leagueoflegends.com/en-us/Wild_Rift',
   scraped: new Date().toISOString().slice(0, 10),
   withoutData,
   counts: { champions: champions.length, items: items.length, runes: runes.length, spells: spells.length },

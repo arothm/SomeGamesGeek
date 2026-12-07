@@ -176,8 +176,14 @@ export function kitOf(c: Champion): Kit {
   const names = c.abilities.map((a) => a.name);
   const abilities = c.abilities.map((a) => abilityTraits(a, names));
   const ranged = c.rangeType.startsWith('Ranged') || c.stats.range >= 300;
-  const damageType: Kit['damageType'] =
-    c.adaptive === 'Magic' ? 'magic' : c.adaptive === 'Physical' ? 'physical' : 'mixed';
+  // The adaptive-force type, except for champions whose damage comes from their abilities (tanks, supports,
+  // mages): their abilities' damage types decide. Leona's adaptive force is physical, but all she deals is magic.
+  const adaptive: Kit['damageType'] = /^magic/i.test(c.adaptive) ? 'magic' : /^physical/i.test(c.adaptive) ? 'physical' : 'mixed';
+  const magicAbilities = c.abilities.filter((a) => /magic/i.test(a.damageType ?? '')).length;
+  const physicalAbilities = c.abilities.filter((a) => /physical/i.test(a.damageType ?? '')).length;
+  const abilityDriven = ['tank', 'catcher', 'enchanter', 'fighter-ap', 'burst', 'artillery', 'battlemage', 'assassin-ap', 'specialist'].includes(archetype);
+  const damageType: Kit['damageType'] = !abilityDriven || magicAbilities === physicalAbilities ? adaptive
+    : magicAbilities > physicalAbilities ? 'magic' : 'physical';
   const [e, m, l] = CURVES[archetype];
   const tw = CURVE_TWEAKS[c.id] ?? {};
   // A small nudge from the in-game damage rating (base stats are missing for many champions, so they're not used here).

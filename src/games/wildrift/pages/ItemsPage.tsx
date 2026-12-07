@@ -11,7 +11,6 @@ const CATS: { id: Item['category'] | ''; label: string }[] = [
   { id: 'epic', label: 'Epic' },
   { id: 'basic', label: 'Basic' },
   { id: 'boots', label: 'Boots' },
-  { id: 'enchant', label: 'Enchants' },
 ];
 const STAT_FILTERS = [
   ['', 'Any stat'], ['ad', 'Attack Damage'], ['ap', 'Ability Power'], ['as', 'Attack Speed'], ['crit', 'Critical Rate'],
