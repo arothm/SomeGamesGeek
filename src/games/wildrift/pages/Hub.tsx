@@ -18,8 +18,8 @@ export default function Hub() {
           <div className="eyebrow">League of Legends</div>
           <h1>Wild Rift</h1>
           <p className="lead">
-            Every champion's abilities, stats and builds, the full item shop and rune pages — plus a 1v1 matchup advisor that tells you how to
-            beat the champion in front of you.
+            Every champion's abilities, stats and builds, the full item shop and rune pages — plus a matchup advisor for Baron and Mid 1v1s,
+            the Dragon lane 2v2 and full 5v5 drafts, and a counter finder for any champion.
           </p>
           <div className="hero-stats">
             <div><strong>{champions.length}</strong><span>champions</span></div>
@@ -28,7 +28,8 @@ export default function Hub() {
             <div><strong>{spells.length}</strong><span>summoner spells</span></div>
           </div>
           <div className="hero-actions">
-            <Link to="/wildrift/1v1" className="btn btn-primary">Open the 1v1 Matchup advisor</Link>
+            <Link to="/wildrift/1v1" className="btn btn-primary">Open the matchup advisor</Link>
+            <Link to="/wildrift/counters" className="btn">Find a counter</Link>
             <Link to="/wildrift/champions" className="btn">Browse champions</Link>
           </div>
         </div>

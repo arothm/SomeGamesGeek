@@ -3,7 +3,7 @@
 // shown), else an archetype template, then adapts boots, enchant, defensive items, anti-heal and spells.
 import type { Champion, Item, Position, Rune, Spell } from '../types';
 import { itemByName, runeByName, spellByName, runes, metaInfo, canonRune } from '../data';
-import { kitOf, isSquishy, isTanky, type Archetype, type Kit } from './kit';
+import { kitOf, isSquishy, isTanky, type AbilityTraits, type Archetype, type Kit } from './kit';
 
 export interface Pick<T> { value: T; why?: string; changed?: boolean }
 
@@ -100,22 +100,159 @@ const pick = <T,>(value: T | undefined, why?: string, changed?: boolean): Pick<T
 const isBoots = (i: Item) => i.category === 'boots';
 const isEnchant = (i: Item) => i.category === 'enchant';
 const hasStat = (i: Item, ...keys: string[]) => i.stats.some((s) => keys.includes(s.key));
+const list = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+const names = (ks: Kit[]) => list(ks.map((k) => k.champ.name));
 
-/** How well a loadout fits against an opponent (more matching defenses = better). */
-function loadoutFit(items: Item[], opp: Kit): number {
+/** What each rune does, in one line (from its wiki description). */
+const RUNE_GIST: Record<string, string> = {
+  Electrocute: 'Hit a champion three times within 3 seconds for a burst of bonus damage — rewards short, sharp combos.',
+  Aery: 'Aery adds damage to your hits on enemies and a shield to your heals and shields on allies.',
+  'Phase Rush': 'Three hits within 3 seconds give a burst of move speed and ability haste — hit, then walk away.',
+  Conqueror: 'Stacks damage with every hit in a long fight; at full stacks you heal from the damage you deal.',
+  'Fleet Footwork': 'An energized attack heals you and gives a burst of speed — sustain and kiting in lane.',
+  Empowerment: 'Every third basic attack deals bonus damage and makes the target take more damage.',
+  'Grasp of the Undying': 'In combat, your next attack deals damage from your max health, heals you and permanently adds health.',
+  Aftershock: 'Locking down a champion makes you much tankier for 2.5 s, then releases a damaging shockwave.',
+  'Lethal Tempo': 'Attack speed that stacks with each basic attack, plus extra range at full stacks — wins long auto-attack fights.',
+  'First Strike': 'Hitting first gives bonus true damage and turns it into gold.',
+  'Glacial Augment': 'Your crowd control leaves icy zones that slow enemies and cut their damage.',
+  'Arcane Comet': 'Hitting a champion with an ability drops a comet on them — poke on every spell.',
+  Scorch: 'Your next damaging ability burns for bonus magic damage — stronger early poke.',
+  'Shield Bash': 'After a heal or shield, your next attack deals bonus damage.',
+  'Sudden Impact': 'Armor and magic penetration right after a dash, blink or leaving stealth.',
+  'Psychic Wave': 'An attack plus an ability within 4 seconds triggers a damaging explosion.',
+  'Empowered Attack': 'Your next basic attack against a champion deals bonus damage.',
+  'Cheap Shot': 'Bonus true damage against crowd-controlled champions.',
+  'Mark of the Weak': 'Your abilities mark targets so they take more ability damage.',
+  'Eyeball Collector': 'Takedowns permanently add attack damage or ability power.',
+  'Ingenious Hunter': 'Item haste, more with each unique takedown — active items come back sooner.',
+  'Zombie Ward': 'Destroyed enemy wards become your wards and give damage.',
+  Brutal: 'Bonus damage on every basic attack against champions.',
+  Triumph: 'Takedowns heal you and restore mana — survive the fight you just won.',
+  'Gathering Storm': 'Attack damage or ability power that grows the longer the game goes.',
+  'Last Stand': 'More damage against champions when you are low on health.',
+  'Giant Slayer': 'More damage against champions with more health than you.',
+  'Coup de Grace': 'More damage against champions below 40% health — finishes kills.',
+  'Legend: Alacrity': 'Attack speed that grows with takedowns and farm.',
+  'Legend: Tenacity': 'Tenacity and slow resist that grow with takedowns and farm — shorter crowd control.',
+  'Legend: Bloodline': 'Omnivamp that grows with takedowns and objectives.',
+  'Font of Life': 'Marks enemies you hit; allies heal when they damage them.',
+  'Courage of the Colossus': 'A shield whenever you lock down a champion.',
+  'Nullifying Orb': 'A shield when burst would drop you below 35% health.',
+  'Second Wind': 'Regenerate health after taking champion damage — sustain through poke.',
+  Loyalty: 'Armor and magic resist for you and your closest ally.',
+  'Bone Plating': 'Cuts the damage of the next three hits of an enemy combo.',
+  Overgrowth: 'Permanent health from nearby minion and monster deaths.',
+  Revitalize: 'Stronger heals and shields, more so on low-health targets.',
+  Perseverance: 'Tenacity, plus armor and magic resist while you are crowd-controlled.',
+  Onslaught: 'Tenacity — shorter crowd control.',
+  'Sweet Tooth': 'Honeyfruit heals more and gives gold.',
+  'Hextech Flashtraption': 'A chargeable Hexflash while Flash is on cooldown.',
+  'Item Crafting': 'Buy upgrades and enchants away from the fountain.',
+  Transcendence: 'Ability haste at levels 1 and 6, and cooldown refunds from level 11.',
+  "Future's Market": 'Buy items on credit to hit spikes sooner.',
+  Pathfinder: 'Move speed in the river, plus regeneration out of combat.',
+  'Nimbus Cloak': 'A burst of speed after casting a summoner spell.',
+  Demolish: 'A charged attack that deals heavy damage to turrets.',
+  'Manaflow Band': 'Hitting champions with abilities permanently adds max mana.',
+};
+export const runeGist = (r: Rune) => RUNE_GIST[r.name] ?? r.description.replace(/^Passive:\s*/, '').split(/(?<=\.)\s/)[0];
+
+/**
+ * What the build adapts to: one lane opponent, or a whole enemy team. For one opponent every field
+ * describes that champion, so 1v1 builds are the same as before team modes existed.
+ */
+export interface Opposition {
+  /** Who the reasons name: the opponent, or "their team". */
+  name: string;
+  team: boolean;
+  /** The lane opponent: lane-phase choices (keystone, rune for poke, Ignite) answer them. */
+  lead: Kit;
+  kits: Kit[];
+  /** Set when their damage is mostly physical: the physical damage dealers. */
+  physical: Kit[];
+  magic: Kit[];
+  autoAttackers: Kit[];
+  cc: { kit: Kit; a: AbilityTraits }[];
+  heavyCC: boolean;
+  healers: Kit[];
+  /** Assassins, burst mages and divers: they jump on squishy targets. */
+  divers: Kit[];
+  /** Assassins and burst mages: one big combo. */
+  bursters: Kit[];
+  tanks: Kit[];
+}
+
+const isAssassin = (k: Kit) => k.archetype.startsWith('assassin');
+const isBurster = (k: Kit) => isAssassin(k) || k.archetype === 'burst';
+const isDiver = (k: Kit) => isBurster(k) || k.archetype === 'diver';
+const isAutoAttacker = (k: Kit) => k.archetype === 'marksman' || k.archetype === 'skirmisher';
+const lockdown = (k: Kit) => k.hardCC.length >= 2 || k.hardCC.some((a) => a.ability.key === 'R' && !a.skillshot);
+
+export function opposeOne(op: Kit): Opposition {
+  return {
+    name: op.champ.name, team: false, lead: op, kits: [op],
+    physical: op.damageType === 'physical' ? [op] : [],
+    magic: op.damageType === 'magic' ? [op] : [],
+    autoAttackers: isAutoAttacker(op) ? [op] : [],
+    cc: op.hardCC.map((a) => ({ kit: op, a })),
+    heavyCC: lockdown(op),
+    healers: op.sustain.length ? [op] : [],
+    divers: isDiver(op) ? [op] : [],
+    bursters: isBurster(op) ? [op] : [],
+    tanks: isTanky(op) ? [op] : [],
+  };
+}
+
+/** Share of a team's damage that is physical (0..1), weighted by each champion's in-game damage rating. */
+export function physicalShare(ks: Kit[]) {
+  const w = (k: Kit) => k.champ.ratings.damage;
+  const total = ks.reduce((s, k) => s + w(k), 0) || 1;
+  return ks.reduce((s, k) => s + w(k) * (k.damageType === 'physical' ? 1 : k.damageType === 'mixed' ? 0.5 : 0), 0) / total;
+}
+
+/** A team profile. `lead` is the enemy in your lane (or the first enemy picked). */
+export function opposeTeam(enemies: Kit[], lead: Kit, name = 'their team'): Opposition {
+  if (enemies.length === 1) return opposeOne(enemies[0]);
+  const share = physicalShare(enemies);
+  const physical = share >= 0.62 ? enemies.filter((k) => k.damageType !== 'magic') : [];
+  const magic = share <= 0.38 ? enemies.filter((k) => k.damageType !== 'physical') : [];
+  return {
+    name, team: true, lead, kits: enemies,
+    physical, magic,
+    autoAttackers: enemies.filter((k) => isAutoAttacker(k) && k.damageType !== 'magic'),
+    cc: enemies.flatMap((k) => k.hardCC.map((a) => ({ kit: k, a }))),
+    // Most champions have some crowd control: "heavy" means several champions that can lock you down.
+    heavyCC: enemies.filter(lockdown).length >= Math.max(2, Math.ceil(enemies.length * 0.6)),
+    // Small self-heals are everywhere: anti-heal pays off against champions built around healing.
+    healers: enemies.filter((k) => k.sustain.length >= 2),
+    divers: enemies.filter(isDiver),
+    bursters: enemies.filter(isBurster),
+    tanks: enemies.filter(isTanky),
+  };
+}
+
+/** How well a loadout fits against the opposition (more matching defenses = better). */
+function loadoutFit(items: Item[], x: Opposition): number {
   let s = 0;
   for (const i of items) {
-    if (opp.damageType === 'physical' && hasStat(i, 'armor')) s += 1;
-    if (opp.damageType === 'magic' && hasStat(i, 'mr')) s += 1;
-    if (opp.sustain.length && /grievous|reduce.*heal/i.test(i.effects.map((e) => e.text).join(' '))) s += 1;
+    if (x.physical.length && hasStat(i, 'armor')) s += 1;
+    if (x.magic.length && hasStat(i, 'mr')) s += 1;
+    if (x.healers.length && /grievous|reduce.*heal/i.test(i.effects.map((e) => e.text).join(' '))) s += 1;
   }
   return s;
 }
 
 export function buildFor(you: Champion, opp: Champion, lane: Position | undefined): BuildPlan {
+  return buildAgainst(you, opposeOne(kitOf(opp)), lane);
+}
+
+export function buildAgainst(you: Champion, x: Opposition, lane: Position | undefined): BuildPlan {
   const me = kitOf(you);
-  const op = kitOf(opp);
+  const op = x.lead;
+  const opp = op.champ;
   const tpl = TEMPLATES[me.archetype];
+  const ccText = (n: number) => list(x.cc.slice(0, n).map(({ kit, a }) => (x.team ? `${kit.champ.name}'s ${a.ability.name}` : a.ability.name)));
 
   // 1. Starting point: WR-META's build for this lane, else the best-fitting wiki loadout, else the template.
   const mb = you.meta?.builds.find((b) => b.role === lane) ?? you.meta?.builds[0];
@@ -123,16 +260,16 @@ export function buildFor(you: Champion, opp: Champion, lane: Position | undefine
   const useMeta = !!mb && metaItems.filter((i) => !isBoots(i)).length >= 3;
   const wikiLoadouts = you.builds
     .map((b) => ({ b, items: b.items.map((n) => itemByName.get(n)).filter((i): i is Item => !!i) }))
-    .filter((x) => x.items.length >= 4);
-  wikiLoadouts.sort((a, b) => loadoutFit(b.items, op) - loadoutFit(a.items, op));
+    .filter((w) => w.items.length >= 4);
+  wikiLoadouts.sort((a, b) => loadoutFit(b.items, x) - loadoutFit(a.items, x));
   const chosen = useMeta ? undefined : wikiLoadouts[0];
   const baseItems = useMeta ? metaItems : chosen ? chosen.items : tpl.items.map((n) => itemByName.get(n)).filter((i): i is Item => !!i);
   const fromBase = useMeta ? 'From the WR-META build.' : chosen ? 'From the recommended loadout.' : 'Standard pick for this champion type.';
   const source = useMeta
-    ? `WR-META ${mb!.role ?? ''} build${metaInfo.patch ? ` (patch ${metaInfo.patch})` : ''}, adapted to ${opp.name}`.replace('  ', ' ')
+    ? `WR-META ${mb!.role ?? ''} build${metaInfo.patch ? ` (patch ${metaInfo.patch})` : ''}, adapted to ${x.name}`.replace('  ', ' ')
     : chosen
-      ? `Wiki loadout “${chosen.b.title}”${you.buildDate ? ` (${you.buildDate})` : ''}, adapted to ${opp.name}`
-      : `${you.name}'s ${me.archetype.replace('-', ' ')} template, adapted to ${opp.name}`;
+      ? `Wiki loadout “${chosen.b.title}”${you.buildDate ? ` (${you.buildDate})` : ''}, adapted to ${x.name}`
+      : `${you.name}'s ${me.archetype.replace('-', ' ')} template, adapted to ${x.name}`;
 
   // WR-META lists the boots and their upgrade (tier-3 boots replace enchants): take the final pair.
   const metaBoots = useMeta ? mb!.boots.map((n) => itemByName.get(n)).filter((i): i is Item => !!i) : [];
@@ -150,7 +287,7 @@ export function buildFor(you: Champion, opp: Champion, lane: Position | undefine
     if (i && !core.some((c) => c.value.name === n)) core.push({ value: i, why: useMeta ? 'Fills the build (standard pick for this champion type).' : 'Fills the build (an older recommendation listed an item that no longer exists).' });
   }
 
-  // 2. Adapt to the opponent.
+  // 2. Adapt to the opposition.
   const swapIn = (name: string, why: string, at: number, avoid: (i: Item) => boolean = () => false) => {
     const it = itemByName.get(name);
     if (!it || core.some((c) => c.value.name === name)) return;
@@ -160,32 +297,42 @@ export function buildFor(you: Champion, opp: Champion, lane: Position | undefine
     else core.splice(idx, 1, entry);
   };
   const squishy = isSquishy(me);
-  const physicalThreat = op.damageType === 'physical';
-  const magicThreat = op.damageType === 'magic';
-  const autoAttacker = op.archetype === 'marksman' || op.archetype === 'skirmisher';
-  const heavyCC = op.hardCC.length >= 2 || op.hardCC.some((a) => a.ability.key === 'R' && !a.skillshot);
+  const physicalThreat = x.physical.length > 0;
+  const magicThreat = x.magic.length > 0;
+  const autoAttacker = x.autoAttackers.length > 0;
+  const heavyCC = x.heavyCC;
 
   // Boots
   if (!['marksman', 'burst', 'artillery', 'assassin-ad', 'assassin-ap', 'enchanter'].includes(me.archetype)) {
     if (physicalThreat && autoAttacker && boots?.value.name !== 'Plated Steelcaps') {
-      boots = pick(itemByName.get('Plated Steelcaps'), `${opp.name} deals mostly physical damage with basic attacks — armor boots blunt every hit.`, true);
+      boots = pick(itemByName.get('Plated Steelcaps'), x.team
+        ? `Their damage is mostly physical, and ${names(x.autoAttackers)} deal${x.autoAttackers.length > 1 ? '' : 's'} it with basic attacks — armor boots blunt every hit.`
+        : `${opp.name} deals mostly physical damage with basic attacks — armor boots blunt every hit.`, true);
     } else if (magicThreat && heavyCC && boots?.value.name !== "Mercury's Treads") {
-      boots = pick(itemByName.get("Mercury's Treads"), `${opp.name} has magic damage and ${op.hardCC.length} crowd-control abilities — magic resist boots reduce both.`, true);
+      boots = pick(itemByName.get("Mercury's Treads"), x.team
+        ? `Their damage is mostly magic (${names(x.magic)}) and they bring a lot of crowd control — magic resist boots reduce both.`
+        : `${opp.name} has magic damage and ${op.hardCC.length} crowd-control abilities — magic resist boots reduce both.`, true);
     }
   }
 
   // Enchant (boots upgrade)
   if (heavyCC && me.archetype === 'marksman' && enchant?.value.name !== 'Quicksilver Enchant') {
-    enchant = pick(itemByName.get('Quicksilver Enchant'), `Cleanse ${op.hardCC.map((a) => a.ability.name).join(' / ')} and survive the follow-up.`, true);
-  } else if (squishy && me.archetype !== 'marksman' && (op.archetype.startsWith('assassin') || op.archetype === 'diver' || op.archetype === 'burst') && enchant?.value.name !== 'Stasis Enchant') {
-    enchant = pick(itemByName.get('Stasis Enchant'), `Stasis dodges ${opp.name}'s burst — use it the moment they commit their ultimate.`, true);
-  } else if (isTanky(me) && (op.archetype.startsWith('assassin') || op.archetype === 'burst') && enchant?.value.name !== 'Gargoyle Enchant') {
-    enchant = pick(itemByName.get('Gargoyle Enchant'), `A burst shield as ${opp.name} dives in lets you absorb the combo and turn the fight.`, true);
+    enchant = pick(itemByName.get('Quicksilver Enchant'), `Cleanse ${ccText(x.team ? 3 : 9)}${x.team ? ' and the rest of their lockdown' : ''} and survive the follow-up.`.replace(/ ,/g, ','), true);
+  } else if (squishy && me.archetype !== 'marksman' && x.divers.length && enchant?.value.name !== 'Stasis Enchant') {
+    enchant = pick(itemByName.get('Stasis Enchant'), x.team
+      ? `Stasis dodges the burst of ${names(x.divers)} — use it the moment they dive you.`
+      : `Stasis dodges ${opp.name}'s burst — use it the moment they commit their ultimate.`, true);
+  } else if (isTanky(me) && x.bursters.length && enchant?.value.name !== 'Gargoyle Enchant') {
+    enchant = pick(itemByName.get('Gargoyle Enchant'), x.team
+      ? `A burst shield as ${names(x.bursters)} dive${x.bursters.length > 1 ? '' : 's'} in lets you absorb the combo and turn the fight.`
+      : `A burst shield as ${opp.name} dives in lets you absorb the combo and turn the fight.`, true);
   }
 
   // Anti-heal
-  if (op.sustain.length) {
-    const why = `${opp.name} heals (${op.sustain.map((a) => a.ability.name).join(', ')}) — grievous wounds cuts it.`;
+  if (x.healers.length) {
+    const why = x.team
+      ? `${list(x.healers.map((k) => `${k.champ.name} (${k.sustain.map((a) => a.ability.name).slice(0, 2).join(', ')})`))} heal${x.healers.length > 1 ? '' : 's'} a lot — grievous wounds cuts it.`
+      : `${opp.name} heals (${op.sustain.map((a) => a.ability.name).join(', ')}) — grievous wounds cuts it.`;
     if (me.archetype === 'marksman') swapIn('Mortal Reminder', why, 3);
     else if (isTanky(me)) swapIn('Thornmail', why, 2);
     else if (me.damageType === 'magic') swapIn('Morellonomicon', why, 2);
@@ -197,21 +344,22 @@ export function buildFor(you: Champion, opp: Champion, lane: Position | undefine
   const hasMR = core.some((c) => hasStat(c.value, 'mr'));
   if (physicalThreat && !hasArmor) {
     const choice = me.archetype === 'marksman' ? 'Guardian Angel'
-      : me.damageType === 'magic' ? (squishy ? 'Crystalline Reflector' : 'Crystalline Reflector')
+      : me.damageType === 'magic' ? 'Crystalline Reflector'
       : isTanky(me) ? (autoAttacker ? "Randuin's Omen" : 'Thornmail') : "Death's Dance";
-    swapIn(choice, `Armor against ${opp.name}'s physical damage.`, 3);
+    swapIn(choice, x.team ? `Armor: most of their damage is physical (${names(x.physical)}).` : `Armor against ${opp.name}'s physical damage.`, 3);
   } else if (magicThreat && !hasMR) {
     const choice = me.archetype === 'marksman' ? 'Wit\'s End'
       : me.damageType === 'magic' ? 'Mantle of the Twelfth Hour'
       : isTanky(me) ? 'Force of Nature' : squishy ? 'Maw of Malmortius' : 'Spirit Visage';
-    swapIn(choice, `Magic resist against ${opp.name}'s magic damage.`, 3);
+    swapIn(choice, x.team ? `Magic resist: most of their damage is magic (${names(x.magic)}).` : `Magic resist against ${opp.name}'s magic damage.`, 3);
   }
 
-  // Penetration against tanky opponents.
-  if (isTanky(op) && !isTanky(me) && me.archetype !== 'enchanter' && me.archetype !== 'catcher') {
-    if (me.damageType === 'magic') swapIn('Infinity Orb', `${opp.name} stacks health and resists — magic penetration keeps your damage relevant.`, 2);
-    else if (me.archetype === 'marksman') swapIn('Blade of the Ruined King', `Current-health damage shreds a tank like ${opp.name}.`, 1);
-    else swapIn("Serylda's Grudge", `Armor penetration against ${opp.name}'s armor.`, 2);
+  // Penetration against tanky opponents (a team needs two or more tanks for it to pay off).
+  if (x.tanks.length >= (x.team ? 2 : 1) && !isTanky(me) && me.archetype !== 'enchanter' && me.archetype !== 'catcher') {
+    const who = x.team ? names(x.tanks) : opp.name;
+    if (me.damageType === 'magic') swapIn('Infinity Orb', `${who} stack${x.tanks.length > 1 ? '' : 's'} health and resists — magic penetration keeps your damage relevant.`, 2);
+    else if (me.archetype === 'marksman') swapIn('Blade of the Ruined King', `Current-health damage shreds ${x.team ? `tanks like ${who}` : `a tank like ${who}`}.`, 1);
+    else swapIn("Serylda's Grudge", `Armor penetration against ${who}'s armor.`, 2);
   }
 
   const items = core.slice(0, 5);
@@ -222,9 +370,11 @@ export function buildFor(you: Champion, opp: Champion, lane: Position | undefine
   const wikiRunesValid = metaRunesValid || (chosen?.b.runes.length === 5 && chosen.b.runes.every((n) => runeByName.has(n)));
   const runeNames = metaRunesValid ? metaRunes : wikiRunesValid ? chosen!.b.runes : tpl.runes;
   const rs = runeNames.map((n) => runeByName.get(n));
-  let keystone = pick(rs[0] ?? runeByName.get(tpl.runes[0]), 'Keystone from the ' + (metaRunesValid ? 'WR-META build.' : wikiRunesValid ? 'recommended loadout.' : 'archetype template.'));
-  const primary = rs.slice(1, 4).filter((r): r is Rune => !!r).map((r) => ({ value: r }));
-  let secondary = pick(rs[4]);
+  const runeSource = metaRunesValid ? 'WR-META build' : wikiRunesValid ? 'recommended loadout' : 'standard page for this champion type';
+  const ks0 = rs[0] ?? runeByName.get(tpl.runes[0]);
+  let keystone = pick(ks0, ks0 && `${runeGist(ks0)} (From the ${runeSource}.)`);
+  const primary = rs.slice(1, 4).filter((r): r is Rune => !!r).map((r) => ({ value: r, why: runeGist(r) }));
+  let secondary = pick(rs[4], rs[4] && runeGist(rs[4]));
 
   if (!wikiRunesValid) {
     if ((me.archetype === 'battlemage' || me.archetype === 'artillery') && !op.ranged && op.dashes.length) {
@@ -240,17 +390,22 @@ export function buildFor(you: Champion, opp: Champion, lane: Position | undefine
     const r = runeByName.get(name);
     return r && !usedPaths.has(r.path) ? r : undefined;
   };
-  const secPref = op.archetype.startsWith('assassin') || op.archetype === 'burst' ? ['Bone Plating', 'Nullifying Orb']
-    : magicThreat && op.ranged ? ['Nullifying Orb', 'Second Wind']
+  const burstWho = x.team ? names(x.bursters) : opp.name;
+  // Nullifying Orb only answers magic damage.
+  const magicBursters = x.bursters.filter((k) => k.damageType !== 'physical');
+  const secPref = x.bursters.length ? ['Bone Plating', ...(magicBursters.length ? ['Nullifying Orb'] : [])]
+    : op.damageType === 'magic' && op.ranged ? ['Nullifying Orb', 'Second Wind']
     : op.ranged && op.longestPoke >= 800 ? ['Second Wind', 'Revitalize']
     : heavyCC ? ['Legend: Tenacity', 'Bone Plating'] : [];
+  const secWhy = (n: string, r: Rune) => n === 'Bone Plating' ? `Reduces ${burstWho}'s burst combo.`
+    : n === 'Nullifying Orb' ? `A shield against ${x.bursters.length ? names(magicBursters) : opp.name}'s magic burst.`
+    : n === 'Second Wind' ? `Regenerate after ${opp.name}'s poke.`
+    : n === 'Legend: Tenacity' ? `Shorter crowd control from ${x.team ? 'their lockdown' : opp.name}.` : runeGist(r);
   for (const n of secPref) {
+    // Already the build's pick: keep it, with the reason it fits.
+    if (secondary?.value.name === n) { secondary = { ...secondary, why: secWhy(n, secondary.value) }; break; }
     const r = secondaryOptions(n);
-    if (r && r.name !== secondary?.value.name) {
-      secondary = pick(r, n === 'Bone Plating' ? `Reduces ${opp.name}'s burst combo.` : n === 'Nullifying Orb' ? `A magic shield against ${opp.name}'s magic burst.`
-        : n === 'Second Wind' ? `Regenerate after ${opp.name}'s poke.` : n === 'Legend: Tenacity' ? `Shorter crowd control from ${opp.name}.` : undefined, true);
-      break;
-    }
+    if (r) { secondary = pick(r, secWhy(n, r), true); break; }
   }
 
   // 4. Summoner spells.
@@ -258,26 +413,43 @@ export function buildFor(you: Champion, opp: Champion, lane: Position | undefine
   const sp: Pick<Spell>[] = spellNames.map((n) => ({ value: spellByName.get(n)! })).filter((s) => s.value);
   const setSecond = (name: string, why: string) => {
     const s = spellByName.get(name);
-    if (!s || sp.some((x) => x.value.name === name)) return;
-    const idx = sp.findIndex((x) => x.value.name !== 'Flash');
+    if (!s || sp.some((y) => y.value.name === name)) return;
+    const idx = sp.findIndex((y) => y.value.name !== 'Flash');
     const entry = { value: s, why, changed: true };
     if (idx === -1) sp.push(entry); else sp.splice(idx, 1, entry);
   };
   if (lane === 'Jungle') setSecond('Smite', 'Required to clear the jungle and secure objectives.');
-  else if (sp.some((x) => x.value.name === 'Smite')) setSecond(tpl.spells[1] === 'Smite' ? 'Ignite' : tpl.spells[1], 'Not jungling, so swap Smite out.');
+  else if (sp.some((y) => y.value.name === 'Smite')) setSecond(tpl.spells[1] === 'Smite' ? 'Ignite' : tpl.spells[1], 'Not jungling, so swap Smite out.');
+  const jumpers = x.kits.filter((k) => isAssassin(k) || k.archetype === 'diver');
+  const exhaustable = x.kits.filter((k) => isAssassin(k) || k.archetype === 'skirmisher' || (!x.team && k.archetype === 'marksman'));
   if (lane !== 'Jungle') {
-    if (op.sustain.length >= 2 && !sp.some((x) => x.value.name === 'Ignite') && !squishy) {
+    if (op.sustain.length >= 2 && !sp.some((y) => y.value.name === 'Ignite') && !squishy) {
       setSecond('Ignite', `Ignite's healing reduction shuts down ${opp.name}'s sustain in all-ins.`);
-    } else if (me.archetype === 'marksman' && (op.archetype.startsWith('assassin') || op.archetype === 'diver')) {
-      setSecond('Barrier', `Barrier absorbs ${opp.name}'s burst when they jump on you.`);
-    } else if ((lane === 'Support' || me.archetype === 'enchanter') && (op.archetype.startsWith('assassin') || op.archetype === 'skirmisher' || op.archetype === 'marksman')) {
-      setSecond('Exhaust', `Exhaust cuts ${opp.name}'s damage for the whole fight.`);
+    } else if (me.archetype === 'marksman' && jumpers.length) {
+      setSecond('Barrier', `Barrier absorbs ${x.team ? names(jumpers) : opp.name}'s burst when they jump on you.`);
+    } else if ((lane === 'Support' || me.archetype === 'enchanter') && exhaustable.length) {
+      setSecond('Exhaust', `Exhaust cuts ${x.team ? names(exhaustable) : opp.name}'s damage for the whole fight.`);
     }
   }
-  if (!sp.some((x) => x.value.name === 'Flash') && spellByName.get('Flash')) sp.unshift({ value: spellByName.get('Flash')! });
+  if (!sp.some((y) => y.value.name === 'Flash') && spellByName.get('Flash')) sp.unshift({ value: spellByName.get('Flash')! });
+  for (const s of sp) s.why ??= SPELL_GIST[s.value.name] ?? s.value.effect.split(/(?<=\.)\s/)[0];
 
   return { source, boots, enchant, items, keystone, primary, secondary, spells: sp.slice(0, 2) };
 }
+
+/** Why a summoner spell is taken when nothing about the opposition changed it. */
+const SPELL_GIST: Record<string, string> = {
+  Flash: 'A short blink: the escape or engage that wins fights.',
+  Ignite: 'True damage over 5 seconds plus grievous wounds — kill pressure in lane.',
+  Heal: 'Heals you and the most wounded nearby ally, with a burst of speed.',
+  Barrier: 'A short shield that absorbs a burst combo.',
+  Exhaust: "Cuts an enemy champion's damage by 40% and slows them.",
+  Smite: 'Required to clear the jungle and secure objectives.',
+  'Chilling Smite': 'Required to clear the jungle and secure objectives.',
+  'Execute Smite': 'Required to clear the jungle and secure objectives.',
+  Ghost: 'A burst of move speed to chase or escape.',
+  Teleport: 'Channel to teleport to an allied champion, structure or ward — get back to lane or join a fight fast.',
+};
 
 /** All runes of a path, grouped by row (for the runes page). */
 export function runeRows(path: Rune['path']) {

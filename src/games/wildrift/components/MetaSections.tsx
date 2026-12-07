@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import type { Bracket, Champion, MetaBuild, Position, ThreatLevel, SynergyLevel } from '../types';
 import { championById, itemByName, runeByName, spellByName, canonRune, metaInfo } from '../data';
 import { ChampIcon, ItemIcon, PositionBadge, RuneIcon, SpellIcon, TierBadge, WinRate } from './Icons';
+import { duelHref } from '../engine/team';
 
 const BRACKETS: Bracket[] = ['Diamond+', 'Master+', 'Challenger', 'Legendary'];
 const pct = (v: number | null | undefined, d = 2) => (v == null ? '—' : `${v.toFixed(d)}%`);
@@ -133,12 +134,12 @@ const THREATS: { lv: ThreatLevel; label: string; tone: string }[] = [
 ];
 const SYNERGIES: { lv: SynergyLevel; label: string }[] = [{ lv: 'ideal', label: 'Ideal duo partners' }, { lv: 'strong', label: 'Strong duo partners' }, { lv: 'ok', label: 'Good duo partners' }];
 
-function Chips({ ids, you, vs }: { ids: string[]; you: string; vs?: boolean }) {
+function Chips({ ids, you, vs, lane }: { ids: string[]; you: string; vs?: boolean; lane?: Position | null }) {
   const list = ids.map((id) => championById.get(id)).filter((x): x is Champion => !!x);
   return (
     <div className="chip-row">
       {list.map((o) => (
-        <Link key={o.id} to={vs ? `/wildrift/1v1?you=${you}&vs=${o.id}` : `/wildrift/champions/${o.id}`} className="wr-chip" title={vs ? `Open ${o.name} matchup` : o.name}>
+        <Link key={o.id} to={vs ? (lane ? duelHref(you, o.id, lane) : `/wildrift/1v1?you=${you}&vs=${o.id}`) : `/wildrift/champions/${o.id}`} className="wr-chip" title={vs ? `Open ${o.name} matchup` : o.name}>
           <ChampIcon c={o} size={30} />
           <span className="wr-chip-text"><strong>{o.name}</strong></span>
         </Link>
@@ -165,7 +166,7 @@ export function MetaCounters({ c }: { c: Champion }) {
           {THREATS.filter((t) => k.threats[t.lv].length).map((t) => (
             <div key={t.lv} className={`wr-counter-group ${t.tone}`}>
               <h4>{t.label} <span className="muted small">{k.threats[t.lv].length}</span></h4>
-              <Chips ids={k.threats[t.lv]} you={c.id} vs />
+              <Chips ids={k.threats[t.lv]} you={c.id} vs lane={k.role} />
             </div>
           ))}
           {!k.threats.major.length && !k.threats.extreme.length && (

@@ -22,6 +22,7 @@ const WrChampion = lazy(() => import('./games/wildrift/pages/ChampionPage'));
 const WrItems = lazy(() => import('./games/wildrift/pages/ItemsPage'));
 const WrRunes = lazy(() => import('./games/wildrift/pages/RunesPage'));
 const WrMatchup = lazy(() => import('./games/wildrift/pages/MatchupPage'));
+const WrCounters = lazy(() => import('./games/wildrift/pages/CountersPage'));
 
 export default function App() {
   return (
@@ -48,6 +49,7 @@ export default function App() {
           <Route path="/wildrift/items" element={<WrItems />} />
           <Route path="/wildrift/runes" element={<WrRunes />} />
           <Route path="/wildrift/1v1" element={<WrMatchup />} />
+          <Route path="/wildrift/counters" element={<WrCounters />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

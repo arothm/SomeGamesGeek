@@ -4,14 +4,15 @@ import Img from '../../../components/Img';
 import NotFound from '../../../pages/NotFound';
 import { champions, championById, itemByName, runeByName, spellByName, statAt, MAX_LEVEL, wikiUrl, ratesOf, metaInfo } from '../data';
 import { kitOf, ARCHETYPE_LABEL } from '../engine/kit';
-import type { Champion } from '../types';
+import type { Champion, Position } from '../types';
 import { analyzeMatchup } from '../engine/matchup';
+import { duelHref } from '../engine/team';
 import { ChampIcon, ItemIcon, Pips, PositionBadge, RuneIcon, SpellIcon, TierBadge, WinRate } from '../components/Icons';
 import { MetaBuilds, MetaCounters, MetaRates } from '../components/MetaSections';
 
-function MatchChip({ you, o, label }: { you: string; o: Champion; label: string }) {
+function MatchChip({ you, o, label, lane }: { you: string; o: Champion; label: string; lane?: Position }) {
   return (
-    <Link to={`/wildrift/1v1?you=${you}&vs=${o.id}`} className="wr-chip">
+    <Link to={lane ? duelHref(you, o.id, lane) : `/wildrift/1v1?you=${you}&vs=${o.id}`} className="wr-chip">
       <ChampIcon c={o} size={34} />
       <span className="wr-chip-text"><strong>{o.name}</strong><small>{label}</small></span>
     </Link>
@@ -71,8 +72,8 @@ export default function ChampionPage() {
             {c.released && <span>Released {c.released}</span>}
           </div>
           <div className="hero-actions">
-            <Link to={`/wildrift/1v1?you=${c.id}`} className="btn btn-primary">Play {c.name} in a 1v1</Link>
-            <Link to={`/wildrift/1v1?vs=${c.id}`} className="btn">How to beat {c.name}</Link>
+            <Link to={`/wildrift/1v1?you=${c.id}`} className="btn btn-primary">Play {c.name} in a matchup</Link>
+            <Link to={`/wildrift/counters?c=${c.id}`} className="btn">Who counters {c.name}?</Link>
             {c.source === 'wiki' && <a className="btn" href={wikiUrl(c)} target="_blank" rel="noreferrer">Wiki ↗</a>}
             {c.meta && <a className="btn" href={c.meta.url} target="_blank" rel="noreferrer">WR-META ↗</a>}
           </div>
@@ -181,13 +182,13 @@ export default function ChampionPage() {
         <div className="panel wr-panel good">
           <h3>Advisor: strong against {matchups.lane && <span className="muted small">in {matchups.lane}</span>}</h3>
           <div className="chip-row">
-            {matchups.best.map(({ o, m }) => <MatchChip key={o.id} you={c.id} o={o} label={m.verdict.label} />)}
+            {matchups.best.map(({ o, m }) => <MatchChip key={o.id} you={c.id} o={o} label={m.verdict.label} lane={matchups.lane} />)}
           </div>
         </div>
         <div className="panel wr-panel bad">
-          <h3>Advisor: struggles against</h3>
+          <h3>Advisor: struggles against <Link to={`/wildrift/counters?c=${c.id}`} className="small">all counters →</Link></h3>
           <div className="chip-row">
-            {matchups.worst.map(({ o, m }) => <MatchChip key={o.id} you={c.id} o={o} label={m.verdict.label} />)}
+            {matchups.worst.map(({ o, m }) => <MatchChip key={o.id} you={c.id} o={o} label={m.verdict.label} lane={matchups.lane} />)}
           </div>
         </div>
       </section>

@@ -819,3 +819,67 @@ img.rounded, .img-fallback.rounded { border-radius: 8px; }
 @media (max-width: 900px) { .a4-expected { grid-template-columns: 1fr; } }
 [data-theme='aoe4'] .grid-3 .pick { grid-template-columns: 10px 1fr; }
 [data-theme='aoe4'] .grid-3 .pick-reason { grid-column: 2; }
+
+/* ============================================================================
+   Wild Rift — build reasons, counter finder, lane modes
+   ========================================================================== */
+.wr-gist { color: var(--text-2) !important; opacity: .75; font-size: .74rem; }
+.wr-rune-whys { display: flex; flex-direction: column; gap: .35rem; }
+.wr-rune-why { display: grid; grid-template-columns: auto 1fr; gap: .6rem; align-items: center; padding: .3rem .5rem; background: var(--bg-2); border: 1px solid var(--border); }
+.wr-rune-why.changed { border-color: rgba(25, 211, 197, .55); background: linear-gradient(90deg, rgba(25, 211, 197, .1), transparent 60%), var(--bg-2); }
+.wr-rune-why div { display: flex; flex-direction: column; line-height: 1.3; }
+.wr-rune-why small { color: var(--muted); }
+
+.wr-modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin-bottom: 1rem; }
+@media (max-width: 800px) { .wr-modes { grid-template-columns: repeat(2, 1fr); } }
+.wr-mode { display: flex; flex-direction: column; gap: .15rem; text-align: left; padding: .7rem .9rem; background: var(--surface); border: 1px solid var(--border); color: var(--text-2); cursor: pointer; }
+.wr-mode strong { font-family: var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--text); }
+.wr-mode small { color: var(--muted); font-size: .74rem; }
+.wr-mode:hover { border-color: var(--accent); }
+.wr-mode.active { border-color: var(--accent); background: linear-gradient(180deg, rgba(25, 211, 197, .12), transparent), var(--surface); box-shadow: inset 0 -2px 0 var(--accent); }
+
+.wr-teams { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+@media (max-width: 900px) { .wr-teams { grid-template-columns: 1fr; } }
+.wr-team { padding: .8rem; background: var(--surface); border: 1px solid var(--border); }
+.wr-team.blue { border-top: 2px solid var(--blue); }
+.wr-team.red { border-top: 2px solid var(--bad); }
+.wr-team h3 { margin: 0 0 .6rem; font-family: var(--display); text-transform: uppercase; letter-spacing: .08em; font-size: 1rem; }
+.wr-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: .4rem; }
+.wr-slot { position: relative; display: flex; flex-direction: column; align-items: center; gap: .3rem; padding: .5rem .3rem; background: var(--bg-2); border: 1px solid var(--border); cursor: pointer; color: var(--text-2); font-size: .74rem; min-height: 104px; }
+.wr-slot:hover { border-color: var(--accent); }
+.wr-slot.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.wr-slot-pos { font-family: var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--accent-2); font-size: .7rem; }
+.wr-slot-empty { width: 48px; height: 48px; display: grid; place-items: center; border: 1px dashed var(--border); color: var(--muted); font-size: 1.4rem; }
+.wr-slot-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+.wr-slot-x { position: absolute; top: 2px; right: 4px; color: var(--muted); font-size: .9rem; line-height: 1; }
+.wr-slot-x:hover { color: var(--bad); }
+.wr-me { font-size: .66rem; padding: .05rem .4rem; border: 1px solid var(--border); color: var(--muted); background: transparent; cursor: pointer; font-family: var(--display); text-transform: uppercase; letter-spacing: .06em; }
+.wr-me.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+.wr-pick:disabled { opacity: .3; cursor: not-allowed; }
+
+.wr-lane-duels { display: flex; flex-direction: column; gap: .5rem; }
+.wr-lane-duel { display: grid; grid-template-columns: 110px 1fr auto 1fr; gap: .8rem; align-items: center; padding: .5rem .7rem; background: var(--bg-2); border: 1px solid var(--border); }
+@media (max-width: 800px) { .wr-lane-duel { grid-template-columns: 1fr; } }
+.wr-lane-duel .side { display: flex; align-items: center; gap: .5rem; }
+.wr-lane-duel .side.red { justify-content: flex-end; text-align: right; }
+.wr-lane-duel-mid { display: flex; flex-direction: column; align-items: center; gap: .25rem; min-width: 220px; text-align: center; }
+.wr-lane-duel-mid .favor { font-size: .95rem; text-transform: uppercase; letter-spacing: .06em; }
+.wr-lane-duel-mid .wr-favor-bar { width: 160px; height: 6px; }
+.wr-comp { width: 100%; border-collapse: collapse; }
+.wr-comp th, .wr-comp td { padding: .45rem .5rem; border-top: 1px solid var(--border); vertical-align: top; text-align: left; }
+.wr-comp th { color: var(--muted); font-weight: 500; width: 150px; font-size: .85rem; }
+.wr-comp td.blue { color: #a9c9ff; }
+.wr-comp td.red { color: #ffb0bb; }
+.wr-comp td.up { font-weight: 700; }
+.wr-comp tr.note td { border-top: 0; padding-top: 0; color: var(--text-2); font-size: .85rem; }
+
+.wr-counter-list { display: flex; flex-direction: column; gap: .5rem; }
+.wr-counter-row { display: grid; grid-template-columns: 2rem auto 1fr auto; gap: .8rem; align-items: center; padding: .55rem .7rem; background: var(--bg-2); border: 1px solid var(--border); color: var(--text); }
+.wr-counter-row:hover { border-color: var(--accent); text-decoration: none; }
+.wr-counter-row .rank { font-family: var(--display); color: var(--accent-alt); font-size: 1.2rem; text-align: center; }
+.wr-counter-row ul { margin: .2rem 0 0; padding-left: 1.1rem; color: var(--text-2); font-size: .85rem; }
+.wr-counter-row .right { display: flex; flex-direction: column; align-items: flex-end; gap: .3rem; text-align: right; }
+.wr-counter-row .wr-favor-bar { width: 120px; height: 6px; }
+@media (max-width: 700px) { .wr-counter-row { grid-template-columns: 2rem auto 1fr; } .wr-counter-row .right { grid-column: 1 / -1; align-items: flex-start; } }
+.wr-target { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; padding: .9rem 1.1rem; background: var(--surface); border: 1px solid var(--border); }
+.wr-target h2 { margin: 0; }

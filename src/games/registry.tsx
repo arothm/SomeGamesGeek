@@ -69,7 +69,8 @@ export const GAMES: GameShell[] = [
       { to: '/wildrift/champions', label: 'Champions' },
       { to: '/wildrift/items', label: 'Items' },
       { to: '/wildrift/runes', label: 'Runes & Spells' },
-      { to: '/wildrift/1v1', label: '1v1 Matchup', cta: true },
+      { to: '/wildrift/counters', label: 'Counters' },
+      { to: '/wildrift/1v1', label: 'Matchups', cta: true },
     ],
     credit: (
       <>
