@@ -1,4 +1,5 @@
 import { cardsByCiv } from '../cards';
+import { units } from '../data';
 import type { CivProfile, Opening } from '../profiles';
 import type { Card, Unit } from '../types';
 
@@ -17,12 +18,55 @@ const NAVAL = /galleon|frigate|caravel|monitor|fishing|ship|fleet|armada|private
 const ECO = /settler|villager|merchant|coureur|y[öo]r[üu]k|wagon|mill|plantation|estate|market|hunt|fur|lumber|silver|mint|crates|cords|shrine|paddy|farm|gather|food|wood|coin|influence|refugee|immigrant|karma|kami|bank|torp|folwark|hacienda|trade|cattle|sheep|cow|pig|llama|bison|elk|distributivism|reform|economic|capitalism|colbertism|textile|refrigeration/i;
 const AGE_UP_CARD = /^(Northwest Passage|Navigator|Polar Explorer|Conquistador|Agha|Stadhouder|Buergermeister|Duelist|Bailiff|Rigskansler|Grand Hetman|Comandante|Sheriff)$/i;
 
-const singular = (s: string) => s.toLowerCase().replace(/(ies)$/, 'y').replace(/(es|s)$/, '');
+const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/** English plural of a unit name: Pikeman → Pikemen, Hussar → Hussars; Samurai and Yabusame stay as they are. */
+export const pluralUnit = (name: string) =>
+  /man$/.test(name) ? name.replace(/man$/, 'men') : /[^aeiou]y$/.test(name) ? name.replace(/y$/, 'ies') : /(s|x|ch|sh)$/.test(name) ? `${name}es` : /(ai|ame|ei)$/.test(name) ? name : `${name}s`;
+const nameRe = (n: string) => `${esc(n)}|${esc(pluralUnit(n))}|${esc(n)}s`;
 
-function mentionsUnit(card: Card, u: Unit) {
-  const text = (card.name + ' ' + card.description).toLowerCase();
-  const n = singular(u.name);
-  return text.includes(n) || text.includes(u.name.toLowerCase());
+// Every unit name, longest first, so "Cavalry Archer" is found before the "Cavalry" type and "Ashigaru Musketeer" before "Musketeer".
+const ALL_NAMES = [...new Set(units.map((u) => u.name))].sort((a, b) => b.length - a.length);
+const NAMES_RE = new RegExp(`\\b(${ALL_NAMES.map(nameRe).join('|')})\\b`, 'gi');
+const unitIdOfName = new Map<string, string>();
+for (const u of units) for (const f of [u.name, pluralUnit(u.name), `${u.name}s`]) unitIdOfName.set(f.toLowerCase(), u.name.toLowerCase());
+// Types too broad to say a card is "for" a unit.
+const SKIP_TYPES = /^(land military|military|sees stealth|economic|abstractpikeman|merctype\d|affected by villager upgrades|hero|auto scout)$/i;
+// Every unit type, longest first, so "Light ranged cavalry" is read as one type and not as "Cavalry".
+const ALL_TYPES = [...new Set(units.flatMap((u) => u.types))].sort((a, b) => b.length - a.length);
+const TYPES_RE = new RegExp(`\\b(${ALL_TYPES.map(esc).join('|')})s?\\b`, 'gi');
+
+/**
+ * Who a card's effect is for: the subject of each clause ("Cavalry get +15%…", "Pavisiers get…"), never the
+ * targets after "against". Returns the unit names it names and the leftover text to test unit types on.
+ */
+function cardSubjects(card: Card) {
+  const named = new Set<string>();
+  const types = new Set<string>();
+  // Cards that discount technologies name them ("New Order Infantry … cost -30%"): those aren't unit types.
+  const techCard = /technolog/i.test(card.description);
+  for (const clause of card.description.split(/;|\.\s/)) {
+    const m = clause.match(/^(.*?)\b(gets?|costs?|now|can|are|train|have)\b/i);
+    let subject = m ? m[1] : clause.split(/[+\-−]?\d/)[0];
+    subject = subject.replace(/\bagainst\b.*$/i, '');
+    subject = subject.replace(NAMES_RE, (hit) => { named.add(unitIdOfName.get(hit.toLowerCase()) ?? hit.toLowerCase()); return ' '; });
+    if (techCard && /^costs?$/i.test(m?.[2] ?? '')) continue;
+    for (const t of subject.matchAll(TYPES_RE)) types.add(t[1].toLowerCase());
+  }
+  return { named, types };
+}
+
+/** A shipment of this unit ("Delivers 5 Hussars", "Ships 6 Humbaracis"). */
+function shipsUnit(card: Card, u: Unit) {
+  if (!/deliver|ships|arrive/i.test(card.description)) return false;
+  const found = new Set([...card.description.matchAll(NAMES_RE)].map((h) => unitIdOfName.get(h[0].toLowerCase()) ?? h[0].toLowerCase()));
+  return found.has(u.name.toLowerCase());
+}
+
+function upgradesUnit(card: Card, u: Unit) {
+  const { named, types } = cardSubjects(card);
+  if (named.has(u.name.toLowerCase())) return 'name';
+  if (u.types.some((t) => !SKIP_TYPES.test(t) && types.has(t.toLowerCase()))) return 'type';
+  return null;
 }
 
 function scoreCard(card: Card, army: Unit[], opening: Opening): { score: number; why: string } {
@@ -30,15 +74,16 @@ function scoreCard(card: Card, army: Unit[], opening: Opening): { score: number;
   const text = card.name + ' ' + card.description;
   let score = 0;
   let why = '';
-  const shipped = army.find((u) => /deliver|ships|arrive/i.test(card.description) && mentionsUnit(card, u));
+  const shipped = army.find((u) => shipsUnit(card, u));
   if (shipped) {
     score += 6;
-    why = `Ships ${shipped.name}s for your army`;
+    why = `Ships ${pluralUnit(shipped.name)} for your army`;
   } else {
-    const upgraded = army.find((u) => mentionsUnit(card, u) || new RegExp(`\\b(${u.types.join('|')})\\b`, 'i').test(card.description));
-    if (upgraded && /hitpoints|attack|damage|combat|range|speed|cost/i.test(text)) {
+    // A card that names a unit outranks one that only matches its type.
+    const upgraded = army.find((u) => upgradesUnit(card, u) === 'name') ?? army.find((u) => upgradesUnit(card, u) === 'type');
+    if (upgraded && /hit ?points|attack|damage|combat|range|speed|cost|armor|resist/i.test(text)) {
       score += 4;
-      why = `Upgrades your ${upgraded.name}s`;
+      why = `Upgrades your ${pluralUnit(upgraded.name)}`;
     }
   }
   const merc = /^Hire |Allies$|Mercenar|Contract |Recruit /i.test(card.name);
