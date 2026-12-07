@@ -24,7 +24,7 @@ export const GAMES: GameShell[] = [
       { to: '/aoe3de', label: 'Overview', end: true },
       { to: '/aoe3de/civs', label: 'Civilizations' },
       { to: '/aoe3de/units', label: 'Units' },
-      { to: '/aoe3de/1v1', label: '1v1 Advisor', cta: true },
+      { to: '/aoe3de/1v1', label: 'Matchup Advisor', cta: true },
     ],
     credit: <>Age of Empires and its images are © Microsoft / World's Edge.</>,
   },

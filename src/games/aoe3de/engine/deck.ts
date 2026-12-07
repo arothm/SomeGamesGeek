@@ -1,10 +1,12 @@
-import { cardsByCiv } from '../cards';
+import { cardsByCiv, isTeamCard } from '../cards';
 import { units } from '../data';
 import type { CivProfile, Opening } from '../profiles';
 import type { Card, Unit } from '../types';
 
 export interface DeckCard { card: Card; key: boolean; why: string }
 export interface Deck { byAge: Record<1 | 2 | 3 | 4, DeckCard[]>; size: number }
+/** In a team game: each ally's civ name and army, so TEAM cards that help them rank higher. */
+export interface DeckAlly { name: string; army: Unit[] }
 
 const QUOTAS: Record<Opening, Record<1 | 2 | 3 | 4, number>> = {
   rush: { 1: 5, 2: 9, 3: 7, 4: 4 },
@@ -69,7 +71,11 @@ function upgradesUnit(card: Card, u: Unit) {
   return null;
 }
 
-function scoreCard(card: Card, army: Unit[], opening: Opening): { score: number; why: string } {
+const STAT_TEXT = /hit ?points|attack|damage|combat|range|speed|cost|armor|resist/i;
+const upgradedIn = (card: Card, army: Unit[]) =>
+  army.find((u) => upgradesUnit(card, u) === 'name') ?? army.find((u) => upgradesUnit(card, u) === 'type');
+
+function scoreCard(card: Card, army: Unit[], opening: Opening, allies: DeckAlly[] = []): { score: number; why: string } {
   if (NAVAL.test(card.name) || NAVAL.test(card.description)) return { score: -100, why: '' };
   const text = card.name + ' ' + card.description;
   let score = 0;
@@ -80,10 +86,20 @@ function scoreCard(card: Card, army: Unit[], opening: Opening): { score: number;
     why = `Ships ${pluralUnit(shipped.name)} for your army`;
   } else {
     // A card that names a unit outranks one that only matches its type.
-    const upgraded = army.find((u) => upgradesUnit(card, u) === 'name') ?? army.find((u) => upgradesUnit(card, u) === 'type');
-    if (upgraded && /hit ?points|attack|damage|combat|range|speed|cost|armor|resist/i.test(text)) {
+    const upgraded = upgradedIn(card, army);
+    if (upgraded && STAT_TEXT.test(text)) {
       score += 4;
       why = `Upgrades your ${pluralUnit(upgraded.name)}`;
+    }
+    // A TEAM card applies to your allies too.
+    if (allies.length && isTeamCard(card) && STAT_TEXT.test(text)) {
+      const helped = allies.map((a) => ({ a, u: upgradedIn(card, a.army) })).filter((x) => x.u);
+      if (helped.length) {
+        const parts = helped.map((x) => `${pluralUnit(x.u!.name)} (${x.a.name})`);
+        const theirs = `your ${helped.length > 1 ? "allies'" : "ally's"} ${parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}` : parts[0]}`;
+        score += upgraded ? 2 : 3;
+        why = upgraded ? `${why}, plus ${theirs}` : `TEAM card: upgrades ${theirs}`;
+      }
     }
   }
   const merc = /^Hire |Allies$|Mercenar|Contract |Recruit /i.test(card.name);
@@ -102,7 +118,7 @@ function scoreCard(card: Card, army: Unit[], opening: Opening): { score: number;
  * Builds a 25-card deck: the civ's curated key cards for the chosen opening first,
  * then the best-scoring remaining cards (shipments and upgrades for your army, economy) per age.
  */
-export function buildDeck(profile: CivProfile, opening: Opening, army: Unit[]): Deck {
+export function buildDeck(profile: CivProfile, opening: Opening, army: Unit[], allies: DeckAlly[] = []): Deck {
   const all = (cardsByCiv[profile.id] ?? []).filter((c) => c.age && c.age >= 1);
   const byName = new Map(all.map((c) => [c.name.toLowerCase(), c]));
   const aggressive = opening === 'rush' || opening === 'raid' || opening === 'semi-ff';
@@ -118,7 +134,7 @@ export function buildDeck(profile: CivProfile, opening: Opening, army: Unit[]): 
     const c = byName.get(n.toLowerCase());
     if (!c || used.has(c.id)) continue;
     used.add(c.id);
-    const s = scoreCard(c, army, opening);
+    const s = scoreCard(c, army, opening, allies);
     byAge[bucket(c)].push({ card: c, key: true, why: s.why || 'Key card for this civ' });
   }
   // Age-up politician cards are usually sent first.
@@ -130,7 +146,7 @@ export function buildDeck(profile: CivProfile, opening: Opening, army: Unit[]): 
   }
   const ranked = all
     .filter((c) => !used.has(c.id))
-    .map((c) => ({ c, ...scoreCard(c, army, opening) }))
+    .map((c) => ({ c, ...scoreCard(c, army, opening, allies) }))
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score);
   // Don't fill the deck with five shipments of the same unit.

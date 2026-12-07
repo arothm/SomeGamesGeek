@@ -2,7 +2,7 @@ import { ageNumber, civById, unitAge, isLandMilitary, unitById } from '../data';
 import { OPENINGS, profileById, type CivProfile, type Opening } from '../profiles';
 import type { Civ, Unit } from '../types';
 import { efficiency, explain, roleOf, ROLE_NAMES } from './counters';
-import { buildDeck, type Deck } from './deck';
+import { buildDeck, pluralUnit, type Deck } from './deck';
 
 export interface ArmyPick { unit: Unit; share: number; role: string; reason: string }
 export interface PlanStep { phase: string; text: string }
@@ -32,7 +32,7 @@ export interface MatchupResult {
 const ids = (list: string[]) => list.map((id) => unitById.get(id)).filter((u): u is Unit => !!u);
 
 /** Units a civ can field by a given age: curated core + tech-tree land military. */
-function pool(civ: Civ, p: CivProfile, phase: 2 | 3): Unit[] {
+export function pool(civ: Civ, p: CivProfile, phase: 2 | 3): Unit[] {
   const curated = ids(phase === 2 ? p.army.age2 : [...p.army.age2, ...p.army.age3]);
   const tree = civ.units
     .map((id) => unitById.get(id))
@@ -46,10 +46,10 @@ function pool(civ: Civ, p: CivProfile, phase: 2 | 3): Unit[] {
 const isMainline = (u: Unit) =>
   !u.types.some((t) => ['Outlaw', 'Mercenary', 'MercType2', 'Native warrior'].includes(t)) && !/^(levied|desert)-/.test(u.id);
 
-const core = (p: CivProfile, phase: 2 | 3) => ids(phase === 2 ? p.army.age2 : p.army.age3);
+export const core = (p: CivProfile, phase: 2 | 3) => ids(phase === 2 ? p.army.age2 : p.army.age3);
 
 /** Average log-efficiency of unit c against a weighted composition. */
-function scoreVs(c: Unit, comp: Unit[]) {
+export function scoreVs(c: Unit, comp: Unit[]) {
   if (!comp.length) return 0;
   let s = 0, w = 0;
   comp.forEach((o, i) => {
@@ -60,22 +60,33 @@ function scoreVs(c: Unit, comp: Unit[]) {
   return s / w;
 }
 
-function bestTarget(c: Unit, comp: Unit[]) {
+export function bestTarget(c: Unit, comp: Unit[]) {
   return [...comp].sort((a, b) => efficiency(c, b).value - efficiency(c, a).value)[0];
 }
 
 function pickArmy(you: Civ, youP: CivProfile, opp: Civ, oppP: CivProfile, phase: 2 | 3): ArmyPick[] {
-  const enemy = core(oppP, phase);
+  return pickArmyVs(you, youP, core(oppP, phase), pool(opp, oppP, phase), phase);
+}
+
+export interface ArmyOptions {
+  /** How a reason names an enemy unit (team games add whose it is). */
+  label?: (u: Unit) => string;
+  /** Unit roles your allies already mass: a little less weight on doubling them. */
+  alliedRoles?: Set<string>;
+}
+
+/** Army for one player against an enemy core composition and the units the enemy can field. */
+export function pickArmyVs(you: Civ, youP: CivProfile, enemy: Unit[], enemyPool: Unit[], phase: 2 | 3, opts: ArmyOptions = {}): ArmyPick[] {
+  const label = opts.label ?? ((u: Unit) => `their ${u.name}`);
   const candidates = pool(you, youP, phase);
   const curated = new Set((phase === 2 ? youP.army.age2 : [...youP.army.age2, ...youP.army.age3]));
   const scored = candidates
-    .map((u) => ({ u, s: scoreVs(u, enemy) + (curated.has(u.id) ? 0.25 : 0) }))
+    .map((u) => ({ u, s: scoreVs(u, enemy) + (curated.has(u.id) ? 0.25 : 0) - (opts.alliedRoles?.has(roleOf(u)) ? 0.15 : 0) }))
     .sort((a, b) => b.s - a.s);
   if (!scored.length) return [];
   const main = scored[0].u;
 
   // The enemy unit that best answers our main unit; support should beat it.
-  const enemyPool = pool(opp, oppP, phase);
   const answer = [...enemyPool].sort((a, b) => efficiency(b, main).value - efficiency(a, main).value)[0];
   const support = scored
     .filter((x) => x.u.id !== main.id)
@@ -88,14 +99,14 @@ function pickArmy(you: Civ, youP: CivProfile, opp: Civ, oppP: CivProfile, phase:
   const picks: ArmyPick[] = [];
   const reasonFor = (u: Unit, fallback: string) => {
     const t = bestTarget(u, enemy);
-    return t && efficiency(u, t).value > 1.1 ? `Counters their ${t.name} (${explain(u, t)})` : fallback;
+    return t && efficiency(u, t).value > 1.1 ? `Counters ${label(t)} (${explain(u, t)})` : fallback;
   };
   picks.push({ unit: main, share: 0, role: ROLE_NAMES[roleOf(main)], reason: reasonFor(main, 'Best all-round trade into their core army') });
   if (support) {
     picks.push({
       unit: support, share: 0, role: ROLE_NAMES[roleOf(support)],
       reason: answer && efficiency(support, answer).value > 1.1
-        ? `Covers your ${main.name}s against their ${answer.name} (${explain(support, answer)})`
+        ? `Covers your ${pluralUnit(main.name)} against ${label(answer)} (${explain(support, answer)})`
         : reasonFor(support, 'Adds a second damage type so they can not hard-counter you'),
     });
   }
@@ -110,7 +121,7 @@ function pickArmy(you: Civ, youP: CivProfile, opp: Civ, oppP: CivProfile, phase:
   return picks;
 }
 
-function chooseOpening(y: CivProfile, o: CivProfile): { opening: Opening; why: string } {
+export function chooseOpening(y: CivProfile, o: CivProfile): { opening: Opening; why: string } {
   const early = y.power[0] - o.power[0];
   const mid = y.power[1] - o.power[1];
   const late = y.power[2] - o.power[2];
@@ -143,7 +154,7 @@ function chooseOpening(y: CivProfile, o: CivProfile): { opening: Opening; why: s
   return { opening: best, why: reasons.join('; ') + '.' };
 }
 
-function makePlan(oppP: CivProfile, opening: Opening, army: MatchupResult['army'], deck: Deck, opp: Civ): PlanStep[] {
+export function makePlan(oppP: CivProfile, opening: Opening, army: MatchupResult['army'], deck: Deck, opp: Civ): PlanStep[] {
   const names = (picks: ArmyPick[]) => picks.map((p) => p.unit.name).join(' + ');
   const firstMil = (age: 2 | 3) => deck.byAge[age].find((d) => /Ships/.test(d.why))?.card.name;
   const firstEco = deck.byAge[1].find((d) => d.key)?.card.name ?? deck.byAge[1][0]?.card.name;

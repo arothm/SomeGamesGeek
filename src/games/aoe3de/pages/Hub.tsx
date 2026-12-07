@@ -10,7 +10,7 @@ export default function Hub() {
         <p className="eyebrow">Game database</p>
         <h1>Age of Empires III: Definitive Edition</h1>
         <p className="lead">
-          All 24 civilizations with their units and Home City cards, plus a 1v1 advisor that tells you how to play any matchup.
+          All 24 civilizations with their units and Home City cards, plus a matchup advisor that tells you how to play any 1v1, 2v2, 3v3 or 4v4 game.
         </p>
         <div className="hero-stats">
           <div><strong>{civs.length}</strong><span>Civilizations</span></div>
@@ -18,7 +18,7 @@ export default function Hub() {
           <div><strong>{cardCount.toLocaleString()}</strong><span>Home City cards</span></div>
         </div>
         <div className="hero-actions">
-          <Link className="btn btn-primary" to="/aoe3de/1v1">Open the 1v1 Advisor →</Link>
+          <Link className="btn btn-primary" to="/aoe3de/1v1">Open the Matchup Advisor →</Link>
           <Link className="btn" to="/aoe3de/units">Browse units</Link>
         </div>
       </section>
