@@ -29,6 +29,13 @@ const CIVS = [
 export const slug = (s) =>
   s.replace(/\s*\(Age of Empires III\)\s*/i, '').normalize('NFKD').replace(/[̀-ͯ]/g, '')
     .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// Civ notes in infobox Age lines, mapped to civ ids.
+const CIV_ALIASES = {
+  'knights of st. john': ['maltese'],
+  'federal americans': ['united-states', 'mexicans'],
+  'native americans': CIVS.filter(([, g]) => g === 'Native American').map(([n]) => slug(n)),
+  europeans: CIVS.filter(([, g]) => g === 'European').map(([n]) => slug(n)),
+};
 const shortName = (title) => title.replace(/\s*\(Age of Empires III\)\s*/i, '').trim();
 
 const images = new Map(); // file -> {file, dest, width}
@@ -199,7 +206,8 @@ for (const [target, info] of treeLinks) {
     icon,
     civs: [...info.civs],
     description: firstQuote(page.wikitext),
-    age: clean(p.Age ?? '').split('\n')[0] || undefined,
+    age: defaultAge(p.Age),
+    ageByCiv: agesByCiv(p.Age),
     cost: cost(p),
     trainedAt: clean(p.Building ?? p.TrainedAt ?? '').split('\n').map((s) => s.trim()).filter(Boolean),
     hp: num(p.HP),
@@ -219,6 +227,35 @@ for (const [target, info] of treeLinks) {
   } else if (/building/i.test(box.name)) {
     buildings.set(id, { ...base, buildTime: num(p.Time), pop: num(p.Pop ?? p.Population) });
   }
+}
+
+// "Fortress Age<br/>Commerce Age <small>(Dutch)</small>": the first line is the default age,
+// later lines with a civ (or civ group) note override it for those civs.
+
+// The general age is the first line without a civ note; if every line has a note, the first one.
+function defaultAge(raw) {
+  if (!raw) return undefined;
+  const lines = raw.split(/<br\s*\/?>|\n/i).map((l) => clean(l)).filter((l) => / Age\b/.test(l));
+  const plain = lines.find((l) => !/\(.*\)\s*$/.test(l)) ?? lines[0];
+  return plain?.replace(/\s*\(.*\)\s*$/, '').trim() || undefined;
+}
+
+function agesByCiv(raw) {
+  if (!raw) return undefined;
+  const out = {};
+  for (const line of raw.split(/<br\s*\/?>|\n/i)) {
+    // Clean first: links such as [[Danes (Age of Empires III)|Danes]] contain parentheses.
+    const text = clean(line);
+    const note = text.match(/\((.*)\)\s*$/)?.[1];
+    const age = text.replace(/\(.*\)\s*$/, '').trim();
+    if (!note || !/ Age$/.test(age)) continue;
+    for (const part of note.split(/,| and /)) {
+      const key = part.trim().toLowerCase();
+      const ids = CIV_ALIASES[key] ?? CIVS.filter(([n]) => n.toLowerCase() === key).map(([n]) => slug(n));
+      for (const id of ids) out[id] ??= age;
+    }
+  }
+  return Object.keys(out).length ? out : undefined;
 }
 
 function firstQuote(wt) {
@@ -258,9 +295,10 @@ function attacks(p) {
     const label = clean(p[`Name${n}`] ?? '').toLowerCase();
     const dKey = ['HDamage', 'RDamage', 'SDamage'].find((k) => p[`${k}${n}`] !== undefined);
     if (!dKey) continue;
-    if (/trample|charge|ability|stagger|volley|throw/.test(label)) continue;
-    const kind = /siege/.test(label) ? 'siege' : /hand|melee/.test(label) ? 'hand'
-      : dKey === 'HDamage' && !label ? 'hand' : 'ranged';
+    // Charged abilities, area/side effects and special-purpose attacks are not the unit's normal attack.
+    if (/\(charged\)|trample|stampede|healing|burning|noise|sabotage|anti ship|broadside|stagger|volley|^building$/.test(label)) continue;
+    // Hand damage is always a melee attack (e.g. Shaolin Master's roundhouse, the War Chief's sweep).
+    const kind = dKey === 'HDamage' ? 'hand' : /^siege attack|^ranged siege/.test(label) ? 'siege' : 'ranged';
     if (a[kind]) continue;
     a[kind] = { damage: num(p[`${dKey}${n}`]), rof: num(p[`ROF${n}`]), range: num(p[`Range${n}`]), multipliers: multipliers(p[`Multi${n}`]) };
   }
@@ -310,7 +348,18 @@ function parseHCC(wt, civId) {
       const ageM = row.match(/\{\{AoE3Age\|(\d)/i);
       const flags = [];
       const style = row.slice(0, row.indexOf('>'));
-      const color = style.match(/BG-color\|([a-z]+)/i)?.[1]?.toLowerCase();
+      // Template:HCCTypes legend: purple = infinite, red = can be sent twice, green = TEAM,
+      // blue = arrives fast. Rows can combine two of them, e.g. "green-purple".
+      const color = style.match(/BG-color\|([a-z-]+)/i)?.[1]?.toLowerCase();
+      const colors = new Set(color?.split('-') ?? []);
+      if (colors.has('purple')) flags.push('infinite');
+      if (colors.has('red')) flags.push('twice');
+      if (colors.has('green')) flags.push('team');
+      if (colors.has('blue')) flags.push('fast');
+      // The "V" column (only on some pages): '+' = can be sent a second time in the Imperial Age.
+      const before = body.slice(0, body.indexOf(row));
+      const header = before.slice(before.lastIndexOf('>Description</th>'));
+      if (/\{\{tt\|V\|/.test(header) &&/'''\+'''/.test(cells[3] ?? '')) flags.push('imperial-resend');
       // The same card can appear in two tabs/rows: keep ids unique.
       const baseId = `${civId}:${slug(name)}`;
       const n = (seen.get(baseId) ?? 0) + 1;
@@ -321,7 +370,6 @@ function parseHCC(wt, civId) {
         description: clean(cells[1]),
         age: ageM ? +ageM[1] : undefined,
         ageName: ageM ? AGE_NAMES[+ageM[1]] : undefined,
-        repeatable: /'''\+'''|∞|infinite/i.test(cells[3] ?? ''),
         color,
         tab: title,
         icon: img(fileM?.[1], 'cards', 128),

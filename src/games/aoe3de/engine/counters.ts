@@ -25,12 +25,13 @@ export function roleOf(u: Unit): Role {
 
 /** Classic AoE3 counter triangle: PRIOR[a][b] > 1 means role a beats role b. */
 const PRIOR: Record<Role, Partial<Record<Role, number>>> = {
-  HI: { HC: 2, LC: 1.4, SHOCK: 1.3 },
-  LI: { HI: 2.2, LC: 1.6, SHOCK: 1.2 },
-  HC: { LI: 2.5, ART: 2.5, SHOCK: 1.2 },
+  HI: { HC: 2, LC: 1.4 },
+  LI: { HI: 2.2, LC: 1.6 },
+  HC: { LI: 2.5, ART: 2.5 },
   LC: { HC: 2, ART: 1.6 },
-  ART: { HI: 2, LI: 1.6, SHOCK: 1.8 },
-  SHOCK: { LI: 1.8, HC: 1.2 },
+  ART: { HI: 2, LI: 1.6 },
+  // Wiki: hand shock troops (Coyote/Chimu Runners) are good against skirmishers and artillery.
+  SHOCK: { LI: 1.8, ART: 1.8 },
 };
 
 function prior(a: Role, b: Role) {

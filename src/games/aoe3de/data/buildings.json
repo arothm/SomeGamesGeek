@@ -53,7 +53,15 @@
    "mexicans"
   ],
   "description": "Trains and upgrades artillery.",
-  "age": "Commerce Age (British, Danes, Dutch, Ottomans, Russians, and Swedes)",
+  "age": "Fortress Age",
+  "ageByCiv": {
+   "british": "Commerce Age",
+   "danes": "Commerce Age",
+   "dutch": "Commerce Age",
+   "ottomans": "Commerce Age",
+   "russians": "Commerce Age",
+   "swedes": "Commerce Age"
+  },
   "cost": {
    "wood": 250
   },
@@ -514,7 +522,10 @@
    "mexicans"
   ],
   "description": "Generates resources or artillery automatically. Configure it to produce different things. Can only be sent from the Home City.",
-  "age": "Fortress Age (United States)",
+  "age": "Industrial Age",
+  "ageByCiv": {
+   "united-states": "Fortress Age"
+  },
   "cost": {
    "wood": 200,
    "coin": 400
@@ -926,6 +937,9 @@
   ],
   "description": "Provides early economic improvements and exchanges one resource for another.",
   "age": "Exploration Age",
+  "ageByCiv": {
+   "ethiopians": "Fortress Age"
+  },
   "cost": {
    "wood": 100
   },
@@ -1579,6 +1593,9 @@
   ],
   "description": "A wall. Prevents enemies from entering a colony.",
   "age": "Exploration Age",
+  "ageByCiv": {
+   "lakota": "Industrial Age"
+  },
   "cost": {
    "wood": 10
   },

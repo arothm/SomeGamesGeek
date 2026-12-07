@@ -9,6 +9,8 @@ export interface Unit {
   civs: string[];
   description: string;
   age?: string;
+  /** Civs that get the unit in a different age than `age` (e.g. Dutch Skirmishers in Commerce). */
+  ageByCiv?: Record<string, string>;
   cost: Partial<Record<'food' | 'wood' | 'coin' | 'influence' | 'export' | 'shipment', number>>;
   trainedAt: string[];
   hp?: number;
@@ -30,6 +32,7 @@ export interface Building {
   civs: string[];
   description: string;
   age?: string;
+  ageByCiv?: Record<string, string>;
   cost: Unit['cost'];
   hp?: number;
   buildTime?: number;
@@ -63,13 +66,16 @@ export interface Civ {
   tree?: TreeGroup[];
 }
 
+export type CardFlag = 'infinite' | 'twice' | 'team' | 'fast' | 'imperial-resend';
+
 export interface Card {
   id: string;
   name: string;
   description: string;
   age?: number;
   ageName?: string;
-  repeatable: boolean;
+  /** From the wiki row colour and "V" column: infinite, twice, team, fast, imperial-resend. */
+  flags: CardFlag[];
   color?: string;
   tab: string;
   icon: string | null;

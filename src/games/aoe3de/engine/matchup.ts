@@ -1,4 +1,4 @@
-import { ageNumber, civById, isLandMilitary, unitById } from '../data';
+import { ageNumber, civById, unitAge, isLandMilitary, unitById } from '../data';
 import { OPENINGS, profileById, type CivProfile, type Opening } from '../profiles';
 import type { Civ, Unit } from '../types';
 import { efficiency, explain, roleOf, ROLE_NAMES } from './counters';
@@ -36,7 +36,7 @@ function pool(civ: Civ, p: CivProfile, phase: 2 | 3): Unit[] {
   const curated = ids(phase === 2 ? p.army.age2 : [...p.army.age2, ...p.army.age3]);
   const tree = civ.units
     .map((id) => unitById.get(id))
-    .filter((u): u is Unit => !!u && isLandMilitary(u) && isMainline(u) && (ageNumber(u.age) ?? 9) <= phase);
+    .filter((u): u is Unit => !!u && isLandMilitary(u) && isMainline(u) && (ageNumber(unitAge(u, civ.id)) ?? 9) <= phase);
   const out = new Map<string, Unit>();
   for (const u of [...curated, ...tree]) out.set(u.id, u);
   return [...out.values()];

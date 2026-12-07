@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import Img from '../../../components/Img';
-import { civById, civs, isLandMilitary, unitById, wikiUrl } from '../data';
-import { cardLabel, cardsByCiv, isTeamCard } from '../cards';
+import { civById, civs, isLandMilitary, unitAge, unitById, wikiUrl } from '../data';
+import { cardLabel, cardsByCiv, cardTags } from '../cards';
 import { profileById, OPENINGS } from '../profiles';
 import type { Unit } from '../types';
 import UnitChip from '../components/UnitChip';
@@ -51,7 +51,7 @@ export default function CivPage() {
       </div>
 
       {tab === 'Overview' && <Overview civId={civ.id} />}
-      {tab === 'Units' && <Units unitIds={civ.units} />}
+      {tab === 'Units' && <Units unitIds={civ.units} civId={civ.id} />}
       {tab === 'Home City Cards' && <Cards civId={civ.id} />}
       {tab === 'Tech Tree' && <Tree civId={civ.id} />}
       {tab === 'Strategy' && (
@@ -138,14 +138,14 @@ function ArmyRow({ label, ids }: { label: string; ids: string[] }) {
   );
 }
 
-function Units({ unitIds }: { unitIds: string[] }) {
+function Units({ unitIds, civId }: { unitIds: string[]; civId: string }) {
   const list = unitIds.map((id) => unitById.get(id)).filter((u): u is Unit => !!u);
   const military = list.filter(isLandMilitary);
   const other = list.filter((u) => !isLandMilitary(u));
   return (
     <div className="stack">
-      <div className="panel"><h3>Land military</h3><div className="chip-grid">{military.map((u) => <UnitChip key={u.id} unit={u} sub={u.age} />)}</div></div>
-      <div className="panel"><h3>Economic, naval & support</h3><div className="chip-grid">{other.map((u) => <UnitChip key={u.id} unit={u} sub={u.age} />)}</div></div>
+      <div className="panel"><h3>Land military</h3><div className="chip-grid">{military.map((u) => <UnitChip key={u.id} unit={u} sub={unitAge(u, civId)} />)}</div></div>
+      <div className="panel"><h3>Economic, naval & support</h3><div className="chip-grid">{other.map((u) => <UnitChip key={u.id} unit={u} sub={unitAge(u, civId)} />)}</div></div>
     </div>
   );
 }
@@ -176,8 +176,7 @@ function Cards({ civId }: { civId: string }) {
             <div>
               <div className="hc-card-name">
                 {cardLabel(c.name)}
-                {isTeamCard(c) && <span className="tag">Team</span>}
-                {c.repeatable && <span className="tag">∞</span>}
+                {cardTags(c).map((t) => <span key={t.label} className="tag" title={t.title}>{t.label}</span>)}
               </div>
               <div className="small muted">{c.ageName ? `${c.ageName} Age` : ''}{c.tab ? ` · ${c.tab}` : ''}</div>
               <div className="small">{c.description}</div>

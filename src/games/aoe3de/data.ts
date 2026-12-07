@@ -19,6 +19,10 @@ export const buildingById = new Map(buildings.map((b) => [b.id, b]));
 export const CIV_GROUPS = ['European', 'Native American', 'Asian', 'African', 'Federal American'] as const;
 
 export const AGES = ['Exploration', 'Commerce', 'Fortress', 'Industrial', 'Imperial'] as const;
+/** The age a civ gets a unit in (some civs get it earlier or later than the default). */
+export const unitAge = (u: Pick<Unit, 'age' | 'ageByCiv'>, civId?: string) =>
+  (civId && u.ageByCiv?.[civId]) || u.age;
+
 export const ageNumber = (age?: string) => {
   const i = AGES.findIndex((a) => age?.startsWith(a));
   return i === -1 ? undefined : i + 1;

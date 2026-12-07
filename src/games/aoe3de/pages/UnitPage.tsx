@@ -44,7 +44,8 @@ export default function UnitPage() {
       <section className="unit-header">
         <Img src={u.icon} alt={u.name} size={96} rounded />
         <div>
-          <p className="eyebrow">{military ? ROLE_NAMES[roleOf(u)] : 'Unit'}{u.age ? ` · ${u.age}` : ''}</p>
+          <p className="eyebrow">{military ? ROLE_NAMES[roleOf(u)] : 'Unit'}{u.age ? ` · ${u.age}` : ''}
+            {u.ageByCiv && ` (${Object.entries(u.ageByCiv).map(([c, a]) => `${civById.get(c)?.name ?? c}: ${a}`).join(', ')})`}</p>
           <h1>{u.name}</h1>
           {u.description && <p className="lead">“{u.description}”</p>}
           <div className="meta-row">

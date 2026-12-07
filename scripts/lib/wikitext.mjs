@@ -110,6 +110,9 @@ function renderTemplate(name, positional, params) {
     }
     case 'nowrap':
     case 'small':
+    case 'aoe3 ability':
+    case 'aoe3icon':
+    case 'sic':
       return p0;
     default:
       return '';

@@ -710,11 +710,6 @@
       "vs": "Villager"
      }
     ]
-   },
-   "ranged": {
-    "damage": 60,
-    "rof": 1.5,
-    "multipliers": []
    }
   },
   "overview": "The Aztec War Chief doubles the experience bounty from kills made by friendly units in a radius of 24 around him. As all War Chiefs do, he can convert human treasure guardians, detect stealth units, claim treasures, and build Town Centers and Trading Posts. Like other explorer-type units, the Aztec War Chief will collapse instead of dying and can be rescued once he recovers enough health, although the War Chief Ceremony at the Community Plaza allows the player to return him there after a while as well as increasing his hit points."
@@ -2357,6 +2352,12 @@
   ],
   "description": "A dangerous outlaw on horseback.",
   "age": "Commerce Age",
+  "ageByCiv": {
+   "aztecs": "Fortress Age",
+   "haudenosaunee": "Fortress Age",
+   "lakota": "Fortress Age",
+   "inca": "Fortress Age"
+  },
   "cost": {
    "coin": 130
   },
@@ -4790,6 +4791,12 @@
       "vs": "Artillery"
      }
     ]
+   },
+   "hand": {
+    "damage": 400,
+    "rof": 0.05,
+    "range": 4,
+    "multipliers": []
    }
   },
   "overview": "The Galleass is a medium warship capable of training units. It has a superior fire rate and a roundel that can fire cannonballs without changing directions. The Galleass' most distinguishing features are its two active abilities. The ram attack ability can damage a single enemy ship, which is useful in early combat. The roundel attack can fire cannonballs at 360 degrees and damage multiple enemies (shots cannot go through multiple enemies)."
@@ -4967,7 +4974,10 @@
    "united-states"
   ],
   "description": "Early automatic-fire weapon. Better against infantry than buildings.",
-  "age": "Fortress Age (United States)",
+  "age": "Fortress Age",
+  "ageByCiv": {
+   "united-states": "Fortress Age"
+  },
   "cost": {
    "wood": 100,
    "coin": 250
@@ -5213,12 +5223,6 @@
    "ranged": 10
   },
   "attacks": {
-   "ranged": {
-    "damage": 2,
-    "rof": 1,
-    "range": 2,
-    "multipliers": []
-   },
    "hand": {
     "damage": 15,
     "rof": 1.5,
@@ -6327,7 +6331,13 @@
    "mexicans"
   ],
   "description": "Ironclad. Advanced armored warship.",
-  "age": "Industrial Age (Federal Americans)",
+  "age": "Industrial Age",
+  "ageByCiv": {
+   "united-states": "Industrial Age",
+   "mexicans": "Industrial Age",
+   "danes": "Imperial Age",
+   "japanese": "Imperial Age"
+  },
   "cost": {
    "wood": 500,
    "coin": 600
@@ -7576,12 +7586,6 @@
    "siege": 10
   },
   "attacks": {
-   "ranged": {
-    "damage": 72,
-    "rof": 3,
-    "range": 6,
-    "multipliers": []
-   },
    "siege": {
     "damage": 72,
     "rof": 3,
@@ -8079,6 +8083,9 @@
   ],
   "description": "Artillery that fires an exploding shell at buildings or ships.",
   "age": "Industrial Age",
+  "ageByCiv": {
+   "maltese": "Fortress Age"
+  },
   "cost": {
    "wood": 100,
    "coin": 350
@@ -9584,6 +9591,12 @@
   ],
   "description": "A dangerous outlaw with a pistol.",
   "age": "Commerce Age",
+  "ageByCiv": {
+   "aztecs": "Fortress Age",
+   "haudenosaunee": "Fortress Age",
+   "lakota": "Fortress Age",
+   "inca": "Fortress Age"
+  },
   "cost": {
    "coin": 90
   },
@@ -10333,6 +10346,12 @@
   ],
   "description": "A dangerous outlaw with a rifle.",
   "age": "Commerce Age",
+  "ageByCiv": {
+   "aztecs": "Fortress Age",
+   "haudenosaunee": "Fortress Age",
+   "lakota": "Fortress Age",
+   "inca": "Fortress Age"
+  },
   "cost": {
    "coin": 110
   },
@@ -11616,21 +11635,6 @@
       "vs": "Villager"
      }
     ]
-   },
-   "ranged": {
-    "damage": 170,
-    "rof": 2,
-    "range": 2,
-    "multipliers": [
-     {
-      "x": 0.25,
-      "vs": "Villager"
-     },
-     {
-      "x": 0.25,
-      "vs": "MercType2"
-     }
-    ]
    }
   },
   "overview": "The Shaolin Master lacks a ranged attack; he is equipped with nothing but a pair of fists, but has the highest hit points and damage of all Asian Monks. A second Shaolin Master can be made available with the \"Walk the Rice Paper\" Home City Card.\n\nThe Shaolin Master initially has the Critical Strike ability which gives him a chance to inflict extra damage on attacks and train Disciples, and can do Roundhouse Attack and strengthen nearby Disciples through Home City shipments and Monastery improvements. Like other monks, he can temporarily stun treasure guardians, but with a shorter cooldown. From the Commerce Age onwards the Shaolin Master has the Make Disciple ability which gives him a small chance of converting defeated enemies into Disciples."
@@ -11971,6 +11975,9 @@
   ],
   "description": "Skirmisher with low hitpoints, but a long-ranged attack. Good against infantry.",
   "age": "Fortress Age",
+  "ageByCiv": {
+   "dutch": "Commerce Age"
+  },
   "cost": {
    "food": 50,
    "coin": 65
@@ -12987,7 +12994,10 @@
    "aztecs"
   ],
   "description": "Strong in naval combat when built in numbers.",
-  "age": "Industrial Age (Aztecs)",
+  "age": "Industrial Age",
+  "ageByCiv": {
+   "aztecs": "Industrial Age"
+  },
   "cost": {
    "wood": 400,
    "coin": 100
@@ -13361,7 +13371,13 @@
    "lakota"
   ],
   "description": "Strong in naval combat when built in number.",
-  "age": "Fortress Age (Native Americans)",
+  "age": "Fortress Age",
+  "ageByCiv": {
+   "aztecs": "Fortress Age",
+   "haudenosaunee": "Fortress Age",
+   "lakota": "Fortress Age",
+   "inca": "Fortress Age"
+  },
   "cost": {
    "wood": 150,
    "coin": 100
@@ -13596,36 +13612,6 @@
      {
       "x": 1.5,
       "vs": "Infantry"
-     }
-    ]
-   },
-   "ranged": {
-    "damage": 2,
-    "rof": 1.5,
-    "multipliers": [
-     {
-      "x": 0.5,
-      "vs": "Cavalry"
-     },
-     {
-      "x": 0.5,
-      "vs": "Shock troops"
-     },
-     {
-      "x": 0.5,
-      "vs": "Heavy infantry"
-     },
-     {
-      "x": 0,
-      "vs": "Building"
-     },
-     {
-      "x": 0,
-      "vs": "Hunted animals"
-     },
-     {
-      "x": 0,
-      "vs": "Trees"
      }
     ]
    }
