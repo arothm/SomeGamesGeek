@@ -67,10 +67,26 @@ export function categoryOf(u: Unit): Category {
 /** The age a civ gets a unit in. */
 export const ageFor = (u: Unit, civId?: string) => (civId && u.ageByCiv?.[civId]) || u.age;
 
+const civUnits = new Map<string, Unit>();
+/** The unit as one civ trains it: that civ's price, batch and train time where the wiki lists them apart. */
+export function forCiv(u: Unit, civId: string): Unit {
+  if (!u.costByCiv?.[civId] && !u.batchByCiv?.[civId] && !u.trainTimeByCiv?.[civId]) return u;
+  const key = u.id + '@' + civId;
+  if (!civUnits.has(key)) {
+    civUnits.set(key, {
+      ...u,
+      cost: u.costByCiv?.[civId] ?? u.cost,
+      batch: u.batchByCiv?.[civId] ?? u.batch,
+      trainTime: u.trainTimeByCiv?.[civId] ?? u.trainTime,
+    });
+  }
+  return civUnits.get(key)!;
+}
+
 /** Units that appear on their own (militia spawned at a landmark, summons) instead of being trained. */
 export const isSpawned = (u: Unit) => !!u.trainedAt?.some((b) => /spawn|summon|levy|event/i.test(b));
 /** Scouts and specialists (spies, assassins) that never make up an army. */
-const SPECIALIST = /^(shinobi)$/;
+const SPECIALIST = /^shinobi(-|$)/;
 export const isFieldArmy = (u: Unit) =>
   ['infantry', 'ranged', 'cavalry', 'siege'].includes(categoryOf(u)) && !!(u.attacks.melee || u.attacks.ranged || u.attacks.siege) &&
   !isSpawned(u) && !u.classes.includes('scout') && !SPECIALIST.test(u.id);

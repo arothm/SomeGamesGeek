@@ -94,6 +94,22 @@ export default function UnitPage() {
                   {fact('Abilities', u.abilities?.join(', '))}
                   {fact('Available', u.ageNote)}
                   {fact('Limit', u.limit)}
+                  {fact('Batch', u.batch && u.batch > 1 ? `${u.batch} units per batch (price and time are for the batch)` : null)}
+                  {/* Civs the wiki gives their own price, batch or train time. */}
+                  {[...new Set([...Object.keys(u.costByCiv ?? {}), ...Object.keys(u.batchByCiv ?? {}), ...Object.keys(u.trainTimeByCiv ?? {})])].map((c) => {
+                    const cost = u.costByCiv?.[c];
+                    const extra = [u.batchByCiv?.[c] && `${u.batchByCiv[c]} per batch`, u.trainTimeByCiv?.[c] != null && `${u.trainTimeByCiv[c]}s`].filter(Boolean).join(' · ');
+                    return (
+                      <tr key={c}>
+                        <th>{civById.get(c)?.name ?? c}</th>
+                        <td colSpan={cols}>
+                          {cost && <Cost cost={cost} />}
+                          {cost && extra ? ' · ' : ''}
+                          {extra}
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>

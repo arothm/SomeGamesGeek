@@ -9,7 +9,7 @@ export default function Hub() {
         <p className="eyebrow">Game database</p>
         <h1>Age of Empires IV</h1>
         <p className="lead">
-          All {civs.length} civilizations and their variants, with every unit’s stats by age, their landmarks and unique technologies, plus a 1v1 advisor
+          All {civs.length} civilizations and their variants, with every unit’s stats by tier, their landmarks and unique technologies, plus a 1v1 advisor
           that works out a game plan for any matchup.
         </p>
         <div className="hero-stats">
