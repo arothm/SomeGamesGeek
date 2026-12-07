@@ -7,7 +7,7 @@ import { isTeamCard } from '../cards';
 import { efficiency, explain, roleOf } from './counters';
 import { buildDeck, pluralUnit, type Deck } from './deck';
 import {
-  analyzeMatchup, chooseOpening, core, makePlan, pickArmyVs, pool,
+  analyzeMatchup, chooseOpening, core, makeMatrix, makePlan, pickArmyVs, pool,
   type ArmyPick, type MatrixData, type PlanStep,
 } from './matchup';
 
@@ -233,9 +233,10 @@ export function analyzeTeam(teamIds: string[], enemyIds: string[]): TeamResult |
   }
   for (const th of threats.slice(0, 2)) enemyAdvantages.push(`Their ${th.unit.name} (${list(th.owners.map((o) => o.name))}) counters your ${th.vs.name} (${th.reason}).`);
 
-  const mineUnits = unitsOf(you);
-  const theirUnits = uniq(enemies.flatMap((e) => [...e.army.age2, ...e.army.age3].map((p) => p.unit)));
-  const matrix = { mine: mineUnits, theirs: theirUnits, values: mineUnits.map((m) => theirUnits.map((t) => efficiency(m, t).value)) };
+  const matrix = makeMatrix(
+    unitsOf(you), enemies.flatMap((e) => [...e.army.age2, ...e.army.age3].map((p) => p.unit)),
+    pool(T[0].civ, T[0].p, 3), enemyPool3,
+  );
 
   return {
     size: T.length, team, enemies, favor, favorLabel,

@@ -432,25 +432,43 @@ function DeckPanel({ deck, note }: { deck: Deck; note: ReactNode }) {
 }
 
 function MatrixPanel({ m }: { m: MatrixData }) {
+  const [all, setAll] = useState(false);
+  const g = all ? m.all : m;
+  const extra = m.all.mine.length + m.all.theirs.length - m.mine.length - m.theirs.length;
+  const picked = new Set([...m.mine, ...m.theirs].map((u) => u.id));
+  const rec = (u: Unit) => (all && picked.has(u.id) ? 'rec' : undefined);
   return (
     <section className="panel">
-      <h3>Unit matchup matrix</h3>
-      <p className="muted small">Estimated cost-efficiency of your units (rows) against theirs (columns). Above 1.0 means your unit wins an equal-resource fight.</p>
+      <div className="panel-head">
+        <h3>Unit matchup matrix</h3>
+        {extra > 0 && (
+          <label className="toggle">
+            <input type="checkbox" checked={all} onChange={(e) => setAll(e.target.checked)} />
+            Show all units
+          </label>
+        )}
+      </div>
+      <p className="muted small">
+        Estimated cost-efficiency of your units (rows) against theirs (columns). Above 1.0 means your unit wins an equal-resource fight.{' '}
+        {all
+          ? <>Showing every regular military unit up to the Fortress Age; the recommended armies are <span className="rec-key">highlighted</span>. Mercenaries, outlaws, native warriors and heroes are left out.</>
+          : 'Showing the recommended armies on both sides.'}
+      </p>
       <div className="table-wrap">
         <table className="matrix">
           <thead>
             <tr>
               <th />
-              {m.theirs.map((t) => (
-                <th key={t.id} title={t.name}><Img src={t.icon} alt={t.name} size={36} rounded /><div className="small">{t.name}</div></th>
+              {g.theirs.map((t) => (
+                <th key={t.id} title={t.name} className={rec(t)}><Img src={t.icon} alt={t.name} size={36} rounded /><div className="small">{t.name}</div></th>
               ))}
             </tr>
           </thead>
           <tbody>
-            {m.mine.map((u, i) => (
+            {g.mine.map((u, i) => (
               <tr key={u.id}>
-                <th className="row-head"><Img src={u.icon} alt={u.name} size={32} rounded /> {u.name}</th>
-                {m.values[i].map((v, j) => (
+                <th className={`row-head ${rec(u) ?? ''}`}><Img src={u.icon} alt={u.name} size={32} rounded /> {u.name}</th>
+                {g.values[i].map((v, j) => (
                   <td key={j} className="cell" style={{ background: heat(v) }}>{v.toFixed(2)}</td>
                 ))}
               </tr>

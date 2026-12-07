@@ -6,7 +6,16 @@ import { buildDeck, pluralUnit, type Deck } from './deck';
 
 export interface ArmyPick { unit: Unit; share: number; role: string; reason: string }
 export interface PlanStep { phase: string; text: string }
-export interface MatrixData { mine: Unit[]; theirs: Unit[]; values: number[][] }
+export interface MatrixGrid { mine: Unit[]; theirs: Unit[]; values: number[][] }
+/** The recommended armies, and `all`: every regular military unit up to the Fortress Age, recommended ones first. */
+export interface MatrixData extends MatrixGrid { all: MatrixGrid }
+
+const grid = (mine: Unit[], theirs: Unit[]): MatrixGrid => ({ mine, theirs, values: mine.map((m) => theirs.map((t) => efficiency(m, t).value)) });
+const byId = (us: Unit[]) => [...new Map(us.map((u) => [u.id, u])).values()];
+/** Matrix of the picked units, plus the same with every unit each side can build (picked first, so the table only grows). */
+export function makeMatrix(mine: Unit[], theirs: Unit[], allMine: Unit[], allTheirs: Unit[]): MatrixData {
+  return { ...grid(byId(mine), byId(theirs)), all: grid(byId([...mine, ...allMine]), byId([...theirs, ...allTheirs])) };
+}
 
 export interface MatchupResult {
   you: Civ;
@@ -258,9 +267,10 @@ export function analyzeMatchup(youId: string, oppId: string): MatchupResult | nu
   const deck = buildDeck(youP, opening, deckUnits);
   const plan = makePlan(oppP, opening, army, deck, opp);
 
-  const mine = [...new Map([...army.age2, ...army.age3].map((p) => [p.unit.id, p.unit])).values()];
-  const theirs = [...new Map([...core(oppP, 2), ...core(oppP, 3)].map((u) => [u.id, u])).values()];
-  const matrix = { mine, theirs, values: mine.map((m) => theirs.map((t) => efficiency(m, t).value)) };
+  const matrix = makeMatrix(
+    [...army.age2, ...army.age3].map((p) => p.unit), [...core(oppP, 2), ...core(oppP, 3)],
+    pool(you, youP, 3), pool(opp, oppP, 3),
+  );
 
   return {
     you, opp, youP, oppP, favor, favorLabel,
