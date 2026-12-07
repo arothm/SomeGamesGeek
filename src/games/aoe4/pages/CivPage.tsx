@@ -175,7 +175,7 @@ function Techs({ civ }: { civ: Civ }) {
                 <td><AgeBadge age={tech?.age} /></td>
                 <td className="small">{t.at || tech?.building.join(', ')}</td>
                 <td>{tech ? <Cost cost={tech.cost} /> : '—'}</td>
-                <td className="small">{tech?.effect}</td>
+                <td className="small">{tech?.effect || t.note}</td>
               </tr>
             );
           })}

@@ -53,107 +53,128 @@
    {
     "id": "city-planning",
     "name": "City Planning",
-    "at": "Increases the hit points and work rate of buildings for each adjacent identical building."
+    "at": "",
+    "note": "Increases the hit points and work rate of buildings for each adjacent identical building."
    },
    {
     "id": "siege-directive",
     "name": "Siege Directive",
-    "at": "Siege engines deal additional bonus damage and are field-constructed faster."
+    "at": "",
+    "note": "Siege engines deal additional bonus damage and are field-constructed faster."
    },
    {
     "id": "grand-bazaar",
     "name": "Grand Bazaar",
-    "at": "Trade Caravans return an additional secondary resource."
+    "at": "",
+    "note": "Trade Caravans return an additional secondary resource."
    },
    {
     "id": "preservation-of-knowledge",
     "name": "Preservation of Knowledge",
-    "at": "Reduces the cost of all technologies."
+    "at": "",
+    "note": "Reduces the cost of all technologies."
    },
    {
     "id": "algebra",
     "name": "Algebra",
-    "at": "Provides a trickle of resources that increases with each military technology researched."
+    "at": "",
+    "note": "Provides a trickle of resources that increases with each military technology researched."
    },
    {
     "id": "public-libraries",
     "name": "Public Libraries",
-    "at": "Villagers and Trade Caravans gain additional hit points for every economic technology researched."
+    "at": "",
+    "note": "Villagers and Trade Caravans gain additional hit points for every economic technology researched."
    },
    {
     "id": "fertile-crescent-technology",
     "name": "Fertile Crescent",
-    "at": "Reduces wood and stone cost of economic buildings and Houses."
+    "at": "",
+    "note": "Reduces wood and stone cost of economic buildings and Houses."
    },
    {
     "id": "agriculture",
     "name": "Agriculture",
-    "at": "Villagers gather faster from Farms."
+    "at": "",
+    "note": "Villagers gather faster from Farms."
    },
    {
     "id": "improved-processing",
     "name": "Improved Processing",
-    "at": "Villagers drop off additional resources."
+    "at": "",
+    "note": "Villagers drop off additional resources."
    },
    {
     "id": "boot-camp",
     "name": "Boot Camp",
-    "at": "Increases infantry hit points."
+    "at": "",
+    "note": "Increases infantry hit points."
    },
    {
     "id": "composite-bows",
     "name": "Composite Bows",
-    "at": "Increases the rate of fire of Archers."
+    "at": "",
+    "note": "Increases the rate of fire of Archers."
    },
    {
     "id": "camel-support",
     "name": "Camel Support",
-    "at": "Camel units boost armor of nearby infantry."
+    "at": "",
+    "note": "Camel units boost armor of nearby infantry."
    },
    {
     "id": "armored-caravans",
     "name": "Armored Caravans",
-    "at": "Market) - Trade Caravans and Trade Ships gain increased armor."
+    "at": "Market",
+    "note": "Trade Caravans and Trade Ships gain increased armor."
    },
    {
     "id": "camel-handling",
     "name": "Camel Handling",
-    "at": "Blacksmith) - Camel units gain increased movement speed."
+    "at": "Blacksmith",
+    "note": "Camel units gain increased movement speed."
    },
    {
     "id": "camel-rider-barding",
     "name": "Camel Rider Barding",
-    "at": "Stable) - Camel Riders gain increased melee and ranged armor."
+    "at": "Stable",
+    "note": "Camel Riders gain increased melee and ranged armor."
    },
    {
     "id": "camel-rider-shields",
     "name": "Camel Rider Shields",
-    "at": "Stable) - Camel Riders gain increased melee armor."
+    "at": "Stable",
+    "note": "Camel Riders gain increased melee armor."
    },
    {
     "id": "fresh-foodstuffs",
     "name": "Fresh Foodstuffs",
-    "at": "Mill) - Reduces the cost of Villagers."
+    "at": "Mill",
+    "note": "Reduces the cost of Villagers."
    },
    {
     "id": "medical-centers",
     "name": "Medical Centers",
-    "at": "Keep) - Keeps and Town Centers heal nearby friendly units."
+    "at": "Keep",
+    "note": "Keeps and Town Centers heal nearby friendly units."
    },
    {
     "id": "phalanx",
     "name": "Phalanx",
-    "at": "Barracks) - Spearmen gain additional attack range."
+    "at": "Barracks",
+    "note": "Spearmen gain additional attack range."
    },
    {
     "id": "proselytization",
     "name": "Proselytization",
-    "at": "Mosque) - Imams can convert single units without holding a Relic."
+    "at": "Mosque",
+    "note": "Imams can convert single units without holding a Relic."
    },
    {
     "id": "teak-masts",
     "name": "Teak Masts",
-    "at": "Dock) - Military ships gain additional hit points."
+    "at": "Dock",
+    "note": "Military ships gain additional hit points."
    }
   ],
   "uniqueUnits": [
@@ -189,8 +210,7 @@
    "springald",
    "mangonel",
    "counterweight-trebuchet",
-   "culverin",
-   "wynguard-footman"
+   "culverin"
   ]
  },
  {
@@ -292,47 +312,56 @@
    {
     "id": "battle-hardened",
     "name": "Battle Hardened",
-    "at": "Barracks) - Palace Guards hit points +30."
+    "at": "Barracks",
+    "note": "Palace Guards hit points +30."
    },
    {
     "id": "thunderclap-bombs",
     "name": "Thunderclap Bombs",
-    "at": "Dock) - Warships receive an additional Nest of Bees attack."
+    "at": "Dock",
+    "note": "Warships receive an additional Nest of Bees attack."
    },
    {
     "id": "imperial-examinations",
     "name": "Imperial Examinations",
-    "at": "Imperial Academy) - Imperial Officials' gold carry capacity +30."
+    "at": "Imperial Academy",
+    "note": "Imperial Officials' gold carry capacity +30."
    },
    {
     "id": "extra-materials",
     "name": "Extra Materials",
-    "at": "Keep) - Stone Wall Towers and Outposts repair nearby damaged Stone Wall sections."
+    "at": "Keep",
+    "note": "Stone Wall Towers and Outposts repair nearby damaged Stone Wall sections."
    },
    {
     "id": "reload-drills",
     "name": "Reload Drills",
-    "at": "Siege Workshop, Astronomical Clocktower) - Bombards' reload time -25%."
+    "at": "Siege Workshop, Astronomical Clocktower",
+    "note": "Bombards' reload time -25%."
    },
    {
     "id": "additional-barrels",
     "name": "Additional Barrels",
-    "at": "Siege Workshop, Astronomical Clocktower) - Nest of Bees +2 rocket per volley."
+    "at": "Siege Workshop, Astronomical Clocktower",
+    "note": "Nest of Bees +2 rocket per volley."
    },
    {
     "id": "pyrotechnics",
     "name": "Pyrotechnics",
-    "at": "Archery Range) - Handcannoneer attack range +1.5 tiles."
+    "at": "Archery Range",
+    "note": "Handcannoneer attack range +1.5 tiles."
    },
    {
     "id": "ancient-techniques",
     "name": "Ancient Techniques",
-    "at": "University, Spirit Way) - Villagers' gather rate +5% per Dynasty."
+    "at": "University, Spirit Way",
+    "note": "Villagers' gather rate +5% per Dynasty."
    },
    {
     "id": "handcannon-slits",
     "name": "Handcannon Slits",
-    "at": "Outpost) - Adds projectile. Increases garrison arrow range to 7 tiles"
+    "at": "Outpost",
+    "note": "Adds projectile. Increases garrison arrow range to 7 tiles"
    }
   ],
   "uniqueUnits": [
@@ -376,8 +405,7 @@
    "springald",
    "counterweight-trebuchet",
    "bombard",
-   "nest-of-bees",
-   "wynguard-footman"
+   "nest-of-bees"
   ]
  },
  {
@@ -472,87 +500,104 @@
    {
     "id": "sanctity",
     "name": "Sanctity",
-    "at": "Mosque) - Scholars can capture Sacred sites in Feudal age, and sites generate +25% gold."
+    "at": "Mosque",
+    "note": "Scholars can capture Sacred sites in Feudal age, and sites generate +25% gold."
    },
    {
     "id": "efficient-production",
     "name": "Efficient Production",
-    "at": "Mosque) - Scholars can garrison in military buildings to increase the work rate by 100%."
+    "at": "Mosque",
+    "note": "Scholars can garrison in military buildings to increase the work rate by 100%."
    },
    {
     "id": "all-seeing-eye",
     "name": "All-Seeing Eye",
-    "at": "Mosque) - Scholar line of sight +100%."
+    "at": "Mosque",
+    "note": "Scholar line of sight +100%."
    },
    {
     "id": "swiftness",
     "name": "Swiftness",
-    "at": "Mosque) - Scholar movement speed +50%."
+    "at": "Mosque",
+    "note": "Scholar movement speed +50%."
    },
    {
     "id": "zeal",
     "name": "Zeal",
-    "at": "Mosque) - Units healed by Scholars gain +50% attack speed for 3 seconds."
+    "at": "Mosque",
+    "note": "Units healed by Scholars gain +50% attack speed for 3 seconds."
    },
    {
     "id": "forced-march",
     "name": "Forced March",
-    "at": "Blacksmith) - Infantry units gain an ability to move faster for 10 seconds."
+    "at": "Blacksmith",
+    "note": "Infantry units gain an ability to move faster for 10 seconds."
    },
    {
     "id": "howdahs",
     "name": "Howdahs",
-    "at": "Archery Range) - Serves as the elite upgrade for Tower Elephants."
+    "at": "Archery Range",
+    "note": "Serves as the elite upgrade for Tower Elephants."
    },
    {
     "id": "armored-beasts",
     "name": "Armored Beasts",
-    "at": "Stable) - Serves as the elite upgrade for War Elephants."
+    "at": "Stable",
+    "note": "Serves as the elite upgrade for War Elephants."
    },
    {
     "id": "salvaged-materials",
     "name": "Salvaged Materials",
-    "at": "Dock) - Baghlah heal 30 hit points when killing an enemy unit."
+    "at": "Dock",
+    "note": "Baghlah heal 30 hit points when killing an enemy unit."
    },
    {
     "id": "reinforced-foundations",
     "name": "Reinforced Foundations",
-    "at": "House of Learning) - Houses +50% hit points. Villagers and infantry can garrison in houses and fire arrows."
+    "at": "House of Learning",
+    "note": "Houses +50% hit points. Villagers and infantry can garrison in houses and fire arrows."
    },
    {
     "id": "tranquil-venue",
     "name": "Tranquil Venue",
-    "at": "House of Learning) - Mosques generate an aura that heals nearby units for +4 hit points per second."
+    "at": "House of Learning",
+    "note": "Mosques generate an aura that heals nearby units for +4 hit points per second."
    },
    {
     "id": "paiks",
     "name": "Paiks",
-    "at": "House of Learning) - Archers and Crossbowmen +0.5 range."
+    "at": "House of Learning",
+    "note": "Archers and Crossbowmen +0.5 range."
    },
    {
     "id": "mahouts",
     "name": "Mahouts",
-    "at": "House of Learning) - Elephants +10% move speed."
+    "at": "House of Learning",
+    "note": "Elephants +10% move speed."
    },
    {
     "id": "hearty-rations",
     "name": "Hearty Rations",
-    "at": "House of Learning) - Villagers +10 carry capacity."
+    "at": "House of Learning",
+    "note": "Villagers +10 carry capacity."
    },
    {
     "id": "honed-blades",
     "name": "Honed Blades",
-    "at": "House of Learning) - Men-at-Arms and Lancers +3 damage."
+    "at": "House of Learning",
+    "note": "Men-at-Arms and Lancers +3 damage."
    },
    {
     "id": "village-fortresses",
     "name": "Village Fortresses",
-    "at": "Keep, Compound of the Defender) - Keeps act like Town Centers."
+    "at": "Keep, Compound of the Defender",
+    "note": "Keeps act like Town Centers."
    },
    {
     "id": "slow-burning-defenses",
     "name": "Slow-Burning Defenses",
-    "at": "Keep, Compound of the Defender) - Stone Wall Towers, Keeps, and Outposts +10 fire armor."
+    "at": "Keep, Compound of the Defender",
+    "note": "Stone Wall Towers, Keeps, and Outposts +10 fire armor."
    }
   ],
   "uniqueUnits": [
@@ -589,8 +634,7 @@
    "springald",
    "mangonel",
    "counterweight-trebuchet",
-   "bombard",
-   "wynguard-footman"
+   "bombard"
   ]
  },
  {
@@ -918,8 +962,7 @@
    "mangonel",
    "counterweight-trebuchet",
    "ribauldequin",
-   "cannon",
-   "wynguard-footman"
+   "cannon"
   ]
  },
  {
@@ -1100,8 +1143,7 @@
    "springald",
    "mangonel",
    "counterweight-trebuchet",
-   "culverin",
-   "wynguard-footman"
+   "culverin"
   ]
  },
  {
@@ -1255,81 +1297,6 @@
     "id": "steppe-lancers",
     "name": "Steppe Lancers",
     "at": "Stable"
-   },
-   {
-    "id": "fertilization",
-    "name": "Fertilization",
-    "at": ""
-   },
-   {
-    "id": "precision-cross-breeding",
-    "name": "Precision Cross-Breeding",
-    "at": ""
-   },
-   {
-    "id": "shaft-mining",
-    "name": "Shaft Mining",
-    "at": ""
-   },
-   {
-    "id": "cupellation",
-    "name": "Cupellation",
-    "at": ""
-   },
-   {
-    "id": "lumber-preservation",
-    "name": "Lumber Preservation",
-    "at": ""
-   },
-   {
-    "id": "crosscut-saw",
-    "name": "Crosscut Saw",
-    "at": ""
-   },
-   {
-    "id": "incendiary-arrows",
-    "name": "Incendiary Arrows",
-    "at": ""
-   },
-   {
-    "id": "chemistry",
-    "name": "Chemistry",
-    "at": ""
-   },
-   {
-    "id": "court-architects",
-    "name": "Court Architects",
-    "at": ""
-   },
-   {
-    "id": "serpentine-powder",
-    "name": "Serpentine Powder",
-    "at": ""
-   },
-   {
-    "id": "silk-bowstrings",
-    "name": "Silk Bowstrings",
-    "at": ""
-   },
-   {
-    "id": "spyglass",
-    "name": "Spyglass",
-    "at": ""
-   },
-   {
-    "id": "adjustable-crossbars",
-    "name": "Adjustable Crossbars",
-    "at": ""
-   },
-   {
-    "id": "monastic-shrines",
-    "name": "Monastic Shrines",
-    "at": ""
-   },
-   {
-    "id": "pax-mongolica",
-    "name": "Pax Mongolica",
-    "at": ""
    }
   ],
   "uniqueUnits": [
@@ -1373,7 +1340,6 @@
    "mangonel",
    "bombard",
    "traction-trebuchet",
-   "wynguard-footman",
    "huihui-pao"
   ]
  },
@@ -1572,7 +1538,6 @@
    "mangonel",
    "counterweight-trebuchet",
    "bombard",
-   "wynguard-footman",
    "militia-halberdier",
    "militia-handcannoneer"
   ]
@@ -1750,8 +1715,7 @@
    "springald",
    "mangonel",
    "counterweight-trebuchet",
-   "bombard",
-   "wynguard-footman"
+   "bombard"
   ]
  },
  {
@@ -1960,8 +1924,7 @@
    "mangonel",
    "counterweight-trebuchet",
    "ribauldequin",
-   "great-bombard",
-   "wynguard-footman"
+   "great-bombard"
   ]
  },
  {
@@ -1997,7 +1960,7 @@
   ],
   "startingResources": {
    "food": 200,
-   "wood": null,
+   "wood": 200,
    "gold": 100,
    "stone": 100,
    "olive oil": 100
@@ -2059,47 +2022,56 @@
    {
     "id": "teardrop-shields",
     "name": "Teardrop Shields",
-    "at": "Blacksmith) - Cataphract: +1 armor, Limitanei: +15% move speed, Varangian Guard: +15% attack speed."
+    "at": "Blacksmith",
+    "note": "Cataphract: +1 armor, Limitanei: +15% move speed, Varangian Guard: +15% attack speed."
    },
    {
     "id": "expilatores",
     "name": "Expilatores",
-    "at": "Stable) - Horseman: +2 damage vs. Workers. Workers killed by Horsemen award +30 gold."
+    "at": "Stable",
+    "note": "Horseman: +2 damage vs. Workers. Workers killed by Horsemen award +30 gold."
    },
    {
     "id": "numeri",
     "name": "Numeri",
-    "at": "Stable) - Enemy units damaged by Cataphract Trample receive +15% damage for 12 seconds."
+    "at": "Stable",
+    "note": "Enemy units damaged by Cataphract Trample receive +15% damage for 12 seconds."
    },
    {
     "id": "trapezites",
     "name": "Trapezites",
-    "at": "Stable) - Scouts increase the torch damage of nearby units by 25%."
+    "at": "Stable",
+    "note": "Scouts increase the torch damage of nearby units by 25%."
    },
    {
     "id": "greek-fire-projectiles",
     "name": "Greek Fire Projectiles",
-    "at": "Siege Workshop - replaces Geometry) - Counterweight Trebuchet: +30% damage; their projectiles spread Greek Fire, dealing area damage."
+    "at": "Siege Workshop - replaces Geometry",
+    "note": "Counterweight Trebuchet: +30% damage; their projectiles spread Greek Fire, dealing area damage."
    },
    {
     "id": "border-settlements",
     "name": "Border Settlements",
-    "at": "House) - House: +7 tiles Line of Sight, +500% build speed."
+    "at": "House",
+    "note": "House: +7 tiles Line of Sight, +500% build speed."
    },
    {
     "id": "ferocious-speed",
     "name": "Ferocious Speed",
-    "at": "Barracks) - Varangian Guard: +30% move speed while Berserking"
+    "at": "Barracks",
+    "note": "Varangian Guard: +30% move speed while Berserking"
    },
    {
     "id": "heavy-dromon",
     "name": "Heavy Dromon",
-    "at": "Dock - replaces Springald Crews and Swivel Cannon) - Dromons leave burning Area of Effect with attack. Man the Sails cooldown reduced to 20 seconds."
+    "at": "Dock - replaces Springald Crews and Swivel Cannon",
+    "note": "Dromons leave burning Area of Effect with attack. Man the Sails cooldown reduced to 20 seconds."
    },
    {
     "id": "liquid-explosives",
     "name": "Liquid Explosives",
-    "at": "Dock) - incendiary ship: Deal full damage to all enemies within explosion radius."
+    "at": "Dock",
+    "note": "incendiary ship: Deal full damage to all enemies within explosion radius."
    }
   ],
   "uniqueUnits": [
@@ -2140,7 +2112,6 @@
    "counterweight-trebuchet",
    "bombard",
    "cheirosiphon",
-   "wynguard-footman",
    "huihui-pao"
   ]
  },
@@ -2239,112 +2210,134 @@
    {
     "id": "odachi",
     "name": "Odachi",
-    "at": "Equips Samurai with an Odachi, a long sword that deals +4 bonus damage against infantry. (Barracks"
+    "at": "Barracks",
+    "note": "Equips Samurai with an Odachi, a long sword that deals +4 bonus damage against infantry."
    },
    {
     "id": "nagae-yari",
     "name": "Nagae Yari",
-    "at": "Equips Spearmen with a stronger spear that increases weapon range by +20% and damage against cavalry by +15%. (Barracks"
+    "at": "Barracks",
+    "note": "Equips Spearmen with a stronger spear that increases weapon range by +20% and damage against cavalry by +15%."
    },
    {
     "id": "kabura-ya-whistling-arrow",
     "name": "Kabura-ya Whistling Arrow",
-    "at": "Grants ability to Onna-Musha: Fire a whistling arrow when an enemy is detected, increases move speed for 10 seconds. (Archery Range"
+    "at": "Archery Range",
+    "note": "Grants ability to Onna-Musha: Fire a whistling arrow when an enemy is detected, increases move speed for 10 seconds."
    },
    {
     "id": "do-maru-armor",
     "name": "Do-maru Armor",
-    "at": "Mounted Samurai move 10% faster as long as their Deflective Armor charge is full. (Stable"
+    "at": "Stable",
+    "note": "Mounted Samurai move 10% faster as long as their Deflective Armor charge is full."
    },
    {
     "id": "elite-army-tactics",
     "name": "Oda Tactics",
-    "at": "Increases the health and damage of melee infantry by 15%, and torch damage of melee infantry by 20%. (University"
+    "at": "University",
+    "note": "Increases the health and damage of melee infantry by 15%, and torch damage of melee infantry by 20%."
    },
    {
     "id": "copper-plating",
     "name": "Copper Plating",
-    "at": "Improves the fire armor and ranged armor of ships. (Dock"
+    "at": "Dock",
+    "note": "Improves the fire armor and ranged armor of ships."
    },
    {
     "id": "tawara",
     "name": "Tawara",
-    "at": "Increases the carry capacity of Villagers by +3, movement speed by +7%, and grant +25% gather rate from Berry Bushes. (1/3"
+    "at": "Farmhouse",
+    "note": "Increases the carry capacity of Villagers by +3, movement speed by +7%, and grant +25% gather rate from Berry Bushes. (1/3)"
    },
    {
     "id": "takezaiku",
     "name": "Takezaiku",
-    "at": "Increases the carry capacity of Villagers by +3, movement speed by +7%, and grant +25% gather rate from Berry Bushes. (2/3"
+    "at": "Farmhouse",
+    "note": "Increases the carry capacity of Villagers by +3, movement speed by +7%, and grant +25% gather rate from Berry Bushes. (2/3)"
    },
    {
     "id": "fudasashi",
     "name": "Fudasashi",
-    "at": "Increases the carry capacity of Villagers by +3, movement speed by +7%, and grant +25% gather rate from Berry Bushes. (3/3"
+    "at": "Farmhouse",
+    "note": "Increases the carry capacity of Villagers by +3, movement speed by +7%, and grant +25% gather rate from Berry Bushes. (3/3)"
    },
    {
     "id": "tatara",
     "name": "Tatara",
-    "at": "Dark Age research. Melee damage +1"
+    "at": "Forge",
+    "note": "Dark Age research. Melee damage +1"
    },
    {
     "id": "hizukuri",
     "name": "Hizukuri",
-    "at": "Feudal Age research. Melee damage +1"
+    "at": "Forge",
+    "note": "Feudal Age research. Melee damage +1"
    },
    {
     "id": "kobuse-gitae",
     "name": "Kobuse-gitae",
-    "at": "Castle Age research. Melee damage +1"
+    "at": "Forge",
+    "note": "Castle Age research. Melee damage +1"
    },
    {
     "id": "yaki-ire",
     "name": "Yaki-ire",
-    "at": "Imperial Age research. Melee damage +1"
+    "at": "Forge",
+    "note": "Imperial Age research. Melee damage +1"
    },
    {
     "id": "zen",
     "name": "Zen",
-    "at": "Buddhist Monks generate +25 gold every 60 seconds"
+    "at": "Buddhist Temple",
+    "note": "Buddhist Monks generate +25 gold every 60 seconds"
    },
    {
     "id": "nehan",
     "name": "Nehan",
-    "at": "Upgrades Buddhist Conversion to Nehan Conversion, which has 25% shorter cooldown and additionally improves nearby allied units' movement speed by +25% when cast"
+    "at": "Buddhist Temple",
+    "note": "Upgrades Buddhist Conversion to Nehan Conversion, which has 25% shorter cooldown and additionally improves nearby allied units' movement speed by +25% when cast"
    },
    {
     "id": "five-mountain-ministries",
     "name": "Five Mountain Ministries",
-    "at": "Buddhist Temples automatically cast Sohai's Sutra on a nearby enemy every 6 seconds"
+    "at": "Buddhist Temple",
+    "note": "Buddhist Temples automatically cast Sohai's Sutra on a nearby enemy every 6 seconds"
    },
    {
     "id": "shinto-rituals",
     "name": "Shinto Rituals",
-    "at": "Increases the Shinto Priest's healing rate by +60%, health by +40, and move speed by +15%"
+    "at": "Shinto Shrine",
+    "note": "Increases the Shinto Priest's healing rate by +60%, health by +40, and move speed by +15%"
    },
    {
     "id": "gion-festival",
     "name": "Gion Festival",
-    "at": "All buildings gain +2 Line of Sight. Every 3 minutes all economic units heal for 100% of their max health over 3 seconds"
+    "at": "Shinto Shrine",
+    "note": "All buildings gain +2 Line of Sight. Every 3 minutes all economic units heal for 100% of their max health over 3 seconds"
    },
    {
     "id": "bunrei",
     "name": "Bunrei",
-    "at": "Increases the maximum number of Yorishiro by +2. Immediately spawns 2 Yorishiro at the Floating Gate"
+    "at": "Shinto Shrine",
+    "note": "Increases the maximum number of Yorishiro by +2. Immediately spawns 2 Yorishiro at the Floating Gate"
    },
    {
     "id": "daimyo-manor",
     "name": "Daimyo Manor",
-    "at": "Costs 175 stone. +1 limit to Samurai Bannermen. Additionally adds another arrowslit."
+    "at": "",
+    "note": "Costs 175 stone. +1 limit to Samurai Bannermen. Additionally adds another arrowslit."
    },
    {
     "id": "daimyo-palace",
     "name": "Daimyo Palace",
-    "at": "Costs 600 stone. +2 limit to Samurai Bannermen. Additionally adds +2 fire armor."
+    "at": "",
+    "note": "Costs 600 stone. +2 limit to Samurai Bannermen. Additionally adds +2 fire armor."
    },
    {
     "id": "shogunate-castle",
     "name": "Shogunate Castle",
-    "at": "Costs 1,200 stone. +3 limit to Samurai Bannermen. Additionally adds +3 fire armor, and equips a rocket emplacement."
+    "at": "",
+    "note": "Costs 1,200 stone. +3 limit to Samurai Bannermen. Additionally adds +3 fire armor, and equips a rocket emplacement."
    }
   ],
   "uniqueUnits": [
@@ -2402,7 +2395,6 @@
    "counterweight-trebuchet",
    "bombard",
    "ribauldequin",
-   "wynguard-footman",
    "shinobi",
    "treasure-caravan",
    "ozutsu"
@@ -2527,8 +2519,7 @@
    "tower-of-the-sultan",
    "atabeg",
    "bedouin-skirmisher",
-   "bedouin-swordsman",
-   "wynguard-footman"
+   "bedouin-swordsman"
   ]
  },
  {
@@ -2703,8 +2694,7 @@
    "mangonel",
    "counterweight-trebuchet",
    "ribauldequin",
-   "cannon",
-   "wynguard-footman"
+   "cannon"
   ]
  },
  {
@@ -2880,8 +2870,7 @@
    "springald",
    "mangonel",
    "counterweight-trebuchet",
-   "culverin",
-   "wynguard-footman"
+   "culverin"
   ]
  },
  {
@@ -3097,7 +3086,6 @@
    "counterweight-trebuchet",
    "bombard",
    "nest-of-bees",
-   "wynguard-footman",
    "shaolin-monk"
   ]
  },
@@ -3291,7 +3279,8 @@
    "venetian-galley"
   ],
   "uniqueBuildings": [
-   "fortress"
+   "fortress",
+   "harbor"
   ],
   "units": [
    "villager",
@@ -3323,8 +3312,7 @@
    "siege-tower",
    "springald",
    "mangonel",
-   "counterweight-trebuchet",
-   "wynguard-footman"
+   "counterweight-trebuchet"
   ]
  },
  {
@@ -3523,8 +3511,7 @@
    "culverin",
    "ribauldequin",
    "lord-of-lancaster",
-   "demilancer",
-   "wynguard-footman"
+   "demilancer"
   ]
  },
  {
@@ -3568,7 +3555,7 @@
   ],
   "startingResources": {
    "food": 200,
-   "wood": null,
+   "wood": 200,
    "gold": 150,
    "stone": 50
   },
@@ -3589,87 +3576,110 @@
    {
     "id": "rotation-grazing",
     "name": "Rotation Grazing",
-    "at": "Ger) - Increases food gather rate of Stockyards by 10%."
+    "at": "Ger",
+    "note": "Increases food gather rate of Stockyards by 10%."
    },
    {
     "id": "over-grazing",
     "name": "Over Grazing",
-    "at": "Ger) - Increases food gather rate of Stockyards by 10%."
+    "at": "Ger",
+    "note": "Increases food gather rate of Stockyards by 10%."
    },
    {
     "id": "ovoo-offering",
     "name": "Ovoo Offering",
-    "at": "Ger) - Increases stone gather rate of Ovoos by 30%."
+    "at": "Ger",
+    "note": "Increases stone gather rate of Ovoos by 30%."
    },
    {
     "id": "ovoo-ceremony",
     "name": "Ovoo Ceremony",
-    "at": "Ger) - Increases stone gather rate of Ovoos by 30%."
+    "at": "Ger",
+    "note": "Increases stone gather rate of Ovoos by 30%."
    },
    {
     "id": "earthen-core-walls",
     "name": "Earthen Core Walls",
-    "at": "Fortified Outpost) - Increases Fortified Outpost and Palisade fire armor by +3 and health by +300."
+    "at": "Fortified Outpost",
+    "note": "Increases Fortified Outpost and Palisade fire armor by +3 and health by +300."
    },
    {
     "id": "glorious-charge",
     "name": "Glorious Charge",
-    "at": "Fortified Outpost) - Begin a charge at a Fortified Outpost. After a short timer, nearby units gain +50% move speed and take -15% less damage for 30 seconds."
+    "at": "Fortified Outpost",
+    "note": "Begin a charge at a Fortified Outpost. After a short timer, nearby units gain +50% move speed and take -15% less damage for 30 seconds."
    },
    {
     "id": "khan-debuff-arrow",
     "name": "Khan Debuff Arrow",
-    "at": "Golden Tent) - Unlocks the ability for Batu Khan to fire an arrow that reveals an area and makes enemies receive +10% damage for 15 seconds."
+    "at": "Golden Tent",
+    "note": "Unlocks the ability for Batu Khan to fire an arrow that reveals an area and makes enemies receive +10% damage for 15 seconds."
    },
    {
     "id": "unlock-kharash-edict",
     "name": "Unlock Kharash Edict",
-    "at": "Golden Tent) - Results in the production of an additional Kharash whenever a military building within the Fortified Outpost influence trains a unit."
+    "at": "Golden Tent",
+    "note": "Results in the production of an additional Kharash whenever a military building within the Fortified Outpost influence trains a unit."
    },
    {
     "id": "unlock-stockyard-edict",
     "name": "Unlock Stockyard Edict",
-    "at": "Golden Tent) - Allows gold to be generated from Stockyards within the influence of Fortified Outposts that are being worked."
+    "at": "Golden Tent",
+    "note": "Allows gold to be generated from Stockyards within the influence of Fortified Outposts that are being worked."
    },
    {
     "id": "ovoo-tithe",
     "name": "Ovoo Tithe",
-    "at": "Monastery) - Ovoos generate 60 food, 60 wood, 10 gold per minute."
+    "at": "Monastery",
+    "note": "Ovoos generate 60 food, 60 wood, 10 gold per minute."
+   },
+   {
+    "id": "increased-supplies",
+    "name": "Increased Supplies",
+    "at": "Blacksmith",
+    "note": "Increases production speed of military buildings by 50%."
    },
    {
     "id": "battlefield-salvage",
     "name": "Battlefield Salvage",
-    "at": "Barracks) - Increases the armor and hit points of the Kharash"
+    "at": "Barracks",
+    "note": "Increases the armor and hit points of the Kharash Serves as the elite upgrade for Kharashes."
    },
    {
     "id": "triple-shot",
     "name": "Triple Shot",
-    "at": "Archery Range) - Kipchak Archers fire 2 additional arrows that each deal 50% less damage."
+    "at": "Archery Range",
+    "note": "Kipchak Archers fire 2 additional arrows that each deal 50% less damage."
    },
    {
     "id": "padded-armor",
     "name": "Padded Armor",
-    "at": "Stable) - Increases Torguud and Horseman melee and ranged armor by +2, and health by +20."
+    "at": "Stable",
+    "note": "Increases Torguud and Horseman melee and ranged armor by +2, and health by +20."
    },
    {
     "id": "sarai-lancers",
     "name": "Sarai Lancers",
-    "at": "Stable) - Increases Keshik regeneration by +1 hit point per attack, and increases attack speed by 10%. Also grants +4 health regeneration on hit to Torguuds."
+    "at": "Stable",
+    "note": "Increases Keshik regeneration by +1 hit point per attack, and increases attack speed by 10%. Also grants +4 health regeneration on hit to Torguuds."
    },
    {
     "id": "beachhead",
     "name": "Beachhead",
-    "at": "Siege Workshop) - Gives Battering Rams the ability to open side arrowslits and unleash a torrent of arrows from each unit in the hold."
+    "at": "Siege Workshop",
+    "note": "Gives Battering Rams the ability to open side arrowslits and unleash a torrent of arrows from each unit in the hold."
    },
    {
     "id": "piracy",
     "name": "Piracy",
-    "at": "Dock) - Gain 25 wood, 25 gold upon killing enemy ships."
+    "at": "Dock",
+    "note": "Gain 25 wood, 25 gold upon killing enemy ships."
    },
    {
     "id": "stone-commerce",
     "name": "Stone Commerce",
-    "at": "Market) - Traders generate 10% of their return in stone."
+    "at": "Market",
+    "note": "Traders generate 10% of their return in stone."
    }
   ],
   "uniqueUnits": [
@@ -3717,8 +3727,7 @@
    "springald",
    "mangonel",
    "bombard",
-   "traction-trebuchet",
-   "wynguard-footman"
+   "traction-trebuchet"
   ]
  },
  {
@@ -3817,32 +3826,62 @@
    {
     "id": "roman-fire",
     "name": "Roman Fire",
-    "at": "Siege Workshop) - Springalds gain increased attack speed and their projectiles create a patch of Greek Fire after impact."
+    "at": "Siege Workshop",
+    "note": "Springalds gain increased attack speed and their projectiles create a patch of Greek Fire after impact."
    },
    {
     "id": "prolonged-siege",
     "name": "Prolonged Siege",
-    "at": "Siege Workshop) - Siege units deal additional damage based on the amount of time they are set up."
+    "at": "Siege Workshop",
+    "note": "Siege units deal additional damage based on the amount of time they are set up."
+   },
+   {
+    "id": "polutasvarf",
+    "name": "Polutasvarf",
+    "at": "Varangian Warcamp",
+    "note": "Grants Silver for each Varangian unit present at the destruction of a landmark or Town Center."
+   },
+   {
+    "id": "stronghold-defensive-arrowslits",
+    "name": "Stronghold Defensive Arrowslits",
+    "at": "Varangian Stronghold",
+    "note": "Upgrades all Varangian Strongholds with arrowslit emplacements."
+   },
+   {
+    "id": "ruinous-blinding",
+    "name": "Ruinous Blinding",
+    "at": "Varangian Arsenal",
+    "note": "Units hit by Bogmaðr temporarily have their damage reduced."
+   },
+   {
+    "id": "rhomphaia",
+    "name": "Rhomphaia",
+    "at": "Varangian Arsenal",
+    "note": "Grants Varangian guards bonus damage against light infantry, and increases Riddari damage."
    },
    {
     "id": "border-settlements",
     "name": "Border Settlements",
-    "at": "House) - Houses +7 tiles Line of Sight, +500% build speed."
+    "at": "House",
+    "note": "Houses +7 tiles Line of Sight, +500% build speed."
    },
    {
     "id": "greek-fire-projectiles",
     "name": "Greek Fire Projectiles",
-    "at": "Siege Workshop) - Counterweight Trebuchets +30% damage; their projectiles spread Greek Fire, dealing area damage."
+    "at": "Siege Workshop",
+    "note": "Counterweight Trebuchets +30% damage; their projectiles spread Greek Fire, dealing area damage."
    },
    {
     "id": "heavy-dromon",
     "name": "Heavy Dromon",
-    "at": "Dock) - Dromons leave a burning Area of Effect with attacks."
+    "at": "Dock",
+    "note": "Dromons leave a burning Area of Effect with attacks."
    },
    {
     "id": "liquid-explosives",
     "name": "Liquid Explosives",
-    "at": "Dock) - Deal full damage to all enemies within explosion radius."
+    "at": "Dock",
+    "note": "Deal full damage to all enemies within explosion radius."
    }
   ],
   "uniqueUnits": [
@@ -3860,7 +3899,8 @@
   "uniqueBuildings": [
    "varangian-arsenal",
    "varangian-stronghold",
-   "varangian-warcamp"
+   "varangian-warcamp",
+   "runestones"
   ],
   "units": [
    "villager",
@@ -3892,7 +3932,6 @@
    "hippodrome-horseman",
    "hippodrome-riddari",
    "hippodrome-scout",
-   "wynguard-footman",
    "huihui-pao"
   ]
  },
@@ -3992,9 +4031,130 @@
   ],
   "uniqueTechs": [
    {
+    "id": "mountain-top-training",
+    "name": "Mountain Top Training",
+    "at": "",
+    "note": "Increases Ikko-Ikki movement speed."
+   },
+   {
+    "id": "kampo-medicine",
+    "name": "Kampo Medicine",
+    "at": "",
+    "note": "Increase Ikko-Ikki heal amount."
+   },
+   {
+    "id": "nenbutsu",
+    "name": "Nenbutsu",
+    "at": "",
+    "note": "Increases Ikko-Ikki hit points and damage."
+   },
+   {
+    "id": "yatai-farm-gather",
+    "name": "Yatai Farm Gather",
+    "at": "",
+    "note": "Yatai can gather food from Farms."
+   },
+   {
+    "id": "lightweight-blades",
+    "name": "Lightweight Blades",
+    "at": "",
+    "note": "Increases Spearman move speed and damage against workers."
+   },
+   {
+    "id": "samurai-bow",
+    "name": "Samurai Bow",
+    "at": "",
+    "note": "Grants Samurai a periodic ranged attack."
+   },
+   {
+    "id": "cross-folded-armor",
+    "name": "Cross Folded Armor",
+    "at": "",
+    "note": "Increases ranged armor of Barracks infantry."
+   },
+   {
+    "id": "higoyumi",
+    "name": "Higoyumi",
+    "at": "",
+    "note": "Increases damage of Yumi Ashigaru."
+   },
+   {
+    "id": "tanegashima-tate",
+    "name": "Tanegashima Tate",
+    "at": "",
+    "note": "Grants Tanegashima Ashigaru a pavise-like shield which increases ranged armor and range while standing still."
+   },
+   {
+    "id": "ozutsu-unlock",
+    "name": "Ozutsu Unlock",
+    "at": "",
+    "note": "Unlocks the Early Ozutsu in the Castle Age"
+   },
+   {
+    "id": "horse-training",
+    "name": "Horse Training",
+    "at": "",
+    "note": "Increases cavalry movement speed."
+   },
+   {
+    "id": "improved-yari",
+    "name": "Improved Yari",
+    "at": "",
+    "note": "Increases Yari Cavalry bonus damage against other cavalry."
+   },
+   {
+    "id": "mounted-samurai-odachi",
+    "name": "Mounted Samurai Odachi",
+    "at": "",
+    "note": "Changes the weapon of the Mounted Samurai to an Odachi, which does more damage to infantry."
+   },
+   {
     "id": "elite-army-tactics",
     "name": "Oda Tactics",
-    "at": ""
+    "at": "University",
+    "note": "Increases the health and damage of melee infantry by 15%, and torch damage of melee infantry by 20%."
+   },
+   {
+    "id": "tawara",
+    "name": "Tawara",
+    "at": "Farmhouse",
+    "note": "Increases the carry capacity of Villagers by +3, movement speed by +7%, and grant +25% gather rate from Berry Bushes. (1/3)"
+   },
+   {
+    "id": "takezaiku",
+    "name": "Takezaiku",
+    "at": "Farmhouse",
+    "note": "Increases the carry capacity of Villagers by +3, movement speed by +7%, and grant +25% gather rate from Berry Bushes. (2/3)"
+   },
+   {
+    "id": "fudasashi",
+    "name": "Fudasashi",
+    "at": "Farmhouse",
+    "note": "Increases the carry capacity of Villagers by +3, movement speed by +7%, and grant +25% gather rate from Berry Bushes. (3/3)"
+   },
+   {
+    "id": "tatara",
+    "name": "Tatara",
+    "at": "Forge",
+    "note": "Dark Age research. Melee damage +1"
+   },
+   {
+    "id": "hizukuri",
+    "name": "Hizukuri",
+    "at": "Forge",
+    "note": "Feudal Age research. Melee damage +1"
+   },
+   {
+    "id": "kobuse-gitae",
+    "name": "Kobuse-gitae",
+    "at": "Forge",
+    "note": "Castle Age research. Melee damage +1"
+   },
+   {
+    "id": "yaki-ire",
+    "name": "Yaki-ire",
+    "at": "Forge",
+    "note": "Imperial Age research. Melee damage +1"
    }
   ],
   "uniqueUnits": [
@@ -4013,7 +4173,8 @@
    "castle",
    "farmhouse",
    "forge",
-   "matsuri"
+   "matsuri",
+   "daimyo-estate"
   ],
   "units": [
    "villager",
@@ -4043,7 +4204,7 @@
    "mangonel",
    "counterweight-trebuchet",
    "bombard",
-   "wynguard-footman",
+   "shinobi-sengoku-daimyo",
    "ozutsu"
   ]
  },
@@ -4151,81 +4312,97 @@
    {
     "id": "woven-baskets",
     "name": "Woven Baskets",
-    "at": "Worker Elephant) - Villagers gather 5% faster (10% overall) and drop off a total of 10% more resources."
+    "at": "Worker Elephant",
+    "note": "Villagers gather 5% faster (10% overall) and drop off a total of 10% more resources."
    },
    {
     "id": "carrying-frame",
     "name": "Carrying Frame",
-    "at": "Worker Elephant) - Villagers gather 5% faster (15% overall) and drop off a total of 15% more resources."
+    "at": "Worker Elephant",
+    "note": "Villagers gather 5% faster (15% overall) and drop off a total of 15% more resources."
    },
    {
     "id": "elephant-harness",
     "name": "Elephant Harness",
-    "at": "Worker Elephant) - Villagers gather 5% faster (20% overall) and drop off a total of 20% more resources."
+    "at": "Worker Elephant",
+    "note": "Villagers gather 5% faster (20% overall) and drop off a total of 20% more resources."
    },
    {
     "id": "field-repair-site",
     "name": "Field Repair Site",
-    "at": "Worker Elephant) - Worker Elephants can set up a Field Repair Site, healing siege engines for 4 hit points every 2 seconds."
+    "at": "Worker Elephant",
+    "note": "Worker Elephants can set up a Field Repair Site, healing siege engines for 4 hit points every 2 seconds."
    },
    {
     "id": "shahi-walls",
     "name": "Shahi Walls",
-    "at": "Tughlaqabad Fort) - Add +1500 hit points, +3 fire armor, an additional arrowslit, +2 arrow damage, +1 range, and upgrade appointed Governor to level 2."
+    "at": "Tughlaqabad Fort",
+    "note": "Add +1500 hit points, +3 fire armor, an additional arrowslit, +2 arrow damage, +1 range, and upgrade appointed Governor to level 2."
    },
    {
     "id": "red-brick-bastions",
     "name": "Red Brick Bastions",
-    "at": "Tughlaqabad Fort) - Add +1500 hit points, +5 fire armor, an additional arrowslit, +2 arrow damage, +1 range, and upgrade appointed Governor to level 3."
+    "at": "Tughlaqabad Fort",
+    "note": "Add +1500 hit points, +5 fire armor, an additional arrowslit, +2 arrow damage, +1 range, and upgrade appointed Governor to level 3."
    },
    {
     "id": "tughlaqabad-fort-benefactor",
     "name": "Tughlaqabad Fort Benefactor",
-    "at": "Tughlaqabad Fort) - Add +1500 hit points and upgrade appointed Governor to level 4."
+    "at": "Tughlaqabad Fort",
+    "note": "Add +1500 hit points and upgrade appointed Governor to level 4."
    },
    {
     "id": "curse-of-auliya",
     "name": "Curse of Auliya",
-    "at": "Tughlaqabad Fort) - Units targeting the fort attack 30% slower."
+    "at": "Tughlaqabad Fort",
+    "note": "Units targeting the fort attack 30% slower."
    },
    {
     "id": "elephant-caretakers",
     "name": "Elephant Caretakers",
-    "at": "House of Learning) - Elephants regenerate +2 hit points every 2 seconds when out of combat."
+    "at": "House of Learning",
+    "note": "Elephants regenerate +2 hit points every 2 seconds when out of combat."
    },
    {
     "id": "collateral-damage",
     "name": "Collateral Damage",
-    "at": "House of Learning) - Elephants deal +30% bonus damage."
+    "at": "House of Learning",
+    "note": "Elephants deal +30% bonus damage."
    },
    {
     "id": "khanda-drills",
     "name": "Khanda Drills",
-    "at": "House of Learning) - Adds 3 seconds to Man-at-Arms charge duration and increases their charge damage by 100%."
+    "at": "House of Learning",
+    "note": "Adds 3 seconds to Man-at-Arms charge duration and increases their charge damage by 100%."
    },
    {
     "id": "neza-training",
     "name": "Neza Training",
-    "at": "House of Learning) - Spearman damage vs cavalry increased by 35% and production speed increased by 50%."
+    "at": "House of Learning",
+    "note": "Spearman damage vs cavalry increased by 35% and production speed increased by 50%."
    },
    {
     "name": "Reinforced Arm Ballista",
-    "at": "Siege Workshop) - Serves as the elite upgrade for Ballista Elephants."
+    "at": "Siege Workshop",
+    "note": "Serves as the elite upgrade for Ballista Elephants."
    },
    {
     "id": "tughlaqabad-fort-overwatch",
     "name": "Tughlaqabad Fort Overwatch",
-    "at": "Dock) - Tughlaqabad Forts increase the production speed of nearby Docks by 30%, arrowslit damage by 2, and weapon range by 1 tile."
+    "at": "Dock",
+    "note": "Tughlaqabad Forts increase the production speed of nearby Docks by 30%, arrowslit damage by 2, and weapon range by 1 tile."
    },
    {
     "id": "armored-beasts",
     "name": "Armored Beasts",
-    "at": "Stable) - Effectively serves as the elite upgrade for War Elephants."
+    "at": "Stable",
+    "note": "Effectively serves as the elite upgrade for War Elephants."
    },
    {
     "id": "mahouts",
     "name": "Mahouts",
-    "at": "House of Learning) - Elephants +10% move speed."
+    "at": "House of Learning",
+    "note": "Elephants +10% move speed."
    }
   ],
   "uniqueUnits": [
@@ -4265,8 +4442,7 @@
    "mangonel",
    "counterweight-trebuchet",
    "bombard",
-   "ballista-elephant",
-   "wynguard-footman"
+   "ballista-elephant"
   ]
  },
  {
@@ -4363,82 +4539,98 @@
    {
     "id": "bed-crossbow-emplacement",
     "name": "Bed Crossbow Emplacement",
-    "at": "Replaces the Springald Emplacement."
+    "at": "",
+    "note": "Replaces the Springald Emplacement."
    },
    {
     "id": "handcannon-slits",
     "name": "Handcannon Slits",
-    "at": "Shared with the Chinese and Zhu Xi's Legacy. Replaces Arrowslits."
+    "at": "Outpost",
+    "note": "Shared with the Chinese and Zhu Xi's Legacy. Replaces Arrowslits."
    },
    {
     "id": "mengan-mouke-emplacement",
     "name": "Mengan Mouke Emplacement",
-    "at": "Unit emplacement that spawns AI-controlled Defenders when enemies come into range."
+    "at": "",
+    "note": "Unit emplacement that spawns AI-controlled Defenders when enemies come into range."
    },
    {
     "id": "alliance-conducted-at-sea",
     "name": "Alliance Conducted at Sea",
-    "at": "Each Tributary Subject provides additional income to Traders."
+    "at": "",
+    "note": "Each Tributary Subject provides additional income to Traders."
    },
    {
     "id": "collective-hunting",
     "name": "Collective Hunting",
-    "at": "Spawns four Reindeer under the Town Center."
+    "at": "",
+    "note": "Spawns four Reindeer under the Town Center."
    },
    {
     "id": "draft-horses",
     "name": "Draft Horses",
-    "at": "Increase Villager wood gather rate and carry capacity."
+    "at": "",
+    "note": "Increase Villager wood gather rate and carry capacity."
    },
    {
     "id": "flying-fire-battalions",
     "name": "Flying Fire Battalions",
-    "at": "Increases the number of global Meng'an Mouke Defenders and also causes the Emplacement to spawn Mounted Grenadiers."
+    "at": "",
+    "note": "Increases the number of global Meng'an Mouke Defenders and also causes the Emplacement to spawn Mounted Grenadiers."
    },
    {
     "id": "heaven-shaking-thunder",
     "name": "Heaven Shaking Thunder ",
-    "at": "Grants Eruptors and Storm Lance Spearmen the ability to reduce the damage of nearby cavalry. Replaces Serpentine Powder."
+    "at": "",
+    "note": "Grants Eruptors and Storm Lance Spearmen the ability to reduce the damage of nearby cavalry. Replaces Serpentine Powder."
    },
    {
     "id": "naval-crossbows",
     "name": "Naval Crossbows",
-    "at": "Springald ships gain an extra projectile and deal pass-through damage."
+    "at": "",
+    "note": "Springald ships gain an extra projectile and deal pass-through damage."
    },
    {
     "id": "padded-lamellar",
     "name": "Padded Lamellar ",
-    "at": "Increases the health of all cavalry and melee infantry. Replaces Biology and Elite Army Tactics."
+    "at": "",
+    "note": "Increases the health of all cavalry and melee infantry. Replaces Biology and Elite Army Tactics."
    },
    {
     "id": "pili-pao",
     "name": "Pili Pao",
-    "at": "Grants Nests of Bees and Trebuchets +1 range. Buildings under attack by these units deal reduced damage."
+    "at": "",
+    "note": "Grants Nests of Bees and Trebuchets +1 range. Buildings under attack by these units deal reduced damage."
    },
    {
     "id": "porcupine-defense",
     "name": "Porcupine Defense",
-    "at": "Nest of Bees damage enemy melee units that are attacking them."
+    "at": "",
+    "note": "Nest of Bees damage enemy melee units that are attacking them."
    },
    {
     "id": "quilted-armor",
     "name": "Quilted Armor",
-    "at": "Reduces bonus damage taken by Mohe Tribesmen."
+    "at": "",
+    "note": "Reduces bonus damage taken by Mohe Tribesmen."
    },
    {
     "id": "rain-of-fire",
     "name": "Rain of Fire",
-    "at": "Grants Keeps and Stone Wall Towers a grenade attack that deals explosive damage. Replaces Boiling Oil."
+    "at": "",
+    "note": "Grants Keeps and Stone Wall Towers a grenade attack that deals explosive damage. Replaces Boiling Oil."
    },
    {
     "id": "storm-lances",
     "name": "Storm Lances",
-    "at": "Spearmen gain an explosive ranged attack with a cooldown."
+    "at": "",
+    "note": "Spearmen gain an explosive ranged attack with a cooldown."
    },
    {
     "id": "tower-shields",
     "name": "Tower Shields",
-    "at": "Men-at-Arms more resistant to ranged attacks."
+    "at": "",
+    "note": "Men-at-Arms more resistant to ranged attacks."
    }
   ],
   "uniqueUnits": [
@@ -4488,7 +4680,6 @@
    "traction-trebuchet",
    "bed-crossbow",
    "eruptor",
-   "wynguard-footman",
    "mounted-grenadier",
    "mengan-mouke-defender"
   ]
@@ -4577,97 +4768,116 @@
    {
     "id": "bondi-forester",
     "name": "Bondi Forester",
-    "at": "Each Bondi generates a passive trickle of wood."
+    "at": "",
+    "note": "Each Bondi generates a passive trickle of wood."
    },
    {
     "id": "danevirke",
     "name": "Danevirke",
-    "at": "Upgrades Palisade Walls to Danevirke Walls, which have increased hit points and fire armor."
+    "at": "",
+    "note": "Upgrades Palisade Walls to Danevirke Walls, which have increased hit points and fire armor."
    },
    {
     "id": "farmathr",
     "name": "Farmathr",
-    "at": "Increases Trader and Trade Ship health and movement speed."
+    "at": "",
+    "note": "Increases Trader and Trade Ship health and movement speed."
    },
    {
     "id": "folkekirken",
     "name": "Folkekirken",
-    "at": "Increases population and maximum population."
+    "at": "",
+    "note": "Increases population and maximum population."
    },
    {
     "id": "hagl-brodda",
     "name": "Hagl Brodda",
-    "at": "Archers fire two additional arrows at random when attacking"
+    "at": "",
+    "note": "Archers fire two additional arrows at random when attacking"
    },
    {
     "id": "hamrammr",
     "name": "Hamrammr",
-    "at": "The Berserker's Berserkergang triggers at a higher health threshold and heals additional hit points."
+    "at": "",
+    "note": "The Berserker's Berserkergang triggers at a higher health threshold and heals additional hit points."
    },
    {
     "id": "leikr-training",
     "name": "Leikr Training",
-    "at": "Increase the damage, health, and range of melee infantry. Replaces Elite Army Tactics."
+    "at": "",
+    "note": "Increase the damage, health, and range of melee infantry. Replaces Elite Army Tactics."
    },
    {
     "id": "turnshoes",
     "name": "Turnshoes",
-    "at": "Increases melee infantry movement speed and charge damage."
+    "at": "",
+    "note": "Increases melee infantry movement speed and charge damage."
    },
    {
     "id": "ulfberht-swords",
     "name": "Ulfberht Swords",
-    "at": "Increase the damage of Hirdmen"
+    "at": "",
+    "note": "Increase the damage of Hirdmen"
    },
    {
     "id": "extra-oars",
     "name": "Extra Oars",
-    "at": "Increases the transport capacity and weapon damage of Longships."
+    "at": "",
+    "note": "Increases the transport capacity and weapon damage of Longships."
    },
    {
     "id": "leding",
     "name": "Leding",
-    "at": "Causes the Dock influence bonus to also increase ship production speed for each Longhouse in its influence area."
+    "at": "",
+    "note": "Causes the Dock influence bonus to also increase ship production speed for each Longhouse in its influence area."
    },
    {
     "id": "reinforced-keel",
     "name": "Reinforced Keel",
-    "at": "Increases the health and ranged armor of all military ships"
+    "at": "",
+    "note": "Increases the health and ranged armor of all military ships"
    },
    {
     "id": "ship-barding",
     "name": "Ship Barding",
-    "at": "Increases the health and ranged armor of all military ships"
+    "at": "",
+    "note": "Increases the health and ranged armor of all military ships"
    },
    {
     "id": "snaerisspjot",
     "name": "Snaerisspjot",
-    "at": "Changes the Drakkar weapon to throwing spears, which have increased ranged and damage."
+    "at": "",
+    "note": "Changes the Drakkar weapon to throwing spears, which have increased ranged and damage."
    },
    {
     "id": "sunstones",
     "name": "Sunstones",
-    "at": "Increases the movement speed and line of sight of ships"
+    "at": "",
+    "note": "Increases the movement speed and line of sight of ships"
    },
    {
     "id": "bee-skeps",
     "name": "Bee Skeps",
-    "at": "Generates passive gold income."
+    "at": "",
+    "note": "Generates passive gold income."
    },
    {
     "id": "farmstead",
     "name": "Farmstead",
-    "at": "Spawns two improved Farms and the Longhouse becomes food dropoff site."
+    "at": "",
+    "note": "Spawns two improved Farms and the Longhouse becomes food dropoff site."
    },
    {
     "id": "pasture-and-loom",
     "name": "Pasture and Loom",
-    "at": "Automatically researches melee and ranged armor technologies."
+    "at": "",
+    "note": "Automatically researches melee and ranged armor technologies."
    },
    {
     "id": "smithy",
     "name": "Smithy",
-    "at": "Automatically researches melee and ranged attack technologies."
+    "at": "",
+    "note": "Automatically researches melee and ranged attack technologies."
    }
   ],
   "uniqueUnits": [
@@ -4713,7 +4923,6 @@
    "mangonel",
    "counterweight-trebuchet",
    "bombard",
-   "wynguard-footman",
    "shield-maiden"
   ]
  },
@@ -4805,72 +5014,86 @@
    {
     "id": "barmkins",
     "name": "Barmkins",
-    "at": "Tower Houses gain increased garrison slots for Highland Cattle"
+    "at": "",
+    "note": "Tower Houses gain increased garrison slots for Highland Cattle"
    },
    {
     "id": "basket-hilted-broadswords",
     "name": "Basket Hilted Broadswords",
-    "at": "Increases the attack speed and melee armor of Caterans."
+    "at": "",
+    "note": "Increases the attack speed and melee armor of Caterans."
    },
    {
     "id": "birlinn-crews",
     "name": "Birlinn Crews",
-    "at": "Galleys gain increased movement speed and attack speed."
+    "at": "",
+    "note": "Galleys gain increased movement speed and attack speed."
    },
    {
     "id": "fermtouns-and-pastures",
     "name": "Fermtouns and Pastures",
-    "at": "Villagers and Highland Cattle gather faster from Farms and Berry Bushes respectively."
+    "at": "",
+    "note": "Villagers and Highland Cattle gather faster from Farms and Berry Bushes respectively."
    },
    {
     "id": "lochaber-axes",
     "name": "Lochaber Axes",
-    "at": "Men-at-Arms gain increased damage and can brace against cavalry charges."
+    "at": "",
+    "note": "Men-at-Arms gain increased damage and can brace against cavalry charges."
    },
    {
     "id": "snaphance-locks",
     "name": "Snaphance Locks",
-    "at": "Replacement for Serpentine Powder that has the same effect but also affects Border Reivers."
+    "at": "",
+    "note": "Replacement for Serpentine Powder that has the same effect but also affects Border Reivers."
    },
    {
     "id": "wallaces-rally",
     "name": "Wallaces Rally",
-    "at": "Increases infantry production speed and grants them a large, temporary movement speed buff when created."
+    "at": "",
+    "note": "Increases infantry production speed and grants them a large, temporary movement speed buff when created."
    },
    {
     "id": "fortified-tower-houses",
     "name": "Fortified Tower Houses",
-    "at": "Grants Tower Houses increased fire armor."
+    "at": "",
+    "note": "Grants Tower Houses increased fire armor."
    },
    {
     "id": "caterans-trail",
     "name": "Caterans Trail",
-    "at": "Caterans gain the ability to increase the movement speed of nearby infantry. Infantry heal while out of combat and in Stealth Forests."
+    "at": "",
+    "note": "Caterans gain the ability to increase the movement speed of nearby infantry. Infantry heal while out of combat and in Stealth Forests."
    },
    {
     "id": "clan-traditions",
     "name": "Clan Traditions",
-    "at": "Increases melee infantry damage and the duration of their Highland Ambush bonus."
+    "at": "",
+    "note": "Increases melee infantry damage and the duration of their Highland Ambush bonus."
    },
    {
     "id": "feuds-aside",
     "name": "Feuds Aside",
-    "at": "Increases the attack speed of gunpowder units."
+    "at": "",
+    "note": "Increases the attack speed of gunpowder units."
    },
    {
     "id": "lions-duty",
     "name": "Lions Duty",
-    "at": "Grants infantry increased armor while near landmarks and defensive buildings"
+    "at": "",
+    "note": "Grants infantry increased armor while near landmarks and defensive buildings"
    },
    {
     "id": "stew-ponds",
     "name": "Stew Ponds",
-    "at": "Instantly spawns a Kirkman and increases Fishpond limit. Also further increases gather rates of workers near Fishponds."
+    "at": "",
+    "note": "Instantly spawns a Kirkman and increases Fishpond limit. Also further increases gather rates of workers near Fishponds."
    },
    {
     "id": "we-stand-alone",
     "name": "We Stand Alone",
-    "at": "Increases building health and emplacement attack speed, and grants buildings the ability to regenerate hit points."
+    "at": "",
+    "note": "Increases building health and emplacement attack speed, and grants buildings the ability to regenerate hit points."
    }
   ],
   "uniqueUnits": [
@@ -4920,8 +5143,7 @@
    "mangonel",
    "counterweight-trebuchet",
    "culverin",
-   "ribauldequin",
-   "wynguard-footman"
+   "ribauldequin"
   ]
  }
 ]

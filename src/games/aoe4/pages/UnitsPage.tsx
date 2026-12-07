@@ -57,7 +57,7 @@ export default function UnitsPage() {
       <section className="hero compact">
         <p className="eyebrow">Age of Empires IV</p>
         <h1>Units{civName ? ` · ${civName}` : ''}</h1>
-        <p className="lead">Stats come from the wiki. Ranges like 70–95 go from the first tier to Elite.</p>
+        <p className="lead">Stats come from the wiki. Ranges like 70–95 go from the first tier to the last.</p>
       </section>
       <div className="toolbar">
         <input placeholder="Search units…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search units" />

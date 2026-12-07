@@ -1,8 +1,8 @@
 // The AoE IV 1v1 advisor. Everything comes from the scraped wiki data: each civ's real roster,
 // unit stats per age, landmarks and bonuses. Nothing is hand-tuned per civ.
-import { ageFor, ageName, categoryOf, CATEGORY_NAMES, civById, isFieldArmy, unitById, units } from '../data';
+import { ageFor, ageName, forCiv, categoryOf, CATEGORY_NAMES, civById, isFieldArmy, unitById, units } from '../data';
 import type { Civ, LandmarkOption, Unit } from '../types';
-import { antiUnit, efficiency, explain } from './combat';
+import { antiUnit, efficiency, explain, unitCost } from './combat';
 
 export type Phase = 2 | 3 | 4;
 export const PHASES: Phase[] = [2, 3, 4];
@@ -52,7 +52,8 @@ function pool(civ: Civ, age: Phase): Unit[] {
   if (!poolCache.has(key)) {
     poolCache.set(key, civ.units
       .map((id) => unitById.get(id))
-      .filter((u): u is Unit => !!u && isFieldArmy(u) && fieldable(u) && (ageFor(u, civ.id) ?? 4) <= age));
+      .filter((u): u is Unit => !!u && isFieldArmy(u) && fieldable(u) && (ageFor(u, civ.id) ?? 4) <= age)
+      .map((u) => forCiv(u, civ.id)));
   }
   return poolCache.get(key)!;
 }
@@ -78,7 +79,7 @@ function scoreVs(u: Unit, comp: Unit[], age: Phase) {
 
 const generalCache = new Map<string, number>();
 const general = (u: Unit, age: Phase) => {
-  const k = u.id + age;
+  const k = `${u.id}:${unitCost(u)}@${age}`;
   if (!generalCache.has(k)) generalCache.set(k, scoreVs(u, field(age), age));
   return generalCache.get(k)!;
 };
@@ -190,24 +191,26 @@ function chooseLandmarks(you: Civ, opening: Opening): LandmarkPick[] {
       age: g.age,
       pick,
       other: g.items.filter((o) => o !== pick),
-      why: flat ? 'Either works; this one is the common choice.' : mil ? 'Military payoff for your plan.' : 'Economy first, to power the late game.',
+      why: flat ? 'Either fits this plan.' : mil ? 'Military payoff for your plan.' : 'Economy first, to power the late game.',
     };
   });
 }
 
 function makePlan(r: Omit<MatchupResult, 'plan' | 'favor' | 'favorLabel' | 'yourAdvantages' | 'oppAdvantages' | 'oppWeaknesses' | 'matrix' | 'threats'>): PlanStep[] {
   const names = (picks: ArmyPick[]) => picks.map((p) => p.unit.name).join(' + ') || 'your army';
-  const lm = (age: string) => r.landmarks.find((l) => l.age === age)?.pick.name;
+  const lm = (age: string) => r.landmarks.find((l) => l.age === age)?.pick;
   const up = (age: string, next: string) => {
-    const name = lm(age);
-    if (!name) return `advance to the ${next}`;
-    return `build ${/^the /i.test(name) ? name : `the ${name}`} to reach the ${next}`;
+    const pick = lm(age);
+    if (!pick) return `advance to the ${next}`;
+    const name = /^the /i.test(pick.name) ? pick.name : `the ${pick.name}`;
+    // Knights Templar age up by choosing a commandery, not by building a landmark.
+    return pick.id ? `build ${name} to reach the ${next}` : `choose ${name} to reach the ${next}`;
   };
   const steps: PlanStep[] = [];
   const a2 = names(r.army[2]), a3 = names(r.army[3]), a4 = names(r.army[4]);
   switch (r.opening) {
     case 'aggression':
-      steps.push({ phase: 'Dark Age', text: `Fast Feudal: villagers on food and wood, then ${up('Dark Age', 'Feudal Age')} (aim for about 4:30).` });
+      steps.push({ phase: 'Dark Age', text: `Fast Feudal: villagers on food and wood, then ${up('Dark Age', 'Feudal Age')}.` });
       steps.push({ phase: 'Feudal Age', text: `Mass ${a2} and attack their gold and wood lines. Kill villagers, take their sheep and deer, and keep producing.` });
       steps.push({ phase: 'Castle Age', text: `When the pressure stalls, ${up('Feudal Age', 'Castle Age')} and switch to ${a3}.` });
       break;
@@ -305,7 +308,7 @@ export function analyzeMatchup(youId: string, oppId: string): MatchupResult | nu
   const mine = [...new Map(PHASES.flatMap((a) => army[a]).map((p) => [p.unit.id, p.unit])).values()];
   const theirs = [...new Map(PHASES.flatMap((a) => expected[a]).map((u) => [u.id, u])).values()];
   const matrixAge: Phase = 3;
-  const matrix = { mine, theirs, age: matrixAge, values: mine.map((m) => theirs.map((t) => efficiency(m, t, Math.max(matrixAge, m.age ?? 2, t.age ?? 2) as Phase).value)) };
+  const matrix = { mine, theirs, age: matrixAge, values: mine.map((m) => theirs.map((t) => efficiency(m, t, Math.max(matrixAge, ageFor(m, you.id) ?? 2, ageFor(t, opp.id) ?? 2) as Phase).value)) };
 
   return { you, opp, favor, favorLabel, edges, opening, openingWhy: why, plan, landmarks, army, expected, threats, yourAdvantages, oppAdvantages, oppWeaknesses, matrix };
 }

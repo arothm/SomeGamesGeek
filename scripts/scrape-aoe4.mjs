@@ -21,7 +21,7 @@ const wiki = createWiki('https://ageofempires.fandom.com/api.php', CACHE);
 const slug = (s) =>
   s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/['’.]/g, '').replace(/&/g, ' ')
     .replace(/æ/g, 'ae').replace(/ð/g, 'd').replace(/ø/g, 'o').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const stripGame = (t) => t.replace(/\s*\(Age of Empires IV\)$/, '').trim();
+const stripGame = (t) => t.replace(/\s*\((?:Age of Empires IV|building)\)$/, '').trim();
 
 // ---------- images (resolved later by resolve-images.mjs) ----------
 const images = new Map(); // file -> {file, dest, width}
@@ -122,7 +122,10 @@ function tierLines(raw) {
     if (age && ageNum(age[1])) label = AGE_NAME[ageNum(age[1])];
     const sm = line.match(/<small>\s*\(([^)]*)\)/i);
     if (sm) label = sm[1].trim();
-    const txt = clean(line.replace(/<small>[\s\S]*?<\/small>/gi, '').replace(/\{\{AoE4Icon\|[^}]*\}\}/gi, '')).replace(/,/g, '');
+    let txt = clean(line.replace(/<small>[\s\S]*?<\/small>/gi, '').replace(/\{\{AoE4Icon\|[^}]*\}\}/gi, '')).replace(/,/g, '');
+    // Some pages write the label without <small>: "175 (Regular)", "120 (Mongols)".
+    const plain = !label && txt.match(/\(([^()]*[A-Za-z][^()]*)\)\s*$/);
+    if (plain) { label = plain[1].trim(); txt = txt.slice(0, plain.index); }
     const n = txt.match(/[+-]?\d+(?:\.\d+)?/);
     if (n) out.push({ label, v: parseFloat(n[0]) });
   }
@@ -130,16 +133,24 @@ function tierLines(raw) {
 }
 
 const TIER_WORDS = ['Vanguard', 'Early', 'Regular', 'Hardened', 'Veteran', 'Elite'];
-/** Tier labels of a unit, in order: from the HP line (the most complete), else the upgrade list. */
+/** Tier names in a label: "Vanguard and Regular" -> [Vanguard, Regular]; "Castle Age" -> [Castle Age]. */
+const tierWords = (label) =>
+  String(label ?? '').split(/\s*(?:,|\band\b|\/)\s*/i).map((s) => s.trim())
+    .map((s) => (ageNum(s) && /\b(dark|feudal|castle|imperial)\b/i.test(s) && !TIER_WORDS.includes(s) ? AGE_NAME[ageNum(s)] : s))
+    .filter((s) => TIER_WORDS.includes(s) || /^(Dark|Feudal|Castle|Imperial) Age$/.test(s));
+/** Tier labels of a unit, in order, gathered from every per-tier stat line. */
 function unitTiers(p) {
-  const fromHp = tierLines(p.HP).map((x) => x.label).filter(Boolean);
-  const named = fromHp.filter((l) => TIER_WORDS.includes(l) || /Age$/.test(l));
-  if (named.length > 1) return [...new Set(named)];
-  return [];
+  const found = new Set();
+  for (const k of ['HP', 'Armor', 'PierceArmor', 'MDamage', 'RDamage', 'SDamage']) for (const l of tierLines(p[k])) for (const t of tierWords(l.label)) found.add(t);
+  const named = [...found].filter((t) => TIER_WORDS.includes(t)).sort((a, b) => TIER_WORDS.indexOf(a) - TIER_WORDS.indexOf(b));
+  if (named.length > 1) return named;
+  const ages = [...found].filter((t) => / Age$/.test(t)).sort((a, b) => ageNum(a) - ageNum(b));
+  return ages.length > 1 ? ages : [];
 }
 
 /** Align [{label, v}] to the unit's tiers: a number if it does not vary, else one value per tier. */
-function align(lines, tiers) {
+/** `missing`: value for tiers before the first labelled line (a bonus that only starts at Veteran is 0 before it). */
+function align(lines, tiers, missing) {
   if (!lines.length) return undefined;
   if (lines.length === 1 || !tiers.length) return lines[0].v;
   const vals = [];
@@ -154,7 +165,9 @@ function align(lines, tiers) {
       });
     }
     if (!hit && /Age$/.test(t)) hit = [...lines].reverse().find((l) => l.label && /Age$/.test(l.label) && ageNum(l.label) <= ageNum(t));
-    const v = hit?.v ?? prev ?? lines.find((l) => !l.label)?.v ?? lines[0].v;
+    // An unlabeled line in a list with one line per tier is that tier's value ("210 (Regular)<br>255 (Veteran)<br>295").
+    if (!hit && lines.length === tiers.length && !lines[i].label) hit = lines[i];
+    const v = hit?.v ?? prev ?? (missing !== undefined && lines.every((l) => l.label) ? missing : undefined) ?? lines.find((l) => !l.label)?.v ?? lines[0].v;
     vals.push(v);
     prev = v;
   });
@@ -181,14 +194,21 @@ function parseBonus(raw, tiers) {
     if (age && ageNum(age[1])) label = AGE_NAME[ageNum(age[1])];
     const txt = clean(line.replace(/<small>[\s\S]*?<\/small>/gi, '').replace(/\{\{AoE4Icon\|[^}]*\}\}/gi, '')).replace(/,(?=\d)/g, '');
     const vs = txt.match(/\bvs\.?\s+(.+)$/i);
+    // "vs Light melee infantry +7 (Regular)": the number follows the target.
+    const after = vs?.[1].match(/\s([+-]?\d+(?:\.\d+)?)\s*$/);
+    if (after) vs[1] = vs[1].slice(0, after.index);
     if (vs) current = vs[1].split(/\s*(?:&|,|\band\b|\bor\b)\s*/i).map(normTarget).filter(Boolean);
-    const n = txt.replace(/\bvs\.?\s+.+$/i, '').match(/[+-]?\d+(?:\.\d+)?/);
+    const numPart = after ? after[1] : txt.replace(/\bvs\.?\s+.+$/i, '');
+    const n = numPart.match(/[+-]?\d+(?:\.\d+)?/);
     if (!n || !current?.length) continue;
     const key = current.join('|');
     if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push({ label, v: Math.abs(parseFloat(n[0])) });
+    // "+12/+15/+18": one value per tier, in tier order.
+    const slash = numPart.match(/[+-]?\d+(?:\.\d+)?(?:\s*\/\s*[+-]?\d+(?:\.\d+)?)+/)?.[0].split('/').map((x) => Math.abs(parseFloat(x)));
+    if (slash && slash.length === tiers.length) slash.forEach((v, i) => groups.get(key).push({ label: tiers[i], v }));
+    else groups.get(key).push({ label, v: Math.abs(parseFloat(n[0])) });
   }
-  return [...groups].map(([k, lines]) => ({ vs: k.split('|'), v: align(lines, tiers) }));
+  return [...groups].map(([k, lines]) => ({ vs: k.split('|'), v: align(lines, tiers, 0) }));
 }
 
 function cost(p) {
@@ -200,6 +220,28 @@ function cost(p) {
   return out;
 }
 const firstNum = (s) => tierLines(s)[0]?.v;
+
+const RESOURCES = [['food', 'Food'], ['wood', 'Wood'], ['gold', 'Gold'], ['stone', 'Stone'], ['oliveoil', 'OliveOil']];
+/** Lines labelled with a civ ("120 (Mongols)<br />240 (Golden Horde)"): that civ's cost where it differs. */
+function costByCiv(p, base) {
+  const out = {};
+  for (const [k, f] of RESOURCES) {
+    for (const l of tierLines(p[f])) {
+      const id = l.label && civIdOf(l.label);
+      if (id && l.v !== base[k]) (out[id] ??= { ...base })[k] = l.v;
+    }
+  }
+  return Object.keys(out).length ? out : undefined;
+}
+/** Same for a single number such as the train time. */
+function numByCiv(raw, base) {
+  const out = {};
+  for (const l of tierLines(raw)) {
+    const id = l.label && civIdOf(l.label);
+    if (id && l.v !== base) out[id] = l.v;
+  }
+  return Object.keys(out).length ? out : undefined;
+}
 
 /** Unit availability: explicit civs, or "All (except …)" minus the {{AoE4 Unit Availability}} replacements. */
 function availability(text, civField) {
@@ -233,7 +275,7 @@ function unitAge(raw) {
   }
   if (general) return general;
   if (!ages.length) return undefined;
-  const plain = ages.filter((x) => !/only|for/i.test(x.l));
+  const plain = ages.filter((x) => !/only|\bfor\b/i.test(x.l));
   return Math.min(...(plain.length ? plain : ages).map((x) => x.a));
 }
 /** Civs the Age field names, with the age they get the unit in ("Dark Age for Mongols and Golden Horde"). */
@@ -255,6 +297,12 @@ const earliestAge = (raw) => {
   const a = String(raw ?? '').split(BR).map((l) => ageNum(clean(l))).filter(Boolean);
   return a.length ? Math.min(...a) : undefined;
 };
+/** A technology's age at its own building: the French Royal Institute line ("Castle Age Royal Institute") is the exception. */
+const techAge = (raw) => {
+  const lines = String(raw ?? '').split(BR);
+  const own = lines.filter((l) => !/Royal Institute/i.test(l));
+  return unitAge((own.some((l) => ageNum(clean(l))) ? own : lines).join('<br />'));
+};
 
 const sectionText = (wt, re, max = 3000) => {
   const secs = sections(wt);
@@ -275,7 +323,7 @@ const quote = (wt) => {
   const q = findTemplates(wt).find((t) => t.name.toLowerCase() === 'quote');
   return q ? clean(q.positional[0] ?? '') : '';
 };
-const list = (s) => String(s ?? '').split(BR).map(clean).map((x) => x.replace(/\s*\(.*$/, '').trim()).filter(Boolean);
+const list = (s) => String(s ?? '').split(BR).map(clean).map((x) => x.replace(/\s*\(.*$/, '').replace(/\*+$/, '').trim()).filter(Boolean);
 
 // ---------- units ----------
 const units = [];
@@ -286,7 +334,8 @@ const techs = [];
 const techByTitle = new Map();
 const landmarkPages = new Set((bySection['Landmark'] ?? []).map((e) => resolveTitle(e.page)));
 
-function addUnit(title, wt, ib) {
+/** variant: a second infobox on the same page for other civs ({id, civs}). */
+function addUnit(title, wt, ib, variant) {
   const p = ib.params;
   const tiers = unitTiers(p);
   const name0 = (p.Name ? clean(p.Name) : '') || stripGame(title);
@@ -303,7 +352,7 @@ function addUnit(title, wt, ib) {
     };
   };
   const u = {
-    id: slug(stripGame(title)),
+    id: variant?.id ?? slug(stripGame(title)),
     name,
     wikiTitle: title,
     icon: img(iconFor.get(title) ?? firstImage(p.Image), 'units', 96),
@@ -313,10 +362,12 @@ function addUnit(title, wt, ib) {
     ageByCiv: civAges(p.Age),
     minAge: earliestAge(p.Age),
     ageNote: String(p.Age ?? '').split(BR).length > 1 ? clean(p.Age).replace(/\n/g, '; ') : undefined,
-    civs: availability(wt, p.Civilization),
+    civs: variant?.civs ?? availability(wt, p.Civilization),
     cost: cost(p),
+    costByCiv: costByCiv(p, cost(p)),
     pop: firstNum(p.Pop),
     trainTime: firstNum(p.Time),
+    trainTimeByCiv: numByCiv(p.Time, firstNum(p.Time)),
     trainedAt: list(p.Building),
     tiers,
     hp: align(tierLines(p.HP), tiers),
@@ -334,6 +385,7 @@ function addUnit(title, wt, ib) {
     abilities: list(p.Ability),
     limit: firstNum(p.Limit),
     batch: firstNum(p.Batch),
+    batchByCiv: numByCiv(p.Batch, firstNum(p.Batch)),
     description: quote(wt),
     overview: lead(wt),
     tactics: sectionText(wt, /^Tactics$|^Strategy$/i, 2600),
@@ -349,7 +401,8 @@ function addUnit(title, wt, ib) {
   for (const k of Object.keys(u.attacks)) if (!u.attacks[k]) delete u.attacks[k];
   for (const k of Object.keys(u)) if (u[k] === undefined || (Array.isArray(u[k]) && !u[k].length && !['civs', 'type', 'classes', 'tiers'].includes(k))) delete u[k];
   units.push(u);
-  unitByTitle.set(title, u);
+  if (!variant) unitByTitle.set(title, u);
+  return u;
 }
 
 function addBuilding(title, wt, ib) {
@@ -362,15 +415,17 @@ function addBuilding(title, wt, ib) {
     icon: img(iconFor.get(title) ?? firstImage(p.Image), 'buildings', 96),
     type,
     landmark: landmarkPages.has(title) || type.some((t) => /landmark|wonder/i.test(t)),
-    age: earliestAge(p.Age),
+    age: unitAge(p.Age),
     civs: availability(wt, p.Civilization),
     cost: cost(p),
+    costByCiv: costByCiv(p, cost(p)),
     hp: firstNum(p.HP),
     buildTime: firstNum(p.Time),
     use: clean(p.Use ?? '').split('\n').filter(Boolean),
     description: quote(wt),
     overview: lead(wt),
   };
+  if (!b.costByCiv) delete b.costByCiv;
   buildings.push(b);
   buildingByTitle.set(title, b);
 }
@@ -382,7 +437,7 @@ function addTech(title, wt, ib) {
     name: (p.Name ? clean(p.Name) : '') || stripGame(title),
     wikiTitle: title,
     icon: img(iconFor.get(title) ?? firstImage(p.Image), 'techs', 64),
-    age: earliestAge(p.Age),
+    age: techAge(p.Age),
     building: list(p.Building),
     civs: availability(wt, p.Civilization),
     cost: cost(p),
@@ -393,10 +448,44 @@ function addTech(title, wt, ib) {
   techByTitle.set(title, t);
 }
 
+/** Army boxes that describe the unit's own batch ("Composition = 6x Wynguard Footman") rather than a mercenary offer. */
+function withArmy(all, ib) {
+  const army = all.find((t) => /^Infobox army$/i.test(t.name) && t.params.Composition && !t.params.TrainReq);
+  if (!army || ib.params.Civilization) return ib;
+  const a = army.params;
+  const batch = parseInt(clean(a.Composition).match(/(\d+)\s*x/i)?.[1] ?? '1', 10);
+  const pop = firstNum(a.Population);
+  const merged = { Civilization: a.Available ?? a.Civilization, Building: a.Building, Time: a.Time, Batch: String(batch) };
+  for (const [, f] of RESOURCES) if (a[f]) merged[f] = a[f];
+  if (pop) merged.Pop = String(pop / batch);
+  return { ...ib, params: { ...merged, ...ib.params } };
+}
+
+/** Extra unit infoboxes for other playable civs (Shinobi has a Sengoku Daimyo box), not old iterations or campaign versions. */
+function unitVariants(title, wt, boxes, main) {
+  for (const box of boxes.slice(1)) {
+    const heading = [...wt.slice(0, box.start).matchAll(/^=+\s*(.+?)\s*=+\s*$/gm)].at(-1)?.[1] ?? '';
+    if (/iteration|campaign|crusader/i.test(heading)) continue;
+    const civs = [...civsIn(box.params.Civilization ?? '')].filter((c) => !main.civs.includes(c));
+    if (!civs.length || civs.length !== civsIn(box.params.Civilization ?? '').size) continue;
+    const v = addUnit(title, '', { ...box, params: { ...main._params, ...box.params } }, { id: `${main.id}-${civs.join('-')}`, civs });
+    v.name = `${main.name} (${civs.map((c) => civList.find((x) => x.id === c)?.entry.label ?? c).join(', ')})`;
+    for (const k of ['description', 'overview', 'tactics']) if (!v[k] && main[k]) v[k] = main[k];
+  }
+}
+
 function ingest(title, wt) {
-  const ib = findTemplates(wt).find((t) => /^(Infobox AoE4 unit|Infobox building|Techbox)$/i.test(t.name));
+  const all = findTemplates(wt);
+  let ib = all.find((t) => /^(Infobox AoE4 unit|Infobox building|Techbox)$/i.test(t.name));
   if (!ib) return;
-  if (/^Infobox AoE4 unit$/i.test(ib.name)) { if (!unitByTitle.has(title)) addUnit(title, wt, ib); }
+  if (/^Infobox AoE4 unit$/i.test(ib.name)) {
+    if (unitByTitle.has(title)) return;
+    ib = withArmy(all, ib);
+    const main = addUnit(title, wt, ib);
+    main._params = ib.params;
+    unitVariants(title, wt, all.filter((t) => /^Infobox AoE4 unit$/i.test(t.name)), main);
+    delete main._params;
+  }
   else if (/^Infobox building$/i.test(ib.name)) { if (!buildingByTitle.has(title)) addBuilding(title, wt, ib); }
   else if (!techByTitle.has(title)) addTech(title, wt, ib);
 }
@@ -431,6 +520,32 @@ function sectionGroup(wt, re) {
   return out;
 }
 
+/** "{{#lsth:Page|Section}}": that page's section, as the wiki transcludes it. */
+function transclude(body) {
+  return body.replace(/\{\{#lsth:([^|}]+)\|([^}]+)\}\}/g, (all, pg, sec) => {
+    const src = (civPages.get(pg.trim()) ?? pageByFinal.get(resolveTitle(pg.trim())))?.wikitext;
+    return (src && sections(src).find((x) => x.title === clean(sec).trim())?.body) ?? all;
+  });
+}
+
+/** The text after a unique technology's name: "([[Barracks]]) - effect" or "- effect ([[University]])". */
+function techBullet(rest) {
+  let r = clean(rest).replace(/\n/g, ' ').trim().replace(/^[\s:–-]+/, '');
+  let at = '';
+  // A building in brackets, never a counter like "(1/3)".
+  const lead = r.match(/^\(([^()\d]+)\)/);
+  const tail = r.match(/\(([^()\d]+)\)\s*\.?\s*$/);
+  if (lead) { at = lead[1]; r = r.slice(lead[0].length); }
+  else if (tail) { at = tail[1]; r = r.slice(0, tail.index); }
+  return { at: at.trim(), note: r.replace(/^[\s:–-]+/, '').trim() };
+}
+
+/** The page a list bullet starts with: "* {{4icons|Name}} …", "* [[File:…]] [[Page|Name]] …" or "* [[Page]] …". */
+function bulletPage(raw) {
+  if (/^\*+\s*\{\{4icons/i.test(raw)) return pageOf(icons(raw)[0]);
+  return raw.match(/^\*+\s*(?:\[\[(?:File|Image):[^\]]*\]\]\s*)?\[\[([^\]|#]+)/i)?.[1].trim();
+}
+
 const missingRefs = new Set();
 for (const { id, entry } of civList) {
   const title = pageOf(entry);
@@ -448,7 +563,7 @@ for (const { id, entry } of civList) {
   }
   const start = sectionGroup(wt, /Civilization bonuses/i).find((s) => /Starting resources/i.test(s.title));
   const startT = start && findTemplates(start.body).find((t) => t.name.toLowerCase() === 'resources');
-  const startingResources = startT ? Object.fromEntries(Object.entries(startT.params).map(([k, v]) => [k.toLowerCase(), parseFloat(v.replace(/,/g, ''))])) : undefined;
+  const startingResources = startT ? Object.fromEntries(Object.entries(startT.params).map(([k, v]) => [k.toLowerCase(), parseFloat(clean(v).replace(/,/g, ''))])) : undefined;
 
   // Landmarks, grouped by the age they are built in (a "Dark Age" landmark advances you to Feudal).
   const landmarks = [];
@@ -481,18 +596,30 @@ for (const { id, entry } of civList) {
 
   const uniqueUnitPages = new Set();
   for (const e of icons(p.Unit)) uniqueUnitPages.add(pageOf(e));
-  for (const s of sectionGroup(wt, /Unique units/i)) for (const raw of s.body.split('\n')) if (/^\*/.test(raw)) for (const e of icons(raw).slice(0, 1)) uniqueUnitPages.add(pageOf(e));
+  for (const s of sectionGroup(wt, /Unique units/i)) for (const raw of s.body.split('\n')) if (/^\*/.test(raw)) uniqueUnitPages.add(bulletPage(raw));
   const uniqueTechs = [];
   for (const s of sectionGroup(wt, /Unique technolog/i)) {
-    for (const raw of s.body.split('\n')) {
+    // Mongols: "Improved technologies" lists the standard techs that have no improved version.
+    if (/^Improved technologies$/i.test(s.title)) continue;
+    for (const raw of transclude(s.body).split('\n')) {
+      // "* {{4icons|Name}} …" or "* [[File:…]] [[Page|Name]] …"
       const m = raw.match(/^\*\s*\{\{4icons\|([^|}]+)[^}]*\}\}\s*(.*)$/);
-      if (!m) continue;
-      const e = reg(m[1]);
-      uniqueTechs.push({ page: pageOf(e) ?? m[1], name: e?.label ?? m[1], at: clean(m[2]).replace(/^[\s(:–-]+|\)\s*$/g, '').replace(/\n/g, ' ') });
+      const f = !m && raw.match(/^\*\s*\[\[File:[^\]]*\]\]\s*\[\[([^\]|]+)(?:\|([^\]]+))?\]\]\s*(.*)$/);
+      const t = m ? { page: pageOf(reg(m[1])) ?? m[1], name: reg(m[1])?.label ?? m[1], ...techBullet(m[2]) }
+        : f ? { page: f[1].trim(), name: (f[2] ?? f[1]).trim(), ...techBullet(f[3]) } : null;
+      if (!t) continue;
+      if (!t.at) t.at = s.title.match(/^Technologies at the (.+)$/i)?.[1] ?? '';
+      // Listed twice (Golden Horde's Battlefield Salvage): one row, both descriptions.
+      const dup = uniqueTechs.find((x) => x.name === t.name);
+      if (!dup) uniqueTechs.push(t);
+      else {
+        dup.at ||= t.at;
+        if (t.note && !dup.note.includes(t.note)) dup.note = [dup.note, t.note].filter(Boolean).join(' ');
+      }
     }
   }
   const uniqueBuildingPages = new Set(icons(p.Building).map(pageOf));
-  for (const s of sectionGroup(wt, /Unique buildings/i)) for (const raw of s.body.split('\n')) if (/^\*/.test(raw)) for (const e of icons(raw).slice(0, 1)) uniqueBuildingPages.add(pageOf(e));
+  for (const s of sectionGroup(wt, /Unique buildings/i)) for (const raw of s.body.split('\n')) if (/^\*/.test(raw)) uniqueBuildingPages.add(bulletPage(raw));
   for (const t of [...uniqueUnitPages, ...uniqueBuildingPages, ...uniqueTechs.map((u) => u.page)]) if (t && !pageByFinal.has(t)) missingRefs.add(t);
 
   const strengths = sectionGroup(wt, /^Strengths$/i).flatMap((s) => {
@@ -540,7 +667,7 @@ for (const c of civs) {
   c.uniqueUnits = [...new Set(uu.map((u) => u.id))];
   for (const u of uu) if (!u.civs.includes(c.id)) u.civs.push(c.id);
   c.uniqueBuildings = [...new Set(c.uniqueBuildingPages.map(resolveTitle).map((t) => buildingByTitle.get(t)?.id).filter(Boolean))];
-  c.uniqueTechs = c.uniqueTechs.map((t) => ({ id: techByTitle.get(resolveTitle(t.page))?.id, name: t.name, at: t.at }));
+  c.uniqueTechs = c.uniqueTechs.map((t) => ({ id: techByTitle.get(resolveTitle(t.page))?.id, name: t.name, at: t.at, note: t.note || undefined }));
   for (const g of c.landmarks) for (const it of g.items) {
     const t = resolveTitle(it.page ?? '');
     const b = buildingByTitle.get(t);
@@ -552,6 +679,12 @@ for (const c of civs) {
   delete c.uniqueBuildingPages;
 }
 for (const c of civs) {
+  // "Shared with the Japanese: * {{4icons|Oda Tactics}}": the parent civ's row has the building and effect.
+  const parentTechs = civs.find((x) => x.id === c.parent)?.uniqueTechs ?? [];
+  for (const t of c.uniqueTechs) {
+    const p = !t.at && parentTechs.find((x) => x.name === t.name);
+    if (p) { t.at = p.at; t.note ??= p.note; }
+  }
   if (!c.landmarks.length && c.landmarksFrom) c.landmarks = civs.find((x) => x.id === c.landmarksFrom)?.landmarks ?? [];
   delete c.landmarksFrom;
   // Some pages head each group with the age it leads to rather than the age it is built in.
@@ -570,6 +703,9 @@ for (const c of civs) c.units = units.filter((u) => u.civs.includes(c.id)).map((
 
 // Duplicate ids (two pages, one slug) would break routing: keep the first.
 const dedupe = (arr) => { const seen = new Set(); return arr.filter((x) => (seen.has(x.id) ? false : (seen.add(x.id), true))); };
+// Two pages, one infobox name ("Militia" for the Militia Halberdier and Militia Handcannoneer): use the page names.
+const byName = Map.groupBy(units, (u) => u.name);
+for (const [, same] of byName) if (new Set(same.map((u) => u.wikiTitle)).size > 1) for (const u of same) u.name = stripGame(u.wikiTitle);
 const outUnits = dedupe(units).sort((a, b) => a.name.localeCompare(b.name));
 const outBuildings = dedupe(buildings).sort((a, b) => a.name.localeCompare(b.name));
 const outTechs = dedupe(techs).sort((a, b) => a.name.localeCompare(b.name));

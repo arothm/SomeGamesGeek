@@ -25,8 +25,11 @@ export interface Unit {
   ageNote?: string;
   civs: string[];
   cost: Cost;
+  /** Civs whose price differs from `cost` (the wiki lists one line per civ). */
+  costByCiv?: Record<string, Cost>;
   pop?: number;
   trainTime?: number;
+  trainTimeByCiv?: Record<string, number>;
   trainedAt?: string[];
   /** Tier names (Early, Regular, Veteran, Elite… or ages). */
   tiers: string[];
@@ -42,6 +45,7 @@ export interface Unit {
   abilities?: string[];
   limit?: number;
   batch?: number;
+  batchByCiv?: Record<string, number>;
   description?: string;
   overview?: string;
   tactics?: string;
@@ -58,6 +62,7 @@ export interface Building {
   age?: number;
   civs: string[];
   cost: Cost;
+  costByCiv?: Record<string, Cost>;
   hp?: number;
   buildTime?: number;
   use: string[];
@@ -101,6 +106,6 @@ export interface Civ {
   landmarks: { age: string | null; items: LandmarkOption[] }[];
   uniqueUnits: string[];
   uniqueBuildings: string[];
-  uniqueTechs: { id?: string; name: string; at: string }[];
+  uniqueTechs: { id?: string; name: string; /** Building, as the civ page names it. */ at: string; /** The civ page's one-line description. */ note?: string }[];
   units: string[];
 }

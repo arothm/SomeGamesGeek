@@ -64,7 +64,7 @@ function bestStrike(a: Unit, b: Unit, age: number): Strike {
   return opts.sort((x, y) => y.dps - x.dps)[0] ?? { kind: 'melee', hit: 0, dps: 0, bonus: [] };
 }
 
-const unitCost = (u: Unit) => {
+export const unitCost = (u: Unit) => {
   const c = u.cost;
   // Gold and stone are scarcer than food and wood.
   const v = (c.food ?? 0) + (c.wood ?? 0) + 1.1 * ((c.gold ?? 0) + (c.stone ?? 0) + (c.oliveoil ?? 0));
@@ -90,7 +90,8 @@ const cache = new Map<string, Efficiency>();
  * more of it per resource spent. Range adds free volleys against slow melee units and in ranged duels.
  */
 export function efficiency(a: Unit, b: Unit, age: number): Efficiency {
-  const key = `${a.id}>${b.id}@${age}`;
+  // Keyed by price too: a civ may pay a different price for the same unit (see forCiv).
+  const key = `${a.id}:${unitCost(a)}>${b.id}:${unitCost(b)}@${age}`;
   const hit = cache.get(key);
   if (hit) return hit;
   const ab = bestStrike(a, b, age), ba = bestStrike(b, a, age);
