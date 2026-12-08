@@ -29,6 +29,12 @@ const FmPets = lazy(() => import('./games/forgemaster/pages/PetsPage'));
 const FmMounts = lazy(() => import('./games/forgemaster/pages/MountsPage'));
 const FmSkills = lazy(() => import('./games/forgemaster/pages/SkillsPage'));
 const FmCompare = lazy(() => import('./games/forgemaster/pages/ComparePage'));
+const FmMyBuild = lazy(() => import('./games/forgemaster/pages/MyBuildPage'));
+const AccountPage = lazy(() => import('./pages/AccountPage'));
+const PricingPage = lazy(() => import('./pages/legal/LegalPages').then((m) => ({ default: m.PricingPage })));
+const TermsPage = lazy(() => import('./pages/legal/LegalPages').then((m) => ({ default: m.TermsPage })));
+const PrivacyPage = lazy(() => import('./pages/legal/LegalPages').then((m) => ({ default: m.PrivacyPage })));
+const RefundsPage = lazy(() => import('./pages/legal/LegalPages').then((m) => ({ default: m.RefundsPage })));
 
 export default function App() {
   return (
@@ -61,7 +67,13 @@ export default function App() {
           <Route path="/forgemaster/pets" element={<FmPets />} />
           <Route path="/forgemaster/mounts" element={<FmMounts />} />
           <Route path="/forgemaster/skills" element={<FmSkills />} />
+          <Route path="/forgemaster/build" element={<FmMyBuild />} />
           <Route path="/forgemaster/compare" element={<FmCompare />} />
+          <Route path="/account" element={<AccountPage />} />
+          <Route path="/pricing" element={<PricingPage />} />
+          <Route path="/terms" element={<TermsPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/refunds" element={<RefundsPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

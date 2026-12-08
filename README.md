@@ -134,16 +134,33 @@ What it doesn't take: the site's written guides (tips, strengths and weaknesses)
 - `engine/matchup.ts` scores lane and game phases from the differences between the two kits, adds the classic class counters, then weighs in WR-META: the threat level each champion's page gives the other (averaged from both pages) and the win-rate gap this patch. Every term is antisymmetric, so A vs B is the mirror of B vs A. It writes the plan, the advantages (WR-META's points first), the weaknesses and the threats.
 - `engine/build.ts` starts from WR-META's current build for the lane, else the wiki's best-fitting recommended loadout, else an archetype template. It then adapts the boots, enchant, anti-heal, defensive and penetration items, the secondary rune and the summoner spells to the opponent, explaining each change.
 
-## Forge Master build saving (server)
+## Accounts and memberships (server)
 
-Build Compare can save a build online under a username and a 6-digit PIN (no email). That needs `server/index.mjs`, a dependency-free Node 18+ server: `POST /api/fm/save` and `POST /api/fm/load`, one JSON file per username in `DATA_DIR`.
+The site has one account system for every game: a username and a 6-digit PIN, no email (`src/account/`, header button, `/account` page). It needs `server/index.mjs`, a dependency-free Node 18+ server. Each account is one JSON file in `DATA_DIR/accounts/` holding the PIN hash, a little saved data per game (`GET`/`PUT /api/data/<game>`) and the membership state. The API is listed at the top of the file.
 
-- PINs are stored only as salted scrypt hashes. The first save claims a username; a forgotten PIN can't be reset.
-- 6 digits can be brute-forced, so the server limits it: 5 wrong PINs lock that username for 15 minutes (doubling each time, up to a day), one IP gets 20 wrong PINs an hour and 10 new usernames a day, and 60 requests a minute.
+- PINs are stored only as salted scrypt hashes; a forgotten PIN can't be reset. Changing the PIN signs out every other device.
+- 6 digits can be brute-forced, so the server limits it: 5 wrong PINs lock that username for 15 minutes (doubling each time, up to a day), one IP gets 20 wrong PINs an hour, 10 new accounts a day and 60 requests a minute.
+- Sign-in is an HttpOnly, SameSite=Lax cookie signed with `SESSION_SECRET` (made and kept in `DATA_DIR/session-secret` when not set). Writes must be JSON, so other sites can't post forms to it.
+- Old Forge Master saves (`DATA_DIR/fm-builds/`) become accounts the first time their owner signs in with the same username and PIN.
 
 Locally, run `npm run server` next to `npm run dev` (Vite proxies `/api` to port 8787).
 
-On a VPS, build the site, run the server behind your web server, and set `TRUST_PROXY=1` so the limits see the real client IP:
+### Memberships (Paddle)
+
+Members-only features sit behind `<Members>` (`src/account/Members.tsx`) and, for saved data, `MEMBERS_ONLY_DATA` in the server. Today that is Forge Master's My Build. While Paddle isn't configured, memberships are off and those features are open to everyone.
+
+To turn them on:
+
+1. `node scripts/paddle-setup.mjs --key-file=/path/to/key.txt --site=https://your-domain` shows what it will make: the "SomeGamesGeek Membership" product, a USD monthly price with tax added on top (`--amount=199` cents by default, which leaves about $1.39 a month after Paddle's 5% + 50¢) and a webhook to `https://your-domain/api/paddle/webhook`. Add `--yes` to make them. It writes `PADDLE_PRICE_ID`, `PADDLE_WEBHOOK_SECRET` and `PADDLE_PRICE_LABEL` to `DATA_DIR/server.env` and prints no secrets.
+2. In the Paddle dashboard: make a client-side token (Developer tools > Authentication) and add `PADDLE_CLIENT_TOKEN=...` to `server.env`; set the default payment link to `https://your-domain/account`; get the domain approved (Paddle wants pricing, terms, privacy and refund pages).
+3. Give the server the API key, either `PADDLE_API_KEY=...` in `server.env` or `PADDLE_API_KEY_FILE=/path/to/key.txt` (a leading `API Key:` label is ignored). Keep the key out of git and out of the site. Sandbox or live follows the key's prefix.
+4. Restart; the log says `Memberships on (Paddle live)`.
+
+Checkout opens Paddle's overlay with the account name as custom data. The server then checks the transaction with Paddle, and webhooks keep the state current (renewal, cancel, failed payment). "Manage membership" opens Paddle's customer portal.
+
+### On a VPS
+
+Build the site, run the server behind your web server, and set `TRUST_PROXY=1` so the limits see the real client IP and the cookie gets `Secure`:
 
 ```sh
 npm ci && npm run build
@@ -155,7 +172,9 @@ nginx, next to the existing static site:
 ```nginx
 location /api/ {
     proxy_pass http://127.0.0.1:8787;
+    proxy_set_header Host $host;
     proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
     client_max_body_size 256k;
 }
 ```

@@ -77,6 +77,7 @@ export const GAMES: GameShell[] = [
       { to: '/forgemaster/pets', label: 'Pets' },
       { to: '/forgemaster/mounts', label: 'Mounts' },
       { to: '/forgemaster/skills', label: 'Skills' },
+      { to: '/forgemaster/build', label: 'My Build' },
       { to: '/forgemaster/compare', label: 'Build Compare', cta: true },
     ],
     credit: <>Forge Master is © Lessmore. Not endorsed by Lessmore.</>,
