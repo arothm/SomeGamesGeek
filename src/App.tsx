@@ -23,6 +23,12 @@ const WrItems = lazy(() => import('./games/wildrift/pages/ItemsPage'));
 const WrRunes = lazy(() => import('./games/wildrift/pages/RunesPage'));
 const WrMatchup = lazy(() => import('./games/wildrift/pages/MatchupPage'));
 const WrCounters = lazy(() => import('./games/wildrift/pages/CountersPage'));
+const FmHub = lazy(() => import('./games/forgemaster/pages/Hub'));
+const FmItems = lazy(() => import('./games/forgemaster/pages/ItemsPage'));
+const FmPets = lazy(() => import('./games/forgemaster/pages/PetsPage'));
+const FmMounts = lazy(() => import('./games/forgemaster/pages/MountsPage'));
+const FmSkills = lazy(() => import('./games/forgemaster/pages/SkillsPage'));
+const FmCompare = lazy(() => import('./games/forgemaster/pages/ComparePage'));
 
 export default function App() {
   return (
@@ -50,6 +56,12 @@ export default function App() {
           <Route path="/wildrift/runes" element={<WrRunes />} />
           <Route path="/wildrift/1v1" element={<WrMatchup />} />
           <Route path="/wildrift/counters" element={<WrCounters />} />
+          <Route path="/forgemaster" element={<FmHub />} />
+          <Route path="/forgemaster/items" element={<FmItems />} />
+          <Route path="/forgemaster/pets" element={<FmPets />} />
+          <Route path="/forgemaster/mounts" element={<FmMounts />} />
+          <Route path="/forgemaster/skills" element={<FmSkills />} />
+          <Route path="/forgemaster/compare" element={<FmCompare />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

@@ -14,7 +14,8 @@
     "scrape:aoe4": "node scripts/scrape-aoe4.mjs && node scripts/resolve-images.mjs aoe4",
     "icons:aoe4": "node scripts/extract-aoe4-icons.mjs && node scripts/resolve-images.mjs aoe4",
     "scrape:wildrift": "node scripts/scrape-wildrift.mjs && node scripts/resolve-images.mjs wildrift",
-    "scrape:wrmeta": "node scripts/scrape-wrmeta.mjs"
+    "scrape:wrmeta": "node scripts/scrape-wrmeta.mjs",
+    "scrape:forgemaster": "node scripts/scrape-forgemaster.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

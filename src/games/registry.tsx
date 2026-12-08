@@ -58,6 +58,22 @@ export const GAMES: GameShell[] = [
     ],
     credit: <>League of Legends: Wild Rift and its images are © Riot Games. Not endorsed by Riot Games.</>,
   },
+  {
+    id: 'forgemaster',
+    title: 'Forge Master',
+    fullTitle: 'Forge Master: Idle RPG',
+    genre: 'Mobile idle RPG',
+    mark: '⚒',
+    nav: [
+      { to: '/forgemaster', label: 'Overview', end: true },
+      { to: '/forgemaster/items', label: 'Items' },
+      { to: '/forgemaster/pets', label: 'Pets' },
+      { to: '/forgemaster/mounts', label: 'Mounts' },
+      { to: '/forgemaster/skills', label: 'Skills' },
+      { to: '/forgemaster/compare', label: 'Build Compare', cta: true },
+    ],
+    credit: <>Forge Master is © Lessmore. Not endorsed by Lessmore.</>,
+  },
 ];
 
 const LAST_GAME = 'sgg:last-game';
