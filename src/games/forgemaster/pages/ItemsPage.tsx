@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ages, ASCENSION_NAMES, gearSubs, items, itemStats, rules, SLOT_NAMES, slots, type Slot } from '../data';
-import { AgeTag, Dmg, Hero, Hp } from '../components/Bits';
+import { AgeTag, Dmg, Hero, Hp, Named } from '../components/Bits';
 
 export default function ItemsPage() {
   const [params, setParams] = useSearchParams();
@@ -53,7 +53,7 @@ export default function ItemsPage() {
               const s = itemStats(it, level, asc);
               return (
                 <tr key={it.id}>
-                  <td><strong>{it.name}</strong></td>
+                  <td><Named kind="items" id={it.id} name={it.name} /></td>
                   <td>{SLOT_NAMES[it.slot]}</td>
                   <td><AgeTag age={it.age} /></td>
                   <td><Dmg v={s.damage} /></td>

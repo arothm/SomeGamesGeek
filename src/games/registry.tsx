@@ -7,7 +7,10 @@ export interface GameShell {
   /** Full name for the game menu. */
   fullTitle: string;
   genre: string;
+  /** Text mark, shown when the icon is missing. */
   mark: string;
+  /** The game's own app icon (scripts/extract-game-marks.mjs). */
+  icon?: string;
   nav: { to: string; label: string; end?: boolean; cta?: boolean }[];
   credit: ReactNode;
 }
@@ -16,6 +19,7 @@ export interface GameShell {
 export const GAMES: GameShell[] = [
   {
     id: 'aoe3de',
+    icon: '/img/marks/aoe3de.webp',
     title: 'AoE III: DE',
     fullTitle: 'Age of Empires III: Definitive Edition',
     genre: 'Real-time strategy',
@@ -30,6 +34,7 @@ export const GAMES: GameShell[] = [
   },
   {
     id: 'aoe4',
+    icon: '/img/marks/aoe4.webp',
     title: 'AoE IV',
     fullTitle: 'Age of Empires IV',
     genre: 'Real-time strategy',
@@ -44,6 +49,7 @@ export const GAMES: GameShell[] = [
   },
   {
     id: 'wildrift',
+    icon: '/img/marks/wildrift.webp',
     title: 'Wild Rift',
     fullTitle: 'League of Legends: Wild Rift',
     genre: 'Mobile MOBA',
@@ -60,6 +66,7 @@ export const GAMES: GameShell[] = [
   },
   {
     id: 'forgemaster',
+    icon: '/img/marks/forgemaster.webp',
     title: 'Forge Master',
     fullTitle: 'Forge Master: Idle RPG',
     genre: 'Mobile idle RPG',

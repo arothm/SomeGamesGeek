@@ -1,11 +1,30 @@
+import Img from '../../../components/Img';
 import { ages, fmt, RARITY_NAMES, type Rarity } from '../data';
+
+export type IconKind = 'items' | 'pets' | 'mounts' | 'skills' | 'ages' | 'slots';
+
+/** A game icon (extracted from the game by scripts/extract-forgemaster-icons.mjs), with an initials fallback. */
+export function Icon({ kind, id, alt, size = 32, r }: { kind: IconKind; id: string; alt: string; size?: number; r?: Rarity }) {
+  return (
+    <span className={`fm-icon ${r ? `fm-icon-${r}` : ''}`} style={{ width: size, height: size }}>
+      <Img src={`/img/forgemaster/${kind}/${id}.webp`} alt={alt} size={size} />
+    </span>
+  );
+}
+
+/** Icon followed by a bold name, for the first table column. */
+export function Named({ kind, id, name, r }: { kind: IconKind; id: string; name: string; r?: Rarity }) {
+  return <span className="fm-named"><Icon kind={kind} id={id} alt={name} r={r} /><strong>{name}</strong></span>;
+}
 
 export function RarityTag({ r }: { r: Rarity }) {
   return <span className={`fm-r fm-r-${r}`}>{RARITY_NAMES[r]}</span>;
 }
 
 export function AgeTag({ age }: { age: number }) {
-  return <span className="fm-age">{ages[age]?.name ?? '—'}</span>;
+  const a = ages[age];
+  if (!a) return <span className="fm-age">—</span>;
+  return <span className="fm-age"><Icon kind="ages" id={a.id} alt="" size={16} />{a.name}</span>;
 }
 
 /** Damage and Health, colour-coded, for table cells. */

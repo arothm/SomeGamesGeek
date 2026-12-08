@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ages, data, fmt, items, mounts, pets, rules, skills } from '../data';
-import { RarityTag } from '../components/Bits';
+import { Icon, RarityTag } from '../components/Bits';
 
 const topBy = <T extends { topUse: number }>(xs: T[]) => [...xs].filter((x) => x.topUse > 0).sort((a, b) => b.topUse - a.topUse);
 
@@ -48,7 +48,7 @@ export default function Hub() {
           <div className="panel">
             <h3>Pets the top players use</h3>
             <p className="muted small">Equipped by the #1 player of each of {top} servers.</p>
-            <ul>{topBy(pets).map((p) => <li key={p.id}>{p.name} <RarityTag r={p.rarity} /> <span className="muted">· {p.topUse} of {top}</span></li>)}</ul>
+            <ul className="fm-icon-list">{topBy(pets).map((p) => <li key={p.id}><Icon kind="pets" id={p.id} alt="" size={28} r={p.rarity} />{p.name} <RarityTag r={p.rarity} /> <span className="muted">· {p.topUse} of {top}</span></li>)}</ul>
           </div>
           <div className="panel">
             <h3>Mounts the top players use</h3>
@@ -56,7 +56,7 @@ export default function Hub() {
               Equipped by the #1 player of each of {top} servers.
               {data.meta.meleeShare && <> {data.meta.meleeShare.melee} of {data.meta.meleeShare.of} of them fight with a melee weapon.</>}
             </p>
-            <ul>{topBy(mounts).map((p) => <li key={p.id}>{p.name} <RarityTag r={p.rarity} /> <span className="muted">· {p.topUse} of {top}</span></li>)}</ul>
+            <ul className="fm-icon-list">{topBy(mounts).map((p) => <li key={p.id}><Icon kind="mounts" id={p.id} alt="" size={28} r={p.rarity} />{p.name} <RarityTag r={p.rarity} /> <span className="muted">· {p.topUse} of {top}</span></li>)}</ul>
           </div>
         </section>
       )}

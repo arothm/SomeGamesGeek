@@ -1,6 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import GameSwitcher from './GameSwitcher';
+import GameMark from './GameMark';
 import { gameForPath, rememberGame } from '../games/registry';
 
 export default function Layout({ children }: { children: ReactNode }) {
@@ -20,7 +21,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     <div className={`app theme-${theme}`}>
       <header className="topbar">
         <Link to={game ? `/${game.id}` : '/'} className="brand">
-          <span className="brand-mark">{game?.mark ?? '◈'}</span> SomeGames<span className="accent">Geek</span>
+          {game ? <GameMark game={game} className="brand-mark" /> : <span className="brand-mark">◈</span>} SomeGames<span className="accent">Geek</span>
         </Link>
         <GameSwitcher current={game} />
         {game && (

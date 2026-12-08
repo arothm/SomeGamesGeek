@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { GAMES, type GameShell } from '../games/registry';
+import GameMark from './GameMark';
 
 /** Header dropdown that picks the game. Each entry previews its game's own theme. */
 export default function GameSwitcher({ current }: { current?: GameShell }) {
@@ -60,7 +61,7 @@ export default function GameSwitcher({ current }: { current?: GameShell }) {
               aria-current={g.id === current?.id ? 'true' : undefined}
               onClick={() => setOpen(false)}
             >
-              <span className="game-menu-mark" aria-hidden="true">{g.mark}</span>
+              <GameMark game={g} className="game-menu-mark" />
               <span className="game-menu-text">
                 <strong>{g.fullTitle}</strong>
                 <small>{g.genre}</small>

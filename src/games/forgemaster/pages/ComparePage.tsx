@@ -9,7 +9,7 @@ import {
   type SkillPiece, type Stats, type SubRoll,
 } from '../engine/build';
 import { simulate } from '../engine/sim';
-import { Hero, RarityTag } from '../components/Bits';
+import { Hero, Icon, RarityTag } from '../components/Bits';
 
 const BUILD_KEY = 'fm:build';
 const CAND_KEY = 'fm:candidate';
@@ -172,7 +172,7 @@ export default function ComparePage() {
             const it = g && itemById.get(g.item);
             return (
               <div key={slot} className="fm-row">
-                <span className="fm-row-label">{SLOT_NAMES[slot]}</span>
+                <span className="fm-row-label">{it ? <Icon kind="items" id={it.id} alt="" size={30} /> : <Icon kind="slots" id={slot} alt="" size={30} />}{SLOT_NAMES[slot]}</span>
                 <ItemSelect slot={slot} value={g?.item ?? ''} onChange={(id) => upd((b) => {
                   if (!id) delete b.gear[slot];
                   else b.gear[slot] = { item: id, level: g?.level ?? 1, subs: (g?.subs ?? []).slice(0, gearSubs(itemById.get(id)!)) };
@@ -189,7 +189,7 @@ export default function ComparePage() {
             const pet = p && petById.get(p.pet);
             return (
               <div key={i} className="fm-row">
-                <span className="fm-row-label">Pet {i + 1}</span>
+                <span className="fm-row-label">{pet && <Icon kind="pets" id={pet.id} alt="" size={30} r={pet.rarity} />}Pet {i + 1}</span>
                 <PieceSelect list={pets} value={p?.pet ?? ''} label={`Pet ${i + 1}`} empty="Empty" onChange={(id) => upd((b) => {
                   b.pets[i] = id ? { pet: id, level: p?.level ?? 1, subs: (p?.subs ?? []).slice(0, petSubs(petById.get(id)!.rarity)) } : null;
                 })} />
@@ -206,7 +206,7 @@ export default function ComparePage() {
             const mount = m && mountById.get(m.mount);
             return (
               <div className="fm-row">
-                <span className="fm-row-label">Mount</span>
+                <span className="fm-row-label">{mount && <Icon kind="mounts" id={mount.id} alt="" size={30} r={mount.rarity} />}Mount</span>
                 <PieceSelect list={mounts} value={m?.mount ?? ''} label="Mount" empty="None" onChange={(id) => upd((b) => {
                   b.mount = id ? { mount: id, level: m?.level ?? 1, subs: (m?.subs ?? []).slice(0, petSubs(mountById.get(id)!.rarity)) } : null;
                 })} />
@@ -222,7 +222,7 @@ export default function ComparePage() {
             const sk = p && skillById.get(p.skill);
             return (
               <div key={i} className="fm-row">
-                <span className="fm-row-label">Skill {i + 1}</span>
+                <span className="fm-row-label">{sk && <Icon kind="skills" id={sk.id} alt="" size={30} r={sk.rarity} />}Skill {i + 1}</span>
                 <PieceSelect list={skills} value={p?.skill ?? ''} label={`Skill ${i + 1}`} empty="Empty" onChange={(id) => upd((b) => { b.skills[i] = id ? { skill: id, level: p?.level ?? 1 } : null; })} />
                 {p ? <LevelInput value={p.level} max={MAX_SKILL_LEVEL} label={`Skill ${i + 1} level`} onChange={(v) => upd((b) => { b.skills[i]!.level = v; })} /> : <span />}
                 {sk && <span className="fm-row-stat"><RarityTag r={sk.rarity} /> {skillLine(sk.id, p!.level, build.asc.skills)}</span>}

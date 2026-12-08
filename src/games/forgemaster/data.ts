@@ -1,5 +1,7 @@
 // Forge Master game data (scraped into data/game.json) and the stat formulas every page shares.
 import raw from './data/game.json';
+import imageSources from './data/image-sources.json';
+import { registerImageSources } from '../../components/Img';
 
 export type Rarity = 'common' | 'rare' | 'epic' | 'legendary' | 'ultimate' | 'mythic' | 'heroic' | 'infinite' | 'eternal';
 export type Slot = 'weapon' | 'helmet' | 'armour' | 'gloves' | 'necklace' | 'ring' | 'shoes' | 'belt';
@@ -33,6 +35,7 @@ interface GameData {
 }
 
 export const data = raw as unknown as GameData;
+registerImageSources(imageSources);
 export const { ages, items, pets, mounts, skills, substats, rules, slots, rarities } = data;
 
 export const itemById = new Map(items.map((i) => [i.id, i]));

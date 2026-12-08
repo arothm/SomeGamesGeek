@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ASCENSION_NAMES, fmt, MAX_SKILL_LEVEL, rarityIndex, skillAt, skills, type Skill } from '../data';
-import { Hero, RarityTag } from '../components/Bits';
+import { Hero, Icon, RarityTag } from '../components/Bits';
 
 const KIND = { damage: 'Damage', buff: 'Buff', summon: 'Summon' } as const;
 
@@ -34,7 +34,7 @@ export default function SkillsPage() {
           const l = skillAt(s, level, asc);
           return (
             <div key={s.id} className="panel fm-skill">
-              <div className="panel-head"><h3>{s.name}</h3><RarityTag r={s.rarity} /></div>
+              <div className="panel-head"><h3 className="fm-named"><Icon kind="skills" id={s.id} alt="" size={40} r={s.rarity} />{s.name}</h3><RarityTag r={s.rarity} /></div>
               <p className="small" style={{ margin: 0 }}>{describe(s, level, asc)}</p>
               <dl className="fm-kv">
                 <dt>Type</dt><dd>{KIND[s.kind]}</dd>

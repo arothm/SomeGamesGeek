@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ASCENSION_NAMES, data, MAX_MOUNT_LEVEL, mounts, mountStats, petSubs, rarityIndex } from '../data';
-import { Dmg, Hero, Hp, RarityTag } from '../components/Bits';
+import { Dmg, Hero, Hp, Named, RarityTag } from '../components/Bits';
 
 export default function MountsPage() {
   const [level, setLevel] = useState(1);
@@ -26,7 +26,7 @@ export default function MountsPage() {
               const s = mountStats(m, level, asc);
               return (
                 <tr key={m.id}>
-                  <td><strong>{m.name}</strong></td>
+                  <td><Named kind="mounts" id={m.id} name={m.name} r={m.rarity} /></td>
                   <td><RarityTag r={m.rarity} /></td>
                   <td><Dmg v={s.damage} /></td>
                   <td><Hp v={s.health} /></td>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ASCENSION_NAMES, data, MAX_PET_LEVEL, petStats, petSubs, pets, rarityIndex } from '../data';
-import { Dmg, Hero, Hp, RarityTag } from '../components/Bits';
+import { Dmg, Hero, Hp, Named, RarityTag } from '../components/Bits';
 
 const TYPE_NAMES = { balanced: 'Balanced', damage: 'Damage', health: 'Health' } as const;
 
@@ -28,7 +28,7 @@ export default function PetsPage() {
               const s = petStats(p, level, asc);
               return (
                 <tr key={p.id}>
-                  <td><strong>{p.name}</strong></td>
+                  <td><Named kind="pets" id={p.id} name={p.name} r={p.rarity} /></td>
                   <td><RarityTag r={p.rarity} /></td>
                   <td>{TYPE_NAMES[p.type]}</td>
                   <td><Dmg v={s.damage} /></td>
