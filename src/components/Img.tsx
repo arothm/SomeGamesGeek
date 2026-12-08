@@ -34,9 +34,11 @@ interface Props {
   size?: number;
   className?: string;
   rounded?: boolean;
+  /** Load at once instead of when scrolled into view (lazy loading misses images inside scroll boxes). */
+  eager?: boolean;
 }
 
-export default function Img({ src, alt, size, className = '', rounded }: Props) {
+export default function Img({ src, alt, size, className = '', rounded, eager }: Props) {
   const url = resolveImage(src);
   const [failed, setFailed] = useState(false);
   const style = size ? { width: size, height: size } : undefined;
@@ -52,7 +54,7 @@ export default function Img({ src, alt, size, className = '', rounded }: Props) 
     <img
       src={url}
       alt={alt}
-      loading="lazy"
+      loading={eager ? undefined : 'lazy'}
       className={`${rounded ? 'rounded' : ''} ${className}`}
       style={style}
       onError={() => setFailed(true)}

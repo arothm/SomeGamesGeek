@@ -20076,6 +20076,1823 @@
    ]
   }
  ],
+ "skins": [
+  {
+   "id": "helmet-0",
+   "name": "Santa's Hat",
+   "slot": "helmet",
+   "set": "santa-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "helmet-1",
+   "name": "Snowboard Hat",
+   "slot": "helmet",
+   "set": "snowboard-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "helmet-2",
+   "name": "Snowman's Hat",
+   "slot": "helmet",
+   "set": "snowman-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "helmet-3",
+   "name": "Leprechaun Hat",
+   "slot": "helmet",
+   "set": "leprechaun-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "helmet-4",
+   "name": "Flower Head",
+   "slot": "helmet",
+   "set": "flower-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "helmet-5",
+   "name": "Druid Hood",
+   "slot": "helmet",
+   "set": "druid-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "helmet-6",
+   "name": "Bunny Head",
+   "slot": "helmet",
+   "set": "bunny-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "helmet-7",
+   "name": "Clown Head",
+   "slot": "helmet",
+   "set": "clown-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "helmet-8",
+   "name": "Millionaire Head",
+   "slot": "helmet",
+   "set": "millionaire-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "helmet-9",
+   "name": "Goldfish",
+   "slot": "helmet",
+   "set": "fishbowl-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "helmet-10",
+   "name": "Brave Beak",
+   "slot": "helmet",
+   "set": "eagle-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "helmet-11",
+   "name": "Backwards Cap",
+   "slot": "helmet",
+   "set": "skater-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "helmet-12",
+   "name": "Cat Head",
+   "slot": "helmet",
+   "set": "cat-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "helmet-13",
+   "name": "Fish Hat",
+   "slot": "helmet",
+   "set": "shark-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "helmet-14",
+   "name": "Homegrown Head",
+   "slot": "helmet",
+   "set": "mushroom-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "helmet-15",
+   "name": "Jackal Mask",
+   "slot": "helmet",
+   "set": "anubis-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "helmet-16",
+   "name": "Boxing Headgear",
+   "slot": "helmet",
+   "set": "boxer-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "helmet-17",
+   "name": "Shadow Helmet",
+   "slot": "helmet",
+   "set": "shadow-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "helmet-18",
+   "name": "Blockhead",
+   "slot": "helmet",
+   "set": "cube-guy-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "helmet-19",
+   "name": "Magma Crown",
+   "slot": "helmet",
+   "set": "lava-man-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "helmet-20",
+   "name": "Chef's Hat",
+   "slot": "helmet",
+   "set": "chef-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "helmet-21",
+   "name": "Golden Crown",
+   "slot": "helmet",
+   "set": "king-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "helmet-22",
+   "name": "Crusader Helm",
+   "slot": "helmet",
+   "set": "knight-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "helmet-23",
+   "name": "Demon Mask",
+   "slot": "helmet",
+   "set": "demon-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "helmet-24",
+   "name": "Skull Mask",
+   "slot": "helmet",
+   "set": "skeleton-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "helmet-25",
+   "name": "Bandaged Head",
+   "slot": "helmet",
+   "set": "mummy-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "helmet-26",
+   "name": "Reaper's Hood",
+   "slot": "helmet",
+   "set": "reaper-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "helmet-27",
+   "name": "Ruby Faetenna",
+   "slot": "helmet",
+   "set": "crimson-faemoth",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "helmet-28",
+   "name": "Hollow Gaze",
+   "slot": "helmet",
+   "set": "umbral-shade",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "helmet-29",
+   "name": "Monolith Helm",
+   "slot": "helmet",
+   "set": "granite-warden",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "helmet-100",
+   "name": "Red Nose",
+   "slot": "helmet",
+   "set": null,
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.01,
+   "max": 0.01,
+   "maxLevel": 0
+  },
+  {
+   "id": "helmet-101",
+   "name": "Carrot Stick",
+   "slot": "helmet",
+   "set": null,
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.01,
+   "max": 0.01,
+   "maxLevel": 0
+  },
+  {
+   "id": "helmet-102",
+   "name": "Grandpa Hair",
+   "slot": "helmet",
+   "set": null,
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.01,
+   "max": 0.01,
+   "maxLevel": 0
+  },
+  {
+   "id": "helmet-103",
+   "name": "Headband",
+   "slot": "helmet",
+   "set": null,
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.01,
+   "max": 0.01,
+   "maxLevel": 0
+  },
+  {
+   "id": "helmet-104",
+   "name": "Common Eggshell",
+   "slot": "helmet",
+   "set": null,
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.01,
+   "max": 0.01,
+   "maxLevel": 0
+  },
+  {
+   "id": "helmet-105",
+   "name": "Rare Eggshell",
+   "slot": "helmet",
+   "set": null,
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.01,
+   "max": 0.01,
+   "maxLevel": 0
+  },
+  {
+   "id": "helmet-106",
+   "name": "Epic Eggshell",
+   "slot": "helmet",
+   "set": null,
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.01,
+   "max": 0.01,
+   "maxLevel": 0
+  },
+  {
+   "id": "helmet-107",
+   "name": "Legendary Eggshell",
+   "slot": "helmet",
+   "set": null,
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.01,
+   "max": 0.01,
+   "maxLevel": 0
+  },
+  {
+   "id": "helmet-108",
+   "name": "Ultimate Eggshell",
+   "slot": "helmet",
+   "set": null,
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.01,
+   "max": 0.01,
+   "maxLevel": 0
+  },
+  {
+   "id": "helmet-109",
+   "name": "Mythic Eggshell",
+   "slot": "helmet",
+   "set": null,
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.01,
+   "max": 0.01,
+   "maxLevel": 0
+  },
+  {
+   "id": "helmet-110",
+   "name": "Glasses",
+   "slot": "helmet",
+   "set": null,
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.01,
+   "max": 0.01,
+   "maxLevel": 0
+  },
+  {
+   "id": "helmet-111",
+   "name": "Mush Cap",
+   "slot": "helmet",
+   "set": null,
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.01,
+   "max": 0.01,
+   "maxLevel": 0
+  },
+  {
+   "id": "helmet-112",
+   "name": "Sunglasses",
+   "slot": "helmet",
+   "set": null,
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.01,
+   "max": 0.01,
+   "maxLevel": 0
+  },
+  {
+   "id": "helmet-113",
+   "name": "Eyepatch",
+   "slot": "helmet",
+   "set": null,
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.01,
+   "max": 0.01,
+   "maxLevel": 0
+  },
+  {
+   "id": "helmet-114",
+   "name": "Balaclava",
+   "slot": "helmet",
+   "set": null,
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.01,
+   "max": 0.01,
+   "maxLevel": 0
+  },
+  {
+   "id": "helmet-115",
+   "name": "Smiley Face",
+   "slot": "helmet",
+   "set": null,
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.01,
+   "max": 0.01,
+   "maxLevel": 0
+  },
+  {
+   "id": "helmet-116",
+   "name": "Mohawk",
+   "slot": "helmet",
+   "set": null,
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.01,
+   "max": 0.01,
+   "maxLevel": 0
+  },
+  {
+   "id": "helmet-117",
+   "name": "Zombie Mask",
+   "slot": "helmet",
+   "set": null,
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.01,
+   "max": 0.01,
+   "maxLevel": 0
+  },
+  {
+   "id": "helmet-118",
+   "name": "Disguise Glasses",
+   "slot": "helmet",
+   "set": null,
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.01,
+   "max": 0.01,
+   "maxLevel": 0
+  },
+  {
+   "id": "helmet-119",
+   "name": "Paper Hat",
+   "slot": "helmet",
+   "set": null,
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.01,
+   "max": 0.01,
+   "maxLevel": 0
+  },
+  {
+   "id": "helmet-120",
+   "name": "Imp Horns",
+   "slot": "helmet",
+   "set": null,
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.01,
+   "max": 0.01,
+   "maxLevel": 0
+  },
+  {
+   "id": "helmet-121",
+   "name": "Pumpkin Head",
+   "slot": "helmet",
+   "set": null,
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.01,
+   "max": 0.01,
+   "maxLevel": 0
+  },
+  {
+   "id": "helmet-122",
+   "name": "Bucket Helm",
+   "slot": "helmet",
+   "set": null,
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.01,
+   "max": 0.01,
+   "maxLevel": 0
+  },
+  {
+   "id": "helmet-123",
+   "name": "Vampire Fangs",
+   "slot": "helmet",
+   "set": null,
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.01,
+   "max": 0.01,
+   "maxLevel": 0
+  },
+  {
+   "id": "armour-0",
+   "name": "Santa's Coat",
+   "slot": "armour",
+   "set": "santa-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "armour-1",
+   "name": "Snowboard Coat",
+   "slot": "armour",
+   "set": "snowboard-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "armour-2",
+   "name": "Snowman's Body",
+   "slot": "armour",
+   "set": "snowman-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "armour-3",
+   "name": "Leprechaun Suit",
+   "slot": "armour",
+   "set": "leprechaun-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "armour-4",
+   "name": "Flower Body",
+   "slot": "armour",
+   "set": "flower-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "armour-5",
+   "name": "Druid Cape",
+   "slot": "armour",
+   "set": "druid-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "armour-6",
+   "name": "Bunny Body",
+   "slot": "armour",
+   "set": "bunny-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "armour-7",
+   "name": "Clown Body",
+   "slot": "armour",
+   "set": "clown-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "armour-8",
+   "name": "Millionaire Body",
+   "slot": "armour",
+   "set": "millionaire-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "armour-9",
+   "name": "Submarine Debris",
+   "slot": "armour",
+   "set": "fishbowl-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "armour-10",
+   "name": "Winged Menace",
+   "slot": "armour",
+   "set": "eagle-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "armour-11",
+   "name": "Swag",
+   "slot": "armour",
+   "set": "skater-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "armour-12",
+   "name": "Furry Body",
+   "slot": "armour",
+   "set": "cat-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "armour-13",
+   "name": "Clingy Shark",
+   "slot": "armour",
+   "set": "shark-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "armour-14",
+   "name": "Tree Husk",
+   "slot": "armour",
+   "set": "mushroom-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "armour-15",
+   "name": "Anubis Body",
+   "slot": "armour",
+   "set": "anubis-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "armour-16",
+   "name": "Boxing Shorts",
+   "slot": "armour",
+   "set": "boxer-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "armour-17",
+   "name": "Shadow Armor",
+   "slot": "armour",
+   "set": "shadow-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "armour-18",
+   "name": "Pixel Plating",
+   "slot": "armour",
+   "set": "cube-guy-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "armour-19",
+   "name": "Molten Hide",
+   "slot": "armour",
+   "set": "lava-man-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "armour-20",
+   "name": "Chef's Apron",
+   "slot": "armour",
+   "set": "chef-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "armour-21",
+   "name": "Royal Robe",
+   "slot": "armour",
+   "set": "king-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "armour-22",
+   "name": "Knight's Plate",
+   "slot": "armour",
+   "set": "knight-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "armour-23",
+   "name": "Demon Hide",
+   "slot": "armour",
+   "set": "demon-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "armour-24",
+   "name": "Ribcage",
+   "slot": "armour",
+   "set": "skeleton-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "armour-25",
+   "name": "Burial Wraps",
+   "slot": "armour",
+   "set": "mummy-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "armour-26",
+   "name": "Reaper's Cloak",
+   "slot": "armour",
+   "set": "reaper-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "armour-27",
+   "name": "Stained Pinions",
+   "slot": "armour",
+   "set": "crimson-faemoth",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "armour-28",
+   "name": "Void Silhouette",
+   "slot": "armour",
+   "set": "umbral-shade",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "armour-29",
+   "name": "Bedrock Pauldrons",
+   "slot": "armour",
+   "set": "granite-warden",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "weapon-0",
+   "name": "Santa's Sack",
+   "slot": "weapon",
+   "set": "santa-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "weapon-1",
+   "name": "Snowboard",
+   "slot": "weapon",
+   "set": "snowboard-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "weapon-2",
+   "name": "Snowman's Broom",
+   "slot": "weapon",
+   "set": "snowman-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "weapon-3",
+   "name": "Four Leaf Clobber",
+   "slot": "weapon",
+   "set": "leprechaun-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "weapon-4",
+   "name": "Flower Weapon",
+   "slot": "weapon",
+   "set": "flower-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "weapon-5",
+   "name": "Druid Weapon",
+   "slot": "weapon",
+   "set": "druid-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "weapon-6",
+   "name": "Baseball Bat",
+   "slot": "weapon",
+   "set": "bunny-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "weapon-7",
+   "name": "Clown Horn",
+   "slot": "weapon",
+   "set": "clown-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "weapon-8",
+   "name": "Crystal Ball Cane",
+   "slot": "weapon",
+   "set": "millionaire-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "weapon-9",
+   "name": "Rusty Pipe",
+   "slot": "weapon",
+   "set": "fishbowl-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "weapon-10",
+   "name": "Pointy Spear",
+   "slot": "weapon",
+   "set": "eagle-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "weapon-11",
+   "name": "Skateboard",
+   "slot": "weapon",
+   "set": "skater-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "weapon-12",
+   "name": "Claws",
+   "slot": "weapon",
+   "set": "cat-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "weapon-13",
+   "name": "Poseidon's Spear",
+   "slot": "weapon",
+   "set": "shark-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "weapon-14",
+   "name": "Mushroom Stick",
+   "slot": "weapon",
+   "set": "mushroom-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "weapon-15",
+   "name": "Anubis Scepter",
+   "slot": "weapon",
+   "set": "anubis-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "weapon-16",
+   "name": "Boxing Gloves",
+   "slot": "weapon",
+   "set": "boxer-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "weapon-17",
+   "name": "Soul Reaper",
+   "slot": "weapon",
+   "set": "shadow-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "weapon-18",
+   "name": "Voxel Blade",
+   "slot": "weapon",
+   "set": "cube-guy-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "weapon-19",
+   "name": "Magma Fists",
+   "slot": "weapon",
+   "set": "lava-man-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "weapon-20",
+   "name": "Chef's Spatula",
+   "slot": "weapon",
+   "set": "chef-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "weapon-21",
+   "name": "Royal Scepter",
+   "slot": "weapon",
+   "set": "king-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "weapon-22",
+   "name": "Knight's Sword",
+   "slot": "weapon",
+   "set": "knight-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "weapon-23",
+   "name": "Infernal Trident",
+   "slot": "weapon",
+   "set": "demon-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "weapon-24",
+   "name": "Bone Blade",
+   "slot": "weapon",
+   "set": "skeleton-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "weapon-25",
+   "name": "Cursed Khopesh",
+   "slot": "weapon",
+   "set": "mummy-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "weapon-26",
+   "name": "Death Scythe",
+   "slot": "weapon",
+   "set": "reaper-set",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "weapon-27",
+   "name": "Fatal Lure",
+   "slot": "weapon",
+   "set": "crimson-faemoth",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "weapon-28",
+   "name": "Night Edge",
+   "slot": "weapon",
+   "set": "umbral-shade",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "weapon-29",
+   "name": "Earthshaker",
+   "slot": "weapon",
+   "set": "granite-warden",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  }
+ ],
+ "skinSets": [
+  {
+   "id": "santa-set",
+   "name": "Santa Set",
+   "pieces": [
+    "helmet-0",
+    "armour-0",
+    "weapon-0"
+   ],
+   "damage": 0.1,
+   "health": 0.1
+  },
+  {
+   "id": "snowboard-set",
+   "name": "Snowboard Set",
+   "pieces": [
+    "helmet-1",
+    "armour-1",
+    "weapon-1"
+   ],
+   "damage": 0.1,
+   "health": 0.1
+  },
+  {
+   "id": "snowman-set",
+   "name": "Snowman Set",
+   "pieces": [
+    "helmet-2",
+    "armour-2",
+    "weapon-2"
+   ],
+   "damage": 0.1,
+   "health": 0.1
+  },
+  {
+   "id": "flower-set",
+   "name": "Flower Set",
+   "pieces": [
+    "helmet-4",
+    "armour-4",
+    "weapon-4"
+   ],
+   "damage": 0.1,
+   "health": 0.1
+  },
+  {
+   "id": "druid-set",
+   "name": "Druid Set",
+   "pieces": [
+    "helmet-5",
+    "armour-5",
+    "weapon-5"
+   ],
+   "damage": 0.1,
+   "health": 0.1
+  },
+  {
+   "id": "leprechaun-set",
+   "name": "Leprechaun Set",
+   "pieces": [
+    "helmet-3",
+    "armour-3",
+    "weapon-3"
+   ],
+   "damage": 0.1,
+   "health": 0.1
+  },
+  {
+   "id": "bunny-set",
+   "name": "Bunny Set",
+   "pieces": [
+    "helmet-6",
+    "armour-6",
+    "weapon-6"
+   ],
+   "damage": 0.1,
+   "health": 0.1
+  },
+  {
+   "id": "clown-set",
+   "name": "Clown Set",
+   "pieces": [
+    "helmet-7",
+    "armour-7",
+    "weapon-7"
+   ],
+   "damage": 0.1,
+   "health": 0.1
+  },
+  {
+   "id": "millionaire-set",
+   "name": "Millionaire Set",
+   "pieces": [
+    "helmet-8",
+    "armour-8",
+    "weapon-8"
+   ],
+   "damage": 0.1,
+   "health": 0.1
+  },
+  {
+   "id": "fishbowl-set",
+   "name": "Fishbowl Set",
+   "pieces": [
+    "helmet-9",
+    "armour-9",
+    "weapon-9"
+   ],
+   "damage": 0.1,
+   "health": 0.1
+  },
+  {
+   "id": "eagle-set",
+   "name": "Eagle Set",
+   "pieces": [
+    "helmet-10",
+    "armour-10",
+    "weapon-10"
+   ],
+   "damage": 0.1,
+   "health": 0.1
+  },
+  {
+   "id": "skater-set",
+   "name": "Skater Set",
+   "pieces": [
+    "helmet-11",
+    "armour-11",
+    "weapon-11"
+   ],
+   "damage": 0.1,
+   "health": 0.1
+  },
+  {
+   "id": "cat-set",
+   "name": "Cat Set",
+   "pieces": [
+    "helmet-12",
+    "armour-12",
+    "weapon-12"
+   ],
+   "damage": 0.1,
+   "health": 0.1
+  },
+  {
+   "id": "shark-set",
+   "name": "Shark Set",
+   "pieces": [
+    "helmet-13",
+    "armour-13",
+    "weapon-13"
+   ],
+   "damage": 0.1,
+   "health": 0.1
+  },
+  {
+   "id": "mushroom-set",
+   "name": "Mushroom Set",
+   "pieces": [
+    "helmet-14",
+    "armour-14",
+    "weapon-14"
+   ],
+   "damage": 0.1,
+   "health": 0.1
+  },
+  {
+   "id": "anubis-set",
+   "name": "Anubis Set",
+   "pieces": [
+    "helmet-15",
+    "armour-15",
+    "weapon-15"
+   ],
+   "damage": 0.1,
+   "health": 0.1
+  },
+  {
+   "id": "boxer-set",
+   "name": "Boxer Set",
+   "pieces": [
+    "helmet-16",
+    "armour-16",
+    "weapon-16"
+   ],
+   "damage": 0.1,
+   "health": 0.1
+  },
+  {
+   "id": "shadow-set",
+   "name": "Shadow Set",
+   "pieces": [
+    "helmet-17",
+    "armour-17",
+    "weapon-17"
+   ],
+   "damage": 0.1,
+   "health": 0.1
+  },
+  {
+   "id": "cube-guy-set",
+   "name": "Cube Guy Set",
+   "pieces": [
+    "helmet-18",
+    "armour-18",
+    "weapon-18"
+   ],
+   "damage": 0.1,
+   "health": 0.1
+  },
+  {
+   "id": "lava-man-set",
+   "name": "Lava Man Set",
+   "pieces": [
+    "helmet-19",
+    "armour-19",
+    "weapon-19"
+   ],
+   "damage": 0.1,
+   "health": 0.1
+  },
+  {
+   "id": "chef-set",
+   "name": "Chef Set",
+   "pieces": [
+    "helmet-20",
+    "armour-20",
+    "weapon-20"
+   ],
+   "damage": 0.1,
+   "health": 0.1
+  },
+  {
+   "id": "king-set",
+   "name": "King Set",
+   "pieces": [
+    "helmet-21",
+    "armour-21",
+    "weapon-21"
+   ],
+   "damage": 0.1,
+   "health": 0.1
+  },
+  {
+   "id": "knight-set",
+   "name": "Knight Set",
+   "pieces": [
+    "helmet-22",
+    "armour-22",
+    "weapon-22"
+   ],
+   "damage": 0.1,
+   "health": 0.1
+  },
+  {
+   "id": "demon-set",
+   "name": "Demon Set",
+   "pieces": [
+    "helmet-23",
+    "armour-23",
+    "weapon-23"
+   ],
+   "damage": 0.1,
+   "health": 0.1
+  },
+  {
+   "id": "skeleton-set",
+   "name": "Skeleton Set",
+   "pieces": [
+    "helmet-24",
+    "armour-24",
+    "weapon-24"
+   ],
+   "damage": 0.1,
+   "health": 0.1
+  },
+  {
+   "id": "mummy-set",
+   "name": "Mummy Set",
+   "pieces": [
+    "helmet-25",
+    "armour-25",
+    "weapon-25"
+   ],
+   "damage": 0.1,
+   "health": 0.1
+  },
+  {
+   "id": "reaper-set",
+   "name": "Reaper Set",
+   "pieces": [
+    "helmet-26",
+    "armour-26",
+    "weapon-26"
+   ],
+   "damage": 0.1,
+   "health": 0.1
+  },
+  {
+   "id": "crimson-faemoth",
+   "name": "Crimson Faemoth",
+   "pieces": [
+    "helmet-27",
+    "armour-27",
+    "weapon-27"
+   ],
+   "damage": 0.1,
+   "health": 0.1
+  },
+  {
+   "id": "umbral-shade",
+   "name": "Umbral Shade",
+   "pieces": [
+    "helmet-28",
+    "armour-28",
+    "weapon-28"
+   ],
+   "damage": 0.1,
+   "health": 0.1
+  },
+  {
+   "id": "granite-warden",
+   "name": "Granite Warden",
+   "pieces": [
+    "helmet-29",
+    "armour-29",
+    "weapon-29"
+   ],
+   "damage": 0.1,
+   "health": 0.1
+  }
+ ],
+ "skinStep": 0.1,
  "rules": {
   "baseDamage": 10,
   "baseHealth": 80,

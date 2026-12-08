@@ -134,6 +134,34 @@ What it doesn't take: the site's written guides (tips, strengths and weaknesses)
 - `engine/matchup.ts` scores lane and game phases from the differences between the two kits, adds the classic class counters, then weighs in WR-META: the threat level each champion's page gives the other (averaged from both pages) and the win-rate gap this patch. Every term is antisymmetric, so A vs B is the mirror of B vs A. It writes the plan, the advantages (WR-META's points first), the weaknesses and the threats.
 - `engine/build.ts` starts from WR-META's current build for the lane, else the wiki's best-fitting recommended loadout, else an archetype template. It then adapts the boots, enchant, anti-heal, defensive and penetration items, the secondary rune and the summoner spells to the opponent, explaining each change.
 
+## Forge Master build saving (server)
+
+Build Compare can save a build online under a username and a 6-digit PIN (no email). That needs `server/index.mjs`, a dependency-free Node 18+ server: `POST /api/fm/save` and `POST /api/fm/load`, one JSON file per username in `DATA_DIR`.
+
+- PINs are stored only as salted scrypt hashes. The first save claims a username; a forgotten PIN can't be reset.
+- 6 digits can be brute-forced, so the server limits it: 5 wrong PINs lock that username for 15 minutes (doubling each time, up to a day), one IP gets 20 wrong PINs an hour and 10 new usernames a day, and 60 requests a minute.
+
+Locally, run `npm run server` next to `npm run dev` (Vite proxies `/api` to port 8787).
+
+On a VPS, build the site, run the server behind your web server, and set `TRUST_PROXY=1` so the limits see the real client IP:
+
+```sh
+npm ci && npm run build
+PORT=8787 DATA_DIR=/var/lib/somegamesgeek TRUST_PROXY=1 node server/index.mjs
+```
+
+nginx, next to the existing static site:
+
+```nginx
+location /api/ {
+    proxy_pass http://127.0.0.1:8787;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    client_max_body_size 256k;
+}
+```
+
+Or let the server serve the site too with `STATIC_DIR=dist` (it falls back to `index.html` for client routes). Keep it running with systemd or pm2, and back up `DATA_DIR`.
+
 ## Themes
 
 Every game section sets `data-theme` on `<html>` (see `src/components/Layout.tsx`). `src/styles.css` defines a variable set per theme: `aoe3de` (parchment, gold, serif), `aoe4` (night blue, azure and old gold, engraved capitals, square banners) and `wildrift` (navy, teal, angular cut corners, condensed caps), over a neutral base used only outside a game (404). Theme-specific flourishes are scoped under `[data-theme=…]` or `.theme-…`. Each entry in the header's Game menu renders in its own game's theme.

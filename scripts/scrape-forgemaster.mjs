@@ -221,6 +221,51 @@ const rules = {
 void bt;
 
 // --- Meta (anonymous totals only) ------------------------------------------------------------
+// --- Skins and skin sets ---------------------------------------------------------------------
+// A skin rolls one stat (Damage % or Health %) in a range; each level adds a fixed step up to its max level.
+// Wearing all pieces of one set adds the set bonus. Skin ids are "<slot>-<game number>" (helmet-0).
+const skinHtml = await get('cosmetics/skins.html');
+const skinText = text(main(skinHtml));
+const skinStep = (num(skinText.match(/\+(\d+)% per level/)?.[1]) ?? 10) / 100;
+const pctRange = (s) => {
+  const m = s.match(/([\d.]+)% to ([\d.]+)%/) ?? s.match(/([\d.]+)%/);
+  return m ? [+m[1] / 100, +(m[2] ?? m[1]) / 100] : null;
+};
+const skins = [];
+for (const t of tables(skinHtml).filter((t) => t.head[0] === 'Skin' && t.head.includes('Rolls (1 of)'))) {
+  for (const r of t.rows) {
+    const idm = r[0].html.match(/id="skin-(helmet|armour|weapon)-(\d+)"/);
+    if (!idm) continue;
+    const rolls = r[col(t, 'Rolls (1 of)')].html.split(/<br\s*\/?>/).map((x) => text(x));
+    const dmg = pctRange(rolls.find((x) => /^Damage/.test(x)) ?? '');
+    const hp = pctRange(rolls.find((x) => /^Health/.test(x)) ?? '');
+    const range = dmg ?? hp;
+    if (!range) { problems.push(`skin ${r[0].t}: no roll`); continue; }
+    const setName = r[col(t, 'Set')].t;
+    skins.push({
+      id: `${idm[1]}-${idm[2]}`, name: r[0].t, slot: idm[1], set: setName && setName !== '—' ? slug(setName) : null,
+      stats: [dmg && 'damage', hp && 'health'].filter(Boolean), min: range[0], max: range[1],
+      maxLevel: cellNum(r[col(t, 'Max lvl')]) ?? 0,
+    });
+  }
+}
+const setHtml = await get('cosmetics/sets.html');
+const setTable = findTable(setHtml, 'Set', 'Pieces', 'Skins', 'Bonus');
+const skinSets = (setTable?.rows ?? []).map((r) => {
+  const bonus = r[3].t;
+  const pieces = [...r[2].html.matchAll(/#skin-(helmet|armour|weapon)-(\d+)/g)].map((m) => `${m[1]}-${m[2]}`);
+  return {
+    id: slug(r[0].t), name: r[0].t, pieces,
+    damage: (num(bonus.match(/Damage \+([\d.]+)%/)?.[1]) ?? 0) / 100,
+    health: (num(bonus.match(/Health \+([\d.]+)%/)?.[1]) ?? 0) / 100,
+  };
+});
+for (const s of skinSets) for (const p of s.pieces) {
+  const sk = skins.find((x) => x.id === p);
+  if (!sk) problems.push(`set ${s.name}: unknown skin ${p}`);
+  else if (sk.set !== s.id) sk.set = s.id; // the skins table names a few sets differently (e.g. "Granite Warden")
+}
+
 const home = text(main(await get('')));
 const version = home.match(/Forge Master ([\d.]+)/)?.[1] ?? null;
 const melee = home.match(/Melee: (\d+) of the (\d+) server #1s/);
@@ -228,7 +273,7 @@ const melee = home.match(/Melee: (\d+) of the (\d+) server #1s/);
 const data = {
   version, scraped: new Date().toISOString().slice(0, 10),
   ages: ageBase, rarities: RARITIES.map((r) => r.toLowerCase()), slots: SLOTS.map((s) => s.toLowerCase()),
-  gearSubCount, petSubCount, substats, items, pets, mounts, skills, rules,
+  gearSubCount, petSubCount, substats, items, pets, mounts, skills, skins, skinSets, skinStep, rules,
   meta: { topPlayers: petUse.of || mountUse.of, meleeShare: melee ? { melee: +melee[1], of: +melee[2] } : null },
 };
 
@@ -239,8 +284,9 @@ if (pets.length < 30 || pets.some((p) => !p.damage || !p.health)) problems.push(
 if (mounts.length < 20 || mounts.some((p) => !p.damage || !p.health)) problems.push('mounts incomplete');
 if (skills.length < 25) problems.push(`only ${skills.length} skills`);
 if (substats.length !== 13) problems.push(`${substats.length} substats`);
+if (skins.length < 100 || skinSets.length < 25) problems.push(`only ${skins.length} skins, ${skinSets.length} sets`);
 
 fs.mkdirSync('src/games/forgemaster/data', { recursive: true });
 fs.writeFileSync(OUT, JSON.stringify(data, null, 1) + '\n');
-console.log(`Done: v${version}, ${items.length} items (${items.filter((i) => i.slot === 'weapon').length} weapons), ${pets.length} pets, ${mounts.length} mounts, ${skills.length} skills, ${substats.length} substats.`);
+console.log(`Done: v${version}, ${items.length} items (${items.filter((i) => i.slot === 'weapon').length} weapons), ${pets.length} pets, ${mounts.length} mounts, ${skills.length} skills, ${substats.length} substats, ${skins.length} skins in ${skinSets.length} sets.`);
 for (const p of problems) console.log('  ! ' + p);

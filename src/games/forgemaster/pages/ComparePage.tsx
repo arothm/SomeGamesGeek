@@ -1,15 +1,18 @@
 import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import {
-  ages, ASCENSION_NAMES, fmt, gearSubs, itemById, items, itemsBySlot, itemStats, MAX_MOUNT_LEVEL, MAX_PET_LEVEL, MAX_SKILL_LEVEL,
+  ages, ASCENSION_NAMES, fmt, gearSubs, itemById, itemsBySlot, itemStats, MAX_MOUNT_LEVEL, MAX_PET_LEVEL, MAX_SKILL_LEVEL,
   mountById, mounts, mountStats, pct, petById, pets, petStats, petSubs, RARITY_NAMES, rarities, rarityIndex, rules, skillAt,
-  skillById, skills, SLOT_NAMES, slots, substats, substatById, type Rarity, type Slot,
+  skillById, skills, SKIN_SLOTS, TECH_BONUSES, skinById, skins, skinSetById, skinSets, skinValue, SLOT_NAMES, slots, substats, substatById,
+  type Item, type Rarity, type SkinSlot, type Slot,
 } from '../data';
 import {
   avgHit, computeStats, emptyBuild, withCandidate, type Build, type Candidate, type GearPiece, type MountPiece, type PetPiece,
-  type SkillPiece, type Stats, type SubRoll,
+  type SkillPiece, type SkinPiece, type Stats, type SubRoll,
 } from '../engine/build';
 import { simulate } from '../engine/sim';
-import { Hero, Icon, RarityTag } from '../components/Bits';
+import { Hero, RarityTag } from '../components/Bits';
+import IconPicker from '../components/IconPicker';
+import { loadOnline, rememberedUser, saveOnline } from '../cloud';
 
 const BUILD_KEY = 'fm:build';
 const CAND_KEY = 'fm:candidate';
@@ -95,39 +98,140 @@ const byRarity = <T extends { rarity: Rarity; name: string }>(xs: T[]) =>
   rarities.slice().reverse().map((r) => [r, xs.filter((x) => x.rarity === r).sort((a, b) => a.name.localeCompare(b.name))] as const).filter(([, l]) => l.length);
 
 function ItemSelect({ slot, value, onChange }: { slot: Slot | null; value: string; onChange: (id: string) => void }) {
-  const list = slot ? itemsBySlot(slot) : items;
-  const groups = slot
-    ? ages.map((a, i) => [a.name, list.filter((x) => x.age === i)] as const).reverse()
-    : slots.map((s) => [SLOT_NAMES[s], itemsBySlot(s)] as const);
+  const groups = useMemo(() => {
+    const opt = (it: Item) => ({ id: it.id, name: it.name, kind: 'items' as const, detail: [slot ? '' : ages[it.age].name, it.kind ?? ''].filter(Boolean).join(' · ') });
+    return slot
+      ? ages.map((a, i) => ({ label: a.name, options: itemsBySlot(slot).filter((x) => x.age === i).map(opt) })).reverse().filter((g) => g.options.length)
+      : slots.map((s) => ({ label: SLOT_NAMES[s], options: itemsBySlot(s).map(opt) }));
+  }, [slot]);
   return (
-    <select value={value} onChange={(e) => onChange(e.target.value)} aria-label={slot ? `${SLOT_NAMES[slot]} item` : 'Item'}>
-      <option value="">{slot ? 'Empty' : 'Choose an item…'}</option>
-      {groups.filter(([, l]) => l.length).map(([g, l]) => (
-        <optgroup key={g} label={g}>
-          {l.map((it) => <option key={it.id} value={it.id}>{it.name}{slot ? '' : ` (${ages[it.age].name})`}{it.kind ? ` · ${it.kind}` : ''}</option>)}
-        </optgroup>
-      ))}
-    </select>
+    <IconPicker
+      value={value} onChange={onChange} groups={groups} label={slot ? `${SLOT_NAMES[slot]} item` : 'Item'}
+      empty={slot ? 'Empty' : 'Choose an item…'} emptyIcon={slot ? { kind: 'slots', id: slot } : undefined} required={!slot}
+    />
   );
 }
 
-function PieceSelect<T extends { id: string; name: string; rarity: Rarity }>({ list, value, onChange, label, empty }: { list: T[]; value: string; onChange: (id: string) => void; label: string; empty: string }) {
+function PieceSelect<T extends { id: string; name: string; rarity: Rarity }>({ list, kind, value, onChange, label, empty, required }: { list: T[]; kind: 'pets' | 'mounts' | 'skills'; value: string; onChange: (id: string) => void; label: string; empty: string; required?: boolean }) {
+  const groups = useMemo(
+    () => byRarity(list).map(([r, l]) => ({ label: RARITY_NAMES[r], options: l.map((x) => ({ id: x.id, name: x.name, kind, rarity: x.rarity })) })),
+    [list, kind],
+  );
+  return <IconPicker value={value} onChange={onChange} groups={groups} label={label} empty={empty} required={required} />;
+}
+
+/** A build from storage or the server, with any fields added since it was saved. */
+function normalizeBuild(b: Partial<Build> | null | undefined): Build {
+  const e = emptyBuild();
+  if (!b || typeof b !== 'object') return e;
+  const three = <T,>(xs: unknown): (T | null)[] => [0, 1, 2].map((i) => (Array.isArray(xs) ? (xs[i] as T) ?? null : null));
+  return {
+    ...e, ...b,
+    gear: b.gear ?? {}, pets: three(b.pets), skills: three(b.skills), mount: b.mount ?? null, skins: b.skins ?? {}, tech: b.tech ?? {},
+    asc: { ...e.asc, ...b.asc }, extra: { ...e.extra, ...b.extra }, screen: { ...e.screen, ...b.screen },
+  };
+}
+
+/** Save the build under a username and 6-digit PIN, or load it on another device. */
+function CloudPanel({ build, cand, onLoad }: { build: Build; cand: Candidate | null; onLoad: (b: Build, c: Candidate | null) => void }) {
+  const [user, setUser] = useState(rememberedUser);
+  const [pin, setPin] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const valid = /^[a-zA-Z0-9_.-]{3,24}$/.test(user.trim()) && /^\d{6}$/.test(pin);
+  const when = (t: number | null) => (t ? new Date(t).toLocaleString() : '');
+  const run = async (what: 'save' | 'load') => {
+    if (!valid) { setMsg({ ok: false, text: 'Enter a username (3–24 letters or digits) and a 6-digit PIN.' }); return; }
+    if (what === 'load' && Object.keys(build.gear).length && !confirm('Replace the build on this page with your saved one?')) return;
+    setBusy(true); setMsg(null);
+    const u = user.trim();
+    if (what === 'save') {
+      const r = await saveOnline(u, pin, { build, candidate: cand });
+      setMsg(r.ok ? { ok: true, text: r.value ? `Saved. "${u.toLowerCase()}" is now yours: remember the PIN, it can't be reset.` : `Saved ${when(r.savedAt)}.` } : { ok: false, text: r.error });
+    } else {
+      const r = await loadOnline(u, pin);
+      if (!r.ok) setMsg({ ok: false, text: r.error });
+      else if (!r.value) setMsg({ ok: false, text: 'Nothing saved under this username yet.' });
+      else { onLoad(normalizeBuild(r.value.build), r.value.candidate); setMsg({ ok: true, text: `Loaded the build saved ${when(r.savedAt)}.` }); }
+    }
+    setBusy(false);
+  };
   return (
-    <select value={value} onChange={(e) => onChange(e.target.value)} aria-label={label}>
-      <option value="">{empty}</option>
-      {byRarity(list).map(([r, l]) => (
-        <optgroup key={r} label={RARITY_NAMES[r]}>{l.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</optgroup>
-      ))}
-    </select>
+    <details className="member-more fm-cloud">
+      <summary>Save or load online</summary>
+      <form className="fm-cloud-form" onSubmit={(e) => { e.preventDefault(); run('save'); }}>
+        <label className="fm-field">Username
+          <input value={user} onChange={(e) => setUser(e.target.value)} autoComplete="username" maxLength={24} spellCheck={false} placeholder="e.g. forge_king" />
+        </label>
+        <label className="fm-field">6-digit PIN
+          <input value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, '').slice(0, 6))} type="password" inputMode="numeric" autoComplete="current-password" placeholder="••••••" />
+        </label>
+        <div className="fm-cloud-actions">
+          <button type="submit" className="btn small-btn" disabled={busy}>Save</button>
+          <button type="button" className="btn small-btn" disabled={busy} onClick={() => run('load')}>Load</button>
+        </div>
+      </form>
+      <p role="status" className={`fm-cloud-msg ${msg ? (msg.ok ? 'ok' : 'bad') : ''}`}>{msg?.text}</p>
+      <p className="fm-note" style={{ marginBottom: 0 }}>
+        The first save takes the username. No email: a forgotten PIN can't be reset, and anyone with your username and PIN can load or
+        overwrite the build, so don't reuse a PIN you use elsewhere. Too many wrong PINs lock the username for a while.
+      </p>
+    </details>
   );
 }
+
+const STAT_NAMES = { damage: 'Damage', health: 'Health' } as const;
+
+function SkinSelect({ slot, value, onChange, empty, required }: { slot: SkinSlot | null; value: string; onChange: (id: string) => void; empty: string; required?: boolean }) {
+  const groups = useMemo(() => {
+    const list = skins.filter((s) => !slot || s.slot === slot);
+    const opt = (s: (typeof skins)[number]) => ({ id: s.id, name: s.name, detail: slot ? undefined : SLOT_NAMES[s.slot] });
+    return [
+      ...skinSets.map((set) => ({ label: set.name, options: list.filter((s) => s.set === set.id).map(opt) })),
+      { label: 'No set', options: list.filter((s) => !s.set).sort((a, b) => a.name.localeCompare(b.name)).map(opt) },
+    ].filter((g) => g.options.length);
+  }, [slot]);
+  return <IconPicker value={value} onChange={onChange} groups={groups} label={slot ? `${SLOT_NAMES[slot]} skin` : 'Skin'} empty={empty} required={required} />;
+}
+
+/** A new skin piece with its best roll, so the roll field starts filled. */
+const newSkin = (id: string): SkinPiece => {
+  const s = skinById.get(id)!;
+  return { skin: id, stat: s.stats[0], roll: s.max, level: 0 };
+};
+
+/** Stat, roll and level of a worn skin. */
+function SkinFields({ piece, onChange, label }: { piece: SkinPiece; onChange: (p: SkinPiece) => void; label: string }) {
+  const s = skinById.get(piece.skin);
+  if (!s) return null;
+  const fixed = s.min === s.max;
+  return (
+    <div className="fm-subs fm-skin-fields">
+      <select value={piece.stat} aria-label={`${label} stat`} disabled={s.stats.length < 2} onChange={(e) => onChange({ ...piece, stat: e.target.value as SkinPiece['stat'] })}>
+        {s.stats.map((k) => <option key={k} value={k}>{STAT_NAMES[k]} %</option>)}
+      </select>
+      <input
+        type="number" step="0.1" min={s.min * 100} max={s.max * 100} disabled={fixed} aria-label={`${label} roll in percent`}
+        title={fixed ? 'Fixed' : `Roll: ${s.min * 100}–${s.max * 100}%`} value={+(piece.roll * 100).toFixed(2)}
+        onChange={(e) => onChange({ ...piece, roll: Math.max(s.min, Math.min(s.max, (+e.target.value || 0) / 100)) })}
+      />
+      {s.maxLevel > 0 && (
+        <select value={piece.level} aria-label={`${label} level`} onChange={(e) => onChange({ ...piece, level: +e.target.value })}>
+          {Array.from({ length: s.maxLevel + 1 }, (_, i) => <option key={i} value={i}>Level {i}</option>)}
+        </select>
+      )}
+    </div>
+  );
+}
+
+const skinLine = (p: SkinPiece) => <span className={p.stat === 'damage' ? 'fm-dmg' : 'fm-hp'}>+{pct(skinValue(p.roll, p.level))} {STAT_NAMES[p.stat]}</span>;
 
 const partLine = (d: number, h: number) => (
   <>{d > 0 && <span className="fm-dmg fm-num">{fmt(d)} Damage</span>}{d > 0 && h > 0 && ' · '}{h > 0 && <span className="fm-hp fm-num">{fmt(h)} Health</span>}</>
 );
 
 export default function ComparePage() {
-  const [build, setBuild] = useState<Build>(() => load(BUILD_KEY, emptyBuild()));
+  const [build, setBuild] = useState<Build>(() => normalizeBuild(load<Partial<Build>>(BUILD_KEY, {})));
   const [cand, setCand] = useState<Candidate | null>(() => {
     try { return JSON.parse(localStorage.getItem(CAND_KEY) ?? 'null'); } catch { return null; }
   });
@@ -165,6 +269,7 @@ export default function ComparePage() {
             </span>
           </div>
           <p className="fm-note">Saved in this browser. Values are what your item, pet and mount screens show. Substats are in %.</p>
+          <CloudPanel build={build} cand={cand} onLoad={(b, c) => { setBuild(b); setCand(c); if (c) setCandKind(c.kind); }} />
 
           <div className="fm-section-head"><h3>Gear</h3><span className="fm-note">Item · level</span></div>
           {slots.map((slot) => {
@@ -172,7 +277,7 @@ export default function ComparePage() {
             const it = g && itemById.get(g.item);
             return (
               <div key={slot} className="fm-row">
-                <span className="fm-row-label">{it ? <Icon kind="items" id={it.id} alt="" size={30} /> : <Icon kind="slots" id={slot} alt="" size={30} />}{SLOT_NAMES[slot]}</span>
+                <span className="fm-row-label">{SLOT_NAMES[slot]}</span>
                 <ItemSelect slot={slot} value={g?.item ?? ''} onChange={(id) => upd((b) => {
                   if (!id) delete b.gear[slot];
                   else b.gear[slot] = { item: id, level: g?.level ?? 1, subs: (g?.subs ?? []).slice(0, gearSubs(itemById.get(id)!)) };
@@ -189,8 +294,8 @@ export default function ComparePage() {
             const pet = p && petById.get(p.pet);
             return (
               <div key={i} className="fm-row">
-                <span className="fm-row-label">{pet && <Icon kind="pets" id={pet.id} alt="" size={30} r={pet.rarity} />}Pet {i + 1}</span>
-                <PieceSelect list={pets} value={p?.pet ?? ''} label={`Pet ${i + 1}`} empty="Empty" onChange={(id) => upd((b) => {
+                <span className="fm-row-label">Pet {i + 1}</span>
+                <PieceSelect list={pets} kind="pets" value={p?.pet ?? ''} label={`Pet ${i + 1}`} empty="Empty" onChange={(id) => upd((b) => {
                   b.pets[i] = id ? { pet: id, level: p?.level ?? 1, subs: (p?.subs ?? []).slice(0, petSubs(petById.get(id)!.rarity)) } : null;
                 })} />
                 {p ? <LevelInput value={p.level} max={MAX_PET_LEVEL} label={`Pet ${i + 1} level`} onChange={(v) => upd((b) => { b.pets[i]!.level = v; })} /> : <span />}
@@ -206,8 +311,8 @@ export default function ComparePage() {
             const mount = m && mountById.get(m.mount);
             return (
               <div className="fm-row">
-                <span className="fm-row-label">{mount && <Icon kind="mounts" id={mount.id} alt="" size={30} r={mount.rarity} />}Mount</span>
-                <PieceSelect list={mounts} value={m?.mount ?? ''} label="Mount" empty="None" onChange={(id) => upd((b) => {
+                <span className="fm-row-label">Mount</span>
+                <PieceSelect list={mounts} kind="mounts" value={m?.mount ?? ''} label="Mount" empty="None" onChange={(id) => upd((b) => {
                   b.mount = id ? { mount: id, level: m?.level ?? 1, subs: (m?.subs ?? []).slice(0, petSubs(mountById.get(id)!.rarity)) } : null;
                 })} />
                 {m ? <LevelInput value={m.level} max={MAX_MOUNT_LEVEL} label="Mount level" onChange={(v) => upd((b) => { b.mount!.level = v; })} /> : <span />}
@@ -222,13 +327,57 @@ export default function ComparePage() {
             const sk = p && skillById.get(p.skill);
             return (
               <div key={i} className="fm-row">
-                <span className="fm-row-label">{sk && <Icon kind="skills" id={sk.id} alt="" size={30} r={sk.rarity} />}Skill {i + 1}</span>
-                <PieceSelect list={skills} value={p?.skill ?? ''} label={`Skill ${i + 1}`} empty="Empty" onChange={(id) => upd((b) => { b.skills[i] = id ? { skill: id, level: p?.level ?? 1 } : null; })} />
+                <span className="fm-row-label">Skill {i + 1}</span>
+                <PieceSelect list={skills} kind="skills" value={p?.skill ?? ''} label={`Skill ${i + 1}`} empty="Empty" onChange={(id) => upd((b) => { b.skills[i] = id ? { skill: id, level: p?.level ?? 1 } : null; })} />
                 {p ? <LevelInput value={p.level} max={MAX_SKILL_LEVEL} label={`Skill ${i + 1} level`} onChange={(v) => upd((b) => { b.skills[i]!.level = v; })} /> : <span />}
                 {sk && <span className="fm-row-stat"><RarityTag r={sk.rarity} /> {skillLine(sk.id, p!.level, build.asc.skills)}</span>}
               </div>
             );
           })}
+
+          <div className="fm-section-head"><h3>Skins</h3><span className="fm-note">Stat · roll % · level</span></div>
+          {SKIN_SLOTS.map((slot) => {
+            const p = build.skins?.[slot];
+            return (
+              <div key={slot} className="fm-row">
+                <span className="fm-row-label">{SLOT_NAMES[slot]}</span>
+                <SkinSelect slot={slot} value={p?.skin ?? ''} empty="None" onChange={(id) => upd((b) => {
+                  b.skins ??= {};
+                  if (!id) delete b.skins[slot]; else b.skins[slot] = newSkin(id);
+                })} />
+                <span />
+                {p && <div className="fm-row-sub"><SkinFields piece={p} label={`${SLOT_NAMES[slot]} skin`} onChange={(n) => upd((b) => { b.skins![slot] = n; })} /></div>}
+                {p && <span className="fm-row-stat">{skinLine(p)}</span>}
+              </div>
+            );
+          })}
+          <p className="fm-note">
+            {current.skinBonus.set
+              ? <>Full {current.skinBonus.set.name}: +{pct(current.skinBonus.set.damage, 0)} Damage and +{pct(current.skinBonus.set.health, 0)} Health on top.</>
+              : <>Wear all 3 pieces of one set for +{pct(skinSets[0]?.damage ?? 0.1, 0)} Damage and +{pct(skinSets[0]?.health ?? 0.1, 0)} Health on top.</>}
+          </p>
+
+          <div className="fm-section-head"><h3>Tech tree</h3><span className="fm-note">Bonus %</span></div>
+          <p className="fm-note">Type the total of each bonus from your own tech trees and your clan's, e.g. Weapon Bonus Damage 10 for +10%. Leave the rest empty.</p>
+          {(['Gear', 'Pets & mount', 'Skills'] as const).map((g) => (
+            <div key={g} className="fm-tech">
+              <span className="fm-tech-group">{g}</span>
+              {TECH_BONUSES.filter((t) => t.group === g).map((t) => (
+                <label key={t.id} className="fm-tech-row">
+                  <span>{t.name}</span>
+                  <span className="fm-tech-input">
+                    <span aria-hidden="true">+</span>
+                    <input
+                      type="number" min={0} step="1" inputMode="decimal" placeholder="0"
+                      value={build.tech?.[t.id] ? +((build.tech[t.id] ?? 0) * 100).toFixed(2) : ''}
+                      onChange={(e) => upd((b) => { b.tech ??= {}; const v = Math.max(0, +e.target.value || 0) / 100; if (v) b.tech[t.id] = v; else delete b.tech[t.id]; })}
+                    />
+                    <span aria-hidden="true">%</span>
+                  </span>
+                </label>
+              ))}
+            </div>
+          ))}
 
           <div className="fm-section-head"><h3>Ascension</h3></div>
           <div className="fm-fields">
@@ -243,7 +392,7 @@ export default function ComparePage() {
 
           <div className="fm-section-head"><h3>Match your stats screen</h3><span className="fm-note">Optional, recommended</span></div>
           <p className="fm-note">
-            Your tech tree, the passives of skills you own but don't equip, and other bonuses are not in the build above. Type the Damage and Health
+            The passives of skills you own but don't equip, and other bonuses, are not in the build above. Type the Damage and Health
             your stats screen shows and the difference is added as "other sources", the same for both builds.
           </p>
           <div className="fm-fields">
@@ -251,7 +400,7 @@ export default function ComparePage() {
             <label className="fm-field">Health on your stats screen<NumText label="Stats screen Health" placeholder="e.g. 9.8b" value={build.screen.health} onChange={(v) => upd((b) => { b.screen.health = v; })} /></label>
           </div>
           <details className="member-more" style={{ marginTop: '.6rem' }}>
-            <summary>Other % bonuses (tech tree, skins…)</summary>
+            <summary>Other % bonuses</summary>
             <div className="fm-fields" style={{ marginTop: '.5rem' }}>
               {([['damagePct', 'Damage %'], ['healthPct', 'Health %'], ['attackSpeed', 'Attack Speed %'], ['critChance', 'Critical Chance %'], ['critDamage', 'Critical Damage %']] as const).map(([k, l]) => (
                 <label key={k} className="fm-field">{l}
@@ -269,7 +418,7 @@ export default function ComparePage() {
           <div className="panel">
             <h2 style={{ marginTop: 0 }}>Try a new piece</h2>
             <div className="seg fm-kind" role="tablist" aria-label="What you got">
-              {(['gear', 'pet', 'mount', 'skill'] as const).map((k) => (
+              {(['gear', 'pet', 'mount', 'skill', 'skin'] as const).map((k) => (
                 <button key={k} role="tab" aria-selected={candKind === k} className={candKind === k ? 'active' : ''} onClick={() => { setCandKind(k); setCand(null); }}>
                   {k === 'gear' ? 'Forged item' : k[0].toUpperCase() + k.slice(1)}
                 </button>
@@ -294,6 +443,10 @@ function skillLine(id: string, level: number, asc: number) {
   return <>{what} · passive {partLine(l.passiveDamage, l.passiveHealth)}</>;
 }
 
+const partPct = (d: number, h: number) => (
+  <>{d > 0 && <span className="fm-dmg">+{pct(d)} Damage</span>}{d > 0 && h > 0 && ' · '}{h > 0 && <span className="fm-hp">+{pct(h)} Health</span>}</>
+);
+
 function StatsSummary({ s }: { s: Stats }) {
   return (
     <dl className="fm-kv">
@@ -307,6 +460,9 @@ function StatsSummary({ s }: { s: Stats }) {
       {s.blockChance > 0 && <><dt>Block</dt><dd>{pct(s.blockChance)}</dd></>}
       {s.lifesteal > 0 && <><dt>Lifesteal</dt><dd>{pct(s.lifesteal)}</dd></>}
       {s.regen > 0 && <><dt>Health Regen</dt><dd>{pct(s.regen)} a second</dd></>}
+      {(s.skinBonus.damage > 0 || s.skinBonus.health > 0) && (
+        <><dt>Skins</dt><dd>{partPct(s.skinBonus.damage, s.skinBonus.health)}{s.skinBonus.set && <span className="muted"> · full {s.skinBonus.set.name}</span>}</dd></>
+      )}
       {s.calibrated && <><dt>Other sources</dt><dd className="muted">{partLine(s.calibrated.damage, s.calibrated.health)}</dd></>}
     </dl>
   );
@@ -363,7 +519,7 @@ function CandidateEditor({ kind, cand, build, onChange }: { kind: Candidate['kin
     const set = (p: MountPiece | null) => onChange(p ? { kind: 'mount', piece: p } : null);
     return (
       <div className="stack-sm">
-        <PieceSelect list={mounts} value={piece?.mount ?? ''} label="New mount" empty="Choose a mount…" onChange={(id) => set(id ? { mount: id, level: 1, subs: [] } : null)} />
+        <PieceSelect list={mounts} kind="mounts" value={piece?.mount ?? ''} label="New mount" empty="Choose a mount…" required onChange={(id) => set(id ? { mount: id, level: 1, subs: [] } : null)} />
         {piece && m && (
           <>
             <div className="fm-fields"><label className="fm-field">Level<LevelInput value={piece.level} max={MAX_MOUNT_LEVEL} label="New mount level" onChange={(v) => set({ ...piece, level: v })} /></label></div>
@@ -381,7 +537,7 @@ function CandidateEditor({ kind, cand, build, onChange }: { kind: Candidate['kin
     const set = (pc: PetPiece | null, s = slot) => onChange(pc ? { kind: 'pet', slot: s, piece: pc } : null);
     return (
       <div className="stack-sm">
-        <PieceSelect list={pets} value={piece?.pet ?? ''} label="New pet" empty="Choose a pet…" onChange={(id) => set(id ? { pet: id, level: 1, subs: [] } : null, piece ? slot : pickSlot(build.pets, petScore))} />
+        <PieceSelect list={pets} kind="pets" value={piece?.pet ?? ''} label="New pet" empty="Choose a pet…" required onChange={(id) => set(id ? { pet: id, level: 1, subs: [] } : null, piece ? slot : pickSlot(build.pets, petScore))} />
         {piece && p && (
           <>
             <div className="fm-fields">
@@ -398,12 +554,33 @@ function CandidateEditor({ kind, cand, build, onChange }: { kind: Candidate['kin
       </div>
     );
   }
+  if (kind === 'skin') {
+    const piece = c?.kind === 'skin' ? c.piece : null;
+    const s = piece && skinById.get(piece.skin);
+    const old = s && build.skins?.[s.slot];
+    const set = (p: SkinPiece | null) => onChange(p ? { kind: 'skin', piece: p } : null);
+    return (
+      <div className="stack-sm">
+        <SkinSelect slot={null} value={piece?.skin ?? ''} empty="Choose a skin…" required onChange={(id) => set(id ? newSkin(id) : null)} />
+        {piece && s && (
+          <>
+            <SkinFields piece={piece} label="New skin" onChange={set} />
+            <p className="fm-note">
+              {skinLine(piece)} · replaces your {SLOT_NAMES[s.slot].toLowerCase()} skin
+              {old ? ` (${skinById.get(old.skin)?.name})` : ' (none now)'}.
+              {s.set && <> Part of the {skinSetById.get(s.set)?.name}.</>}
+            </p>
+          </>
+        )}
+      </div>
+    );
+  }
   const piece = c?.kind === 'skill' ? c.piece : null;
   const slot = c?.kind === 'skill' ? c.slot : 0;
   const set = (pc: SkillPiece | null, s = slot) => onChange(pc ? { kind: 'skill', slot: s, piece: pc } : null);
   return (
     <div className="stack-sm">
-      <PieceSelect list={skills} value={piece?.skill ?? ''} label="New skill" empty="Choose a skill…" onChange={(id) => set(id ? { skill: id, level: 1 } : null, piece ? slot : pickSlot(build.skills, skillScore))} />
+      <PieceSelect list={skills} kind="skills" value={piece?.skill ?? ''} label="New skill" empty="Choose a skill…" required onChange={(id) => set(id ? { skill: id, level: 1 } : null, piece ? slot : pickSlot(build.skills, skillScore))} />
       {piece && (
         <div className="fm-fields">
           <label className="fm-field">Level<LevelInput value={piece.level} max={MAX_SKILL_LEVEL} label="New skill level" onChange={(v) => set({ ...piece, level: v })} /></label>
@@ -429,6 +606,7 @@ function candidateName(c: Candidate) {
   if (c.kind === 'gear') return itemById.get(c.piece.item)?.name ?? 'the new item';
   if (c.kind === 'pet') return petById.get(c.piece.pet)?.name ?? 'the new pet';
   if (c.kind === 'mount') return mountById.get(c.piece.mount)?.name ?? 'the new mount';
+  if (c.kind === 'skin') return skinById.get(c.piece.skin)?.name ?? 'the new skin';
   return skillById.get(c.piece.skill)?.name ?? 'the new skill';
 }
 
@@ -548,5 +726,13 @@ function exampleBuild(): Build {
     { skill: skillById.has('strafe-run') ? 'strafe-run' : skills[1].id, level: 5 },
     { skill: skillById.has('higher-morale') ? 'higher-morale' : skills[2].id, level: 4 },
   ];
+  const set = skinSetById.get('knight-set') ?? skinSets[0];
+  if (set) {
+    b.skins = {};
+    set.pieces.forEach((id, i) => {
+      const s = skinById.get(id);
+      if (s) b.skins![s.slot] = { skin: id, stat: i === 1 ? 'health' : 'damage', roll: s.max - 0.01 * (i + 2), level: Math.min(s.maxLevel, i + 1) };
+    });
+  }
   return b;
 }

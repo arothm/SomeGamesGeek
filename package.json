@@ -17,7 +17,8 @@
     "scrape:wrmeta": "node scripts/scrape-wrmeta.mjs",
     "scrape:forgemaster": "node scripts/scrape-forgemaster.mjs",
     "icons:forgemaster": "node scripts/extract-forgemaster-icons.mjs",
-    "icons:marks": "node scripts/extract-game-marks.mjs"
+    "icons:marks": "node scripts/extract-game-marks.mjs",
+    "server": "node server/index.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

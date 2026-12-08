@@ -4,10 +4,10 @@ import { ages, fmt, RARITY_NAMES, type Rarity } from '../data';
 export type IconKind = 'items' | 'pets' | 'mounts' | 'skills' | 'ages' | 'slots';
 
 /** A game icon (extracted from the game by scripts/extract-forgemaster-icons.mjs), with an initials fallback. */
-export function Icon({ kind, id, alt, size = 32, r }: { kind: IconKind; id: string; alt: string; size?: number; r?: Rarity }) {
+export function Icon({ kind, id, alt, size = 32, r, eager }: { kind: IconKind; id: string; alt: string; size?: number; r?: Rarity; eager?: boolean }) {
   return (
     <span className={`fm-icon ${r ? `fm-icon-${r}` : ''}`} style={{ width: size, height: size }}>
-      <Img src={`/img/forgemaster/${kind}/${id}.webp`} alt={alt} size={size} />
+      <Img src={`/img/forgemaster/${kind}/${id}.webp`} alt={alt} size={size} eager={eager} />
     </span>
   );
 }

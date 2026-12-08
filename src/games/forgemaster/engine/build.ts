@@ -1,7 +1,7 @@
 // A player's build (gear, pets, mount, skills, ascension) and the stats it gives.
 import {
   attackInterval, itemById, itemStats, mountById, mountStats, petById, petStats, rules, skillAt, skillById,
-  substatById, type Item, type Skill, type Slot,
+  skinById, skinSetById, skinValue, substatById, type Item, type Skill, type SkinSet, type SkinSlot, type Slot, type TechId,
 } from '../data';
 
 export interface SubRoll { stat: string; value: number } // value as a fraction: 0.12 = +12%
@@ -10,24 +10,30 @@ export interface PetPiece { pet: string; level: number; subs: SubRoll[] }
 export interface MountPiece { mount: string; level: number; subs: SubRoll[] }
 /** `owned`: a skill you already had, so its passive is already in your stats (only set on a skill you try). */
 export interface SkillPiece { skill: string; level: number; owned?: boolean }
+/** A worn skin: the stat it rolled, the roll (fraction) and its level. */
+export interface SkinPiece { skin: string; stat: 'damage' | 'health'; roll: number; level: number }
 
 export interface Build {
   gear: Partial<Record<Slot, GearPiece>>;
   pets: (PetPiece | null)[];
   mount: MountPiece | null;
   skills: (SkillPiece | null)[];
+  /** Worn skins (optional: builds saved before skins existed have none). */
+  skins?: Partial<Record<SkinSlot, SkinPiece>>;
+  /** Tech tree bonuses as fractions (0.1 = +10%), own and clan trees added up. */
+  tech?: Partial<Record<TechId, number>>;
   /** Skills owned but not equipped that we know of: they still give their passive. */
   ownedSkills?: SkillPiece[];
   /** Ascension per pillar, 0–3. */
   asc: { forge: number; pets: number; mounts: number; skills: number };
-  /** Bonuses we can not see (tech tree, other owned skills' passives, skins…). */
+  /** Bonuses we can not see (other owned skills' passives, events…). */
   extra: { damagePct: number; healthPct: number; attackSpeed: number; critChance: number; critDamage: number };
   /** The Damage and Health on the player's stats screen, to account for everything else. Optional. */
   screen: { damage: number | null; health: number | null };
 }
 
 export const emptyBuild = (): Build => ({
-  gear: {}, pets: [null, null, null], mount: null, skills: [null, null, null],
+  gear: {}, pets: [null, null, null], mount: null, skills: [null, null, null], skins: {}, tech: {},
   asc: { forge: 0, pets: 0, mounts: 0, skills: 0 },
   extra: { damagePct: 0, healthPct: 0, attackSpeed: 0, critChance: 0, critDamage: 0 },
   screen: { damage: null, health: null },
@@ -55,6 +61,8 @@ export interface Stats {
   /** Damage % from substats and extras: also boosts active skills. */
   damagePct: number;
   healthPct: number;
+  /** Damage % and Health % from skins, and the full set worn (if any). */
+  skinBonus: { damage: number; health: number; set: SkinSet | null };
   skills: { skill: Skill; level: number; damage: number; health: number }[];
   pets: number;
   hasMount: boolean;
@@ -73,6 +81,21 @@ type Totals = {
   attackSpeed: number; blockChance: number; critChance: number; critDamage: number; damagePct: number; doubleChance: number;
   healthPct: number; regen: number; lifesteal: number; meleePct: number; rangedPct: number; skillCooldown: number; skillDamagePct: number;
 };
+
+/** Damage % and Health % from worn skins, plus the set bonus when every piece of one set is worn. */
+export function skinBonus(b: Build): Stats['skinBonus'] {
+  let damage = 0, health = 0;
+  const worn = Object.values(b.skins ?? {}).filter((p) => p && skinById.has(p.skin)) as SkinPiece[];
+  for (const p of worn) {
+    const v = skinValue(p.roll || 0, p.level || 0);
+    if (p.stat === 'health') health += v; else damage += v;
+  }
+  const setId = worn.length ? skinById.get(worn[0].skin)!.set : null;
+  const set = setId ? skinSetById.get(setId) ?? null : null;
+  const full = !!set && set.pieces.every((id) => worn.some((p) => p.skin === id));
+  if (full) { damage += set!.damage; health += set!.health; }
+  return { damage, health, set: full ? set : null };
+}
 
 /** All substat lines of a build. */
 export function allSubs(b: Build): SubRoll[] {
@@ -98,8 +121,13 @@ export function computeStats(b: Build, other?: { damage: number; health: number 
     const k = subKey[s.stat];
     if (k && substatById.has(s.stat)) t[k] += s.value || 0;
   }
+  // Skins and set bonuses are plain Damage % / Health %: they add with the Damage and Health substats.
+  const skin = skinBonus(b);
+  t.damagePct += skin.damage;
+  t.healthPct += skin.health;
 
   const calibrating = !!(other || b.screen.damage || b.screen.health);
+  const tech = (k: TechId) => 1 + Math.max(0, b.tech?.[k] ?? 0);
   const parts: Stats['parts'] = [{ label: 'Base', damage: rules.baseDamage, health: rules.baseHealth }];
   let weapon: Item | null = null;
   for (const [slot, g] of Object.entries(b.gear)) {
@@ -107,7 +135,8 @@ export function computeStats(b: Build, other?: { damage: number; health: number 
     if (!it) continue;
     if (slot === 'weapon') weapon = it;
     const s = itemStats(it, g.level, b.asc.forge);
-    parts.push({ label: it.name, damage: s.damage, health: s.health });
+    const m = tech(slot as Slot); // each slot's Mastery node boosts that item
+    parts.push({ label: it.name, damage: s.damage * m, health: s.health * m });
   }
   let pets = 0;
   for (const p of b.pets) {
@@ -115,12 +144,12 @@ export function computeStats(b: Build, other?: { damage: number; health: number 
     if (!pet) continue;
     pets++;
     const s = petStats(pet, p.level, b.asc.pets);
-    parts.push({ label: pet.name, damage: s.damage, health: s.health });
+    parts.push({ label: pet.name, damage: s.damage * tech('petDamage'), health: s.health * tech('petHealth') });
   }
   const mount = b.mount && mountById.get(b.mount.mount);
   if (mount) {
     const s = mountStats(mount, b.mount!.level, b.asc.mounts);
-    parts.push({ label: mount.name, damage: s.damage, health: s.health });
+    parts.push({ label: mount.name, damage: s.damage * tech('mountDamage'), health: s.health * tech('mountHealth') });
   }
   const sk: Stats['skills'] = [];
   for (const p of b.skills) {
@@ -129,14 +158,14 @@ export function computeStats(b: Build, other?: { damage: number; health: number 
     const l = skillAt(skill, p.level, b.asc.skills);
     // Owning a skill gives its passive Damage and Health.
     // A skill you already own has its passive in the stats screen numbers, when those are given.
-    if (!(p.owned && calibrating)) parts.push({ label: `${skill.name} (passive)`, damage: l.passiveDamage, health: l.passiveHealth });
-    sk.push({ skill, level: p.level, damage: l.damage, health: l.health });
+    if (!(p.owned && calibrating)) parts.push({ label: `${skill.name} (passive)`, damage: l.passiveDamage * tech('passiveDamage'), health: l.passiveHealth * tech('passiveHealth') });
+    sk.push({ skill, level: p.level, damage: l.damage * tech('skillDamage'), health: l.health * tech('skillDamage') });
   }
   for (const p of b.ownedSkills ?? []) {
     const skill = skillById.get(p.skill);
     if (!skill || b.skills.some((x) => x?.skill === p.skill)) continue;
     const l = skillAt(skill, p.level, b.asc.skills);
-    parts.push({ label: `${skill.name} (passive, not equipped)`, damage: l.passiveDamage, health: l.passiveHealth });
+    parts.push({ label: `${skill.name} (passive, not equipped)`, damage: l.passiveDamage * tech('passiveDamage'), health: l.passiveHealth * tech('passiveHealth') });
   }
 
   let flatD = parts.reduce((a, p) => a + p.damage, 0);
@@ -166,7 +195,7 @@ export function computeStats(b: Build, other?: { damage: number; health: number 
     lifesteal: t.lifesteal, regen: t.regen,
     weaponPct: melee ? t.meleePct : t.rangedPct,
     skillDamagePct: t.skillDamagePct, skillCooldown: Math.min(0.9, t.skillCooldown),
-    damagePct: t.damagePct, healthPct: t.healthPct,
+    damagePct: t.damagePct, healthPct: t.healthPct, skinBonus: skin,
     skills: sk, pets, hasMount: !!mount, parts, calibrated,
   };
 }
@@ -179,7 +208,8 @@ export type Candidate =
   | { kind: 'gear'; piece: GearPiece }
   | { kind: 'pet'; slot: number; piece: PetPiece }
   | { kind: 'mount'; piece: MountPiece }
-  | { kind: 'skill'; slot: number; piece: SkillPiece };
+  | { kind: 'skill'; slot: number; piece: SkillPiece }
+  | { kind: 'skin'; piece: SkinPiece };
 
 export function withCandidate(b: Build, c: Candidate): Build {
   const n: Build = structuredClone(b);
@@ -188,7 +218,10 @@ export function withCandidate(b: Build, c: Candidate): Build {
     if (it) n.gear[it.slot] = c.piece;
   } else if (c.kind === 'pet') n.pets[c.slot] = c.piece;
   else if (c.kind === 'mount') n.mount = c.piece;
-  else {
+  else if (c.kind === 'skin') {
+    const s = skinById.get(c.piece.skin);
+    if (s) n.skins = { ...(n.skins ?? {}), [s.slot]: c.piece };
+  } else {
     // A skill you swap out is still yours, so its passive stays.
     const old = n.skills[c.slot];
     if (old && old.skill !== c.piece.skill) n.ownedSkills = [...(n.ownedSkills ?? []), old];

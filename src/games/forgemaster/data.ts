@@ -19,12 +19,17 @@ export interface Skill {
   kind: 'damage' | 'buff' | 'summon'; description: string; healsOnCast: boolean;
   oneTarget: number; firstCast: number; levels: SkillLevel[];
 }
+export type SkinSlot = 'helmet' | 'armour' | 'weapon';
+/** A cosmetic skin: rolls one of `stats` (Damage % or Health %) between min and max; each level adds `skinStep`. */
+export interface Skin { id: string; name: string; slot: SkinSlot; set: string | null; stats: ('damage' | 'health')[]; min: number; max: number; maxLevel: number }
+/** Wearing every piece of a set adds its Damage % and Health %. */
+export interface SkinSet { id: string; name: string; pieces: string[]; damage: number; health: number }
 export interface Substat { id: string; name: string; min: number; max: number; layer: 'add' | 'compound'; affects: string }
 
 interface GameData {
   version: string; scraped: string; ages: Age[]; rarities: Rarity[]; slots: Slot[];
   gearSubCount: number[]; petSubCount: number[]; substats: Substat[];
-  items: Item[]; pets: Pet[]; mounts: Mount[]; skills: Skill[];
+  items: Item[]; pets: Pet[]; mounts: Mount[]; skills: Skill[]; skins: Skin[]; skinSets: SkinSet[]; skinStep: number;
   rules: {
     baseDamage: number; baseHealth: number; baseCritDamage: number; meleeMultiplier: number; attackInterval: number;
     tick: number; regenPeriod: number; powerDamage: number; powerHealth: number; arenaSeconds: number;
@@ -36,12 +41,41 @@ interface GameData {
 
 export const data = raw as unknown as GameData;
 registerImageSources(imageSources);
-export const { ages, items, pets, mounts, skills, substats, rules, slots, rarities } = data;
+export const { ages, items, pets, mounts, skills, substats, rules, slots, rarities, skins, skinSets, skinStep } = data;
 
 export const itemById = new Map(items.map((i) => [i.id, i]));
 export const petById = new Map(pets.map((p) => [p.id, p]));
 export const mountById = new Map(mounts.map((m) => [m.id, m]));
 export const skillById = new Map(skills.map((s) => [s.id, s]));
+export const skinById = new Map(skins.map((s) => [s.id, s]));
+export const skinSetById = new Map(skinSets.map((s) => [s.id, s]));
+export const SKIN_SLOTS: SkinSlot[] = ['helmet', 'armour', 'weapon'];
+
+/**
+ * Tech tree bonuses that count in Arena fights (personal Power and Skills, Pets & Tech trees, and the clan tree).
+ * Each multiplies one source in the tech-tree layer: an item's stats, pets, the mount, or skills.
+ * Mode-only nodes (clan war, dungeons, missions) are left out.
+ */
+export const TECH_BONUSES = [
+  { id: 'weapon', name: 'Weapon Bonus Damage', group: 'Gear' },
+  { id: 'helmet', name: 'Helmet Bonus Health', group: 'Gear' },
+  { id: 'armour', name: 'Body Bonus Health', group: 'Gear' },
+  { id: 'gloves', name: 'Glove Bonus Damage', group: 'Gear' },
+  { id: 'necklace', name: 'Necklace Bonus Damage', group: 'Gear' },
+  { id: 'ring', name: 'Ring Bonus Damage', group: 'Gear' },
+  { id: 'shoes', name: 'Shoe Bonus Health', group: 'Gear' },
+  { id: 'belt', name: 'Belt Bonus Health', group: 'Gear' },
+  { id: 'petDamage', name: 'Pet Bonus Damage', group: 'Pets & mount' },
+  { id: 'petHealth', name: 'Pet Bonus Health', group: 'Pets & mount' },
+  { id: 'mountDamage', name: 'Mount Damage', group: 'Pets & mount' },
+  { id: 'mountHealth', name: 'Mount Health', group: 'Pets & mount' },
+  { id: 'skillDamage', name: 'Skill Damage (active)', group: 'Skills' },
+  { id: 'passiveDamage', name: 'Skill Passive Damage', group: 'Skills' },
+  { id: 'passiveHealth', name: 'Skill Passive Health', group: 'Skills' },
+] as const;
+export type TechId = (typeof TECH_BONUSES)[number]['id'];
+/** A skin's bonus: its roll plus one step per level. */
+export const skinValue = (roll: number, level: number) => roll + skinStep * level;
 export const substatById = new Map(substats.map((s) => [s.id, s]));
 
 export const SLOT_NAMES: Record<Slot, string> = {
