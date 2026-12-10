@@ -44,49 +44,60 @@ export default function UnitsPage() {
       });
   }, [civ, role, q, military, sort]);
 
-  const th = (key: SortKey, label: string) => (
-    <th className="sortable" onClick={() => setSort((s) => ({ key, dir: s.key === key ? (s.dir === 1 ? -1 : 1) : key === 'name' ? 1 : -1 }))}>
-      {label}{sort.key === key ? (sort.dir === 1 ? ' ▲' : ' ▼') : ''}
-    </th>
-  );
+  const civName = civById.get(civ)?.name;
 
   return (
     <div className="page">
-      <h1>Units</h1>
-      <div className="toolbar">
-        <input placeholder="Search units…" value={q} onChange={(e) => setQ(e.target.value)} />
-        <select value={civ} onChange={(e) => set('civ', e.target.value)}>
+      <div className="a3-pagehead">
+        <div>
+          <p className="eyebrow">{civName ? `${civName} units` : 'Every unit'}</p>
+          <h1>Units</h1>
+        </div>
+        <span className="muted small">{list.length} units</span>
+      </div>
+      <div className="seg" role="tablist" aria-label="Role">
+        <button className={!role ? 'active' : ''} onClick={() => set('role', '')}>All</button>
+        {(Object.keys(ROLE_NAMES) as Role[]).map((r) => <button key={r} className={role === r ? 'active' : ''} onClick={() => set('role', r)}>{ROLE_NAMES[r]}</button>)}
+      </div>
+      <div className="a3-controls" style={{ marginTop: 14 }}>
+        <input type="search" placeholder="Search units" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search units" />
+        <select value={civ} onChange={(e) => set('civ', e.target.value)} aria-label="Civilization">
           <option value="">All civilizations</option>
           {civs.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
         </select>
-        <select value={role} onChange={(e) => set('role', e.target.value)}>
-          <option value="">All roles</option>
-          {(Object.keys(ROLE_NAMES) as Role[]).map((r) => <option key={r} value={r}>{ROLE_NAMES[r]}</option>)}
+        <select value={`${sort.key}:${sort.dir}`} onChange={(e) => { const [key, dir] = e.target.value.split(':'); setSort({ key: key as SortKey, dir: Number(dir) as 1 | -1 }); }} aria-label="Sort by">
+          <option value="name:1">Sort: Name</option>
+          <option value="cost:-1">Sort: Cost</option>
+          <option value="hp:-1">Sort: Hit points</option>
+          <option value="dmg:-1">Sort: Attack</option>
+          <option value="range:-1">Sort: Range</option>
+          <option value="speed:-1">Sort: Speed</option>
         </select>
         <label className="check"><input type="checkbox" checked={military} onChange={(e) => setMilitary(e.target.checked)} /> Land military only</label>
-        <span className="muted small">{list.length} units</span>
       </div>
-      <div className="table-wrap">
-        <table className="data-table">
-          <thead>
-            <tr>{th('name', 'Unit')}<th>Role</th><th>Age</th>{th('cost', 'Cost')}{th('hp', 'HP')}{th('dmg', 'Attack')}{th('range', 'Range')}{th('speed', 'Speed')}<th>Civilizations</th></tr>
-          </thead>
-          <tbody>
-            {list.map((u) => (
-              <tr key={u.id}>
-                <td><Link to={`/aoe3de/units/${u.id}`} className="row-link"><Img src={u.icon} alt={u.name} size={32} rounded /> {u.name}</Link></td>
-                <td className="small">{isLandMilitary(u) ? ROLE_NAMES[roleOf(u)] : <span className="muted">—</span>}</td>
-                <td className="small muted">{u.age?.replace(' Age', '') ?? '—'}</td>
-                <td><Cost cost={u.cost} /></td>
-                <td>{u.hp ?? '—'}</td>
-                <td>{mainAttack(u)?.damage ?? '—'}</td>
-                <td>{u.attacks.ranged?.range ?? '—'}</td>
-                <td>{u.speed ?? '—'}</td>
-                <td className="small muted">{u.civs.length > 4 ? `${u.civs.length} civs` : u.civs.map((c) => civById.get(c)?.name).join(', ')}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div className="a3-units">
+        {list.map((u) => {
+          const a = mainAttack(u);
+          return (
+            <Link key={u.id} to={`/aoe3de/units/${u.id}`} className="a3-unit rv-item">
+              <span className="a3-port"><Img src={u.icon} alt="" /></span>
+              <div>
+                <h3>{u.name}</h3>
+                <span className="a3-age">{u.age ?? 'Any age'}{u.civs.length <= 2 ? ` · ${u.civs.map((c) => civById.get(c)?.name).join(', ')}` : ` · ${u.civs.length} civs`}</span>
+                <span className="a3-chips">
+                  {isLandMilitary(u) && <span className="a3-chip">{ROLE_NAMES[roleOf(u)]}</span>}
+                  {u.types.filter((t) => !isLandMilitary(u) || t.toLowerCase() !== ROLE_NAMES[roleOf(u)].toLowerCase()).slice(0, 2).map((t) => <span key={t} className="a3-chip">{t}</span>)}
+                </span>
+                <span className="a3-meta">
+                  <Cost cost={u.cost} />
+                  {u.hp != null && <span><b>{u.hp}</b> HP</span>}
+                  {a && <span><b>{a.damage}</b> {u.attacks.ranged ? 'ranged' : 'melee'}</span>}
+                </span>
+              </div>
+            </Link>
+          );
+        })}
+        {list.length === 0 && <p className="muted">No units match.</p>}
       </div>
     </div>
   );

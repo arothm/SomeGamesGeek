@@ -7,37 +7,41 @@ import Bars from '../components/Bars';
 export default function CivList() {
   return (
     <div className="page">
-      <h1>Civilizations</h1>
+      <div className="a3-pagehead">
+        <div>
+          <p className="eyebrow">Every civilization</p>
+          <h1>Civilizations</h1>
+        </div>
+      </div>
       <p className="muted">Power ratings are our editorial estimate for 1v1 supremacy (Commerce / Fortress / late game).</p>
-      <div className="table-wrap">
-        <table className="data-table">
-          <thead>
-            <tr><th>Civilization</th><th>Group</th><th>Early</th><th>Mid</th><th>Late</th><th>Economy</th><th>Mobility</th><th>Identity</th></tr>
-          </thead>
-          <tbody>
-            {CIV_GROUPS.flatMap((g) => civs.filter((c) => c.group === g)).map((c) => {
+      {CIV_GROUPS.map((g) => (
+        <section key={g}>
+          <h2 className="section-title">{g}</h2>
+          <div className="a3-civs">
+            {civs.filter((c) => c.group === g).map((c) => {
               const p = profileById[c.id];
               return (
-                <tr key={c.id}>
-                  <td>
-                    <Link to={`/aoe3de/civs/${c.id}`} className="row-link">
-                      <Img src={c.flag} alt={c.name} className="flag-sm" /> {c.name}
-                    </Link>
-                  </td>
-                  <td className="muted">{c.group}</td>
-                  <td><Bars value={p.power[0]} /></td>
-                  <td><Bars value={p.power[1]} /></td>
-                  <td><Bars value={p.power[2]} /></td>
-                  <td><Bars value={p.eco} /></td>
-                  <td><Bars value={p.mobility} /></td>
-                  <td className="small">{p.identity}</td>
-                </tr>
+                <Link key={c.id} to={`/aoe3de/civs/${c.id}`} className="civ-card">
+                  <span className="a3-flag"><Img src={c.flag} alt="" /></span>
+                  <div>
+                    <h3>{c.name}</h3>
+                    {p && <p>{p.identity}</p>}
+                    {p && (
+                      <span className="a3-civ-power">
+                        <span>Early</span><Bars value={p.power[0]} />
+                        <span>Mid</span><Bars value={p.power[1]} />
+                        <span>Late</span><Bars value={p.power[2]} />
+                        <span>Economy</span><Bars value={p.eco} />
+                        <span>Mobility</span><Bars value={p.mobility} />
+                      </span>
+                    )}
+                  </div>
+                </Link>
               );
             })}
-          </tbody>
-        </table>
-      </div>
+          </div>
+        </section>
+      ))}
     </div>
   );
 }
-

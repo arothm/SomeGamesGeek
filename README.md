@@ -181,6 +181,13 @@ location /api/ {
 
 Or let the server serve the site too with `STATIC_DIR=dist` (it falls back to `index.html` for client routes). Keep it running with systemd or pm2, and back up `DATA_DIR`.
 
+### Feedback
+
+Every page has a Feedback button. Messages (category, game, page, text, an optional reply address, and the username only if the sender ticks the box) are stored one file each in `DATA_DIR/feedback/`, without IP addresses, and deleted after 12 months as the privacy notice promises. Limits: 5 an hour and 20 a day per IP, 500 a day in total, plus a hidden field that catches bots.
+
+- `ADMIN_USERS=yourname` in `server.env` lets those accounts open the inbox at `/admin/feedback` (also linked from their account page) to mark messages done or delete them.
+- `FEEDBACK_WEBHOOK_URL=https://discord.com/api/webhooks/...` (optional) also posts each new message to a Discord channel (a Slack incoming webhook works too), so you see it on your phone.
+
 ## Themes
 
 Every game section sets `data-theme` on `<html>` (see `src/components/Layout.tsx`). `src/styles.css` defines a variable set per theme: `aoe3de` (parchment, gold, serif), `aoe4` (night blue, azure and old gold, engraved capitals, square banners) and `wildrift` (navy, teal, angular cut corners, condensed caps), over a neutral base used only outside a game (404). Theme-specific flourishes are scoped under `[data-theme=…]` or `.theme-…`. Each entry in the header's Game menu renders in its own game's theme.

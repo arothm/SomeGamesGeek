@@ -10,6 +10,8 @@
 //   DATA_DIR=server-data    where accounts go (back this folder up)
 //   TRUST_PROXY=1           take the client IP and https from X-Forwarded-For / X-Forwarded-Proto (behind a proxy)
 //   STATIC_DIR=dist         optional: also serve the built site from this folder (single-page app fallback)
+//   ADMIN_USERS=name,name   accounts that can read the feedback inbox (/admin/feedback on the site)
+//   FEEDBACK_WEBHOOK_URL=   optional: Discord or Slack incoming webhook that gets each new feedback message
 //   SESSION_SECRET=...      optional: signs sign-in cookies; made and kept in DATA_DIR/session-secret if not set
 //
 // Membership (all optional: with no PADDLE_PRICE_ID, billing is off and members-only features are open to everyone):
@@ -32,6 +34,9 @@
 //   POST /api/billing/checkout-complete { transactionId } -> { ok, user }   checks the payment with Paddle
 //   POST /api/billing/portal                         -> { ok, url }    Paddle's page to cancel or change the card
 //   POST /api/paddle/webhook                         Paddle notifications (signature checked)
+//   POST /api/feedback     { game, page, kind, message, contact?, named? } -> { ok }   anyone, rate limited
+//   GET  /api/admin/feedback?status=new|done|all     -> { ok, items }     admins only
+//   POST /api/admin/feedback/:id { status }          -> { ok }            new, done or deleted
 //
 // A 6-digit PIN can be guessed by trying them all, so wrong PINs are limited: 5 wrong tries lock the username for
 // 15 minutes (doubling each time, up to a day), and one IP gets 20 wrong tries an hour across all usernames.
@@ -68,11 +73,20 @@ const LOCK_MAX_MS = 24 * 60 * 60 * 1000;
 const IP_FAILS_PER_HOUR = 20;
 const IP_REQUESTS_PER_MINUTE = 60;
 const IP_NEW_USERS_PER_DAY = 10;
+const FEEDBACK_DIR = path.join(DATA_DIR, 'feedback');
+const FEEDBACK_KINDS = new Set(['bug', 'idea', 'data', 'other']);
+const FEEDBACK_PER_IP_HOUR = 5;
+const FEEDBACK_PER_IP_DAY = 20;
+const FEEDBACK_PER_DAY = 500; // everyone together, so a flood can't fill the disk
+const FEEDBACK_KEEP_MS = 365 * 24 * 3600e3; // the privacy notice promises at most 12 months
+const ADMINS = new Set(String(process.env.ADMIN_USERS ?? '').split(',').map((u) => u.trim().toLowerCase()).filter(Boolean));
+const FEEDBACK_WEBHOOK = process.env.FEEDBACK_WEBHOOK_URL ?? '';
 const COOKIE = 'sgg_session';
 const SESSION_DAYS = 30;
 const SESSION_RENEW_MS = 7 * 24 * 3600e3;
 
 fs.mkdirSync(ACCOUNT_DIR, { recursive: true });
+fs.mkdirSync(FEEDBACK_DIR, { recursive: true });
 
 function loadEnvFile(file) {
   let text;
@@ -280,6 +294,7 @@ function publicUser(rec) {
     member: isMember(rec),
     subscription: b ? { status: b.status, renewsAt: b.cancelAt ? null : b.nextBilledAt ?? null, endsAt: b.cancelAt ?? (b.status === 'canceled' ? b.periodEnd : null) } : null,
     games: Object.fromEntries(Object.entries(rec.games ?? {}).map(([g, v]) => [g, { savedAt: v.savedAt ?? null }])),
+    ...(ADMINS.has(rec.username) ? { admin: true } : {}),
   };
 }
 const billingInfo = () => ({
@@ -514,7 +529,93 @@ async function portal(ctx) {
   return { ok: true, url: data?.urls?.general?.overview ?? null };
 }
 
+// --- Feedback -----------------------------------------------------------------------------------
+// One JSON file per message in DATA_DIR/feedback. No IP address is stored; the username only when the sender chose to.
+const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').trim().slice(0, max);
+
+async function notifyFeedback(item) {
+  if (!FEEDBACK_WEBHOOK) return;
+  const head = `New ${item.kind} feedback · ${item.game || 'site'}${item.page ? ` · ${item.page}` : ''}${item.username ? ` · from ${item.username}` : ''}`;
+  const text = `${head}\n${item.message}${item.contact ? `\nContact: ${item.contact}` : ''}`.slice(0, 1900);
+  await fetch(FEEDBACK_WEBHOOK, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    // Discord reads content, Slack reads text; no @mentions from what visitors typed.
+    body: JSON.stringify({ content: text, text, allowed_mentions: { parse: [] } }),
+    signal: AbortSignal.timeout(8000),
+  }).catch((e) => console.warn(`Feedback webhook failed: ${e.message}`));
+}
+
+async function sendFeedback(ctx) {
+  const b = ctx.body ?? {};
+  if (b.website) return { ok: true }; // a field people can't see: only bots fill it in
+  const kind = FEEDBACK_KINDS.has(b.kind) ? b.kind : 'other';
+  const game = GAMES.has(b.game) ? b.game : '';
+  const message = clean(b.message, 2000);
+  if (message.length < 5) throw new HttpError(400, 'Write a little more, please.');
+  if (count(`fb:${ctx.ip}`, 3600e3) >= FEEDBACK_PER_IP_HOUR || count(`fbd:${ctx.ip}`, 24 * 3600e3) >= FEEDBACK_PER_IP_DAY) {
+    throw new HttpError(429, 'Thanks! You have sent a lot today; please try again later.', { retryAfter: 3600 });
+  }
+  if (count('fb:all', 24 * 3600e3) >= FEEDBACK_PER_DAY) throw new HttpError(503, 'Feedback is closed for today. Please try again tomorrow.');
+  const rec = b.named ? await currentAccount(ctx) : null;
+  const item = {
+    id: `${Date.now().toString(36)}-${crypto.randomBytes(4).toString('hex')}`,
+    at: Date.now(), status: 'new', kind, game,
+    page: clean(b.page, 200).replace(/[?#].*$/, ''),
+    message, contact: clean(b.contact, 120) || null, username: rec?.username ?? null,
+  };
+  await writeJsonFile(path.join(FEEDBACK_DIR, `${item.id}.json`), item);
+  note(`fb:${ctx.ip}`, 3600e3); note(`fbd:${ctx.ip}`, 24 * 3600e3); note('fb:all', 24 * 3600e3);
+  notifyFeedback(item);
+  return { ok: true };
+}
+
+/** Deletes feedback older than 12 months. Runs at start and once a day. */
+async function pruneFeedback() {
+  const cutoff = Date.now() - FEEDBACK_KEEP_MS;
+  for (const f of await fsp.readdir(FEEDBACK_DIR).catch(() => [])) {
+    if (!f.endsWith('.json')) continue;
+    const item = await readJsonFile(path.join(FEEDBACK_DIR, f)).catch(() => null);
+    if (item && item.at < cutoff) await fsp.rm(path.join(FEEDBACK_DIR, f), { force: true });
+  }
+}
+pruneFeedback();
+setInterval(pruneFeedback, 24 * 3600e3).unref();
+
+async function requireAdmin(ctx) {
+  const rec = await requireAccount(ctx);
+  if (!ADMINS.has(rec.username)) throw new HttpError(403, 'Only site admins can see this.');
+  return rec;
+}
+
+async function listFeedback(ctx) {
+  await requireAdmin(ctx);
+  const want = new URL(ctx.req.url, 'http://x').searchParams.get('status') ?? 'new';
+  const files = (await fsp.readdir(FEEDBACK_DIR)).filter((f) => f.endsWith('.json'));
+  const items = (await Promise.all(files.map((f) => readJsonFile(path.join(FEEDBACK_DIR, f)).catch(() => null))))
+    .filter((x) => x && (want === 'all' || x.status === want))
+    .sort((a, b) => b.at - a.at)
+    .slice(0, 500);
+  return { ok: true, items };
+}
+
+async function updateFeedback(ctx) {
+  await requireAdmin(ctx);
+  const id = ctx.params.id;
+  const file = path.join(FEEDBACK_DIR, `${id}.json`);
+  const item = await readJsonFile(file);
+  if (!item) throw new HttpError(404, 'Not found.');
+  const status = ctx.body?.status;
+  if (status === 'deleted') { await fsp.rm(file, { force: true }); return { ok: true }; }
+  if (status !== 'new' && status !== 'done') throw new HttpError(400, 'Status is new, done or deleted.');
+  item.status = status;
+  await writeJsonFile(file, item);
+  return { ok: true };
+}
+
 const ROUTES = [
+  ['POST', /^\/api\/feedback$/, sendFeedback],
+  ['GET', /^\/api\/admin\/feedback$/, listFeedback],
+  ['POST', /^\/api\/admin\/feedback\/(?<id>[a-z0-9]+-[a-f0-9]{8})$/, updateFeedback],
   ['GET', /^\/api\/auth\/me$/, me],
   ['POST', /^\/api\/auth\/signup$/, signup],
   ['POST', /^\/api\/auth\/login$/, login],

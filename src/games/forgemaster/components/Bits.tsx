@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import Img from '../../../components/Img';
 import { ages, fmt, RARITY_NAMES, type Rarity } from '../data';
 
@@ -37,10 +38,31 @@ export function Hp({ v }: { v: number }) {
 
 export function Hero({ title, lead }: { title: string; lead: string }) {
   return (
-    <section className="hero compact">
-      <p className="eyebrow">Forge Master</p>
-      <h1>{title}</h1>
-      <p className="lead">{lead}</p>
+    <section className="hero compact center">
+      <h1 className="fm-ribbon">{title}</h1>
+      <p className="lead" style={{ margin: '0 auto' }}>{lead}</p>
     </section>
+  );
+}
+
+/** Damage and Health with the game's sword and heart icons. */
+export function Vals({ damage, health }: { damage: number; health: number }) {
+  return (
+    <span className="fm-vals">
+      {damage > 0 && <span className="fm-dmg-i" title="Damage">{fmt(damage)}</span>}
+      {health > 0 && <span className="fm-hp-i" title="Health">{fmt(health)}</span>}
+    </span>
+  );
+}
+
+/** Rarity filter pills (each in its rarity's colour when chosen). */
+export function RarityFilter({ value, onChange, options }: { value: Rarity | ''; onChange: (r: Rarity | '') => void; options: Rarity[] }) {
+  return (
+    <div className="fm-rars" role="group" aria-label="Rarity">
+      <button type="button" className={`fm-rar ${!value ? 'on' : ''}`} onClick={() => onChange('')}>All</button>
+      {options.map((r) => (
+        <button type="button" key={r} className={`fm-rar ${value === r ? 'on' : ''}`} style={{ '--c': `var(--fm-${r})` } as CSSProperties} onClick={() => onChange(r)}>{RARITY_NAMES[r]}</button>
+      ))}
+    </div>
   );
 }

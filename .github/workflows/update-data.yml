@@ -1,0 +1,95 @@
+# Monthly game-data refresh. Runs every scraper (throttled, as on a dev machine), checks the result and builds the site,
+# then opens a pull request with whatever changed, for a human to read before it goes live. Nothing is deployed from here.
+#
+# Not covered: icons that come from local game installs or the Forge Master APK (npm run icons:*). New units or items
+# show their wiki image until those scripts are run again on a PC.
+#
+# If a site refuses the runner (403, a bot check), that step fails and the others go on. Never work around a block:
+# run that scraper from your own PC instead.
+name: Update game data
+
+on:
+  schedule:
+    - cron: '17 4 2 * *' # 04:17 UTC on the 2nd of every month
+  workflow_dispatch:
+    inputs:
+      games:
+        description: Which scrapers to run (space separated)
+        default: aoe3 aoe4 wildrift wrmeta forgemaster
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Scrape
+        id: scrape
+        env:
+          GAMES: ${{ github.event.inputs.games || 'aoe3 aoe4 wildrift wrmeta forgemaster' }}
+        run: |
+          ok=""; failed=""
+          for g in $GAMES; do
+            echo "::group::scrape:$g"
+            if npm run --silent "scrape:$g"; then ok="$ok $g"; else failed="$failed $g"; echo "::warning::scrape:$g failed"; fi
+            echo "::endgroup::"
+          done
+          echo "ok=${ok# }" >> "$GITHUB_OUTPUT"
+          echo "failed=${failed# }" >> "$GITHUB_OUTPUT"
+
+      - name: Check AoE3 matchup profiles
+        id: checks
+        continue-on-error: true
+        run: npm run check:aoe3
+
+      - name: Build
+        run: npm run build
+
+      - name: Open a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OK: ${{ steps.scrape.outputs.ok }}
+          FAILED: ${{ steps.scrape.outputs.failed }}
+          CHECKS: ${{ steps.checks.outcome }}
+        run: |
+          if [ -z "$(git status --porcelain -- src public)" ]; then echo "No data changed."; exit 0; fi
+          branch="data/$(date -u +%Y-%m)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$branch"
+          git add -A -- src public
+          git commit -m "Update game data ($(date -u +%B\ %Y))"
+          git push --force-with-lease origin "$branch"
+          {
+            echo "Monthly data refresh."
+            echo
+            echo "- Updated: ${OK:-none}"
+            echo "- Failed: ${FAILED:-none} (run those from your PC; never work around a block)"
+            echo "- AoE3 profile check: $CHECKS"
+            echo
+            echo "Before merging: skim the diff, run \`npm run dev\` and look at a few changed pages. If new units or items appear,"
+            echo "run the matching \`npm run icons:*\` script on your PC for their in-game icons."
+            echo
+            git diff --stat HEAD~1 -- src public | tail -n 25 | sed 's/^/    /'
+          } > body.md
+          if gh pr view "$branch" --json state -q .state 2>/dev/null | grep -q OPEN; then
+            gh pr edit "$branch" --body-file body.md
+          else
+            gh pr create --head "$branch" --base main --title "Update game data ($(date -u +%B\ %Y))" --body-file body.md
+          fi

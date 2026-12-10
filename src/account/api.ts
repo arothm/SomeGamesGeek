@@ -7,6 +7,8 @@ export interface User {
   member: boolean;
   subscription: Subscription | null;
   games: Record<string, { savedAt: number | null }>;
+  /** Can read the feedback inbox. */
+  admin?: boolean;
 }
 export interface Billing { enabled: boolean; clientToken?: string; priceId?: string; sandbox?: boolean; price?: string }
 

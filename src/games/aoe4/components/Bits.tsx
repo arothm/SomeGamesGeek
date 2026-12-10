@@ -25,7 +25,7 @@ export function Cost({ cost }: { cost: CostT }) {
 /** Roman-numeral age badge, like the game's age icons. */
 export function AgeBadge({ age }: { age?: number }) {
   if (!age) return <span className="muted">—</span>;
-  return <span className={`a4-age a4-age-${age}`} title={ageName(age)}>{AGE_ROMAN[age - 1]}</span>;
+  return <span className={`a4-age a4-age-${age}`} title={ageName(age)}><span>{AGE_ROMAN[age - 1]}</span></span>;
 }
 
 export function UnitChip({ unit, sub }: { unit: Unit; sub?: ReactNode }) {

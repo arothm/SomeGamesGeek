@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { champions, CLASSES, POSITIONS, ratesOf, TIER_ORDER, metaInfo } from '../data';
 import type { Bracket, Position } from '../types';
-import { ChampIcon, PositionBadge, TierBadge, WinRate } from '../components/Icons';
+import Img from '../../../components/Img';
+import { TierBadge, WinRate } from '../components/Icons';
 
 const BRACKETS: Bracket[] = ['Diamond+', 'Master+', 'Challenger', 'Legendary'];
 const SORTS = { tier: 'Tier', win: 'Win rate', pick: 'Pick rate', ban: 'Ban rate', name: 'Name' } as const;
@@ -61,23 +62,19 @@ export default function ChampionList() {
         </select>
         <span className="muted small">{list.length} shown</span>
       </div>
-      <div className="wr-champ-grid">
+      <div className="wr-grid">
         {list.map(({ c, r }) => (
-          <Link key={c.id} to={`/wildrift/champions/${c.id}`} className="wr-champ-card">
-            <ChampIcon c={c} size={72} />
-            <div className="wr-champ-card-body">
-              <strong>{c.name}</strong>
-              <span className="muted small">{c.classes.join(' · ')}</span>
-              <span className="wr-pos-row">{c.positions.map((p) => <PositionBadge key={p} p={p} />)}</span>
-              {r && (
-                <span className="wr-card-rates small" title={`${r.pick?.toFixed(2)}% pick · ${r.ban?.toFixed(2)}% ban`}>
-                  <WinRate v={r.win} /> <span className="muted">win</span>
-                </span>
-              )}
-            </div>
-            <TierBadge tier={r?.tier} />
+          <Link key={c.id} to={`/wildrift/champions/${c.id}`} className="wr-ch rv-item">
+            <span className="wr-pic">
+              <span className="wr-clip"><Img src={c.icon} alt="" /></span>
+              <TierBadge tier={r?.tier} size="sm" />
+            </span>
+            <b>{c.name}</b>
+            <small>{c.classes.join(' · ')}</small>
+            {r?.win != null && <small><WinRate v={r.win} /> win</small>}
           </Link>
         ))}
+        {list.length === 0 && <p className="muted">No champion matches.</p>}
       </div>
       <p className="muted small">
         Tiers and rates: {bracket}

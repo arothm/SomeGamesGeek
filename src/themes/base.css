@@ -1,0 +1,73 @@
+/* Shared structure for every game's theme: header rows, the phone tab bar, page and scroll motion.
+   Each game's file (aoe3de.css, aoe4.css, wildrift.css, forgemaster.css) gives these their look. */
+
+html { -webkit-text-size-adjust: 100%; }
+body { overflow-x: hidden; }
+.app { overflow-x: clip; }
+.brand-text { white-space: nowrap; }
+.mainnav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.mainnav::-webkit-scrollbar { display: none; }
+.mainnav a { flex: none; white-space: nowrap; }
+
+/* Medium screens: the game's links get their own row under the brand. */
+@media (max-width: 1180px) {
+  .topbar-in { flex-wrap: wrap; }
+  .topbar-end { margin-left: auto; }
+  .mainnav { order: 5; flex-basis: 100%; }
+}
+
+/* Page entrance and scroll reveal (the classes are set by components/motion.tsx). */
+.page-enter { animation: page-in .5s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(10px); } }
+.rv { opacity: 0; transform: translateY(14px); }
+.rv.in { opacity: 1; transform: none; transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 45ms); }
+
+/* Phone tab bar */
+.tabbar { display: none; }
+.tab-icon { width: 22px; height: 22px; flex: none; }
+svg.tab-icon { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+img.tab-icon { width: 26px; height: 26px; object-fit: contain; }
+@media (max-width: 860px) {
+  .mainnav { display: none; }
+  .topbar-in { flex-wrap: nowrap; padding: .55rem .9rem; gap: .6rem; }
+  .brand-text { display: none; }
+  .game-switcher-label { display: none; }
+  .game-switcher-current { max-width: 40vw; overflow: hidden; text-overflow: ellipsis; }
+  .tabbar {
+    display: grid; grid-template-columns: repeat(var(--tabs, 4), minmax(0, 1fr)); position: fixed; z-index: 45; left: 0; right: 0; bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .tabbar > a, .tabbar > button {
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 58px; padding: 7px 2px 6px;
+    background: none; border: 0; font: inherit; font-size: .62rem; line-height: 1.1; text-align: center; color: inherit; cursor: pointer; text-decoration: none;
+  }
+  .tabbar > a span, .tabbar > button span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tabbar a:hover { text-decoration: none; }
+  .tabbar-more {
+    position: absolute; right: 8px; bottom: calc(100% + 8px); display: flex; flex-direction: column; min-width: 180px; padding: 6px;
+    animation: more-in .25s cubic-bezier(.2, .8, .2, 1.2) both;
+  }
+  .tabbar-more a { display: flex; align-items: center; gap: .6rem; padding: .55rem .7rem; color: inherit; }
+  .tabbar-more a:hover { text-decoration: none; }
+  .app { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
+  .feedback-fab { bottom: calc(70px + env(safe-area-inset-bottom)); right: .75rem; }
+  /* On phones the feedback button is icon-only so it covers less of the page. */
+  .app .feedback-fab { padding: .75em .9em; }
+  .feedback-fab .fab-text { display: none; }
+  .content { padding: 1rem .9rem; }
+}
+@keyframes more-in { from { opacity: 0; transform: translateY(8px) scale(.96); } }
+@media (max-width: 380px) {
+  .app .tabbar > a span, .app .tabbar > button span { font-size: .58rem; letter-spacing: 0; }
+  .account-btn { padding: .3em .55em; }
+  .game-switcher-btn { padding: .35rem .55rem; }
+}
+
+/* Tables never push the page sideways. */
+.table-wrap { max-width: 100%; }
+.content { min-width: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+  .rv { opacity: 1; transform: none; }
+}

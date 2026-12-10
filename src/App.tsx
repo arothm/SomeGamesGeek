@@ -35,6 +35,7 @@ const PricingPage = lazy(() => import('./pages/legal/LegalPages').then((m) => ({
 const TermsPage = lazy(() => import('./pages/legal/LegalPages').then((m) => ({ default: m.TermsPage })));
 const PrivacyPage = lazy(() => import('./pages/legal/LegalPages').then((m) => ({ default: m.PrivacyPage })));
 const RefundsPage = lazy(() => import('./pages/legal/LegalPages').then((m) => ({ default: m.RefundsPage })));
+const FeedbackInbox = lazy(() => import('./pages/FeedbackInbox'));
 
 export default function App() {
   return (
@@ -74,6 +75,7 @@ export default function App() {
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/refunds" element={<RefundsPage />} />
+          <Route path="/admin/feedback" element={<FeedbackInbox />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

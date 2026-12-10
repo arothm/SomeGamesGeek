@@ -1,6 +1,9 @@
+import { useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { ages, data, fmt, items, mounts, pets, rules, skills } from '../data';
-import { Icon, RarityTag } from '../components/Bits';
+import Img from '../../../components/Img';
+import { CountUp } from '../../../components/motion';
+import { ages, data, fmt, items, itemStats, mounts, pets, rules, skills } from '../data';
+import { Icon, RarityTag, Vals } from '../components/Bits';
 
 const topBy = <T extends { topUse: number }>(xs: T[]) => [...xs].filter((x) => x.topUse > 0).sort((a, b) => b.topUse - a.topUse);
 
@@ -10,24 +13,33 @@ export default function Hub() {
   const last = ages[ages.length - 1];
   return (
     <div className="page">
-      <section className="fm-hero">
+      <section className="fm-panel fm-hero2">
         <p className="eyebrow">Game database · version {data.version}</p>
-        <h1>Forge Master</h1>
+        <h1 className="fm-ribbon">Forge <span style={{ color: 'var(--fm-yellow)' }}>Master</span></h1>
         <p className="lead">
           Every item, pet, mount and skill with its stats at any level, the rules behind the fights, and a Build Compare tool: enter your build, add
           a piece you just forged or hatched, and see how a 1v1 Arena fight goes with it equipped.
         </p>
-        <div className="hero-stats">
-          <div><strong>{items.length}</strong><span>Items in {ages.length} ages</span></div>
-          <div><strong>{pets.length}</strong><span>Pets</span></div>
-          <div><strong>{mounts.length}</strong><span>Mounts</span></div>
-          <div><strong>{skills.length}</strong><span>Skills</span></div>
+        <div className="fm-pills">
+          {[
+            [items.length, `Items in ${ages.length} ages`, '/img/forgemaster/slots/weapon.webp'],
+            [pets.length, 'Pets', pets[0] && `/img/forgemaster/pets/${pets[0].id}.webp`],
+            [mounts.length, 'Mounts', mounts[0] && `/img/forgemaster/mounts/${mounts[0].id}.webp`],
+            [skills.length, 'Skills', skills[0] && `/img/forgemaster/skills/${skills[0].id}.webp`],
+          ].map(([n, label, icon], i) => (
+            <span key={label as string} className="fm-pill" style={{ '--n': i } as CSSProperties}>
+              <Img src={icon as string} alt="" eager />
+              <b><CountUp value={n as number} /></b> {label}
+            </span>
+          ))}
         </div>
-        <div className="hero-actions">
-          <Link className="btn btn-primary" to="/forgemaster/compare">Open Build Compare →</Link>
-          <Link className="btn" to="/forgemaster/items">Browse items</Link>
+        <div className="fm-actions">
+          <Link className="btn fm-btn-red" to="/forgemaster/compare">Open Build Compare</Link>
+          <Link className="btn fm-btn-blue" to="/forgemaster/items">Browse items</Link>
         </div>
       </section>
+
+      <Ages />
 
       <section>
         <h2 className="section-title">How the numbers work</h2>
@@ -62,5 +74,33 @@ export default function Hub() {
       )}
       <p className="muted small">Game version {data.version} · data updated {new Date(data.scraped).toLocaleDateString()}.</p>
     </div>
+  );
+}
+
+/** The ages as a track of discs, like the game's age path. Picking one shows its first weapon. */
+function Ages() {
+  const [at, setAt] = useState(ages.length - 1);
+  const a = ages[at];
+  const weapon = items.find((i) => i.slot === 'weapon' && i.age === at);
+  return (
+    <section>
+      <h2 className="section-title">The ages</h2>
+      <div className="fm-track" role="group" aria-label="Ages">
+        {ages.map((g, i) => (
+          <button type="button" key={g.id} className={`fm-node ${i === at ? 'on' : ''}`} aria-pressed={i === at} onClick={() => setAt(i)}>
+            <span className="fm-disc"><Img src={`/img/forgemaster/ages/${g.id}.webp`} alt="" /></span>
+            <small>{g.name}</small>
+          </button>
+        ))}
+      </div>
+      <div className="fm-panel fm-agecard" key={at}>
+        {weapon ? <Icon kind="items" id={weapon.id} alt="" size={96} r="legendary" /> : <Icon kind="ages" id={a.id} alt="" size={96} />}
+        <div>
+          <h3>{weapon ? weapon.name : a.name}</h3>
+          <p>{weapon ? `First weapon of the ${a.name} age, at level 1` : `${a.name} age, level 1 item stats`}</p>
+          {weapon ? <Vals {...itemStats(weapon, 1)} /> : <Vals damage={a.damage} health={a.health} />}
+        </div>
+      </div>
+    </section>
   );
 }

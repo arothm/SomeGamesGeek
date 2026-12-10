@@ -1,12 +1,15 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import GameSwitcher from './GameSwitcher';
 import GameMark from './GameMark';
 import AccountButton from '../account/AccountButton';
-import { defaultGame, gameForPath, rememberGame } from '../games/registry';
+import FeedbackButton from '../feedback/FeedbackButton';
+import { defaultGame, gameForPath, rememberGame, type GameShell } from '../games/registry';
+import TabIcon from './TabIcon';
+import { useReveal } from './motion';
 
 /** Site-wide pages, not tied to one game. */
-const SITE_PAGES = new Set(['/account', '/pricing', '/terms', '/privacy', '/refunds']);
+const SITE_PAGES = new Set(['/account', '/pricing', '/terms', '/privacy', '/refunds', '/admin/feedback']);
 
 export default function Layout({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
@@ -22,26 +25,35 @@ export default function Layout({ children }: { children: ReactNode }) {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+  const main = useRef<HTMLElement>(null);
+  useReveal(main, pathname);
 
   return (
     <div className={`app theme-${theme}`}>
       <header className="topbar">
-        <Link to={game ? `/${game.id}` : '/'} className="brand">
-          {game ? <GameMark game={game} className="brand-mark" /> : <span className="brand-mark">◈</span>} SomeGames<span className="accent">Geek</span>
-        </Link>
-        <GameSwitcher current={game} />
-        {game && (
-          <nav className="mainnav">
-            {game.nav.map((n) => (
-              <NavLink key={n.to} to={n.to} end={n.end} className={n.cta ? 'nav-cta' : undefined}>
-                {n.label}
-              </NavLink>
-            ))}
-          </nav>
-        )}
-        <span className="topbar-end"><AccountButton /></span>
+        <div className="topbar-in">
+          <Link to={game ? `/${game.id}` : '/'} className="brand">
+            {game ? <GameMark game={game} className="brand-mark" /> : <span className="brand-mark">◈</span>}
+            <span className="brand-text">SomeGames<span className="accent">Geek</span></span>
+          </Link>
+          <GameSwitcher current={game} />
+          {game && (
+            <nav className="mainnav" aria-label={game.title}>
+              {game.nav.map((n) => (
+                <NavLink key={n.to} to={n.to} end={n.end} className={n.cta ? 'nav-cta' : undefined}>
+                  <span>{n.label}</span>
+                </NavLink>
+              ))}
+            </nav>
+          )}
+          <span className="topbar-end"><AccountButton /></span>
+        </div>
       </header>
-      <main className="content">{children}</main>
+      <main className="content" ref={main}>
+        <div className="page-enter" key={pathname}>{children}</div>
+      </main>
+      {game && <TabBar game={game} pathname={pathname} />}
+      {pathname !== '/admin/feedback' && <FeedbackButton game={own?.id} />}
       <footer className="footer">
         <p>
           SomeGamesGeek is an unofficial fan project.{' '}
@@ -56,5 +68,52 @@ export default function Layout({ children }: { children: ReactNode }) {
         </nav>
       </footer>
     </div>
+  );
+}
+
+/** Phones: the game's sections as a bottom tab bar, styled by each theme. Items marked `more` sit in a pop-up. */
+function TabBar({ game, pathname }: { game: GameShell; pathname: string }) {
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLElement>(null);
+  const main = game.nav.filter((n) => !n.more);
+  const more = game.nav.filter((n) => n.more);
+  const moreActive = more.some((n) => pathname === n.to || pathname.startsWith(n.to + '/'));
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => { if (!root.current?.contains(e.target as Node)) setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('pointerdown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+  return (
+    <nav className="tabbar" ref={root} aria-label={`${game.title} sections`} style={{ '--tabs': main.length + (more.length ? 1 : 0) } as CSSProperties}>
+      {main.map((n) => (
+        <NavLink key={n.to} to={n.to} end={n.end} className={n.cta ? 'tab-cta' : undefined}>
+          <TabIcon name={n.icon} />
+          <span>{n.short ?? n.label}</span>
+        </NavLink>
+      ))}
+      {more.length > 0 && (
+        <button type="button" className={moreActive ? 'active' : undefined} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+          <TabIcon name="more" />
+          <span>More</span>
+        </button>
+      )}
+      {open && (
+        <div className="tabbar-more" role="menu">
+          {more.map((n) => (
+            <NavLink key={n.to} to={n.to} role="menuitem">
+              <TabIcon name={n.icon} />
+              <span>{n.label}</span>
+            </NavLink>
+          ))}
+        </div>
+      )}
+    </nav>
   );
 }

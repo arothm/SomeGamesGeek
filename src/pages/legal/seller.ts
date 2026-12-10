@@ -18,4 +18,4 @@ export const SITE_NAME = 'SomeGamesGeek';
 export const SITE_URL = 'somegamesgeek.online';
 export const MEMBERSHIP_PRICE = '$1.99';
 export const REFUND_DAYS = 30;
-export const LEGAL_UPDATED = '8 December 2026';
+export const LEGAL_UPDATED = '10 December 2026';

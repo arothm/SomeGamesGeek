@@ -151,6 +151,7 @@ export function PrivacyPage() {
           <tr><td>Account: your username, your PIN (stored only as a salted, one-way hash), when the account was made, wrong-PIN counts and lock times</td><td>To give you an account and protect it from PIN guessing</td><td>Contract; legitimate interests (security)</td></tr>
           <tr><td>Data you save, such as your Forge Master build</td><td>To keep it for you on every device</td><td>Contract</td></tr>
           <tr><td>Membership: Paddle's customer and subscription IDs, the membership status and its renewal or end date</td><td>To know who is a member</td><td>Contract</td></tr>
+          <tr><td>Feedback you send with the Feedback button: your message, its category, the game and page you sent it from, the time, any reply address you choose to add, and your username only if you tick the box to include it. Your IP address is not stored with it.</td><td>To read and answer feedback and improve the site</td><td>Legitimate interests; consent for the optional reply address</td></tr>
           <tr><td>IP address, held only in the server's memory for up to 24 hours</td><td>Rate limits and lockouts against abuse</td><td>Legitimate interests (security)</td></tr>
           <tr><td>Web server logs: IP address, time and the page asked for</td><td>Security and fixing problems</td><td>Legitimate interests</td></tr>
         </tbody>
@@ -160,6 +161,7 @@ export function PrivacyPage() {
       <ul>
         <li><strong>Paddle</strong> (Paddle.com), our reseller and the Merchant of Record for all our orders, gets your account name with your order and handles your payment. See <a href="https://www.paddle.com/legal/privacy" target="_blank" rel="noopener noreferrer">Paddle's privacy notice</a>.</li>
         <li><strong>Our hosting provider</strong>, which runs the server in <S k="hostingCountry" />.</li>
+        <li><strong>Notifications:</strong> a copy of new feedback may be sent to a private chat channel only the site owner reads, so it is seen quickly.</li>
         <li><strong>Image hosts:</strong> some game images load from other websites, which see your IP address and browser details like any website you visit.</li>
         <li>Professional advisers or authorities, if the law requires it.</li>
       </ul>
@@ -174,6 +176,7 @@ export function PrivacyPage() {
       <h2>How long we keep it</h2>
       <ul>
         <li>Account, saved data and membership status: until you delete the account. Deleting it removes them from the server at once; backup copies are overwritten within 30 days.</li>
+        <li>Feedback: up to 12 months, or sooner if you ask us to delete it. It isn't removed when you delete your account, because it isn't linked to it; write to us with the message's date and we'll delete it.</li>
         <li>Server memory used for rate limits: up to 24 hours. Web server logs: up to 14 days.</li>
         <li>Paddle keeps order and tax records for as long as the law requires.</li>
       </ul>

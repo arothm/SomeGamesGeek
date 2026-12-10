@@ -48,7 +48,7 @@ function SignedIn({ user }: { user: User }) {
           <h2 style={{ margin: 0 }}>{user.username}{user.member && <span className="account-member" title="Member"> ★</span>}</h2>
           <button className="btn small-btn" onClick={signOut}>Sign out</button>
         </div>
-        <p className="muted small" style={{ marginBottom: 0 }}>Account made {date(user.created)}.</p>
+        <p className="muted small" style={{ marginBottom: 0 }}>Account made {date(user.created)}.{user.admin && <> · <Link to="/admin/feedback">Feedback inbox</Link></>}</p>
         {saved.length > 0 && (
           <ul className="account-saved">
             {saved.map((g) => <li key={g.id}><strong>{g.title}</strong> <span className="muted">saved {new Date(user.games[g.id].savedAt!).toLocaleString()}</span></li>)}

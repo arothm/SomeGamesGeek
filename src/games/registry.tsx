@@ -11,7 +11,8 @@ export interface GameShell {
   mark: string;
   /** The game's own app icon (scripts/extract-game-marks.mjs). */
   icon?: string;
-  nav: { to: string; label: string; end?: boolean; cta?: boolean }[];
+  /** Header links. On phones they become a bottom tab bar: `short` is the tab's label, `icon` a TabIcon name or an image path, `more` moves it into the More menu. */
+  nav: { to: string; label: string; short?: string; icon: string; end?: boolean; cta?: boolean; more?: boolean }[];
   credit: ReactNode;
 }
 
@@ -25,10 +26,10 @@ export const GAMES: GameShell[] = [
     genre: 'Real-time strategy',
     mark: '⚔',
     nav: [
-      { to: '/aoe3de', label: 'Overview', end: true },
-      { to: '/aoe3de/civs', label: 'Civilizations' },
-      { to: '/aoe3de/units', label: 'Units' },
-      { to: '/aoe3de/1v1', label: 'Matchup Advisor', cta: true },
+      { to: '/aoe3de', label: 'Overview', icon: 'home', end: true },
+      { to: '/aoe3de/civs', label: 'Civilizations', icon: 'flag' },
+      { to: '/aoe3de/units', label: 'Units', icon: 'soldier' },
+      { to: '/aoe3de/1v1', label: 'Matchup Advisor', short: 'Advisor', icon: 'swords', cta: true },
     ],
     credit: <>Age of Empires and its images are © Microsoft / World's Edge.</>,
   },
@@ -40,10 +41,10 @@ export const GAMES: GameShell[] = [
     genre: 'Real-time strategy',
     mark: '♜',
     nav: [
-      { to: '/aoe4', label: 'Overview', end: true },
-      { to: '/aoe4/civs', label: 'Civilizations' },
-      { to: '/aoe4/units', label: 'Units' },
-      { to: '/aoe4/1v1', label: '1v1 Advisor', cta: true },
+      { to: '/aoe4', label: 'Overview', icon: 'home', end: true },
+      { to: '/aoe4/civs', label: 'Civilizations', icon: 'flag' },
+      { to: '/aoe4/units', label: 'Units', icon: 'soldier' },
+      { to: '/aoe4/1v1', label: '1v1 Advisor', short: 'Advisor', icon: 'swords', cta: true },
     ],
     credit: <>Age of Empires IV and its images are © Microsoft / World's Edge / Relic Entertainment.</>,
   },
@@ -55,12 +56,12 @@ export const GAMES: GameShell[] = [
     genre: 'Mobile MOBA',
     mark: '◆',
     nav: [
-      { to: '/wildrift', label: 'Overview', end: true },
-      { to: '/wildrift/champions', label: 'Champions' },
-      { to: '/wildrift/items', label: 'Items' },
-      { to: '/wildrift/runes', label: 'Runes & Spells' },
-      { to: '/wildrift/counters', label: 'Counters' },
-      { to: '/wildrift/1v1', label: 'Matchups', cta: true },
+      { to: '/wildrift', label: 'Overview', short: 'Home', icon: 'home', end: true },
+      { to: '/wildrift/champions', label: 'Champions', short: 'Champs', icon: 'helmet' },
+      { to: '/wildrift/items', label: 'Items', icon: 'bag' },
+      { to: '/wildrift/runes', label: 'Runes & Spells', short: 'Runes', icon: 'rune' },
+      { to: '/wildrift/counters', label: 'Counters', icon: 'target' },
+      { to: '/wildrift/1v1', label: 'Matchups', short: '1v1', icon: 'swords', cta: true },
     ],
     credit: <>League of Legends: Wild Rift and its images are © Riot Games. Not endorsed by Riot Games.</>,
   },
@@ -72,13 +73,13 @@ export const GAMES: GameShell[] = [
     genre: 'Mobile idle RPG',
     mark: '⚒',
     nav: [
-      { to: '/forgemaster', label: 'Overview', end: true },
-      { to: '/forgemaster/items', label: 'Items' },
-      { to: '/forgemaster/pets', label: 'Pets' },
-      { to: '/forgemaster/mounts', label: 'Mounts' },
-      { to: '/forgemaster/skills', label: 'Skills' },
-      { to: '/forgemaster/build', label: 'My Build' },
-      { to: '/forgemaster/compare', label: 'Build Compare', cta: true },
+      { to: '/forgemaster', label: 'Overview', short: 'Home', icon: '/img/forgemaster/slots/weapon.webp', end: true },
+      { to: '/forgemaster/items', label: 'Items', icon: '/img/forgemaster/slots/helmet.webp' },
+      { to: '/forgemaster/pets', label: 'Pets', icon: '/img/forgemaster/pets/cat.webp' },
+      { to: '/forgemaster/mounts', label: 'Mounts', icon: '/img/forgemaster/mounts/brown-horse.webp', more: true },
+      { to: '/forgemaster/skills', label: 'Skills', icon: '/img/forgemaster/skills/meteorite.webp', more: true },
+      { to: '/forgemaster/build', label: 'My Build', short: 'Build', icon: '/img/forgemaster/slots/armour.webp' },
+      { to: '/forgemaster/compare', label: 'Build Compare', short: 'Compare', icon: '/img/forgemaster/slots/gloves.webp', cta: true },
     ],
     credit: <>Forge Master is © Lessmore. Not endorsed by Lessmore.</>,
   },
