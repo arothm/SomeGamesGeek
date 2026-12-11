@@ -100,7 +100,7 @@ export function CountUp({ to, dur = 1400 }: { to: number; dur?: number }) {
       io.disconnect();
       const t0 = performance.now();
       const tick = (t: number) => {
-        const p = Math.min(1, (t - t0) / dur);
+        const p = Math.min(1, Math.max(0, t - t0) / dur); // the first frame can be stamped before t0
         setV(Math.round(to * (1 - Math.pow(1 - p, 4))));
         if (p < 1) raf = requestAnimationFrame(tick);
       };

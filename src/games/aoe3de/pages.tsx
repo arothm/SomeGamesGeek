@@ -963,7 +963,7 @@ function NotFoundView() {
       <p className="eyebrow">Off the map</p>
       <h1 className="ph-title">Uncharted territory</h1>
       <p className="lead">This page is not on our charts.</p>
-      <Link to="/aoe3de/aoe3de" className="btn btn-leather">Back to the overview</Link>
+      <Link to="/aoe3de" className="btn btn-leather">Back to the overview</Link>
     </div>
   );
 }

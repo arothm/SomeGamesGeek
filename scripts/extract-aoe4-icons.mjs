@@ -154,11 +154,30 @@ for (const c of readJson('civs.json')) {
   const tex = texture(raceFlags.get(c.id));
   if (c.flag && tex) wanted.set(c.flag, { tex, kind: 'civs', from: `${c.name} -> ${raceFlags.get(c.id)}` });
   else misses.civs.push(c.name);
+  // The same flag at full size (civ_flags/flag_*), for the 3D scenes. The file names shorten some civs.
+  const small = raceFlags.get(c.id)?.split('/').pop()?.replace(/^civ_icon_(medium|large|small)_/, '');
+  const ALIAS = { britons: 'english', holy_roman_empirel: 'hre', mongols: 'mongol', vikings: 'vik', sultinates: 'sultanates', knights_templar: 'knights_templar_hd_1080p', house_of_lancaster: 'house_of_lancaster_hd_1080p', tem: 'knights_templar_hd_1080p' };
+  const big = small && [ALIAS[small], small].filter(Boolean).map((s) => textures.get(`ui/images/civ_flags/flag_${s}.rrtex`)).find(Boolean);
+  if (big) wanted.set(`/img/aoe4/flags/${c.id}.png`, { tex: big, kind: 'flags', from: `${c.name} (large) -> flag_${ALIAS[small] ?? small}` });
+  else misses.flags = [...(misses.flags ?? []), `${c.name} (${small})`];
+}
+// HUD art the pages draw with: the resource icons from the top bar, the build-time clock and the age numerals.
+const UI = {
+  'resource-food': 'resources/resource_food_icon', 'resource-wood': 'resources/resource_wood_icon',
+  'resource-gold': 'resources/resource_gold_icon', 'resource-stone': 'resources/resource_stone_icon',
+  'resource-oliveoil': 'resources/resource_olive_oil', 'resource-silver': 'resources/resource_silver_icon', 'resource-pop': 'resources/resource_popcap_icon',
+  'resource-time': 'common/time_to_build',
+  ...Object.fromEntries([1, 2, 3, 4].flatMap((a) => [[`age-${a}`, `hud/age/age_display_persistent_${a}`], [`age-ring-${a}`, `races/common/abilities/age_${a}`]])),
+};
+for (const [name, p] of Object.entries(UI)) {
+  const tex = texture(p);
+  if (tex) wanted.set(`/img/aoe4/ui/${name}.png`, { tex, kind: 'ui', from: `${name} -> ${p}` });
+  else misses.ui = [...(misses.ui ?? []), name];
 }
 if (REPORT) for (const w of wanted.values()) console.log('  ' + w.from);
 
 // --- Write WebP files ------------------------------------------------------------------
-const SIZE = { civs: 256, units: 128, buildings: 128, techs: 128 };
+const SIZE = { civs: 256, units: 128, buildings: 128, techs: 128, ui: 96, flags: 512 };
 let written = 0, skipped = 0;
 console.log(`Extracting ${wanted.size} of ${items.size + readJson('civs.json').length} icons…`);
 for (const [dest, { tex, kind }] of wanted) {
@@ -167,7 +186,7 @@ for (const [dest, { tex, kind }] of wanted) {
   const { width, height, rgba } = decodeRrtex(uiArt.readFile(tex));
   fs.mkdirSync(path.dirname(out), { recursive: true });
   await sharp(rgba, { raw: { width, height, channels: 4 } })
-    .resize({ width: SIZE[kind], height: kind === 'civs' ? undefined : SIZE[kind], fit: 'inside', withoutEnlargement: true })
+    .resize({ width: SIZE[kind], height: kind === 'civs' || kind === 'ui' || kind === 'flags' ? undefined : SIZE[kind], fit: 'inside', withoutEnlargement: true })
     .webp({ quality: 85, alphaQuality: 90 })
     .toFile(out);
   if (++written % 200 === 0) console.log(`  ${written}…`);

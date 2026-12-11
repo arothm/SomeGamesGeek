@@ -36,8 +36,8 @@ export function useReveal(root: RefObject<HTMLElement | null>, key: string) {
       el.querySelectorAll(REVEAL).forEach((n) => {
         if (seen.has(n)) return;
         seen.add(n);
-        // Age of Empires III pages run their own reveals.
-        if (n.closest('.a3')) return;
+        // The Age of Empires III and IV pages run their own reveals.
+        if (n.closest('.a3, .a4')) return;
         // Nested matches (a chip inside a panel) ride along with their parent.
         if (n.parentElement?.closest('.rv')) return;
         n.classList.add('rv');
@@ -75,7 +75,7 @@ export function CountUp({ value, decimals = 0 }: { value: number; decimals?: num
       io.disconnect();
       const t0 = performance.now();
       const step = (t: number) => {
-        const k = Math.min(1, (t - t0) / 1100);
+        const k = Math.min(1, Math.max(0, t - t0) / 1100); // the first frame can be stamped before t0
         setShown(value * (1 - Math.pow(1 - k, 3)));
         if (k < 1) raf = requestAnimationFrame(step);
       };

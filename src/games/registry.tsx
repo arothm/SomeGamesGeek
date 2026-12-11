@@ -44,7 +44,7 @@ export const GAMES: GameShell[] = [
       { to: '/aoe4', label: 'Overview', icon: 'home', end: true },
       { to: '/aoe4/civs', label: 'Civilizations', icon: 'flag' },
       { to: '/aoe4/units', label: 'Units', icon: 'soldier' },
-      { to: '/aoe4/1v1', label: '1v1 Advisor', short: 'Advisor', icon: 'swords', cta: true },
+      { to: '/aoe4/1v1', label: 'Matchup Advisor', short: 'Advisor', icon: 'swords', cta: true },
     ],
     credit: <>Age of Empires IV and its images are © Microsoft / World's Edge / Relic Entertainment.</>,
   },
