@@ -1,4 +1,5 @@
-// Extracts Forge Master icons (items, pets, mounts, skills, ages, gear slots) from your own copy of the
+// Extracts Forge Master icons (items, pets, mounts, skills, skins, ages, gear slots, tech bonuses and interface
+// icons such as Power and the stat arrows) from your own copy of the
 // Android game and saves them as small WebP files under public/img/forgemaster/.
 //
 //   node scripts/extract-forgemaster-icons.mjs [--pull] [--apk=path/to/base.apk] [--python=python] [--force] [--report]
@@ -49,7 +50,10 @@ if (!fs.existsSync(APK)) {
 const WORK = `${CACHE}/unity`;
 execFileSync(
   PYTHON,
-  ['-I', 'scripts/lib/unity-sprites.py', APK, WORK, '^(Icon[A-Z]|Pets_|SkillIcons_|MountIcons_|AgeIcons_|Slots_)'],
+  [
+    '-I', 'scripts/lib/unity-sprites.py', APK, WORK,
+    '^(Icon[A-Z]|Pets_|SkillIcons_|MountIcons_|AgeIcons_|Slots_|TechTreeIcons_\\d|arena_\\d$|fightPower$|coin$|gem$|hammer$|AscensionStar$|statUp$|statDown$|Clock$|skillTicket$|egg$|ShopResource_Hammers$)|(Hat|Head|Body|Weapon|Nose|Band)\\d?$',
+  ],
   { stdio: 'inherit' },
 );
 const sprites = JSON.parse(fs.readFileSync(`${WORK}/sprites/index.json`, 'utf8'));
@@ -57,6 +61,8 @@ const sprites = JSON.parse(fs.readFileSync(`${WORK}/sprites/index.json`, 'utf8')
 const VARIANT = /^(Ultra|Mega|Apex)/;
 const byName = new Map();
 for (const s of sprites) if (!VARIANT.test(s.texture) && !byName.has(s.sprite)) byName.set(s.sprite, s);
+/** Skin icons share names with the in-fight skin art, so they are looked up in their own atlas. */
+const skinUi = new Map(sprites.filter((s) => s.texture === 'SkinsUiIcons').map((s) => [s.sprite, s]));
 
 const game = JSON.parse(fs.readFileSync('src/games/forgemaster/data/game.json', 'utf8'));
 const norm = (s = '') => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
@@ -149,6 +155,47 @@ for (const a of game.ages) {
 const SLOT_ART = ['helmet', 'armour', 'gloves', 'necklace', 'ring', 'weapon', 'shoes', 'belt'];
 SLOT_ART.forEach((s, i) => byName.has(`Slots_${i}`) ? jobs.push(['slots', s, `Slots_${i}`]) : missing.push(`slot ${s}`));
 
+// --- Interface icons: Power, currencies, stat arrows, arena leagues -------------------
+const UI = {
+  power: 'fightPower', coin: 'coin', gem: 'gem', hammer: 'hammer', ascension: 'AscensionStar', up: 'statUp', down: 'statDown',
+  clock: 'Clock', ticket: 'skillTicket', egg: 'egg', forge: 'ShopResource_Hammers',
+  ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((n) => [`arena-${n}`, `arena_${n}`])),
+};
+for (const [id, sprite] of Object.entries(UI)) byName.has(sprite) ? jobs.push(['ui', id, sprite]) : missing.push(`ui ${id}`);
+
+/** Tech tree bonus icons (TechTreeIcons_<n>, checked by eye): gear pieces with a star, pets with a paw, the mount with a horseshoe. */
+const TECH_ART = {
+  weapon: 14, helmet: 15, armour: 16, shoes: 17, gloves: 18, belt: 19, necklace: 20, ring: 21,
+  petDamage: 40, petHealth: 41, mountDamage: 36, mountHealth: 37, skillDamage: 35, passiveDamage: 22, passiveHealth: 23,
+};
+for (const [id, n] of Object.entries(TECH_ART)) byName.has(`TechTreeIcons_${n}`) ? jobs.push(['tech', id, `TechTreeIcons_${n}`]) : missing.push(`tech ${id}`);
+
+// --- Skins ------------------------------------------------------------------------------
+/** Sprite name of each skin set ("<name>Hat" or "<name>Head", "<name>Body", "<name>Weapon"). */
+const SET_ART = {
+  'santa-set': 'Santa', 'snowboard-set': 'Ski', 'snowman-set': 'Snowman', 'leprechaun-set': 'Leprechaun', 'flower-set': 'Flowerman',
+  'druid-set': 'Druid', 'bunny-set': 'Bunny', 'clown-set': 'Clown', 'millionaire-set': 'Millionair', 'fishbowl-set': 'Fishbowl',
+  'eagle-set': 'Eagle', 'skater-set': 'Skater', 'cat-set': 'Cat', 'shark-set': 'Mermaid', 'mushroom-set': 'Mushroom', 'anubis-set': 'Anubis',
+  'boxer-set': 'Boxer', 'shadow-set': 'Shadow', 'cube-guy-set': 'Cubeguy', 'lava-man-set': 'Lavaman', 'chef-set': 'Chef', 'king-set': 'King',
+  'knight-set': 'Knight', 'demon-set': 'Demon', 'skeleton-set': 'Skeleton', 'mummy-set': 'Mummy', 'reaper-set': 'Reaper',
+  'crimson-faemoth': 'Moth', 'umbral-shade': 'DarkPlanetWarrior', 'granite-warden': 'Guardian',
+};
+/** Skins outside the sets, by name (checked by eye). */
+const LOOSE_SKINS = {
+  'Red Nose': 'RudolfRedNose', 'Carrot Stick': 'SnowmanNose', 'Grandpa Hair': 'GrandpaHead', Headband: 'HeadBand', Glasses: 'NerdHat',
+  'Mush Cap': 'ShroomHat', Sunglasses: 'SunglassesHat', Eyepatch: 'KittyearsHat', Balaclava: 'BalaklavaHat', 'Smiley Face': 'SamsDisarmingSmileHat',
+  Mohawk: 'MohawkHat', 'Zombie Mask': 'GreenskinHat', 'Disguise Glasses': 'PartymaskHat', 'Paper Hat': 'PaperHat', 'Imp Horns': 'HornsHat',
+  'Pumpkin Head': 'PumpkinHat', 'Bucket Helm': 'BucketHat', 'Vampire Fangs': 'FangsHat',
+  ...Object.fromEntries(['Common', 'Rare', 'Epic', 'Legendary', 'Ultimate', 'Mythic'].map((r, i) => [`${r} Eggshell`, `EggHead${i}`])),
+};
+const SKIN_PART = { helmet: ['Hat', 'Head'], armour: ['Body'], weapon: ['Weapon'] };
+for (const s of game.skins ?? []) {
+  const base = s.set && SET_ART[s.set];
+  const sprite = base ? SKIN_PART[s.slot].map((p) => base + p).find((n) => skinUi.has(n)) : LOOSE_SKINS[s.name];
+  if (sprite && skinUi.has(sprite)) jobs.push(['skins', s.id, sprite, skinUi.get(sprite)]);
+  else missing.push(`skin ${s.name}`);
+}
+
 // --- Write ------------------------------------------------------------------------------
 const used = new Map();
 for (const [, , sprite] of jobs) used.set(sprite, (used.get(sprite) ?? 0) + 1);
@@ -156,12 +203,12 @@ const twice = [...used].filter(([, n]) => n > 1).map(([s]) => s);
 if (twice.length) console.warn(`Sprites used more than once: ${twice.join(', ')}`);
 
 let written = 0;
-for (const [kind, id, sprite] of jobs) {
+for (const [kind, id, sprite, entry] of jobs) {
   if (has('report')) console.log(`${kind}/${id} <- ${sprite}`);
   const dest = path.join(OUT, kind, `${id}.webp`);
   if (!has('force') && fs.existsSync(dest)) continue;
   fs.mkdirSync(path.dirname(dest), { recursive: true });
-  await sharp(byName.get(sprite).file)
+  await sharp((entry ?? byName.get(sprite)).file)
     .trim({ threshold: 0 })
     .resize(SIZE, SIZE, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 }, withoutEnlargement: true })
     .webp({ quality: 88, alphaQuality: 90 })

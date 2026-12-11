@@ -3,7 +3,7 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import { api } from '../../account/api';
 import { useAccount } from '../../account/AccountContext';
-import { normalizeBuild } from './components/BuildParts';
+import { normalizeBuild } from './buildParts';
 import type { Build } from './engine/build';
 
 const BUILD_KEY = 'fm:build';

@@ -21,6 +21,13 @@ export interface SimSummary {
   hpMultiplier: number;
 }
 
+/** One moment of a traced fight: Health left (fraction of max) and what landed. Only ticks where something happened are kept. */
+export interface TraceFrame {
+  t: number;
+  hp: [number, number];
+  hits: { to: 0 | 1; amount: number; kind: 'hit' | 'crit' | 'block' | 'skill' }[];
+}
+
 const TICK = rules.tick;
 const ticks = (s: number) => Math.max(0, Math.round(s / TICK));
 
@@ -57,8 +64,8 @@ function fighter(s: Stats, mult: number): Fighter {
   };
 }
 
-/** One fight. `seed` makes it repeatable. */
-export function fight(a: Stats, b: Stats, seed = 1, seconds = rules.arenaSeconds): FightResult & { dealt: [Fighter['dealt'], Fighter['dealt']] } {
+/** One fight. `seed` makes it repeatable; pass `trace` to record what happens, for a replay. */
+export function fight(a: Stats, b: Stats, seed = 1, seconds = rules.arenaSeconds, trace?: TraceFrame[]): FightResult & { dealt: [Fighter['dealt'], Fighter['dealt']] } {
   const rnd = mulberry32(seed);
   const mult = Math.max(arenaMultiplier(a), arenaMultiplier(b));
   const F = [fighter(a, mult), fighter(b, mult)];
@@ -67,6 +74,8 @@ export function fight(a: Stats, b: Stats, seed = 1, seconds = rules.arenaSeconds
 
   for (let k = 0; k <= end; k++) {
     const dmgTo = [0, 0];
+    const events: TraceFrame['hits'] = [];
+    const hpBefore = [F[0].hp, F[1].hp];
     for (let i = 0; i < 2; i++) {
       const me = F[i], foe = F[1 - i], s = me.s;
       const heroDamage = (s.damage / (1 + s.damagePct) + me.buffD) * (1 + s.damagePct);
@@ -85,10 +94,11 @@ export function fight(a: Stats, b: Stats, seed = 1, seconds = rules.arenaSeconds
       for (const at of me.pendingHits.filter((x) => x === k)) {
         const hits = rnd() < s.doubleChance ? 2 : 1;
         for (let h = 0; h < hits; h++) {
-          if (rnd() < foe.s.blockChance) continue;
+          if (rnd() < foe.s.blockChance) { if (trace) events.push({ to: (1 - i) as 0 | 1, amount: 0, kind: 'block' }); continue; }
           const crit = rnd() < s.critChance ? 1 + s.critDamage : 1;
           const d = heroDamage * (1 + s.weaponPct) * crit;
           dmgTo[1 - i] += d;
+          if (trace) events.push({ to: (1 - i) as 0 | 1, amount: d, kind: crit > 1 ? 'crit' : 'hit' });
           me.dealt.weapon += d;
           me.hp = Math.min(me.maxHp, me.hp + d * s.lifesteal);
         }
@@ -103,6 +113,7 @@ export function fight(a: Stats, b: Stats, seed = 1, seconds = rules.arenaSeconds
         if (sk.skill.kind === 'damage') {
           const d = sk.damage * skillMult * sk.skill.oneTarget;
           dmgTo[1 - i] += d;
+          if (trace) events.push({ to: (1 - i) as 0 | 1, amount: d, kind: 'skill' });
           me.dealt.skills += d;
           me.skillNext[j] = k + Math.max(1, ticks(cd));
         } else if (sk.skill.kind === 'summon') {
@@ -123,6 +134,7 @@ export function fight(a: Stats, b: Stats, seed = 1, seconds = rules.arenaSeconds
         if (sm.next === k && k < sm.until) {
           dmgTo[1 - i] += sm.dmg;
           me.dealt.skills += sm.dmg;
+          if (trace) events.push({ to: (1 - i) as 0 | 1, amount: sm.dmg, kind: 'skill' });
           sm.next = k + ticks(1);
         }
       }
@@ -132,6 +144,9 @@ export function fight(a: Stats, b: Stats, seed = 1, seconds = rules.arenaSeconds
     }
     F[0].hp -= dmgTo[0];
     F[1].hp -= dmgTo[1];
+    if (trace && (events.length || F[0].hp !== hpBefore[0] || F[1].hp !== hpBefore[1] || k === 0)) {
+      trace.push({ t: k * TICK, hp: [Math.max(0, F[0].hp / F[0].maxHp), Math.max(0, F[1].hp / F[1].maxHp)], hits: events });
+    }
     const dead = [F[0].hp <= 0, F[1].hp <= 0];
     if (dead[0] || dead[1]) {
       return {

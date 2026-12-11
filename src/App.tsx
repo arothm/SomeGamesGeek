@@ -27,13 +27,16 @@ const WrRunes = lazy(() => wildrift().then((m) => ({ default: m.Runes })));
 const WrCounters = lazy(() => wildrift().then((m) => ({ default: m.Counters })));
 const WrMatchup = lazy(() => import('./games/wildrift/matchup').then((m) => ({ default: m.MatchupPage })));
 const WrNotFound = lazy(() => wildrift().then((m) => ({ default: m.NotFound })));
-const FmHub = lazy(() => import('./games/forgemaster/pages/Hub'));
-const FmItems = lazy(() => import('./games/forgemaster/pages/ItemsPage'));
-const FmPets = lazy(() => import('./games/forgemaster/pages/PetsPage'));
-const FmMounts = lazy(() => import('./games/forgemaster/pages/MountsPage'));
-const FmSkills = lazy(() => import('./games/forgemaster/pages/SkillsPage'));
-const FmCompare = lazy(() => import('./games/forgemaster/pages/ComparePage'));
-const FmMyBuild = lazy(() => import('./games/forgemaster/pages/MyBuildPage'));
+const forgemaster = () => import('./games/forgemaster/pages');
+const fmBuild = () => import('./games/forgemaster/build');
+const FmHub = lazy(() => forgemaster().then((m) => ({ default: m.Hub })));
+const FmItems = lazy(() => forgemaster().then((m) => ({ default: m.Items })));
+const FmPets = lazy(() => forgemaster().then((m) => ({ default: m.Pets })));
+const FmMounts = lazy(() => forgemaster().then((m) => ({ default: m.Mounts })));
+const FmSkills = lazy(() => forgemaster().then((m) => ({ default: m.Skills })));
+const FmNotFound = lazy(() => forgemaster().then((m) => ({ default: m.NotFound })));
+const FmCompare = lazy(() => fmBuild().then((m) => ({ default: m.ComparePage })));
+const FmMyBuild = lazy(() => fmBuild().then((m) => ({ default: m.MyBuildPage })));
 const AccountPage = lazy(() => import('./pages/AccountPage'));
 const PricingPage = lazy(() => import('./pages/legal/LegalPages').then((m) => ({ default: m.PricingPage })));
 const TermsPage = lazy(() => import('./pages/legal/LegalPages').then((m) => ({ default: m.TermsPage })));
@@ -75,6 +78,7 @@ export default function App() {
           <Route path="/forgemaster/skills" element={<FmSkills />} />
           <Route path="/forgemaster/build" element={<FmMyBuild />} />
           <Route path="/forgemaster/compare" element={<FmCompare />} />
+          <Route path="/forgemaster/*" element={<FmNotFound />} />
           <Route path="/account" element={<AccountPage />} />
           <Route path="/pricing" element={<PricingPage />} />
           <Route path="/terms" element={<TermsPage />} />

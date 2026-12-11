@@ -5,7 +5,7 @@ export const reducedMotion = () => typeof window !== 'undefined' && window.match
 /** What fades in as it scrolls into view. Elements rendered later (tabs, filters) are picked up too. */
 const REVEAL = [
   '.panel', '.rv-item', '.civ-card', '.unit-chip', '.hc-card', '.deck-card', '.tree-grid > *',
-  '.fm-fact', '.fm-skill', '.data-table tbody tr',
+  '.data-table tbody tr',
 ].map((s) => `.content ${s}`).join(',');
 
 /**
@@ -35,8 +35,8 @@ export function useReveal(root: RefObject<HTMLElement | null>, key: string) {
       el.querySelectorAll(REVEAL).forEach((n) => {
         if (seen.has(n)) return;
         seen.add(n);
-        // The Age of Empires III and IV pages run their own reveals.
-        if (n.closest('.a3, .a4, .wr')) return;
+        // The game pages run their own reveals.
+        if (n.closest('.a3, .a4, .wr, .fm')) return;
         // Nested matches (a chip inside a panel) ride along with their parent.
         if (n.parentElement?.closest('.rv')) return;
         n.classList.add('rv');
