@@ -1,0 +1,1642 @@
+diff --git a/src/components/Layout.tsx b/src/components/Layout.tsx
+index 27fef57..ee96148 100644
+--- a/src/components/Layout.tsx
++++ b/src/components/Layout.tsx
+@@ -1,12 +1,13 @@
+-import { useEffect, type ReactNode } from 'react';
++import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
+ import { Link, NavLink, useLocation } from 'react-router-dom';
+ import GameSwitcher from './GameSwitcher';
+ import GameMark from './GameMark';
+ import AccountButton from '../account/AccountButton';
++import FeedbackButton from '../feedback/FeedbackButton';
+ import { defaultGame, gameForPath, rememberGame } from '../games/registry';
+ 
+ /** Site-wide pages, not tied to one game. */
+-const SITE_PAGES = new Set(['/account', '/pricing', '/terms', '/privacy', '/refunds']);
++const SITE_PAGES = new Set(['/account', '/pricing', '/terms', '/privacy', '/refunds', '/admin/feedback']);
+ 
+ export default function Layout({ children }: { children: ReactNode }) {
+   const { pathname } = useLocation();
+@@ -23,6 +24,26 @@ export default function Layout({ children }: { children: ReactNode }) {
+     window.scrollTo(0, 0);
+   }, [pathname]);
+ 
++  // Slide the highlight to the current page's link.
++  const navRef = useRef<HTMLElement>(null);
++  const inkRef = useRef<HTMLSpanElement>(null);
++  useLayoutEffect(() => {
++    const nav = navRef.current, ink = inkRef.current;
++    if (!nav || !ink) return;
++    const place = () => {
++      const a = nav.querySelector<HTMLElement>('a.active:not(.nav-cta)');
++      ink.style.opacity = a ? '1' : '0';
++      if (!a) return;
++      ink.style.transform = `translate(${a.offsetLeft}px, ${a.offsetTop}px)`;
++      ink.style.width = `${a.offsetWidth}px`;
++      ink.style.height = `${a.offsetHeight}px`;
++    };
++    place();
++    const ro = new ResizeObserver(place);
++    ro.observe(nav);
++    return () => ro.disconnect();
++  }, [pathname, game?.id]);
++
+   return (
+     <div className={`app theme-${theme}`}>
+       <header className="topbar">
+@@ -31,7 +52,8 @@ export default function Layout({ children }: { children: ReactNode }) {
+         </Link>
+         <GameSwitcher current={game} />
+         {game && (
+-          <nav className="mainnav">
++          <nav className="mainnav" ref={navRef}>
++            <span className="nav-ink" ref={inkRef} aria-hidden="true" />
+             {game.nav.map((n) => (
+               <NavLink key={n.to} to={n.to} end={n.end} className={n.cta ? 'nav-cta' : undefined}>
+                 {n.label}
+@@ -42,6 +64,7 @@ export default function Layout({ children }: { children: ReactNode }) {
+         <span className="topbar-end"><AccountButton /></span>
+       </header>
+       <main className="content">{children}</main>
++      {pathname !== '/admin/feedback' && <FeedbackButton game={own?.id} />}
+       <footer className="footer">
+         <p>
+           SomeGamesGeek is an unofficial fan project.{' '}
+diff --git a/src/components/fx.tsx b/src/components/fx.tsx
+new file mode 100644
+index 0000000..a56658f
+--- /dev/null
++++ b/src/components/fx.tsx
+@@ -0,0 +1,43 @@
++import { useEffect, useRef, useState, type CSSProperties } from 'react';
++
++const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
++
++/** A number that counts up from 0 when it first shows. */
++export function CountUp({ to, ms = 1400 }: { to: number; ms?: number }) {
++  const [n, setN] = useState(() => (reduced() ? to : 0));
++  useEffect(() => {
++    if (reduced()) { setN(to); return; }
++    let raf = 0;
++    const t0 = performance.now();
++    const step = (t: number) => {
++      const k = Math.min(1, (t - t0) / ms);
++      setN(Math.round(to * (1 - (1 - k) ** 3)));
++      if (k < 1) raf = requestAnimationFrame(step);
++    };
++    raf = requestAnimationFrame(step);
++    return () => cancelAnimationFrame(raf);
++  }, [to, ms]);
++  return <>{n.toLocaleString()}</>;
++}
++
++/** Style for one card in a `.rise` list, so the cards come in one after another. */
++export const riseAt = (i: number, extra?: Record<string, string | number>) => ({ '--i': i, ...extra }) as CSSProperties;
++
++/** Tilts an element towards the pointer (sets --rx / --ry, in degrees). */
++export function useTilt<T extends HTMLElement>(max = 10) {
++  const ref = useRef<T>(null);
++  useEffect(() => {
++    const el = ref.current;
++    if (!el || reduced()) return;
++    const move = (e: PointerEvent) => {
++      const r = el.getBoundingClientRect();
++      el.style.setProperty('--ry', `${(((e.clientX - r.left) / r.width) - .5) * max * 2}deg`);
++      el.style.setProperty('--rx', `${-(((e.clientY - r.top) / r.height) - .5) * max * 1.5}deg`);
++    };
++    const leave = () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); };
++    el.addEventListener('pointermove', move);
++    el.addEventListener('pointerleave', leave);
++    return () => { el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave); };
++  }, [max]);
++  return ref;
++}
+diff --git a/src/games/aoe3de/components/SeaChart.tsx b/src/games/aoe3de/components/SeaChart.tsx
+new file mode 100644
+index 0000000..df0a809
+--- /dev/null
++++ b/src/games/aoe3de/components/SeaChart.tsx
+@@ -0,0 +1,40 @@
++/** The moving sea chart behind the AoE III home page: a dashed route, a compass rose, a ship and rolling waves. Decoration only. */
++export default function SeaChart() {
++  return (
++    <div className="sea-chart" aria-hidden="true">
++      <svg className="sea-route" viewBox="0 0 1200 430" preserveAspectRatio="none">
++        <path d="M-20 330 C 200 250, 340 360, 560 260 S 900 120, 1240 180" fill="none" stroke="#d9a441" strokeWidth="2" opacity=".55" />
++        <circle cx="560" cy="260" r="5" fill="#c8642a"><animate attributeName="r" values="4;9;4" dur="2.4s" repeatCount="indefinite" /></circle>
++        <circle cx="980" cy="150" r="4" fill="#d9a441"><animate attributeName="r" values="3;7;3" dur="3s" repeatCount="indefinite" /></circle>
++      </svg>
++      <svg className="sea-compass" viewBox="0 0 200 200">
++        <circle cx="100" cy="100" r="96" fill="#0a1826aa" stroke="#d9a441" strokeWidth="2" />
++        <circle cx="100" cy="100" r="84" fill="none" stroke="#d9a44166" strokeDasharray="2 6" />
++        <g className="sea-rose">
++          <polygon points="100,10 110,100 100,190 90,100" fill="#d9a441" opacity=".85" />
++          <polygon points="10,100 100,90 190,100 100,110" fill="#c8642a" opacity=".85" />
++          <polygon points="36,36 104,96 164,164 96,104" fill="#d9a44155" />
++          <polygon points="164,36 104,104 36,164 96,96" fill="#d9a44155" />
++          <text x="100" y="30" textAnchor="middle" fill="#f3cf7a" fontSize="14" fontFamily="Georgia, serif">N</text>
++        </g>
++        <g className="sea-needle"><polygon points="100,40 106,100 100,160 94,100" fill="#f1e7d2" /><circle cx="100" cy="100" r="6" fill="#c8642a" /></g>
++      </svg>
++      <span className="sea-gull">︶ ︶</span>
++      <div className="sea-ship">
++        <svg viewBox="0 0 120 100">
++          <path d="M10 70 L110 70 L96 88 L24 88 Z" fill="#3a2414" stroke="#1d1209" strokeWidth="2" />
++          <line x1="60" y1="8" x2="60" y2="70" stroke="#2a1a0e" strokeWidth="3" />
++          <line x1="34" y1="22" x2="34" y2="70" stroke="#2a1a0e" strokeWidth="2.5" />
++          <path d="M62 12 Q 92 36 62 62 Z" fill="#efe2c4" />
++          <path d="M36 24 Q 58 44 36 64 Z" fill="#e5d5b0" />
++          <path d="M60 8 L78 12 L60 16 Z" fill="#c4533a" />
++        </svg>
++      </div>
++      <div className="sea-waves">
++        <svg className="w1" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 60 Q 75 30 150 60 T 300 60 T 450 60 T 600 60 T 750 60 T 900 60 T 1050 60 T 1200 60 V120 H0 Z" fill="#173451" /></svg>
++        <svg className="w2" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 70 Q 100 40 200 70 T 400 70 T 600 70 T 800 70 T 1000 70 T 1200 70 V120 H0 Z" fill="#12304a" /></svg>
++        <svg className="w3" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 80 Q 60 60 120 80 T 240 80 T 360 80 T 480 80 T 600 80 T 720 80 T 840 80 T 960 80 T 1080 80 T 1200 80 V120 H0 Z" fill="#0c1c2b" /></svg>
++      </div>
++    </div>
++  );
++}
+diff --git a/src/games/aoe3de/pages/Hub.tsx b/src/games/aoe3de/pages/Hub.tsx
+index 9323dde..f6bb499 100644
+--- a/src/games/aoe3de/pages/Hub.tsx
++++ b/src/games/aoe3de/pages/Hub.tsx
+@@ -1,34 +1,43 @@
+ import { Link } from 'react-router-dom';
+ import Img from '../../../components/Img';
++import { CountUp, riseAt } from '../../../components/fx';
++import SeaChart from '../components/SeaChart';
+ import { CIV_GROUPS, civs, meta, units } from '../data';
+ 
++/** A small, steady tilt per civ, so the parchment cards look pinned by hand but don't jump between visits. */
++const tilt = (id: string) => `${(([...id].reduce((h, ch) => h * 31 + ch.charCodeAt(0), 7) % 9) - 4) / 2}deg`;
++
+ export default function Hub() {
+   const cardCount = meta.counts.cards;
+   return (
+     <div className="page">
+-      <section className="hero hero-aoe3">
+-        <p className="eyebrow">Game database</p>
+-        <h1>Age of Empires III: Definitive Edition</h1>
+-        <p className="lead">
+-          All 24 civilizations with their units and Home City cards, plus a matchup advisor that tells you how to play any 1v1, 2v2, 3v3 or 4v4 game.
+-        </p>
+-        <div className="hero-stats">
+-          <div><strong>{civs.length}</strong><span>Civilizations</span></div>
+-          <div><strong>{units.length}</strong><span>Units</span></div>
+-          <div><strong>{cardCount.toLocaleString()}</strong><span>Home City cards</span></div>
+-        </div>
+-        <div className="hero-actions">
+-          <Link className="btn btn-primary" to="/aoe3de/1v1">Open the Matchup Advisor →</Link>
+-          <Link className="btn" to="/aoe3de/units">Browse units</Link>
++      <section className="sea-hero">
++        <SeaChart />
++        <div className="sea-hero-copy">
++          <p className="eyebrow">Age of Empires III · Definitive Edition</p>
++          <h1>Chart your conquest</h1>
++          <p className="lead">
++            All {civs.length} civilizations with their units and Home City cards, plus a matchup advisor that tells you how to play any 1v1, 2v2, 3v3 or 4v4 game.
++          </p>
++          <div className="hero-stats">
++            <div><strong><CountUp to={civs.length} /></strong><span>Civilizations</span></div>
++            <div><strong><CountUp to={units.length} /></strong><span>Units</span></div>
++            <div><strong><CountUp to={cardCount} /></strong><span>Home City cards</span></div>
++          </div>
++          <div className="hero-actions">
++            <Link className="btn btn-primary" to="/aoe3de/1v1">Open the Matchup Advisor →</Link>
++            <Link className="btn" to="/aoe3de/units">Browse units</Link>
++          </div>
+         </div>
+       </section>
+ 
+       {CIV_GROUPS.map((g) => (
+         <section key={g}>
+           <h2 className="section-title">{g}</h2>
+-          <div className="civ-grid">
+-            {civs.filter((c) => c.group === g).map((c) => (
+-              <Link key={c.id} to={`/aoe3de/civs/${c.id}`} className="civ-card">
++          <div className="civ-grid rise">
++            {civs.filter((c) => c.group === g).map((c, i) => (
++              <Link key={c.id} to={`/aoe3de/civs/${c.id}`} className="civ-card" style={riseAt(i, { '--tilt': tilt(c.id) })}>
++                <span className="civ-seal" aria-hidden="true">{c.name[0]}</span>
+                 <Img src={c.flag} alt={c.name} className="civ-card-flag" />
+                 <div>
+                   <h3>{c.name}</h3>
+diff --git a/src/games/aoe4/components/Chronicle.tsx b/src/games/aoe4/components/Chronicle.tsx
+new file mode 100644
+index 0000000..16b9a35
+--- /dev/null
++++ b/src/games/aoe4/components/Chronicle.tsx
+@@ -0,0 +1,29 @@
++import type { CSSProperties } from 'react';
++import Img from '../../../components/Img';
++import type { Civ } from '../types';
++
++const CLOTH = ['#7d1f24', '#1f3f7d', '#6b5a1c', '#1f5a3a', '#4a2a6b', '#7d4a1f', '#1f5a6b', '#5a1f4a'];
++
++/** Banners on a beam, two torches and rising embers behind the AoE IV home page. Decoration only. */
++export default function Chronicle({ civs }: { civs: Civ[] }) {
++  const embers = Array.from({ length: 16 }, (_, i) => ({
++    left: `${(i * 61) % 100}%`, x: `${((i * 37) % 80) - 40}px`, t: `${3 + (i % 5) * .6}s`, d: `${(i * .43) % 4}s`,
++  }));
++  return (
++    <div className="chron" aria-hidden="true">
++      <div className="chron-beam" />
++      <div className="chron-banners">
++        {civs.slice(0, 8).map((c, i) => (
++          <div key={c.id} className="chron-banner" style={{ '--c': CLOTH[i % CLOTH.length], '--d': `${-i * .7}s` } as CSSProperties}>
++            <Img src={c.flag} alt="" />
++          </div>
++        ))}
++      </div>
++      <span className="chron-torch l" />
++      <span className="chron-torch r" />
++      {embers.map((e, i) => (
++        <span key={i} className="chron-ember" style={{ left: e.left, '--x': e.x, '--t': e.t, '--d': e.d } as CSSProperties} />
++      ))}
++    </div>
++  );
++}
+diff --git a/src/games/aoe4/pages/Hub.tsx b/src/games/aoe4/pages/Hub.tsx
+index af530d5..a6d5e08 100644
+--- a/src/games/aoe4/pages/Hub.tsx
++++ b/src/games/aoe4/pages/Hub.tsx
+@@ -1,39 +1,57 @@
++import type { CSSProperties } from 'react';
+ import { Link } from 'react-router-dom';
+ import Img from '../../../components/Img';
+-import { buildings, civGroups, civs, meta, techs, units } from '../data';
++import { CountUp, riseAt } from '../../../components/fx';
++import Chronicle from '../components/Chronicle';
++import { AGE_ROMAN, buildings, civGroups, civs, meta, techs, units } from '../data';
+ 
+ export default function Hub() {
++  const groups = civGroups();
+   return (
+     <div className="page">
+-      <section className="hero a4-hero">
+-        <p className="eyebrow">Game database</p>
+-        <h1>Age of Empires IV</h1>
+-        <p className="lead">
+-          All {civs.length} civilizations and their variants, with every unit’s stats by tier, their landmarks and unique technologies, plus a 1v1 advisor
+-          that works out a game plan for any matchup.
+-        </p>
+-        <div className="hero-stats">
+-          <div><strong>{civs.length}</strong><span>Civilizations</span></div>
+-          <div><strong>{units.length}</strong><span>Units</span></div>
+-          <div><strong>{buildings.filter((b) => b.landmark).length}</strong><span>Landmarks</span></div>
+-          <div><strong>{techs.length}</strong><span>Technologies</span></div>
+-        </div>
+-        <div className="hero-actions">
+-          <Link className="btn btn-primary" to="/aoe4/1v1">Open the 1v1 Advisor →</Link>
+-          <Link className="btn" to="/aoe4/units">Browse units</Link>
++      <section className="chron-hero">
++        <Chronicle civs={groups[0]?.[1] ?? civs} />
++        <div className="chron-frame">
++          <svg className="chron-frame-line" aria-hidden="true">
++            <rect x="0" y="0" width="100%" height="100%" fill="none" stroke="#c9a55a" strokeWidth="1.5" pathLength="1" />
++          </svg>
++          <p className="eyebrow">Age of Empires IV</p>
++          <h1>The War Council</h1>
++          <p className="lead">
++            All {civs.length} civilizations and their variants, with every unit’s stats by tier, their landmarks and unique technologies, plus a 1v1 advisor
++            that works out a game plan for any matchup.
++          </p>
++          <div className="chron-ages">
++            {AGE_ROMAN.map((r, i) => <span key={r} style={{ '--d': `${1.2 + i * .35}s` } as CSSProperties}>{r}</span>)}
++          </div>
++          <div className="hero-stats">
++            <div><strong><CountUp to={civs.length} /></strong><span>Civilizations</span></div>
++            <div><strong><CountUp to={units.length} /></strong><span>Units</span></div>
++            <div><strong><CountUp to={buildings.filter((b) => b.landmark).length} /></strong><span>Landmarks</span></div>
++            <div><strong><CountUp to={techs.length} /></strong><span>Technologies</span></div>
++          </div>
++          <div className="hero-actions">
++            <Link className="btn btn-primary" to="/aoe4/1v1">Open the 1v1 Advisor →</Link>
++            <Link className="btn" to="/aoe4/units">Browse units</Link>
++          </div>
+         </div>
+       </section>
+ 
+-      {civGroups().map(([g, list]) => (
++      {groups.map(([g, list]) => (
+         <section key={g}>
+           <h2 className="section-title">{g}</h2>
+-          <div className="civ-grid">
+-            {list.map((c) => (
+-              <Link key={c.id} to={`/aoe4/civs/${c.id}`} className="civ-card">
+-                <Img src={c.flag} alt={c.name} className="a4-crest" />
++          <div className="civ-grid rise">
++            {list.map((c, i) => (
++              <Link key={c.id} to={`/aoe4/civs/${c.id}`} className="civ-card" style={riseAt(i)}>
++                <span className="a4-shield"><Img src={c.flag} alt={c.name} className="a4-crest" /></span>
+                 <div>
+                   <h3>{c.name}</h3>
+                   <p className="muted small">{c.focus}</p>
++                  {c.difficulty && (
++                    <span className="a4-pips" title={`Difficulty ${c.difficulty} of 3`}>
++                      {[1, 2, 3].map((n) => <i key={n} className={n <= c.difficulty! ? 'on' : ''} />)}
++                    </span>
++                  )}
+                 </div>
+               </Link>
+             ))}
+diff --git a/src/games/forgemaster/components/ForgeHero.tsx b/src/games/forgemaster/components/ForgeHero.tsx
+new file mode 100644
+index 0000000..6843bb3
+--- /dev/null
++++ b/src/games/forgemaster/components/ForgeHero.tsx
+@@ -0,0 +1,69 @@
++import { useEffect, useRef, useState, type CSSProperties } from 'react';
++import { ages, items } from '../data';
++import { Icon } from './Bits';
++
++const SWING_MS = 1600;
++// One weapon from each age, so the forge turns out pieces from the whole game.
++const LOOT = ages.map((_, a) => items.find((i) => i.slot === 'weapon' && i.age === a)).filter((i) => !!i);
++
++/** A cartoon anvil: the hammer strikes, sparks fly, and every third hit a weapon pops out. Decoration only. */
++export default function ForgeHero() {
++  const box = useRef<HTMLDivElement>(null);
++  const anvil = useRef<SVGSVGElement>(null);
++  const [loot, setLoot] = useState<{ n: number; i: number } | null>(null);
++
++  useEffect(() => {
++    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
++    let hits = 0;
++    let timer = 0;
++    const strike = () => {
++      const f = box.current, a = anvil.current;
++      if (!f || !a || document.hidden) return;
++      a.classList.remove('hit'); void a.getBoundingClientRect(); a.classList.add('hit');
++      const fr = f.getBoundingClientRect(), ar = a.getBoundingClientRect();
++      const cx = ar.left - fr.left + ar.width * .5, cy = ar.top - fr.top + 14;
++      for (let i = 0; i < 14; i++) {
++        const s = document.createElement('span');
++        s.className = 'forge-spark';
++        s.style.left = `${cx}px`; s.style.top = `${cy}px`;
++        f.appendChild(s);
++        const ang = -Math.PI / 2 + (Math.random() - .5) * 2.6, v = 60 + Math.random() * 110;
++        s.animate(
++          [{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${Math.cos(ang) * v}px, ${Math.sin(ang) * v + 60}px) scale(.2)`, opacity: 0 }],
++          { duration: 600 + Math.random() * 400, easing: 'cubic-bezier(.2,.8,.4,1)' },
++        ).onfinish = () => s.remove();
++      }
++      if (++hits % 3 === 0) setLoot((l) => ({ n: (l?.n ?? 0) + 1, i: ((l?.i ?? -1) + 1) % LOOT.length }));
++    };
++    const start = window.setTimeout(() => { strike(); timer = window.setInterval(strike, SWING_MS); }, SWING_MS * .7);
++    return () => { clearTimeout(start); clearInterval(timer); };
++  }, []);
++
++  const item = loot ? LOOT[loot.i] : undefined;
++  const embers = Array.from({ length: 12 }, (_, i) => ({ left: `${30 + ((i * 29) % 40)}%`, x: `${((i * 47) % 120) - 60}px`, t: `${2.5 + (i % 4) * .5}s`, d: `${(i * .37) % 4}s` }));
++  return (
++    <div className="forge" ref={box} aria-hidden="true">
++      <div className="forge-glow" />
++      {item && (
++        <div key={loot!.n} className="forge-loot">
++          <div className="forge-burst" />
++          <div className="forge-loot-tile"><Icon kind="items" id={item.id} alt="" size={78} eager /></div>
++          <div className="forge-loot-name">{item.name}<small>{ages[item.age]?.name}</small></div>
++        </div>
++      )}
++      <svg className="forge-hammer" viewBox="0 0 170 120">
++        <rect x="60" y="54" width="104" height="14" rx="7" fill="#8a5a33" stroke="#0b0604" strokeWidth="4" />
++        <rect x="10" y="22" width="64" height="70" rx="12" fill="#9aa3ad" stroke="#0b0604" strokeWidth="5" />
++        <rect x="18" y="28" width="48" height="14" rx="6" fill="#ffffff66" />
++      </svg>
++      <svg className="forge-anvil" ref={anvil} viewBox="0 0 300 170">
++        <path d="M20 20 H230 Q 290 22 296 50 Q 250 52 232 70 H70 Q 40 70 30 46 Q 18 40 20 20 Z" fill="#7d8792" stroke="#0b0604" strokeWidth="6" strokeLinejoin="round" />
++        <path d="M28 26 H228 Q 270 28 284 42" fill="none" stroke="#ffffff66" strokeWidth="6" strokeLinecap="round" />
++        <path d="M100 70 H200 L190 120 H110 Z" fill="#5f6871" stroke="#0b0604" strokeWidth="6" strokeLinejoin="round" />
++        <path d="M70 120 H230 Q 236 150 220 160 H80 Q 64 150 70 120 Z" fill="#4c535b" stroke="#0b0604" strokeWidth="6" strokeLinejoin="round" />
++        <rect className="forge-hot" x="120" y="14" width="60" height="10" rx="5" fill="#ff8a1f" />
++      </svg>
++      {embers.map((e, i) => <span key={i} className="forge-ember" style={{ left: e.left, '--x': e.x, '--t': e.t, '--d': e.d } as CSSProperties} />)}
++    </div>
++  );
++}
+diff --git a/src/games/forgemaster/pages/Hub.tsx b/src/games/forgemaster/pages/Hub.tsx
+index 8b547ec..87bcab5 100644
+--- a/src/games/forgemaster/pages/Hub.tsx
++++ b/src/games/forgemaster/pages/Hub.tsx
+@@ -1,6 +1,8 @@
+ import { Link } from 'react-router-dom';
+ import { ages, data, fmt, items, mounts, pets, rules, skills } from '../data';
+ import { Icon, RarityTag } from '../components/Bits';
++import ForgeHero from '../components/ForgeHero';
++import { CountUp, riseAt } from '../../../components/fx';
+ 
+ const topBy = <T extends { topUse: number }>(xs: T[]) => [...xs].filter((x) => x.topUse > 0).sort((a, b) => b.topUse - a.topUse);
+ 
+@@ -10,36 +12,52 @@ export default function Hub() {
+   const last = ages[ages.length - 1];
+   return (
+     <div className="page">
+-      <section className="fm-hero">
+-        <p className="eyebrow">Game database · version {data.version}</p>
+-        <h1>Forge Master</h1>
+-        <p className="lead">
+-          Every item, pet, mount and skill with its stats at any level, the rules behind the fights, and a Build Compare tool: enter your build, add
+-          a piece you just forged or hatched, and see how a 1v1 Arena fight goes with it equipped.
+-        </p>
+-        <div className="hero-stats">
+-          <div><strong>{items.length}</strong><span>Items in {ages.length} ages</span></div>
+-          <div><strong>{pets.length}</strong><span>Pets</span></div>
+-          <div><strong>{mounts.length}</strong><span>Mounts</span></div>
+-          <div><strong>{skills.length}</strong><span>Skills</span></div>
++      <section className="forge-hero">
++        <div className="forge-copy">
++          <span className="forge-tag">Forge Master · version {data.version}</span>
++          <h1>Forge it.<br /><span>Equip it?</span></h1>
++          <p className="lead">
++            Every item, pet, mount and skill with its stats at any level, the rules behind the fights, and a Build Compare tool: enter your build, add
++            a piece you just forged or hatched, and see how a 1v1 Arena fight goes with it equipped.
++          </p>
++          <div className="forge-counters">
++            <span><Icon kind="items" id={weapons[weapons.length - 1].id} alt="" size={30} /><CountUp to={items.length} /> items</span>
++            <span><Icon kind="pets" id={pets[pets.length - 1].id} alt="" size={30} /><CountUp to={pets.length} /> pets</span>
++            <span><Icon kind="mounts" id={mounts[mounts.length - 1].id} alt="" size={30} /><CountUp to={mounts.length} /> mounts</span>
++            <span><Icon kind="skills" id={skills[skills.length - 1].id} alt="" size={30} /><CountUp to={skills.length} /> skills</span>
++          </div>
++          <div className="hero-actions">
++            <Link className="btn btn-primary" to="/forgemaster/compare">⚒ Open Build Compare</Link>
++            <Link className="btn" to="/forgemaster/build">My Build</Link>
++            <Link className="btn" to="/forgemaster/items">Browse items</Link>
++          </div>
+         </div>
+-        <div className="hero-actions">
+-          <Link className="btn btn-primary" to="/forgemaster/compare">Open Build Compare →</Link>
+-          <Link className="btn" to="/forgemaster/items">Browse items</Link>
++        <ForgeHero />
++      </section>
++
++      <section>
++        <h2 className="section-title">{ages.length} ages</h2>
++        <div className="forge-ages rise">
++          {ages.map((a, i) => (
++            <Link key={a.id} to={`/forgemaster/items?age=${i}`} className="forge-age" style={riseAt(i)}>
++              <Icon kind="ages" id={a.id} alt="" size={46} />
++              <span>{a.name}</span>
++            </Link>
++          ))}
+         </div>
+       </section>
+ 
+       <section>
+         <h2 className="section-title">How the numbers work</h2>
+-        <div className="fm-facts">
+-          <div className="fm-fact"><strong>×4</strong><span>Item stats per new age. One age up beats 98 item levels (each level is only ×1.01).</span></div>
+-          <div className="fm-fact"><strong>×{rules.meleeMultiplier}</strong><span>Damage of a melee weapon; ranged weapons hit from about {weapons.find((w) => w.kind === 'ranged')?.range} away instead of {weapons.find((w) => w.kind === 'melee')?.range}.</span></div>
+-          <div className="fm-fact"><strong>{rules.attackInterval} s</strong><span>Between hits with no Attack Speed. Speed works in 0.1 s steps: +66.67% gets you to 1 s.</span></div>
+-          <div className="fm-fact"><strong>+{rules.baseCritDamage * 100}%</strong><span>Critical Damage everyone starts with. Critical Damage only matters with Critical Chance.</span></div>
+-          <div className="fm-fact"><strong>{rules.powerDamage}·D + {rules.powerHealth}·H</strong><span>Power: Damage counts 8× Health. Substats are not in Power but do change fights.</span></div>
+-          <div className="fm-fact"><strong>×{1 + 3 * rules.hpPerPet + 3 * rules.hpPerSkill + rules.hpForMount}</strong><span>Arena Health with 3 pets, 3 skills and a mount. {rules.arenaSeconds} s timer, then the higher Health % wins.</span></div>
+-          <div className="fm-fact"><strong>{fmt(last.damage)}</strong><span>Damage of a level 1 {last.name} item (the newest age), {fmt(last.health)} Health for armour pieces.</span></div>
+-          <div className="fm-fact"><strong>×{fmt(rules.ascension[3])}</strong><span>Stats at Ascension 3 (×{rules.ascension[1]} per step) for gear, pets, mounts and skills.</span></div>
++        <div className="fm-facts rise">
++          <div className="fm-fact" style={riseAt(0)}><strong>×4</strong><span>Item stats per new age. One age up beats 98 item levels (each level is only ×1.01).</span></div>
++          <div className="fm-fact" style={riseAt(1)}><strong>×{rules.meleeMultiplier}</strong><span>Damage of a melee weapon; ranged weapons hit from about {weapons.find((w) => w.kind === 'ranged')?.range} away instead of {weapons.find((w) => w.kind === 'melee')?.range}.</span></div>
++          <div className="fm-fact" style={riseAt(2)}><strong>{rules.attackInterval} s</strong><span>Between hits with no Attack Speed. Speed works in 0.1 s steps: +66.67% gets you to 1 s.</span></div>
++          <div className="fm-fact" style={riseAt(3)}><strong>+{rules.baseCritDamage * 100}%</strong><span>Critical Damage everyone starts with. Critical Damage only matters with Critical Chance.</span></div>
++          <div className="fm-fact" style={riseAt(4)}><strong>{rules.powerDamage}·D + {rules.powerHealth}·H</strong><span>Power: Damage counts 8× Health. Substats are not in Power but do change fights.</span></div>
++          <div className="fm-fact" style={riseAt(5)}><strong>×{1 + 3 * rules.hpPerPet + 3 * rules.hpPerSkill + rules.hpForMount}</strong><span>Arena Health with 3 pets, 3 skills and a mount. {rules.arenaSeconds} s timer, then the higher Health % wins.</span></div>
++          <div className="fm-fact" style={riseAt(6)}><strong>{fmt(last.damage)}</strong><span>Damage of a level 1 {last.name} item (the newest age), {fmt(last.health)} Health for armour pieces.</span></div>
++          <div className="fm-fact" style={riseAt(7)}><strong>×{fmt(rules.ascension[3])}</strong><span>Stats at Ascension 3 (×{rules.ascension[1]} per step) for gear, pets, mounts and skills.</span></div>
+         </div>
+       </section>
+ 
+diff --git a/src/games/wildrift/components/ArenaHero.tsx b/src/games/wildrift/components/ArenaHero.tsx
+new file mode 100644
+index 0000000..f265c7a
+--- /dev/null
++++ b/src/games/wildrift/components/ArenaHero.tsx
+@@ -0,0 +1,37 @@
++import type { CSSProperties } from 'react';
++import Img from '../../../components/Img';
++import { useTilt } from '../../../components/fx';
++import type { Champion } from '../types';
++
++/** Light streaks, spinning hextech rings and a fanned hand of champion splash cards that tilts towards the pointer. Decoration only. */
++export function ArenaStreaks() {
++  return (
++    <div className="arena-streaks" aria-hidden="true">
++      {Array.from({ length: 7 }, (_, i) => <span key={i} style={{ '--d': `${i * .55}s`, '--y': `${40 + i * 70}px` } as CSSProperties} />)}
++    </div>
++  );
++}
++
++export function ArenaHand({ champs }: { champs: Champion[] }) {
++  const ref = useTilt<HTMLDivElement>(9);
++  const n = champs.length;
++  return (
++    <div className="arena-stage" ref={ref} aria-hidden="true">
++      <svg className="arena-rings" viewBox="0 0 420 420">
++        <circle className="r1" cx="210" cy="210" r="200" fill="none" stroke="#29b6ff66" strokeWidth="2" strokeDasharray="40 14" />
++        <circle className="r2" cx="210" cy="210" r="176" fill="none" stroke="#f2c14e77" strokeWidth="1.5" strokeDasharray="4 10" />
++        <circle className="r3" cx="210" cy="210" r="150" fill="none" stroke="#6fe7ff55" strokeWidth="6" strokeDasharray="90 380" strokeLinecap="round" />
++      </svg>
++      <div className="arena-hand">
++        {champs.map((c, i) => {
++          const k = i - (n - 1) / 2;
++          return (
++            <div key={c.id} className="arena-card" data-name={c.name} style={{ '--r': `${k * 9}deg`, '--x': `${k * 70}px`, '--d': `${.2 + i * .12}s` } as CSSProperties}>
++              <Img src={c.splash} alt="" />
++            </div>
++          );
++        })}
++      </div>
++    </div>
++  );
++}
+diff --git a/src/games/wildrift/pages/Hub.tsx b/src/games/wildrift/pages/Hub.tsx
+index f0b58d0..2d4b523 100644
+--- a/src/games/wildrift/pages/Hub.tsx
++++ b/src/games/wildrift/pages/Hub.tsx
+@@ -1,30 +1,34 @@
+ import { Link } from 'react-router-dom';
+-import Img from '../../../components/Img';
+-import { champions, items, runes, spells, meta, POSITIONS, TIER_ORDER, metaInfo } from '../data';
++import { CountUp, riseAt } from '../../../components/fx';
++import { ArenaHand, ArenaStreaks } from '../components/ArenaHero';
++import { champions, items, runes, spells, meta, POSITIONS, ratesOf, TIER_ORDER, metaInfo } from '../data';
+ import { ChampIcon, TierBadge, WinRate } from '../components/Icons';
+ 
+ const FEATURED = ['ahri', 'yasuo', 'jinx', 'lee-sin', 'thresh', 'darius', 'kaisa', 'lux'];
+ 
+ export default function Hub() {
+   const featured = FEATURED.map((id) => champions.find((c) => c.id === id)).filter((c) => !!c);
++  // The top three tiers at each champion's main lane, best first.
++  const tiers = ['S+', 'S', 'A'].map((t) => [t, champions
++    .map((c) => ({ c, r: ratesOf(c, undefined, 'Diamond+') }))
++    .filter((x): x is { c: (typeof champions)[number]; r: NonNullable<typeof x.r> } => x.r?.tier === t)
++    .sort((a, b) => (b.r.score ?? 0) - (a.r.score ?? 0))] as const).filter(([, l]) => l.length);
+   return (
+     <div className="page">
+-      <section className="wr-hero">
+-        <div className="wr-hero-art" aria-hidden>
+-          {featured.slice(0, 5).map((c) => <Img key={c.id} src={c.splash} alt="" className="wr-hero-splash" />)}
+-        </div>
+-        <div className="wr-hero-body">
+-          <div className="eyebrow">League of Legends</div>
+-          <h1>Wild Rift</h1>
++      <section className="arena-hero">
++        <ArenaStreaks />
++        <div className="arena-copy">
++          <div className="eyebrow arena-live"><i />League of Legends: Wild Rift{metaInfo.patch && ` · patch ${metaInfo.patch}`}</div>
++          <h1><span>Own your lane.</span><em>Win the Rift.</em></h1>
+           <p className="lead">
+             Every champion's abilities, stats and builds, the full item shop and rune pages — plus a matchup advisor for Baron and Mid 1v1s,
+             the Dragon lane 2v2 and full 5v5 drafts, and a counter finder for any champion.
+           </p>
+           <div className="hero-stats">
+-            <div><strong>{champions.length}</strong><span>champions</span></div>
+-            <div><strong>{items.filter((i) => i.category === 'legendary').length}</strong><span>legendary items</span></div>
+-            <div><strong>{runes.length}</strong><span>runes</span></div>
+-            <div><strong>{spells.length}</strong><span>summoner spells</span></div>
++            <div><strong><CountUp to={champions.length} /></strong><span>champions</span></div>
++            <div><strong><CountUp to={items.filter((i) => i.category === 'legendary').length} /></strong><span>legendary items</span></div>
++            <div><strong><CountUp to={runes.length} /></strong><span>runes</span></div>
++            <div><strong><CountUp to={spells.length} /></strong><span>summoner spells</span></div>
+           </div>
+           <div className="hero-actions">
+             <Link to="/wildrift/1v1" className="btn btn-primary">Open the matchup advisor</Link>
+@@ -32,8 +36,33 @@ export default function Hub() {
+             <Link to="/wildrift/champions" className="btn">Browse champions</Link>
+           </div>
+         </div>
++        <ArenaHand champs={featured.slice(0, 5)} />
+       </section>
+ 
++      {tiers.length > 0 && (
++        <section>
++          <h2 className="section-title">Tier list · patch {metaInfo.patch}</h2>
++          <div className="arena-tiers">
++            {tiers.map(([t, list], ti) => (
++              <div key={t} className="arena-tier">
++                <TierBadge tier={t} size="lg" />
++                <div className="arena-tier-row rise">
++                  {list.slice(0, 18).map(({ c, r }, i) => (
++                    <Link key={c.id} to={`/wildrift/champions/${c.id}`} className="arena-champ" style={riseAt(ti * 6 + i)}>
++                      <ChampIcon c={c} size={60} />
++                      <span>{c.name}</span>
++                      <WinRate v={r.win} />
++                    </Link>
++                  ))}
++                  {list.length > 18 && <Link to="/wildrift/champions" className="arena-more">+{list.length - 18} more</Link>}
++                </div>
++              </div>
++            ))}
++          </div>
++          <p className="muted small">Each champion's main lane, Diamond+.</p>
++        </section>
++      )}
++
+       {metaInfo.patch && (
+         <section>
+           <h2 className="section-title">Top picks · patch {metaInfo.patch}</h2>
+diff --git a/src/main.tsx b/src/main.tsx
+index cc35d28..ce557d3 100644
+--- a/src/main.tsx
++++ b/src/main.tsx
+@@ -4,6 +4,10 @@ import { BrowserRouter } from 'react-router-dom';
+ import App from './App';
+ import { AccountProvider } from './account/AccountContext';
+ import './styles.css';
++import './themes/aoe3de.css';
++import './themes/aoe4.css';
++import './themes/wildrift.css';
++import './themes/forgemaster.css';
+ 
+ createRoot(document.getElementById('root')!).render(
+   <StrictMode>
+diff --git a/src/styles.css b/src/styles.css
+index 6e541f1..590c463 100644
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -29,113 +29,7 @@
+   color-scheme: dark;
+ }
+ 
+-/* Age of Empires III: parchment, gold and serif type. */
+-[data-theme='aoe3de'] {
+-  --page-bg: radial-gradient(1200px 600px at 70% -10%, #2a2214 0%, transparent 60%), #0e1014;
+-  --bg: #0e1014;
+-  --bg-2: #14171d;
+-  --surface: #191d25;
+-  --surface-2: #20252f;
+-  --border: #2b313d;
+-  --text: #e9e4d8;
+-  --text-2: #d8d2c4;
+-  --muted: #9aa0ab;
+-  --accent: #d6a84e;
+-  --accent-2: #f0c96b;
+-  --accent-ink: #1a1408;
+-  --accent-soft: rgba(214, 168, 78, .16);
+-  --accent-alt: #5b8def;
+-  --radius: 10px;
+-  --display: 'Georgia', 'Times New Roman', serif;
+-  --topbar-bg: rgba(14, 16, 20, .88);
+-}
+-
+-/* League of Legends: Wild Rift: hextech navy, teal glow, angular panels, condensed caps. */
+-[data-theme='wildrift'] {
+-  --page-bg: radial-gradient(1100px 560px at 80% -12%, rgba(10, 200, 185, .16), transparent 60%),
+-    radial-gradient(900px 600px at -10% 30%, rgba(30, 90, 200, .14), transparent 60%),
+-    linear-gradient(180deg, #030a14, #050d18 40%, #040912);
+-  --bg: #030a14;
+-  --bg-2: #081423;
+-  --surface: #0a1828;
+-  --surface-2: #0f2136;
+-  --border: #1c3550;
+-  --text: #e6f1f5;
+-  --text-2: #b9cfd9;
+-  --muted: #7d97a8;
+-  --accent: #19d3c5;
+-  --accent-2: #7ef0e6;
+-  --accent-ink: #02161a;
+-  --accent-soft: rgba(25, 211, 197, .13);
+-  --accent-alt: #c8aa6e;
+-  --good: #3fcf8e;
+-  --bad: #ef5a6f;
+-  --warn: #e7b453;
+-  --blue: #3d8bff;
+-  --radius: 4px;
+-  --display: 'Bahnschrift', 'DIN Alternate', 'Barlow Condensed', 'Arial Narrow', sans-serif;
+-  --heading-transform: uppercase;
+-  --heading-spacing: .05em;
+-  --topbar-bg: rgba(3, 10, 20, .86);
+-}
+-
+-/* Forge Master: blackened iron, molten orange and ember glow, heavy stamped capitals. */
+-[data-theme='forgemaster'] {
+-  --page-bg: radial-gradient(1100px 520px at 78% -14%, rgba(255, 122, 26, .20), transparent 60%),
+-    radial-gradient(800px 520px at -12% 35%, rgba(255, 64, 32, .08), transparent 60%),
+-    linear-gradient(180deg, #0d0b0a, #110e0c 45%, #0b0909);
+-  --bg: #0d0b0a;
+-  --bg-2: #15120f;
+-  --surface: #1a1613;
+-  --surface-2: #231d18;
+-  --border: #3a2f26;
+-  --text: #f2ebe4;
+-  --text-2: #d9cdc1;
+-  --muted: #a1938a;
+-  --accent: #ff8a2a;
+-  --accent-2: #ffb56b;
+-  --accent-ink: #1c0d02;
+-  --accent-soft: rgba(255, 138, 42, .14);
+-  --accent-alt: #ffd24a;
+-  --good: #6cc56f;
+-  --bad: #ef5b4c;
+-  --warn: #f2b13e;
+-  --blue: #59a6ff;
+-  --radius: 6px;
+-  --display: 'Segoe UI Black', 'Arial Black', 'Helvetica Neue', Impact, sans-serif;
+-  --heading-transform: uppercase;
+-  --heading-spacing: .03em;
+-  --topbar-bg: rgba(13, 11, 10, .9);
+-}
+-
+-/* Age of Empires IV: heraldic night blue, azure and old gold, engraved capitals, square banners. */
+-[data-theme='aoe4'] {
+-  --page-bg: radial-gradient(1100px 520px at 75% -12%, rgba(77, 132, 214, .18), transparent 60%),
+-    radial-gradient(800px 500px at -10% 20%, rgba(201, 165, 90, .07), transparent 60%),
+-    linear-gradient(180deg, #080c14, #0a0f19 50%, #070a11);
+-  --bg: #080c14;
+-  --bg-2: #0e1420;
+-  --surface: #111827;
+-  --surface-2: #182132;
+-  --border: #26324a;
+-  --text: #ebeef4;
+-  --text-2: #c7cfdd;
+-  --muted: #8b96ab;
+-  --accent: #5d9bf0;
+-  --accent-2: #a9cbff;
+-  --accent-ink: #06101f;
+-  --accent-soft: rgba(93, 155, 240, .15);
+-  --accent-alt: #c9a55a;
+-  --good: #58b87a;
+-  --bad: #d95c5c;
+-  --warn: #d8a145;
+-  --blue: #5d9bf0;
+-  --radius: 3px;
+-  --display: 'Cinzel', 'Trajan Pro', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+-  --heading-transform: uppercase;
+-  --heading-spacing: .06em;
+-  --topbar-bg: rgba(8, 12, 20, .9);
+-}
++/* Each game's palette, type and look lives in src/themes/<game>.css. */
+ 
+ * { box-sizing: border-box; }
+ html, body { margin: 0; }
+@@ -156,11 +50,11 @@ h4 { font-size: 1rem; margin-top: 1em; }
+ ul { margin: 0; padding-left: 1.2em; }
+ li + li { margin-top: .35em; }
+ p { margin: 0 0 .75em; }
+-input, select, button { font: inherit; color: inherit; }
+-input, select {
++input, select, button, textarea { font: inherit; color: inherit; }
++input, select, textarea {
+   background: var(--bg-2); border: 1px solid var(--border); border-radius: 8px; padding: .45em .7em;
+ }
+-input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
++input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+ 
+ .app { display: flex; flex-direction: column; min-height: 100vh; }
+ .topbar {
+@@ -171,13 +65,21 @@ input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1p
+ .brand { font-family: var(--display); font-size: 1.3rem; font-weight: 700; color: var(--text); white-space: nowrap; }
+ .brand:hover { text-decoration: none; }
+ .brand .accent, .brand-mark { color: var(--accent); }
+-.mainnav { display: flex; gap: .25rem; flex-wrap: wrap; }
+-.mainnav a { color: var(--muted); padding: .4rem .8rem; border-radius: 8px; }
+-.mainnav a:hover { color: var(--text); background: var(--surface); text-decoration: none; }
+-.mainnav a.active { color: var(--text); background: var(--surface-2); }
++.mainnav { position: relative; display: flex; gap: .25rem; flex-wrap: wrap; }
++.mainnav a { position: relative; z-index: 1; color: var(--muted); padding: .4rem .8rem; border-radius: 8px; transition: color .25s; }
++.mainnav a:hover { color: var(--text); text-decoration: none; }
++.mainnav a.active { color: var(--text); }
++/* The highlight under the current page's link; it slides from link to link (Layout.tsx). Themes restyle it. */
++.nav-ink { position: absolute; z-index: 0; left: 0; top: 0; border-radius: 8px; background: var(--surface-2); pointer-events: none; opacity: 0;
++  transition: transform .4s cubic-bezier(.2, .9, .3, 1.15), width .4s cubic-bezier(.2, .9, .3, 1.15), height .4s, opacity .3s; }
+ .mainnav a.nav-cta { color: var(--accent-ink); background: var(--accent); font-weight: 600; }
+ .mainnav a.nav-cta.active, .mainnav a.nav-cta:hover { background: var(--accent-2); color: var(--accent-ink); }
+ .content { flex: 1; width: 100%; max-width: 1240px; margin: 0 auto; padding: 1.5rem; }
++.content > .page { animation: page-in .45s cubic-bezier(.2, .8, .2, 1) backwards; }
++@keyframes page-in { from { opacity: 0; transform: translateY(12px); } }
++/* Lists that deal their cards in one after another: give each child style={{ '--i': index }}. */
++.rise > * { animation: rise .55s cubic-bezier(.2, .9, .3, 1.2) backwards; animation-delay: calc(min(var(--i, 0), 24) * 35ms); }
++@keyframes rise { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+ .footer { border-top: 1px solid var(--border); padding: 1rem 1.5rem; color: var(--muted); font-size: .82rem; text-align: center; }
+ .loading { padding: 3rem; text-align: center; color: var(--muted); }
+ 
+@@ -507,7 +409,7 @@ img.brand-mark { display: inline-block; width: 1.6rem; height: 1.6rem; object-fi
+    Wild Rift — hextech: navy, teal glow, angular cuts, condensed caps
+    ========================================================================== */
+ [data-theme='wildrift'] { --cut: 12px; }
+-.theme-wildrift .topbar { border-bottom: 1px solid var(--border); box-shadow: 0 1px 0 rgba(25, 211, 197, .12), 0 6px 24px rgba(0, 0, 0, .4); }
++.theme-wildrift .topbar { border-bottom: 1px solid var(--border); box-shadow: 0 1px 0 rgba(41, 182, 255, .12), 0 6px 24px rgba(0, 0, 0, .4); }
+ .theme-wildrift .brand { font-family: var(--display); letter-spacing: .04em; text-transform: uppercase; font-size: 1.15rem; }
+ .theme-wildrift .mainnav a { font-family: var(--display); text-transform: uppercase; letter-spacing: .08em; font-size: .85rem; border-radius: 0; }
+ .theme-wildrift .mainnav a.active { background: transparent; color: var(--accent-2); box-shadow: inset 0 -2px 0 var(--accent); }
+@@ -517,7 +419,7 @@ img.brand-mark { display: inline-block; width: 1.6rem; height: 1.6rem; object-fi
+   clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+   background: var(--surface-2); border-color: var(--border);
+ }
+-.theme-wildrift .btn:hover { border-color: var(--accent); box-shadow: inset 0 0 12px rgba(25, 211, 197, .25); }
++.theme-wildrift .btn:hover { border-color: var(--accent); box-shadow: inset 0 0 12px rgba(41, 182, 255, .25); }
+ .theme-wildrift .btn-primary { background: linear-gradient(180deg, var(--accent-2), var(--accent)); color: var(--accent-ink); border-color: var(--accent); }
+ .theme-wildrift .section-title { font-family: var(--display); text-transform: uppercase; letter-spacing: .1em; font-size: 1rem; color: var(--accent-alt); border-bottom: 1px solid var(--border); position: relative; }
+ .theme-wildrift .section-title::after { content: ''; position: absolute; left: 0; bottom: -1px; width: 64px; height: 2px; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+@@ -532,7 +434,7 @@ img.brand-mark { display: inline-block; width: 1.6rem; height: 1.6rem; object-fi
+ .wr-panel, .theme-wildrift .panel {
+   border-radius: 0; position: relative;
+   clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+-  background: linear-gradient(180deg, rgba(25, 211, 197, .04), transparent 40%), var(--surface);
++  background: linear-gradient(180deg, rgba(41, 182, 255, .04), transparent 40%), var(--surface);
+ }
+ .theme-wildrift .panel.good { border-top: 2px solid var(--good); }
+ .theme-wildrift .panel.bad { border-top: 2px solid var(--bad); }
+@@ -545,7 +447,7 @@ img.brand-mark { display: inline-block; width: 1.6rem; height: 1.6rem; object-fi
+ .wr-hero-splash { flex: 1; min-width: 0; height: 100%; object-fit: cover; object-position: top; }
+ .wr-hero-art .img-fallback { flex: 1; height: 100%; }
+ .wr-hero-body { position: relative; padding: 2.5rem; max-width: 720px; }
+-.wr-hero h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 700; color: var(--text); text-shadow: 0 0 30px rgba(25, 211, 197, .35); }
++.wr-hero h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 700; color: var(--text); text-shadow: 0 0 30px rgba(41, 182, 255, .35); }
+ .theme-wildrift .hero-stats strong { font-family: var(--display); color: var(--accent-2); }
+ .wr-lanes { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .75rem; }
+ .wr-lane-card { display: flex; flex-direction: column; gap: .5rem; padding: 1rem; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+@@ -565,7 +467,7 @@ img.brand-mark { display: inline-block; width: 1.6rem; height: 1.6rem; object-fi
+ .wr-chip-text small { color: var(--muted); font-size: .72rem; }
+ .wr-pips { display: inline-flex; gap: 3px; }
+ .wr-pips i { width: 16px; height: 6px; background: var(--surface-2); border: 1px solid var(--border); transform: skewX(-20deg); }
+-.wr-pips i.on { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 6px rgba(25, 211, 197, .5); }
++.wr-pips i.on { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 6px rgba(41, 182, 255, .5); }
+ .wr-pos { display: inline-block; font-family: var(--display); text-transform: uppercase; letter-spacing: .06em; font-size: .68rem; padding: .1em .55em; border: 1px solid var(--border); color: var(--text-2); }
+ .wr-pos.pos-baron { border-color: #6b4fd8; color: #b6a4ff; }
+ .wr-pos.pos-jungle { border-color: #3f8f4f; color: #8fe0a0; }
+@@ -588,7 +490,7 @@ img.brand-mark { display: inline-block; width: 1.6rem; height: 1.6rem; object-fi
+   clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px)); }
+ .img-fallback.wr-champ-splash { font-size: 3rem; }
+ .wr-champ-header-body { flex: 1; display: flex; flex-direction: column; gap: .8rem; justify-content: center; }
+-.wr-champ-header-body h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 0; text-shadow: 0 0 24px rgba(25, 211, 197, .3); }
++.wr-champ-header-body h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 0; text-shadow: 0 0 24px rgba(41, 182, 255, .3); }
+ .wr-champ-title { font-family: var(--display); text-transform: uppercase; letter-spacing: .12em; color: var(--accent-alt); margin: 0; }
+ .wr-ratings { display: grid; grid-template-columns: repeat(2, minmax(160px, 220px)); gap: .4rem 2rem; }
+ .wr-ratings div { display: flex; justify-content: space-between; align-items: center; text-transform: capitalize; color: var(--muted); font-size: .9rem; }
+@@ -601,7 +503,7 @@ img.brand-mark { display: inline-block; width: 1.6rem; height: 1.6rem; object-fi
+ .wr-kit b { color: var(--muted); font-weight: 500; }
+ .wr-curve { display: inline-flex; gap: .6rem; align-items: flex-end; height: 48px; }
+ .wr-curve span { display: flex; flex-direction: column-reverse; align-items: center; height: 100%; width: 40px; font-size: .7rem; color: var(--muted); text-transform: uppercase; }
+-.wr-curve i { width: 18px; background: linear-gradient(0deg, var(--accent), var(--accent-2)); box-shadow: 0 0 8px rgba(25, 211, 197, .4); }
++.wr-curve i { width: 18px; background: linear-gradient(0deg, var(--accent), var(--accent-2)); box-shadow: 0 0 8px rgba(41, 182, 255, .4); }
+ .wr-abilities { display: flex; flex-direction: column; gap: .6rem; }
+ .wr-ability { display: grid; grid-template-columns: 64px 1fr; gap: 1rem; padding: .9rem 1rem; background: var(--surface); border: 1px solid var(--border); border-left: 2px solid var(--accent); }
+ .wr-ability h4 { margin: 0 0 .3rem; font-family: var(--display); text-transform: uppercase; letter-spacing: .04em; }
+@@ -629,7 +531,7 @@ img.brand-mark { display: inline-block; width: 1.6rem; height: 1.6rem; object-fi
+ .wr-shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: .4rem; }
+ .wr-shop-item { display: flex; flex-direction: column; align-items: center; gap: .3rem; padding: .6rem .3rem; background: var(--surface); border: 1px solid var(--border); cursor: pointer; text-align: center; }
+ .wr-shop-item:hover { border-color: #6b5a33; }
+-.wr-shop-item.selected { border-color: var(--accent); box-shadow: inset 0 0 14px rgba(25, 211, 197, .2); }
++.wr-shop-item.selected { border-color: var(--accent); box-shadow: inset 0 0 14px rgba(41, 182, 255, .2); }
+ .wr-shop-item img, .wr-shop-item .img-fallback { border: 1px solid #6b5a33; }
+ .wr-shop-name { font-size: .75rem; line-height: 1.2; min-height: 2.4em; }
+ .wr-gold { color: #e7c46a; font-family: var(--display); font-size: .8rem; }
+@@ -723,7 +625,7 @@ img.brand-mark { display: inline-block; width: 1.6rem; height: 1.6rem; object-fi
+ .wr-build-items { display: flex; flex-direction: column; gap: .45rem; }
+ .wr-build-pick { display: grid; grid-template-columns: auto auto 1fr; gap: .7rem; align-items: center; padding: .4rem .6rem; background: var(--bg-2); border: 1px solid var(--border); }
+ .wr-build-pick:not(:has(.wr-build-n)) { grid-template-columns: auto 1fr; }
+-.wr-build-pick.changed { border-color: rgba(25, 211, 197, .55); background: linear-gradient(90deg, rgba(25, 211, 197, .1), transparent 60%), var(--bg-2); }
++.wr-build-pick.changed { border-color: rgba(41, 182, 255, .55); background: linear-gradient(90deg, rgba(41, 182, 255, .1), transparent 60%), var(--bg-2); }
+ .wr-build-pick div { display: flex; flex-direction: column; line-height: 1.3; }
+ .wr-build-pick small { color: var(--muted); }
+ .wr-build-n { font-family: var(--display); color: var(--accent-alt); width: 1.2em; text-align: center; }
+@@ -904,7 +806,7 @@ img.brand-mark { display: inline-block; width: 1.6rem; height: 1.6rem; object-fi
+ .wr-gist { color: var(--text-2) !important; opacity: .75; font-size: .74rem; }
+ .wr-rune-whys { display: flex; flex-direction: column; gap: .35rem; }
+ .wr-rune-why { display: grid; grid-template-columns: auto 1fr; gap: .6rem; align-items: center; padding: .3rem .5rem; background: var(--bg-2); border: 1px solid var(--border); }
+-.wr-rune-why.changed { border-color: rgba(25, 211, 197, .55); background: linear-gradient(90deg, rgba(25, 211, 197, .1), transparent 60%), var(--bg-2); }
++.wr-rune-why.changed { border-color: rgba(41, 182, 255, .55); background: linear-gradient(90deg, rgba(41, 182, 255, .1), transparent 60%), var(--bg-2); }
+ .wr-rune-why div { display: flex; flex-direction: column; line-height: 1.3; }
+ .wr-rune-why small { color: var(--muted); }
+ 
+@@ -914,7 +816,7 @@ img.brand-mark { display: inline-block; width: 1.6rem; height: 1.6rem; object-fi
+ .wr-mode strong { font-family: var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--text); }
+ .wr-mode small { color: var(--muted); font-size: .74rem; }
+ .wr-mode:hover { border-color: var(--accent); }
+-.wr-mode.active { border-color: var(--accent); background: linear-gradient(180deg, rgba(25, 211, 197, .12), transparent), var(--surface); box-shadow: inset 0 -2px 0 var(--accent); }
++.wr-mode.active { border-color: var(--accent); background: linear-gradient(180deg, rgba(41, 182, 255, .12), transparent), var(--surface); box-shadow: inset 0 -2px 0 var(--accent); }
+ 
+ .wr-teams { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+ @media (max-width: 900px) { .wr-teams { grid-template-columns: 1fr; } }
+@@ -1188,3 +1090,41 @@ img.brand-mark { display: inline-block; width: 1.6rem; height: 1.6rem; object-fi
+ .pricing-card .btn { align-self: flex-start; }
+ .pricing-price { font-family: var(--display); font-size: 2rem; font-weight: 700; color: var(--text); margin: 0; }
+ .pricing-price span { font-family: var(--body-font); font-size: .85rem; font-weight: 400; color: var(--muted); }
++
++/* Feedback: a floating button on every page, its form, and the admin inbox */
++.feedback-fab { position: fixed; z-index: 40; right: 1rem; bottom: 1rem; display: inline-flex; align-items: center; gap: .4em; padding: .6em 1em; border-radius: 999px; cursor: pointer;
++  font: inherit; font-weight: 600; font-size: .9rem; color: var(--accent-ink); background: var(--accent); border: 1px solid var(--accent); box-shadow: 0 6px 20px rgba(0, 0, 0, .35);
++  transition: transform .2s, box-shadow .2s, background .2s; animation: feedback-in .5s cubic-bezier(.2, .9, .3, 1.4) both 1s; }
++.feedback-fab:hover { transform: translateY(-2px); background: var(--accent-2); box-shadow: 0 10px 26px rgba(0, 0, 0, .45); }
++.feedback-fab span { display: inline-block; transition: transform .3s; }
++.feedback-fab:hover span { transform: rotate(-20deg); }
++@keyframes feedback-in { from { opacity: 0; transform: translateY(20px) scale(.8); } }
++.feedback-dialog { width: min(460px, calc(100vw - 2rem)); }
++.feedback-dialog textarea { width: 100%; resize: vertical; min-height: 7rem; color: var(--text); font: inherit; font-size: 1rem; }
++.feedback-kinds { display: flex; flex-wrap: wrap; gap: .4rem; }
++.feedback-kinds button { padding: .4em .75em; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-2); color: var(--muted); cursor: pointer; font: inherit; font-size: .85rem; }
++.feedback-kinds button.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
++.feedback-count { align-self: flex-end; }
++.feedback-named { display: flex; align-items: center; gap: .5em; color: var(--muted); }
++.feedback-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
++.feedback-sent { text-align: center; padding: .5rem 0; }
++.feedback-sent h2 { margin: .5rem 0; }
++.feedback-check { width: 64px; height: 64px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; font-size: 2rem; font-weight: 700; color: var(--accent-ink); background: var(--accent);
++  animation: feedback-pop .5s cubic-bezier(.2, .9, .3, 1.6) both; }
++@keyframes feedback-pop { from { transform: scale(0) rotate(-45deg); } }
++.feedback-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-bottom: 1rem; }
++.feedback-list { display: flex; flex-direction: column; gap: .75rem; }
++.feedback-item header, .feedback-item footer { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; }
++.feedback-item footer { justify-content: space-between; }
++.feedback-item.done { opacity: .6; }
++.feedback-kind { padding: .15em .6em; border-radius: 999px; font-size: .75rem; font-weight: 700; background: var(--bg-2); border: 1px solid var(--border); }
++.feedback-item.kind-bug .feedback-kind { color: var(--bad); }
++.feedback-item.kind-data .feedback-kind { color: var(--accent); }
++.feedback-message { white-space: pre-wrap; overflow-wrap: anywhere; margin: .6rem 0; }
++.feedback-actions { display: flex; gap: .5rem; }
++@media (prefers-reduced-motion: reduce) { .feedback-fab, .feedback-check { animation: none; } }
++
++/* Everything above and in the themes calms down for people who ask for less motion. */
++@media (prefers-reduced-motion: reduce) {
++  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
++}
+diff --git a/src/themes/aoe3de.css b/src/themes/aoe3de.css
+new file mode 100644
+index 0000000..2e80676
+--- /dev/null
++++ b/src/themes/aoe3de.css
+@@ -0,0 +1,164 @@
++/* Age of Empires III: an explorer's sea chart. Ocean navy, burnished copper and brass, parchment cards, ink lines. */
++[data-theme='aoe3de'] {
++  --page-bg: radial-gradient(900px 500px at 80% -10%, #1d4466 0%, transparent 60%),
++    radial-gradient(700px 600px at -10% 60%, #12304a 0%, transparent 60%), linear-gradient(180deg, #0b1b2b, #08131f);
++  --bg: #08131f;
++  --bg-2: #0c1c2b;
++  --surface: #0f2335;
++  --surface-2: #153049;
++  --border: #24405c;
++  --text: #f1e7d2;
++  --text-2: #d7dde4;
++  --muted: #a9b3bf;
++  --accent: #d9a441;
++  --accent-2: #f3cf7a;
++  --accent-ink: #2a1c0f;
++  --accent-soft: rgba(217, 164, 65, .16);
++  --accent-alt: #e8914a;
++  --good: #6fae5b;
++  --bad: #d0573d;
++  --warn: #e8914a;
++  --blue: #5b8def;
++  --radius: 4px;
++  --display: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
++  --topbar-bg: linear-gradient(180deg, rgba(12, 29, 46, .94), rgba(10, 24, 38, .86));
++  --copper: #c8642a;
++  --copper-2: #e8914a;
++  --parch: #eadcbc;
++  --parch-2: #dcc89c;
++  --ink: #2a1c0f;
++  --ink-2: #5a4127;
++}
++
++/* A faint chart grid over the sea */
++.theme-aoe3de::before {
++  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .11;
++  background-image: linear-gradient(#9cc3e6 1px, transparent 1px), linear-gradient(90deg, #9cc3e6 1px, transparent 1px);
++  background-size: 80px 80px; mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 80%);
++}
++
++/* Header: a rope rule, a brass plaque for the advisor, an underline that slides between links */
++.theme-aoe3de .topbar { border-bottom: 2px solid transparent; border-image: repeating-linear-gradient(90deg, #d9a441 0 6px, #7a5a20 6px 9px) 1; box-shadow: 0 8px 24px rgba(0, 0, 0, .35); }
++.theme-aoe3de .brand { font-family: var(--display); letter-spacing: .02em; }
++.theme-aoe3de .brand .accent { background: linear-gradient(180deg, var(--accent-2), var(--copper)); -webkit-background-clip: text; background-clip: text; color: transparent; }
++.theme-aoe3de img.brand-mark { filter: drop-shadow(0 0 8px rgba(200, 100, 42, .55)); }
++.theme-aoe3de .mainnav a { font-family: var(--display); font-size: .98rem; }
++.theme-aoe3de .nav-ink { background: none; border-radius: 0; }
++.theme-aoe3de .nav-ink::after { content: ''; position: absolute; left: .8rem; right: .8rem; bottom: 2px; height: 2px; background: var(--accent); box-shadow: 0 0 8px rgba(217, 164, 65, .6); }
++.theme-aoe3de .mainnav a:not(.nav-cta)::after { content: ''; position: absolute; left: .8rem; right: .8rem; bottom: 2px; height: 1px; background: var(--accent); opacity: .5; transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
++.theme-aoe3de .mainnav a:not(.nav-cta):hover::after { transform: scaleX(1); }
++.theme-aoe3de .mainnav a.nav-cta, .theme-aoe3de .btn-primary {
++  color: var(--ink); background: linear-gradient(180deg, var(--accent-2), var(--accent)); border-radius: 3px; border-color: #6d4f18; font-weight: 700;
++  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .2), 0 0 0 1px #6d4f18;
++}
++.theme-aoe3de .mainnav a.nav-cta:hover, .theme-aoe3de .btn-primary:hover { background: linear-gradient(180deg, #fbe0a0, var(--accent-2)); }
++.theme-aoe3de .btn { border-radius: 3px; font-family: var(--display); transition: border-color .2s, transform .2s, box-shadow .2s; }
++.theme-aoe3de .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0, 0, 0, .35); }
++.theme-aoe3de input, .theme-aoe3de select, .theme-aoe3de textarea, .theme-aoe3de .seg { border-radius: 3px; }
++
++/* Type: shining brass headings, ornamental section rules */
++.theme-aoe3de h1 {
++  font-weight: 700; letter-spacing: .01em; width: fit-content; max-width: 100%;
++  background: linear-gradient(100deg, var(--accent-2) 0%, var(--copper-2) 30%, #fff3d6 45%, var(--copper) 60%, var(--accent) 100%);
++  background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: aoe3-shine 7s ease-in-out infinite;
++}
++@keyframes aoe3-shine { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
++.theme-aoe3de .eyebrow { font-family: system-ui, sans-serif; letter-spacing: .25em; font-weight: 600; }
++.theme-aoe3de .section-title { display: flex; align-items: center; gap: 14px; justify-content: center; text-align: center; border: 0; font-size: 1.45rem; color: var(--text); margin: 2.2rem 0 1.2rem; }
++.theme-aoe3de .section-title::before, .theme-aoe3de .section-title::after { content: ''; height: 1px; flex: 1; max-width: 360px; background: linear-gradient(90deg, transparent, var(--accent)); }
++.theme-aoe3de .section-title::after { background: linear-gradient(270deg, transparent, var(--accent)); }
++.theme-aoe3de h3 { color: var(--accent-2); }
++.theme-aoe3de .hero-stats strong { font-family: var(--display); color: var(--accent-2); }
++.theme-aoe3de .hero-stats span { text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; }
++
++/* Panels and tables: navy chart boxes with a brass hairline */
++.theme-aoe3de .panel { background: linear-gradient(180deg, #11283d, #0c1c2b); border-color: rgba(217, 164, 65, .22); box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
++.theme-aoe3de .panel.good { border-top-color: var(--good); }
++.theme-aoe3de .panel.bad { border-top-color: var(--bad); }
++.theme-aoe3de .panel.warn { border-top-color: var(--warn); }
++.theme-aoe3de .table-wrap { border-color: rgba(217, 164, 65, .25); box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
++.theme-aoe3de .data-table { background: #0e2133; }
++.theme-aoe3de .data-table th { background: #14304a; color: var(--accent-2); font-family: var(--display); font-size: .9rem; letter-spacing: .02em; }
++.theme-aoe3de .data-table td { border-bottom: 1px dashed rgba(255, 255, 255, .09); }
++.theme-aoe3de .data-table tbody tr { transition: background .25s; }
++.theme-aoe3de .data-table tbody tr:hover td { background: rgba(217, 164, 65, .08); }
++.theme-aoe3de .bars i.on { background: linear-gradient(180deg, var(--accent-2), var(--copper)); border-color: var(--copper); }
++.theme-aoe3de .unit-chip { transition: border-color .2s, transform .2s; }
++.theme-aoe3de .unit-chip:hover { transform: translateY(-2px); }
++.theme-aoe3de .civ-header-flag { border: 3px solid var(--accent); border-radius: 3px; box-shadow: 0 0 30px rgba(200, 100, 42, .35); animation: aoe3-sway 5s ease-in-out infinite; }
++@keyframes aoe3-sway { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.2deg); } }
++
++/* Home page hero: the sea chart */
++.sea-hero { position: relative; min-height: 440px; margin: -1.5rem -1.5rem 1rem; padding: 3.5rem 6vw 9rem; overflow: hidden; border-bottom: 1px solid rgba(255, 255, 255, .08); }
++.sea-hero-copy { position: relative; z-index: 3; max-width: 600px; }
++.sea-hero h1 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1; margin: .4rem 0 .8rem; }
++.sea-hero .lead { font-size: 1.12rem; }
++.sea-chart { position: absolute; inset: 0; pointer-events: none; }
++.sea-route { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
++.sea-route path { stroke-dasharray: 8 10; stroke-dashoffset: 1000; animation: sea-route 14s linear infinite; }
++@keyframes sea-route { to { stroke-dashoffset: 0; } }
++.sea-compass { position: absolute; right: 7vw; top: 36px; width: 230px; height: 230px; opacity: .9; z-index: 2; }
++.sea-rose { transform-origin: 100px 100px; animation: sea-spin 60s linear infinite; }
++.sea-needle { transform-origin: 100px 100px; animation: sea-needle 5s ease-in-out infinite; }
++@keyframes sea-spin { to { transform: rotate(360deg); } }
++@keyframes sea-needle { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(10deg); } }
++.sea-waves { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; z-index: 2; }
++.sea-waves svg { position: absolute; bottom: 0; width: 200%; height: 100%; }
++.sea-waves .w1 { animation: sea-drift 18s linear infinite; opacity: .55; }
++.sea-waves .w2 { animation: sea-drift 11s linear infinite reverse; opacity: .8; bottom: -14px; }
++.sea-waves .w3 { animation: sea-drift 7s linear infinite; bottom: -34px; }
++@keyframes sea-drift { to { transform: translateX(-50%); } }
++.sea-ship { position: absolute; bottom: 70px; left: -140px; width: 120px; z-index: 2; animation: sea-cross 38s linear infinite; }
++.sea-ship svg { animation: sea-bob 3.2s ease-in-out infinite; transform-origin: 50% 90%; }
++@keyframes sea-cross { to { left: 110%; } }
++@keyframes sea-bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(2.5deg); } }
++.sea-gull { position: absolute; left: -20px; top: 120px; z-index: 2; font-size: 14px; color: #dfe7ee; animation: sea-gull 16s linear infinite; }
++@keyframes sea-gull { from { transform: translate(0, 0); } 50% { transform: translate(40vw, -30px); } to { transform: translate(95vw, 10px); } }
++
++/* Civilizations: parchment charts pinned to the board */
++.theme-aoe3de .civ-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 22px; }
++.theme-aoe3de .civ-grid > .civ-card {
++  position: relative; flex-direction: column; align-items: stretch; gap: 0; padding: 18px 16px 16px; border: 0; border-radius: 0; color: var(--ink);
++  background: radial-gradient(ellipse at 30% 20%, #f6ecd2, var(--parch) 50%, var(--parch-2));
++  clip-path: polygon(2% 3%, 18% 0, 40% 2%, 62% 0, 85% 2%, 100% 0, 98% 30%, 100% 55%, 98% 80%, 100% 100%, 75% 98%, 50% 100%, 25% 98%, 0 100%, 2% 70%, 0 45%);
++  transform: rotate(var(--tilt, 0deg)); filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .55));
++  transition: transform .35s cubic-bezier(.2, .9, .3, 1.3), filter .35s;
++}
++.theme-aoe3de .civ-grid.rise > .civ-card { animation-name: aoe3-land; animation-duration: .7s; }
++@keyframes aoe3-land { from { opacity: 0; transform: rotate(var(--tilt, 0deg)) translateY(30px); } }
++.theme-aoe3de .civ-grid > .civ-card:hover { transform: rotate(0) translateY(-8px) scale(1.04); filter: drop-shadow(0 18px 26px rgba(0, 0, 0, .7)); z-index: 2; }
++.theme-aoe3de .civ-grid > .civ-card .civ-card-flag { width: 100%; height: 96px; border-radius: 0; border: 2px solid var(--ink-2); box-shadow: inset 0 0 20px rgba(0, 0, 0, .4); }
++.theme-aoe3de .civ-grid > .civ-card h3 { margin: 10px 0 2px; font-size: 1.15rem; color: var(--ink); }
++.theme-aoe3de .civ-grid > .civ-card p { color: var(--ink-2); font-size: .85rem; }
++.theme-aoe3de .civ-grid > .civ-card > div::after { content: ''; display: block; height: 2px; margin-top: 8px; background: var(--ink-2); transform: scaleX(.2); transform-origin: left; transition: transform .5s; }
++.theme-aoe3de .civ-grid > .civ-card:hover > div::after { transform: scaleX(1); }
++.civ-seal { display: none; }
++.theme-aoe3de .civ-seal {
++  position: absolute; z-index: 1; right: 10px; top: 8px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
++  background: radial-gradient(circle at 35% 35%, #e0553f, #8e1d14 70%); box-shadow: 0 2px 4px rgba(0, 0, 0, .5), inset 0 0 0 3px #a52a1c;
++  color: #f6d3b8; font: 700 13px var(--display); transform: scale(0) rotate(-40deg); transition: transform .35s cubic-bezier(.2, .9, .3, 1.6);
++}
++.theme-aoe3de .civ-card:hover .civ-seal { transform: scale(1) rotate(-12deg); }
++
++/* Matchup advisor: crossed sabres that clash in place of "VS" */
++.theme-aoe3de .vs-badge { position: relative; color: transparent; background: none; border: 0; box-shadow: none; overflow: visible; }
++.theme-aoe3de .vs-badge::before, .theme-aoe3de .vs-badge::after {
++  content: ''; position: absolute; inset: -6px; background-repeat: no-repeat; background-size: contain; background-position: center;
++}
++.theme-aoe3de .vs-badge::before {
++  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 110'%3E%3Cline x1='15' y1='95' x2='90' y2='20' stroke='%23e6e1d4' stroke-width='6' stroke-linecap='round'/%3E%3Cline x1='22' y1='72' x2='38' y2='88' stroke='%23d9a441' stroke-width='8'/%3E%3C/svg%3E");
++  animation: aoe3-clash-l 2.4s ease-in-out infinite;
++}
++.theme-aoe3de .vs-badge::after {
++  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 110'%3E%3Cline x1='95' y1='95' x2='20' y2='20' stroke='%23e6e1d4' stroke-width='6' stroke-linecap='round'/%3E%3Cline x1='72' y1='88' x2='88' y2='72' stroke='%23d9a441' stroke-width='8'/%3E%3Ccircle cx='55' cy='40' r='7' fill='%23ffd27a' class='s'/%3E%3C/svg%3E");
++  animation: aoe3-clash-r 2.4s ease-in-out infinite;
++}
++@keyframes aoe3-clash-l { 0%, 100% { transform: rotate(-12deg); } 45% { transform: rotate(4deg); } 55% { transform: rotate(0); } }
++@keyframes aoe3-clash-r { 0%, 100% { transform: rotate(12deg); filter: none; } 45% { transform: rotate(-4deg); } 52% { filter: drop-shadow(0 0 8px #ffd27a); } 55% { transform: rotate(0); } }
++.theme-aoe3de .matchup-banner { border-radius: 4px; border-color: rgba(217, 164, 65, .35); background: radial-gradient(600px 200px at 50% 0, rgba(217, 164, 65, .14), transparent), linear-gradient(180deg, #11283d, #0c1c2b); }
++.theme-aoe3de .matchup-banner img { border: 2px solid var(--accent); box-shadow: 0 0 24px rgba(200, 100, 42, .35); }
++
++@media (max-width: 760px) {
++  .sea-hero { margin: -1.5rem -1rem 1rem; padding: 2.5rem 1.25rem 9rem; }
++  .sea-compass { width: 120px; height: 120px; top: auto; bottom: 120px; right: 10px; opacity: .5; }
++}
+diff --git a/src/themes/aoe4.css b/src/themes/aoe4.css
+new file mode 100644
+index 0000000..0e91d44
+--- /dev/null
++++ b/src/themes/aoe4.css
+@@ -0,0 +1,184 @@
++/* Age of Empires IV: an illuminated chronicle. Slate night, gilt gold, azure and crimson, heraldic shields, banners and torchlight. */
++[data-theme='aoe4'] {
++  --page-bg: radial-gradient(900px 480px at 50% -10%, #2b3c5a 0%, transparent 65%),
++    radial-gradient(500px 400px at 10% 100%, rgba(58, 42, 18, .33), transparent 70%),
++    radial-gradient(500px 400px at 90% 100%, rgba(58, 42, 18, .33), transparent 70%), #0d131d;
++  --bg: #0d131d;
++  --bg-2: #111927;
++  --surface: #151d2b;
++  --surface-2: #1e293b;
++  --border: #2c3a52;
++  --text: #ece7dc;
++  --text-2: #c9d1de;
++  --muted: #93a0b5;
++  --accent: #4f8fe6;
++  --accent-2: #a9cbff;
++  --accent-ink: #06101f;
++  --accent-soft: rgba(79, 143, 230, .15);
++  --accent-alt: #c9a55a;
++  --good: #58b87a;
++  --bad: #c9504a;
++  --warn: #d8a145;
++  --blue: #4f8fe6;
++  --radius: 3px;
++  --display: 'Cinzel', 'Trajan Pro', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
++  --heading-transform: uppercase;
++  --heading-spacing: .06em;
++  --topbar-bg: linear-gradient(180deg, rgba(13, 19, 29, .96), rgba(13, 19, 29, .86));
++  --gold: #c9a55a;
++  --gold-2: #ecd08b;
++  --gold-3: #8a6b2c;
++  --crimson: #b8413c;
++}
++
++/* A faint pattern of gilt stars */
++.theme-aoe4::before {
++  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .05;
++  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 4 L34 26 L56 30 L34 34 L30 56 L26 34 L4 30 L26 26 Z' fill='%23c9a55a'/%3E%3C/svg%3E");
++}
++
++/* Header: gilt rule with a diamond, diamonds either side of the current link, a hexagon plaque for the advisor */
++.theme-aoe4 .topbar { border-bottom: 1px solid var(--gold-3); box-shadow: 0 8px 24px rgba(0, 0, 0, .4); }
++.theme-aoe4 .topbar::after { content: ''; position: absolute; left: 50%; bottom: -7px; width: 12px; height: 12px; transform: translateX(-50%) rotate(45deg); background: var(--bg); border: 1px solid var(--gold); }
++.theme-aoe4 .brand { font-family: var(--display); letter-spacing: .08em; text-transform: uppercase; font-size: 1.15rem; }
++.theme-aoe4 .brand .accent { color: var(--gold-2); }
++.theme-aoe4 .mainnav a { font-family: var(--display); font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; padding: .5rem 1rem; }
++.theme-aoe4 .mainnav a.active, .theme-aoe4 .mainnav a:hover { color: var(--gold-2); }
++.theme-aoe4 .nav-ink { background: none; }
++.theme-aoe4 .nav-ink::before, .theme-aoe4 .nav-ink::after { content: '◆'; position: absolute; top: 50%; transform: translateY(-50%); font-size: 7px; color: var(--gold); text-shadow: 0 0 6px var(--gold); }
++.theme-aoe4 .nav-ink::before { left: 0; }
++.theme-aoe4 .nav-ink::after { right: 0; }
++.theme-aoe4 .mainnav a.nav-cta {
++  color: #0d131d; background: linear-gradient(180deg, var(--gold-2), var(--gold)); border-radius: 0; padding: .5rem 1.4rem;
++  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%);
++}
++.theme-aoe4 .mainnav a.nav-cta:hover, .theme-aoe4 .mainnav a.nav-cta.active { background: linear-gradient(180deg, #fff0c0, var(--gold-2)); color: #0d131d; }
++
++/* Buttons and fields */
++.theme-aoe4 .btn { font-family: var(--display); text-transform: uppercase; letter-spacing: .1em; font-size: .78rem; font-weight: 600; border-color: var(--gold-3); transition: border-color .2s, box-shadow .2s, transform .2s; }
++.theme-aoe4 .btn:hover { border-color: var(--gold); box-shadow: 0 0 16px rgba(201, 165, 90, .25); transform: translateY(-1px); }
++.theme-aoe4 .btn-primary { color: #0d131d; background: linear-gradient(180deg, var(--gold-2), var(--gold)); border-color: var(--gold); }
++.theme-aoe4 .btn-primary:hover { background: linear-gradient(180deg, #fff0c0, var(--gold-2)); }
++.theme-aoe4 .seg button.active { background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: #0d131d; }
++
++/* Type: gilt capitals, centred titles with a fleuron */
++.theme-aoe4 h1 {
++  font-weight: 700; width: fit-content; max-width: 100%;
++  background: linear-gradient(180deg, #fff6dc, var(--gold-2) 45%, var(--gold) 55%, var(--gold-3)); -webkit-background-clip: text; background-clip: text; color: transparent;
++  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .5));
++}
++.theme-aoe4 .eyebrow { font-family: var(--display); letter-spacing: .3em; color: var(--gold); font-weight: 600; }
++.theme-aoe4 h3 { color: var(--gold-2); }
++.theme-aoe4 .section-title { text-align: center; border: 0; color: var(--gold-2); letter-spacing: .14em; font-size: 1.3rem; margin: 2.4rem 0 1.4rem; }
++.theme-aoe4 .section-title::before { content: none; }
++.theme-aoe4 .section-title::after { content: '❦'; display: block; font-size: 1rem; color: var(--gold); margin-top: .3rem; letter-spacing: 0; }
++.theme-aoe4 .hero-stats strong { font-family: var(--display); color: var(--gold-2); }
++.theme-aoe4 .hero-stats span { text-transform: uppercase; letter-spacing: .12em; font-size: .72rem; }
++
++/* Panels: illuminated boxes with gilt corners */
++.theme-aoe4 .panel { position: relative; background: linear-gradient(180deg, #172133, rgba(16, 23, 35, .9)); border: 1px solid var(--border); border-top: 2px solid var(--gold-3); }
++.theme-aoe4 .panel::before {
++  content: ''; position: absolute; inset: 4px; pointer-events: none;
++  background: linear-gradient(var(--gold), var(--gold)) top left / 14px 1px, linear-gradient(var(--gold), var(--gold)) top left / 1px 14px,
++    linear-gradient(var(--gold), var(--gold)) top right / 14px 1px, linear-gradient(var(--gold), var(--gold)) top right / 1px 14px,
++    linear-gradient(var(--gold), var(--gold)) bottom left / 14px 1px, linear-gradient(var(--gold), var(--gold)) bottom left / 1px 14px,
++    linear-gradient(var(--gold), var(--gold)) bottom right / 14px 1px, linear-gradient(var(--gold), var(--gold)) bottom right / 1px 14px;
++  background-repeat: no-repeat; opacity: .6;
++}
++.theme-aoe4 .panel.good { border-top-color: var(--good); }
++.theme-aoe4 .panel.bad { border-top-color: var(--bad); }
++.theme-aoe4 .panel.warn { border-top-color: var(--warn); }
++.theme-aoe4 .table-wrap { border-color: var(--gold-3); }
++.theme-aoe4 .data-table { background: #131b28; }
++.theme-aoe4 .data-table th { background: #1b2536; color: var(--gold-2); font-family: var(--display); letter-spacing: .08em; text-transform: uppercase; font-size: .74rem; }
++.theme-aoe4 .data-table tbody tr { transition: background .25s; }
++.theme-aoe4 .data-table tbody tr:hover td { background: rgba(201, 165, 90, .07); }
++.theme-aoe4 .a4-landmark { border-left-color: var(--gold); transition: transform .25s, box-shadow .25s; }
++.theme-aoe4 .a4-landmark:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, .35); }
++.theme-aoe4 .unit-chip { transition: border-color .2s, transform .2s, box-shadow .2s; }
++.theme-aoe4 .unit-chip:hover { transform: translateY(-2px); border-color: var(--gold); box-shadow: 0 0 16px rgba(201, 165, 90, .2); }
++.theme-aoe4 .a4-crest-lg { animation: a4-float 5s ease-in-out infinite; }
++@keyframes a4-float { 50% { transform: translateY(-5px); filter: drop-shadow(0 0 14px rgba(201, 165, 90, .4)); } }
++
++/* Home page hero: banners on a beam, torches, a gilt frame drawn in */
++.chron-hero { position: relative; display: grid; place-items: center; text-align: center; margin: -1.5rem -1.5rem 1rem; padding: 220px 1.25rem 3.5rem; overflow: hidden; }
++.chron { position: absolute; inset: 0; pointer-events: none; }
++.chron-beam { position: absolute; top: 0; left: 4%; right: 4%; height: 10px; background: linear-gradient(180deg, #4a3a22, #2a2014); box-shadow: 0 4px 10px rgba(0, 0, 0, .5); }
++.chron-banners { position: absolute; top: 10px; left: 4%; right: 4%; display: flex; justify-content: space-between; }
++.chron-banner {
++  position: relative; width: 74px; height: 190px; transform-origin: 50% 0; background: var(--c); opacity: .92;
++  clip-path: polygon(0 0, 100% 0, 100% 88%, 50% 100%, 0 88%); box-shadow: inset 0 -30px 40px rgba(0, 0, 0, .4);
++  animation: chron-wave 5s ease-in-out infinite; animation-delay: var(--d);
++}
++.chron-banner img { position: absolute; top: 40px; left: 50%; width: 54px; height: 54px; object-fit: cover; transform: translateX(-50%); border: 2px solid var(--gold); border-radius: 50%; background: #0d131d; }
++.chron-banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, .25), transparent 30%, rgba(255, 255, 255, .07) 50%, transparent 70%, rgba(0, 0, 0, .25)); }
++@keyframes chron-wave { 0%, 100% { transform: rotate(-2deg) skewX(1deg); } 50% { transform: rotate(2.5deg) skewX(-2deg); } }
++.chron-torch { position: absolute; bottom: 90px; width: 10px; height: 60px; background: linear-gradient(#5b4426, #2a1e10); }
++.chron-torch.l { left: 9%; }
++.chron-torch.r { right: 9%; }
++.chron-torch::before {
++  content: ''; position: absolute; left: 50%; top: -34px; width: 26px; height: 38px; transform: translateX(-50%); border-radius: 50% 50% 40% 40%; filter: blur(.5px);
++  background: radial-gradient(ellipse at 50% 80%, #fff4c4, #ffb23f 40%, #e2551f 70%, transparent 72%); animation: chron-flame .25s ease-in-out infinite alternate;
++}
++.chron-torch::after { content: ''; position: absolute; left: 50%; top: -120px; width: 320px; height: 320px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle, rgba(255, 178, 63, .16), transparent 60%); animation: chron-glow 1.8s ease-in-out infinite alternate; }
++@keyframes chron-flame { from { transform: translateX(-50%) scale(1, 1) skewX(-3deg); } to { transform: translateX(-50%) scale(.92, 1.08) skewX(4deg); } }
++@keyframes chron-glow { from { opacity: .6; } to { opacity: 1; } }
++.chron-ember { position: absolute; bottom: 150px; width: 3px; height: 3px; border-radius: 50%; background: #ffcf6a; box-shadow: 0 0 6px #ff9c2a; opacity: 0; animation: chron-rise var(--t) linear infinite; animation-delay: var(--d); }
++@keyframes chron-rise { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), -260px); } }
++.chron-frame { position: relative; z-index: 2; padding: 2.2rem 3.2rem; max-width: 780px; }
++.chron-frame-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
++.chron-frame-line rect { stroke-dasharray: 1; stroke-dashoffset: 1; animation: chron-draw 2.4s ease-out forwards .3s; }
++@keyframes chron-draw { to { stroke-dashoffset: 0; } }
++.chron-hero h1 { margin: .6rem auto .9rem; font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.05; animation: chron-reveal 1.2s ease .5s backwards; }
++@keyframes chron-reveal { from { opacity: 0; letter-spacing: .3em; } }
++.chron-hero .lead { margin: 0 auto; }
++.chron-hero .hero-stats, .chron-hero .hero-actions { justify-content: center; }
++.chron-ages { display: flex; justify-content: center; margin-top: 1.4rem; }
++.chron-ages span { position: relative; width: 64px; padding-top: 22px; font: 700 15px var(--display); color: var(--gold-2); }
++.chron-ages span::before {
++  content: ''; position: absolute; top: 0; left: 50%; width: 14px; height: 14px; transform: translateX(-50%) rotate(45deg); border: 1px solid var(--gold);
++  background: var(--gold); box-shadow: 0 0 12px var(--gold); animation: chron-lit .6s ease backwards; animation-delay: var(--d);
++}
++.chron-ages span::after { content: ''; position: absolute; top: 7px; left: calc(50% + 10px); width: 44px; height: 1px; background: var(--gold-3); }
++.chron-ages span:last-child::after { display: none; }
++@keyframes chron-lit { from { background: #0d131d; box-shadow: none; } }
++
++/* Civilizations as heraldic shields */
++.theme-aoe4 .civ-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1.8rem 1.1rem; }
++.theme-aoe4 .civ-grid > .civ-card { flex-direction: column; text-align: center; gap: .2rem; padding: 0; background: none; border: 0; }
++.theme-aoe4 .civ-grid > .civ-card:hover { transform: none; }
++.a4-shield {
++  position: relative; display: grid; place-items: center; width: 120px; height: 138px; margin: 0 auto; overflow: hidden;
++  background: linear-gradient(160deg, var(--gold-2), var(--gold-3));
++  clip-path: path('M60 0 L120 13 L120 64 C120 102 92 125 60 138 C28 125 0 102 0 64 L0 13 Z');
++  transition: transform .4s cubic-bezier(.2, .9, .3, 1.4);
++}
++.a4-shield::before {
++  content: ''; position: absolute; left: 4px; top: 4px; width: 112px; height: 130px; background: radial-gradient(circle at 50% 35%, #2a3955, #121a28 75%);
++  clip-path: path('M56 0 L112 12 L112 60 C112 96 86 117 56 130 C26 117 0 96 0 60 L0 12 Z');
++}
++.a4-shield::after { content: ''; position: absolute; inset: 0; z-index: 2; background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .5) 50%, transparent 65%); transform: translateX(-120%); transition: transform .8s; }
++.a4-shield .a4-crest { position: relative; width: 78px; height: 78px; }
++.civ-card:hover .a4-shield { transform: translateY(-8px) scale(1.06); }
++.civ-card:hover .a4-shield::after { transform: translateX(120%); }
++.theme-aoe4 .civ-grid > .civ-card h3 { margin: .7rem 0 .1rem; font-size: .92rem; color: var(--text); letter-spacing: .06em; }
++.theme-aoe4 .civ-grid > .civ-card:hover h3 { color: var(--gold-2); }
++.a4-pips { display: flex; justify-content: center; gap: 5px; margin-top: .4rem; }
++.a4-pips i { width: 8px; height: 8px; transform: rotate(45deg); border: 1px solid var(--gold); }
++.a4-pips i.on { background: var(--gold); }
++
++/* 1v1 advisor: a rotating diamond around "VS" */
++.theme-aoe4 .vs-badge { position: relative; border: 0; background: none; color: var(--gold-2); font-family: var(--display); font-weight: 700; animation: a4-pulse 2s ease-in-out infinite; }
++.theme-aoe4 .vs-badge::before { content: ''; position: absolute; inset: 6px; border: 1px solid var(--gold); transform: rotate(45deg); animation: a4-spin 20s linear infinite; }
++@keyframes a4-spin { to { transform: rotate(405deg); } }
++@keyframes a4-pulse { 50% { text-shadow: 0 0 18px var(--gold); } }
++.theme-aoe4 .matchup-banner { border: 1px solid var(--gold-3); background: linear-gradient(90deg, rgba(79, 143, 230, .16), transparent 40%, transparent 60%, rgba(184, 65, 60, .16)), linear-gradient(180deg, #172133, #101723); }
++
++@media (max-width: 760px) {
++  .chron-hero { margin: -1rem -1rem 1rem; padding-top: 150px; }
++  .chron-banner { width: 46px; height: 120px; }
++  .chron-banner img { width: 34px; height: 34px; top: 26px; }
++  .chron-banners .chron-banner:nth-child(n+5) { display: none; }
++  .chron-torch { display: none; }
++  .chron-frame { padding: 1.5rem 1rem; }
++}
+diff --git a/src/themes/forgemaster.css b/src/themes/forgemaster.css
+new file mode 100644
+index 0000000..ca7c503
+--- /dev/null
++++ b/src/themes/forgemaster.css
+@@ -0,0 +1,168 @@
++/* Forge Master: a cartoon forge. Chunky outlines, bouncy buttons, molten orange, sparks, and the game's rarity colours. */
++[data-theme='forgemaster'] {
++  --page-bg: radial-gradient(800px 500px at 50% 10%, rgba(255, 122, 26, .2), transparent 60%),
++    radial-gradient(600px 400px at 50% 100%, rgba(255, 75, 26, .13), transparent 70%), linear-gradient(180deg, #24160f, #160d09);
++  --bg: #160d09;
++  --bg-2: #1f140e;
++  --surface: #2a1c14;
++  --surface-2: #3a281c;
++  --border: #4a3424;
++  --text: #fff6ea;
++  --text-2: #e6d4c2;
++  --muted: #c8b4a2;
++  --accent: #ff8a1f;
++  --accent-2: #ffb347;
++  --accent-ink: #1c0d02;
++  --accent-soft: rgba(255, 138, 31, .15);
++  --accent-alt: #ffd23f;
++  --good: #4cc95a;
++  --bad: #ff4b3e;
++  --warn: #ffd23f;
++  --blue: #4d9bff;
++  --radius: 16px;
++  --display: 'Arial Rounded MT Bold', 'Segoe UI Black', 'Arial Black', system-ui, sans-serif;
++  --heading-transform: none;
++  --heading-spacing: 0;
++  --topbar-bg: linear-gradient(180deg, rgba(58, 40, 28, .94), rgba(36, 22, 15, .92));
++  --outline: #0b0604;
++}
++
++/* Little dots over the coals */
++.theme-forgemaster::before {
++  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .06;
++  background-image: radial-gradient(circle at 25% 25%, #fff 1.5px, transparent 2px), radial-gradient(circle at 75% 75%, #fff 1.5px, transparent 2px); background-size: 36px 36px;
++}
++
++/* Header: a thick dark rule, chunky tabs, a tile that slides between them */
++.theme-forgemaster .topbar { border-bottom: 4px solid var(--outline); box-shadow: 0 3px 0 rgba(255, 138, 31, .3); }
++.theme-forgemaster .brand { font-family: var(--display); font-weight: 900; text-shadow: 0 3px 0 var(--outline); }
++.theme-forgemaster .brand .accent { color: var(--accent-2); }
++.theme-forgemaster img.brand-mark { filter: drop-shadow(0 3px 0 var(--outline)); animation: fm-tap 3s ease-in-out infinite; }
++@keyframes fm-tap { 0%, 80%, 100% { transform: rotate(0); } 85% { transform: rotate(-12deg) scale(1.1); } 90% { transform: rotate(6deg); } }
++.theme-forgemaster .mainnav a { font-family: var(--display); font-weight: 900; font-size: .85rem; border-radius: 12px; padding: .45rem .85rem; transition: color .2s, transform .2s; }
++.theme-forgemaster .mainnav a:hover { transform: translateY(-2px); }
++.theme-forgemaster .nav-ink { border-radius: 12px; background: var(--surface-2); border: 3px solid var(--outline); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .3); }
++
++/* Chunky game buttons that press down */
++.theme-forgemaster .btn, .theme-forgemaster .mainnav a.nav-cta {
++  font-family: var(--display); font-weight: 900; color: #fff; border-radius: 14px; border: 3px solid var(--outline);
++  background: linear-gradient(180deg, #6b5a4c, #46382d); text-shadow: 0 2px 0 rgba(0, 0, 0, .45);
++  box-shadow: inset 0 -5px 0 rgba(0, 0, 0, .25), inset 0 3px 0 rgba(255, 255, 255, .3), 0 4px 0 var(--outline);
++  transition: transform .1s, box-shadow .1s;
++}
++.theme-forgemaster .btn:hover, .theme-forgemaster .mainnav a.nav-cta:hover { transform: translateY(-2px); border-color: var(--outline); box-shadow: inset 0 -5px 0 rgba(0, 0, 0, .25), inset 0 3px 0 rgba(255, 255, 255, .3), 0 6px 0 var(--outline); }
++.theme-forgemaster .btn:active, .theme-forgemaster .mainnav a.nav-cta:active { transform: translateY(3px); box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .25), inset 0 3px 0 rgba(255, 255, 255, .3), 0 1px 0 var(--outline); }
++.theme-forgemaster .btn-primary, .theme-forgemaster .mainnav a.nav-cta { background: linear-gradient(180deg, #ffb347, #ff7a1a); color: #fff; }
++.theme-forgemaster .btn-primary:hover, .theme-forgemaster .mainnav a.nav-cta:hover, .theme-forgemaster .mainnav a.nav-cta.active { background: linear-gradient(180deg, #ffc56a, #ff8a2a); color: #fff; }
++.theme-forgemaster .seg { border: 3px solid var(--outline); border-radius: 12px; }
++.theme-forgemaster .seg button { font-family: var(--display); font-weight: 900; }
++.theme-forgemaster .seg button.active { background: linear-gradient(180deg, #ffb347, #ff7a1a); color: #fff; text-shadow: 0 1px 0 rgba(0, 0, 0, .4); }
++.theme-forgemaster input, .theme-forgemaster select, .theme-forgemaster textarea { border: 3px solid var(--outline); border-radius: 12px; background: #1a100b; }
++
++/* Type: outlined cartoon headings */
++.theme-forgemaster h1 { font-weight: 900; color: #fff; -webkit-text-stroke: 2px var(--outline); paint-order: stroke fill; text-shadow: 0 4px 0 var(--outline), 0 0 30px rgba(255, 138, 31, .35); }
++.theme-forgemaster h2, .theme-forgemaster h3 { font-weight: 900; }
++.theme-forgemaster h3 { color: var(--accent-2); }
++.theme-forgemaster .eyebrow { color: var(--accent-alt); font-family: var(--display); font-weight: 900; letter-spacing: .08em; }
++.theme-forgemaster .section-title { display: flex; align-items: center; gap: .6rem; border: 0; font-size: 1.6rem; text-shadow: 0 3px 0 var(--outline); }
++.theme-forgemaster .section-title::before {
++  content: ''; flex: none; width: 34px; height: 34px; border-radius: 10px; border: 3px solid var(--outline);
++  background: var(--accent) url('/img/marks/forgemaster.webp') center / 80% no-repeat;
++}
++
++/* Panels, tables and tiles: thick outlines and a drop "ledge" */
++.theme-forgemaster .panel, .theme-forgemaster .fm-fact {
++  border: 4px solid var(--outline); border-radius: 20px; background: radial-gradient(circle at 50% 0, rgba(255, 255, 255, .06), transparent 60%), var(--surface);
++  box-shadow: inset 0 -5px 0 rgba(0, 0, 0, .25), 0 5px 0 var(--outline);
++}
++.theme-forgemaster .fm-fact { transition: transform .2s cubic-bezier(.2, .9, .3, 1.6); }
++.theme-forgemaster .fm-fact:hover { transform: translateY(-4px) rotate(-1deg); }
++.theme-forgemaster .fm-fact strong { color: var(--accent-2); text-shadow: 0 3px 0 var(--outline); }
++.theme-forgemaster .table-wrap { border: 4px solid var(--outline); border-radius: 18px; box-shadow: 0 5px 0 var(--outline); }
++.theme-forgemaster .data-table { background: var(--surface); }
++.theme-forgemaster .data-table th { background: var(--surface-2); color: var(--accent-2); font-family: var(--display); font-weight: 900; }
++.theme-forgemaster .data-table td { border-bottom: 2px solid rgba(0, 0, 0, .35); }
++.theme-forgemaster .data-table tbody tr { transition: background .2s; }
++.theme-forgemaster .data-table tbody tr:hover td { background: rgba(255, 138, 31, .08); }
++.theme-forgemaster .fm-r { border-width: 2px; border-radius: 999px; font-family: var(--display); }
++.theme-forgemaster .fm-age { border: 2px solid var(--outline); border-radius: 999px; }
++
++/* Icons sit on tiles coloured by rarity, and the rarer ones shine */
++.theme-forgemaster .fm-icon { --rc: #6b5a4c; border-radius: 10px; background: radial-gradient(circle at 50% 30%, rgba(255, 255, 255, .3), transparent 60%), linear-gradient(180deg, var(--rc), color-mix(in srgb, var(--rc) 45%, #000)); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .5); position: relative; overflow: hidden; transition: transform .25s cubic-bezier(.2, .9, .3, 1.8); }
++.theme-forgemaster .fm-icon img { filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .5)); }
++.theme-forgemaster .fm-icon-common { --rc: #a8a8a8; }
++.theme-forgemaster .fm-icon-rare { --rc: #4d9bff; }
++.theme-forgemaster .fm-icon-epic { --rc: #4cc95a; }
++.theme-forgemaster .fm-icon-legendary { --rc: #ffd23f; }
++.theme-forgemaster .fm-icon-ultimate { --rc: #ff4b3e; }
++.theme-forgemaster .fm-icon-mythic { --rc: #b267ff; animation: fm-mythic 2.4s ease-in-out infinite; }
++.theme-forgemaster .fm-icon-heroic { --rc: #ffb23a; }
++.theme-forgemaster .fm-icon-infinite { --rc: #47e0e0; }
++.theme-forgemaster .fm-icon-eternal { --rc: #ffe680; }
++.theme-forgemaster :is(.fm-icon-legendary, .fm-icon-ultimate, .fm-icon-mythic, .fm-icon-heroic, .fm-icon-infinite, .fm-icon-eternal)::after {
++  content: ''; position: absolute; inset: -20%; background: linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, .65) 50%, transparent 60%);
++  transform: translateX(-100%); animation: fm-shine 3.2s ease-in-out infinite;
++}
++@keyframes fm-shine { 50%, 100% { transform: translateX(100%); } }
++@keyframes fm-mythic { 50% { box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .5), 0 0 16px #b267ff; } }
++.theme-forgemaster tr:hover .fm-icon, .theme-forgemaster li:hover .fm-icon { transform: scale(1.15) rotate(-6deg); }
++
++/* Home page hero: the forge */
++.forge-hero { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 1rem; padding: 1.5rem 0 .5rem; }
++.forge-tag { display: inline-block; padding: .35rem .8rem; border-radius: 999px; background: var(--surface-2); border: 3px solid var(--outline); font: 900 .75rem var(--display); letter-spacing: .06em; color: var(--accent-alt); text-transform: uppercase; }
++.forge-hero h1 { font-size: clamp(2.6rem, 5.4vw, 4.3rem); line-height: 1; margin: .7rem 0 .9rem; }
++.forge-hero h1 span { color: var(--accent-2); }
++.forge-counters { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.2rem 0 1.4rem; }
++.forge-counters span { display: flex; align-items: center; gap: .5rem; padding: .3rem .8rem .3rem .3rem; border-radius: 999px; background: rgba(0, 0, 0, .35); border: 3px solid var(--outline); font: 900 1rem var(--display); }
++.forge-counters .fm-icon { border-radius: 50%; }
++.theme-forgemaster .forge-hero .hero-actions .btn { padding: .7em 1.2em .8em; }
++.forge { position: relative; height: 450px; overflow: hidden; }
++.forge-glow { position: absolute; left: 50%; bottom: 40px; width: 420px; height: 200px; transform: translateX(-50%); background: radial-gradient(ellipse, rgba(255, 122, 26, .4), transparent 65%); animation: fm-breathe 2s ease-in-out infinite; }
++@keyframes fm-breathe { 50% { opacity: .55; transform: translateX(-50%) scale(1.06); } }
++.forge-anvil { position: absolute; left: 50%; bottom: 50px; width: 300px; transform: translateX(-50%); }
++.forge-anvil.hit { animation: fm-thud .18s ease-out; }
++@keyframes fm-thud { 40% { transform: translateX(-50%) translateY(4px) scaleY(.96); } }
++.forge-hot { animation: fm-hot 1.6s ease-in-out infinite; }
++@keyframes fm-hot { 50% { opacity: .4; } }
++.forge-hammer { position: absolute; left: calc(50% - 20px); bottom: 174px; width: 210px; transform-origin: 96% 52%; animation: fm-swing 1.6s cubic-bezier(.6, 0, .3, 1) infinite; filter: drop-shadow(0 6px 0 rgba(0, 0, 0, .35)); }
++@keyframes fm-swing { 0% { transform: rotate(48deg); } 55% { transform: rotate(52deg); } 70% { transform: rotate(-2deg); } 76% { transform: rotate(3deg); } 100% { transform: rotate(48deg); } }
++.forge-spark { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #fff3b0; box-shadow: 0 0 8px #ffb347, 0 0 14px #ff7a1a; pointer-events: none; }
++.forge-ember { position: absolute; bottom: 60px; width: 5px; height: 5px; border-radius: 50%; background: #ffb347; box-shadow: 0 0 8px #ff7a1a; opacity: 0; animation: fm-float var(--t) linear infinite; animation-delay: var(--d); }
++@keyframes fm-float { 0% { opacity: 0; transform: translate(0, 0) scale(1); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), -340px) scale(.3); } }
++.forge-loot { position: absolute; left: 4%; top: 10px; width: 50%; display: flex; flex-direction: column; align-items: center; animation: fm-loot-out 4.6s ease forwards; }
++@keyframes fm-loot-out { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
++.forge-loot-tile {
++  position: relative; z-index: 1; display: grid; place-items: center; width: 116px; height: 116px; border-radius: 26px; border: 4px solid var(--outline);
++  background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, .45), transparent 60%), linear-gradient(180deg, #ffd23f, #c98a12);
++  box-shadow: 0 0 0 4px rgba(255, 255, 255, .12), 0 0 40px rgba(255, 210, 63, .6), 0 6px 0 var(--outline);
++  animation: fm-loot 1.6s cubic-bezier(.2, .9, .3, 1.5) backwards;
++}
++.forge-loot-tile .fm-icon { background: none; box-shadow: none; }
++@keyframes fm-loot { 0% { transform: translateY(160px) scale(0) rotate(-30deg); } 35% { transform: translateY(0) scale(1.15) rotate(6deg); } 50% { transform: none; } }
++.forge-loot-name { margin-top: .8rem; text-align: center; font: 900 1rem var(--display); text-shadow: 0 2px 0 var(--outline); animation: fm-name .6s ease .4s backwards; }
++.forge-loot-name small { display: block; font-size: .75rem; color: var(--accent-alt); }
++@keyframes fm-name { from { opacity: 0; transform: translateY(10px); } }
++.forge-burst {
++  position: absolute; left: 50%; top: 58px; width: 260px; height: 260px; margin: -130px 0 0 -130px; border-radius: 50%; opacity: 0;
++  background: repeating-conic-gradient(#ffd23f 0 8deg, transparent 8deg 24deg); -webkit-mask-image: radial-gradient(circle, #000 20%, transparent 70%); mask-image: radial-gradient(circle, #000 20%, transparent 70%);
++  animation: fm-rays 1.6s ease-out;
++}
++@keyframes fm-rays { 0% { opacity: 0; transform: rotate(0) scale(.4); } 30% { opacity: .8; } 100% { opacity: 0; transform: rotate(90deg) scale(1.2); } }
++
++/* Ages track */
++.forge-ages { display: flex; gap: .6rem; overflow-x: auto; padding: .3rem .2rem 1rem; }
++.forge-age {
++  flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: .35rem; width: 90px; padding: .6rem .3rem; border-radius: 16px; color: var(--text); text-align: center;
++  background: var(--surface); border: 3px solid var(--outline); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .3); font: 900 .72rem var(--display);
++  transition: transform .2s cubic-bezier(.2, .9, .3, 1.6), background .2s;
++}
++.forge-age:hover { text-decoration: none; transform: translateY(-4px) rotate(-3deg); background: var(--surface-2); }
++.forge-age .fm-icon { background: none; box-shadow: none; }
++.forge-ages.rise > * { animation-name: fm-bounce; animation-timing-function: cubic-bezier(.2, .9, .3, 1.6); }
++@keyframes fm-bounce { from { opacity: 0; transform: translateY(20px) scale(.8); } }
++
++@media (max-width: 860px) {
++  .forge-hero { grid-template-columns: 1fr; }
++  .forge { height: 360px; }
++  .forge-anvil { width: 240px; }
++}
+diff --git a/src/themes/wildrift.css b/src/themes/wildrift.css
+new file mode 100644
+index 0000000..8e4fbce
+--- /dev/null
++++ b/src/themes/wildrift.css
+@@ -0,0 +1,148 @@
++/* Wild Rift: a bright mobile arena. Electric azure, gold rims, light streaks, quick snappy motion. */
++[data-theme='wildrift'] {
++  --page-bg: radial-gradient(1000px 600px at 75% -10%, rgba(31, 109, 255, .4), transparent 60%),
++    radial-gradient(800px 600px at -10% 40%, rgba(0, 194, 255, .2), transparent 60%),
++    linear-gradient(180deg, #061640, #040d27 60%, #030a1f);
++  --bg: #040d27;
++  --bg-2: #071538;
++  --surface: #0a1a45;
++  --surface-2: #10245a;
++  --border: #1e3a78;
++  --text: #eef6ff;
++  --text-2: #c7d8ee;
++  --muted: #9fb6d6;
++  --accent: #29b6ff;
++  --accent-2: #8fe6ff;
++  --accent-ink: #031030;
++  --accent-soft: rgba(41, 182, 255, .14);
++  --accent-alt: #f2c14e;
++  --good: #3ee08f;
++  --bad: #ff5c7a;
++  --warn: #f2c14e;
++  --blue: #29b6ff;
++  --radius: 4px;
++  --display: 'Bahnschrift', 'DIN Alternate', 'Barlow Condensed', 'Arial Narrow', sans-serif;
++  --heading-transform: uppercase;
++  --heading-spacing: .04em;
++  --topbar-bg: rgba(5, 18, 49, .86);
++  --gold: #f2c14e;
++  --gold-2: #ffe18a;
++  --gold-3: #b8862b;
++  --cyan: #6fe7ff;
++  --pink: #ff4f8b;
++}
++
++/* Hexagon mesh over the arena */
++.theme-wildrift::before {
++  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .08;
++  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='48'%3E%3Cpath d='M14 0 L42 0 L56 24 L42 48 L14 48 L0 24 Z' fill='none' stroke='%236fe7ff'/%3E%3C/svg%3E");
++}
++
++/* Header: glassy bar, a glowing pill that slides between links, a gold slanted button */
++.theme-wildrift .topbar { border-bottom: 1px solid rgba(41, 182, 255, .3); box-shadow: 0 1px 0 rgba(111, 231, 255, .12), 0 10px 30px rgba(0, 0, 0, .4); }
++.theme-wildrift .brand { font-style: italic; font-weight: 800; }
++.theme-wildrift .brand .accent { color: var(--gold); }
++.theme-wildrift img.brand-mark { border-radius: 8px; box-shadow: 0 0 16px rgba(41, 182, 255, .55); }
++.theme-wildrift .mainnav { padding: 4px; gap: 2px; background: rgba(255, 255, 255, .05); border-radius: 22px; }
++.theme-wildrift .mainnav a { border-radius: 999px; font-weight: 700; padding: .45rem 1rem; }
++.theme-wildrift .mainnav a.active { color: var(--accent-ink); background: none; box-shadow: none; }
++.theme-wildrift .nav-ink { border-radius: 999px; background: linear-gradient(90deg, var(--cyan), var(--accent)); box-shadow: 0 0 18px rgba(41, 182, 255, .65); }
++.theme-wildrift .mainnav a.nav-cta {
++  color: #1d1302; background: linear-gradient(180deg, var(--gold-2), var(--gold)); border-radius: 0; font-weight: 800; overflow: hidden;
++  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
++}
++.theme-wildrift .mainnav a.nav-cta::after, .theme-wildrift .btn-primary::after {
++  content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .6) 50%, transparent 70%);
++  transform: translateX(-100%); animation: wr-sweep 2.8s ease-in-out infinite;
++}
++@keyframes wr-sweep { 60%, 100% { transform: translateX(100%); } }
++.theme-wildrift .btn { position: relative; overflow: hidden; transition: transform .15s, box-shadow .2s, border-color .2s; }
++.theme-wildrift .btn:hover { transform: translateY(-1px); }
++.theme-wildrift .btn-primary { background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: #1d1302; border-color: var(--gold); }
++.theme-wildrift .btn-primary:hover { background: linear-gradient(180deg, #fff0bd, var(--gold-2)); box-shadow: 0 0 18px rgba(242, 193, 78, .45); }
++.theme-wildrift .seg button.active { background: linear-gradient(90deg, var(--cyan), var(--accent)); }
++
++/* Type */
++.theme-wildrift h1 { font-style: italic; font-weight: 800; }
++.theme-wildrift .section-title { font-style: italic; font-weight: 800; color: var(--text); font-size: 1.35rem; letter-spacing: .03em; display: flex; align-items: center; gap: .7rem; border-bottom: 0; }
++.theme-wildrift .section-title::before { content: ''; width: 6px; height: 1.4rem; background: linear-gradient(var(--cyan), var(--accent)); transform: skewX(-15deg); box-shadow: 0 0 12px var(--accent); flex: none; }
++.theme-wildrift .section-title::after { display: none; }
++.theme-wildrift .eyebrow { color: var(--cyan); letter-spacing: .22em; font-weight: 700; }
++.theme-wildrift h3 { color: var(--cyan); }
++.theme-wildrift .hero-stats strong { color: var(--gold); font-style: italic; }
++
++/* Panels and cards: glassy blue with a glow on hover */
++.wr-panel, .theme-wildrift .panel { background: linear-gradient(180deg, rgba(41, 182, 255, .07), transparent 45%), rgba(10, 26, 69, .85); }
++.theme-wildrift .wr-champ-card, .theme-wildrift .wr-lane-card, .theme-wildrift .wr-counter-row, .theme-wildrift .wr-chip {
++  transition: transform .2s cubic-bezier(.2, .9, .3, 1.4), box-shadow .2s, border-color .2s, background .2s;
++}
++.theme-wildrift .wr-champ-card:hover, .theme-wildrift .wr-lane-card:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(0, 0, 0, .4), 0 0 18px rgba(41, 182, 255, .25); }
++.theme-wildrift .wr-champ-card .wr-champ-icon, .theme-wildrift .wr-lane-card .wr-champ-icon { transition: transform .25s, box-shadow .25s, border-color .25s; }
++.theme-wildrift .wr-champ-card:hover .wr-champ-icon { transform: scale(1.08); border-color: var(--gold); box-shadow: 0 0 16px rgba(242, 193, 78, .5); }
++.theme-wildrift .wr-champ-icon { border-color: var(--gold-3); }
++.theme-wildrift .wr-tier { position: relative; overflow: hidden; }
++.theme-wildrift .wr-tier::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .55) 50%, transparent 70%); transform: translateX(-100%); animation: wr-sweep 3.5s ease-in-out infinite; }
++.theme-wildrift .wr-tier-sp { background: linear-gradient(135deg, #ffe18a, #f2a93b); }
++.theme-wildrift .wr-tier-s { background: linear-gradient(135deg, #ff8db3, #ff4f8b); }
++.theme-wildrift .wr-tier-a { background: linear-gradient(135deg, #8ff0ff, #29b6ff); }
++.theme-wildrift .wr-tier-b { background: linear-gradient(135deg, #a6f5c8, #3ee08f); }
++.theme-wildrift .data-table th { color: var(--cyan); font-family: var(--display); text-transform: uppercase; letter-spacing: .08em; }
++.theme-wildrift .vs-badge { border-color: var(--gold); color: var(--gold-2); box-shadow: 0 0 20px rgba(242, 193, 78, .35); animation: wr-pulse 1.8s ease-in-out infinite; }
++@keyframes wr-pulse { 50% { box-shadow: 0 0 34px rgba(242, 193, 78, .6); transform: scale(1.06); } }
++
++/* Home page hero: streaks, rings and a hand of champions */
++.arena-hero { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 1rem; margin: -1.5rem -1.5rem 1rem; padding: 2.5rem 1.5rem 2rem; min-height: 480px; overflow: hidden; }
++.arena-copy { position: relative; z-index: 2; }
++.arena-live { display: inline-flex; align-items: center; gap: .5rem; }
++.arena-live i { width: 8px; height: 8px; border-radius: 50%; background: var(--good); box-shadow: 0 0 10px var(--good); animation: wr-blink 1.4s ease-in-out infinite; }
++@keyframes wr-blink { 50% { opacity: .3; } }
++.arena-hero h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: .95; margin: .8rem 0; }
++.arena-hero h1 span { display: block; background: linear-gradient(180deg, #fff, var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 22px rgba(41, 182, 255, .5)); padding-right: .1em; }
++.arena-hero h1 em { display: block; font-style: italic; background: linear-gradient(180deg, var(--gold-2), var(--gold) 60%, var(--gold-3)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .1em; }
++.arena-streaks { position: absolute; inset: 0; pointer-events: none; }
++.arena-streaks span {
++  position: absolute; left: -40vw; top: var(--y); width: 40vw; height: 2px; opacity: 0; background: linear-gradient(90deg, transparent, #bff4ff, transparent);
++  filter: drop-shadow(0 0 6px var(--cyan)); animation: wr-streak 3.6s ease-in infinite; animation-delay: var(--d);
++}
++@keyframes wr-streak { 0% { opacity: 0; transform: translate(0, 0) rotate(-24deg); } 10% { opacity: 1; } 60%, 100% { opacity: 0; transform: translate(150vw, -60vh) rotate(-24deg); } }
++.arena-stage { position: relative; height: 420px; perspective: 900px; --rx: 0deg; --ry: 0deg; }
++.arena-rings { position: absolute; left: 50%; top: 50%; width: 420px; height: 420px; transform: translate(-50%, -50%); }
++.arena-rings circle { transform-origin: 210px 210px; }
++.arena-rings .r1 { animation: wr-spin 18s linear infinite; }
++.arena-rings .r2 { animation: wr-spin 26s linear infinite reverse; }
++.arena-rings .r3 { animation: wr-spin 9s linear infinite; }
++@keyframes wr-spin { to { transform: rotate(360deg); } }
++.arena-hand { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .2s ease-out; }
++.arena-card {
++  position: absolute; left: 50%; top: 50%; width: 170px; height: 300px; margin: -150px 0 0 -85px; border-radius: 14px; overflow: hidden; background: var(--surface);
++  border: 2px solid var(--gold); box-shadow: 0 20px 40px rgba(0, 0, 0, .6), 0 0 0 1px #000, 0 0 30px rgba(41, 182, 255, .3);
++  transform: rotate(var(--r)) translateX(var(--x)); animation: wr-deal .8s cubic-bezier(.2, .9, .3, 1.3) backwards; animation-delay: var(--d);
++  transition: transform .3s cubic-bezier(.2, .9, .3, 1.4);
++}
++.arena-card:hover { transform: rotate(var(--r)) translateX(var(--x)) translateY(-18px); }
++.arena-card img { width: 100%; height: 100%; object-fit: cover; }
++.arena-card::after { content: attr(data-name); position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 12px 10px; font: italic 800 18px var(--display); text-transform: uppercase; background: linear-gradient(transparent, rgba(5, 18, 49, .93)); }
++@keyframes wr-deal { from { opacity: 0; transform: rotate(var(--r)) translateX(var(--x)) translateY(40px); } }
++
++/* Tier list */
++.arena-tiers { display: flex; flex-direction: column; gap: .5rem; }
++.arena-tier { display: grid; grid-template-columns: 70px 1fr; align-items: stretch; background: rgba(255, 255, 255, .03); border: 1px solid rgba(255, 255, 255, .07); border-radius: 10px; overflow: hidden; }
++.arena-tier > .wr-tier { margin: 0; width: 100%; height: 100%; min-height: 70px; font-size: 1.7rem; clip-path: none; font-style: italic; }
++.arena-tier-row { display: flex; flex-wrap: wrap; gap: .6rem; padding: .6rem; }
++.arena-champ { display: flex; flex-direction: column; align-items: center; width: 70px; text-align: center; color: var(--text); font: 700 .74rem var(--display); }
++.arena-champ:hover { text-decoration: none; }
++.arena-champ .wr-champ-icon { border-radius: 12px; border: 2px solid rgba(41, 182, 255, .45); transition: transform .2s cubic-bezier(.2, .9, .3, 1.6), border-color .2s, box-shadow .2s; }
++.arena-champ:hover .wr-champ-icon { transform: translateY(-4px) scale(1.1); border-color: var(--gold); box-shadow: 0 0 18px rgba(242, 193, 78, .5); }
++.arena-champ > span { margin-top: .25rem; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
++.arena-champ .wr-winrate { font-size: .7rem; }
++.arena-tier-row.rise > * { animation-name: wr-pop; animation-timing-function: cubic-bezier(.2, .9, .3, 1.6); }
++@keyframes wr-pop { from { opacity: 0; transform: scale(.6); } }
++.arena-more { align-self: center; padding: .4rem .8rem; color: var(--cyan); font: 700 .8rem var(--display); }
++
++@media (max-width: 860px) {
++  .arena-hero { grid-template-columns: 1fr; margin: -1rem -1rem 1rem; padding: 1.5rem 1rem; }
++  .arena-stage { height: 340px; }
++  .arena-rings { width: 320px; height: 320px; }
++  .arena-card { width: 120px; height: 210px; margin: -105px 0 0 -60px; }
++  .arena-card:nth-child(1), .arena-card:nth-child(5) { display: none; }
++}

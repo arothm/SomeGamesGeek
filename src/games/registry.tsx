@@ -90,7 +90,13 @@ export const gameForPath = (pathname: string) => GAMES.find((g) => pathname === 
 export const rememberGame = (id: string) => {
   try { localStorage.setItem(LAST_GAME, id); } catch { /* private mode */ }
 };
-/** The game to open at "/": the one used last, else the first. */
+/** The game used last, if any (the landing page marks it). */
+export const lastGame = () => {
+  let last: string | null = null;
+  try { last = localStorage.getItem(LAST_GAME); } catch { /* private mode */ }
+  return GAMES.find((g) => g.id === last);
+};
+/** The game whose look site-wide pages borrow: the one used last, else the first. */
 export const defaultGame = () => {
   let last: string | null = null;
   try { last = localStorage.getItem(LAST_GAME); } catch { /* private mode */ }

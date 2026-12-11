@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mockup · Age of Empires III: DE</title>
+<script src="/mockups/data.js"></script>
+<style>
+/* Age of Empires III: an explorer's sea chart. Ocean navy, burnished copper and brass, parchment cards, ink lines. */
+:root {
+  --ocean: #0a1826; --ocean-2: #10263a; --ocean-3: #173451;
+  --copper: #c8642a; --copper-2: #e8914a; --brass: #d9a441; --brass-2: #f3cf7a;
+  --parch: #eadcbc; --parch-2: #dcc89c; --ink: #2a1c0f; --ink-2: #5a4127;
+  --text: #f1e7d2; --muted: #a9b3bf; --good: #6fae5b; --bad: #c4533a;
+  --serif: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--serif); color: var(--text); background: var(--ocean); overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+.mock-tag { position: fixed; z-index: 99; right: 12px; bottom: 12px; font: 600 11px/1 system-ui; letter-spacing: .1em; text-transform: uppercase; background: #000a; border: 1px solid #fff3; padding: 6px 9px; border-radius: 6px; color: #fff; }
+
+/* Chart grid and drifting fog behind everything */
+.sea-bg { position: fixed; inset: 0; z-index: -1; background:
+  radial-gradient(900px 500px at 80% -10%, #1d4466 0%, transparent 60%),
+  radial-gradient(700px 600px at -10% 60%, #12304a 0%, transparent 60%),
+  linear-gradient(180deg, #0b1b2b, #08131f); }
+.sea-bg::before { content: ''; position: absolute; inset: 0; opacity: .13;
+  background-image: linear-gradient(#9cc3e6 1px, transparent 1px), linear-gradient(90deg, #9cc3e6 1px, transparent 1px);
+  background-size: 80px 80px; mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 80%); }
+
+/* Header: brass plaque with a rope rule */
+header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 28px; padding: 14px 32px;
+  background: linear-gradient(180deg, #0c1d2ee8, #0a1826d9); backdrop-filter: blur(8px);
+  border-bottom: 2px solid transparent; border-image: repeating-linear-gradient(90deg, var(--brass) 0 6px, #7a5a20 6px 9px) 1; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; letter-spacing: .02em; }
+.brand img { width: 34px; height: 34px; filter: drop-shadow(0 0 8px #c8642a88); }
+.brand b { background: linear-gradient(180deg, var(--brass-2), var(--copper)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+nav { display: flex; gap: 4px; }
+nav a { position: relative; padding: 8px 14px; color: var(--muted); font-size: 15px; transition: color .25s; }
+nav a::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 2px; height: 2px; background: var(--brass);
+  transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+nav a:hover, nav a.on { color: var(--text); }
+nav a:hover::after, nav a.on::after { transform: scaleX(1); }
+nav a.cta { color: var(--ink); background: linear-gradient(180deg, var(--brass-2), var(--brass)); border-radius: 3px; font-weight: 700;
+  box-shadow: inset 0 -2px 0 #0003, 0 0 0 1px #6d4f18; }
+nav a.cta::after { display: none; }
+
+/* Hero: animated sea, ship, compass, route */
+.hero { position: relative; height: 430px; overflow: hidden; border-bottom: 1px solid #ffffff14; }
+.hero-copy { position: absolute; left: 6vw; top: 70px; z-index: 3; max-width: 560px; }
+.eyebrow { font: 600 12px/1 system-ui; letter-spacing: .25em; text-transform: uppercase; color: var(--brass); }
+h1 { font-size: clamp(36px, 5vw, 64px); margin: 12px 0; line-height: 1; letter-spacing: .01em;
+  background: linear-gradient(100deg, var(--brass-2) 0%, var(--copper-2) 30%, #fff3d6 45%, var(--copper) 60%, var(--brass) 100%);
+  background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 6s ease-in-out infinite; }
+@keyframes shine { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+.hero p { color: #d7dde4; font-size: 18px; line-height: 1.5; }
+.stats { display: flex; gap: 36px; margin-top: 18px; }
+.stats div { display: flex; flex-direction: column; }
+.stats strong { font-size: 34px; color: var(--brass-2); }
+.stats span { font: 12px system-ui; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+.compass { position: absolute; right: 7vw; top: 40px; width: 230px; height: 230px; opacity: .9; z-index: 2; }
+.compass .rose { transform-origin: 50% 50%; animation: spin 60s linear infinite; }
+.compass .needle { transform-origin: 50% 50%; animation: needle 5s ease-in-out infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes needle { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(10deg); } }
+.route { position: absolute; inset: 0; z-index: 1; }
+.route path { stroke-dasharray: 8 10; stroke-dashoffset: 1000; animation: sail-route 14s linear infinite; }
+@keyframes sail-route { to { stroke-dashoffset: 0; } }
+.waves { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; z-index: 2; }
+.waves svg { position: absolute; bottom: 0; width: 200%; height: 100%; }
+.w1 { animation: drift 18s linear infinite; opacity: .55; }
+.w2 { animation: drift 11s linear infinite reverse; opacity: .8; bottom: -14px !important; }
+.w3 { animation: drift 7s linear infinite; bottom: -34px !important; }
+@keyframes drift { to { transform: translateX(-50%); } }
+.ship { position: absolute; bottom: 70px; left: -140px; width: 120px; z-index: 2; animation: cross 38s linear infinite; }
+.ship svg { animation: bob 3.2s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes cross { to { left: 110%; } }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(2.5deg); } }
+.gull { position: absolute; z-index: 2; font-size: 14px; color: #dfe7ee; animation: gull 16s linear infinite; }
+@keyframes gull { from { transform: translate(0, 0); } 50% { transform: translate(40vw, -30px); } to { transform: translate(90vw, 10px); } }
+
+main { max-width: 1240px; margin: 0 auto; padding: 36px 28px 80px; }
+.section-title { display: flex; align-items: center; gap: 14px; font-size: 26px; margin: 40px 0 18px; }
+.section-title::before, .section-title::after { content: ''; height: 1px; flex: 1; background: linear-gradient(90deg, transparent, var(--brass)); }
+.section-title::after { background: linear-gradient(270deg, transparent, var(--brass)); }
+
+/* Civilizations: parchment charts pinned to the board */
+.civs { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 22px; }
+.civ { position: relative; padding: 18px 16px 16px; color: var(--ink); cursor: pointer;
+  background: radial-gradient(ellipse at 30% 20%, #f6ecd2, var(--parch) 50%, var(--parch-2));
+  clip-path: polygon(2% 3%, 18% 0, 40% 2%, 62% 0, 85% 2%, 100% 0, 98% 30%, 100% 55%, 98% 80%, 100% 100%, 75% 98%, 50% 100%, 25% 98%, 0 100%, 2% 70%, 0 45%);
+  transform: rotate(var(--tilt)) translateY(30px); opacity: 0; animation: land .7s cubic-bezier(.2,.9,.3,1.3) forwards; animation-delay: var(--d);
+  transition: transform .35s cubic-bezier(.2,.9,.3,1.3), filter .35s; filter: drop-shadow(0 8px 14px #0008); }
+@keyframes land { to { transform: rotate(var(--tilt)) translateY(0); opacity: 1; } }
+.civ:hover { transform: rotate(0) translateY(-8px) scale(1.04); filter: drop-shadow(0 18px 26px #000a); z-index: 2; }
+.civ img { width: 100%; height: 92px; object-fit: cover; border: 2px solid var(--ink-2); box-shadow: inset 0 0 20px #0006; }
+.civ h3 { margin: 10px 0 2px; font-size: 19px; }
+.civ small { color: var(--ink-2); font-size: 13px; }
+.civ .seal { position: absolute; right: 10px; top: 8px; width: 38px; height: 38px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e0553f, #8e1d14 70%); box-shadow: 0 2px 4px #0008, inset 0 0 0 3px #a52a1c;
+  display: grid; place-items: center; color: #f6d3b8; font-weight: 700; font-size: 13px;
+  transform: scale(0) rotate(-40deg); transition: transform .35s cubic-bezier(.2,.9,.3,1.6); }
+.civ:hover .seal { transform: scale(1) rotate(-12deg); }
+.civ .ink { display: block; height: 2px; margin-top: 8px; background: var(--ink-2); transform: scaleX(.2); transform-origin: left; transition: transform .5s; }
+.civ:hover .ink { transform: scaleX(1); }
+
+/* Muster roll of units */
+.roll { background: linear-gradient(180deg, #0f2335, #0c1c2b); border: 1px solid #ffffff14; border-radius: 4px; overflow: hidden; }
+.roll-row { display: grid; grid-template-columns: 56px 1fr 120px 140px; gap: 14px; align-items: center; padding: 10px 16px;
+  border-top: 1px dashed #ffffff18; opacity: 0; transform: translateX(-20px); animation: muster .5s forwards; animation-delay: var(--d); transition: background .25s; }
+@keyframes muster { to { opacity: 1; transform: none; } }
+.roll-row:hover { background: #d9a44114; }
+.roll-row img { width: 48px; height: 48px; border-radius: 3px; border: 1px solid var(--brass); }
+.roll-row b { font-size: 17px; }
+.roll-row .tags { color: var(--muted); font: 13px system-ui; }
+.hp { height: 8px; background: #ffffff12; border-radius: 4px; overflow: hidden; }
+.hp i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--copper), var(--brass-2)); animation: fill 1.4s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(var(--d) + .3s); }
+@keyframes fill { to { width: var(--w); } }
+
+/* Matchup advisor: two charts, crossed sabres, powder gauge */
+.advisor { display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; align-items: center; padding: 28px;
+  background: radial-gradient(600px 200px at 50% 0, #d9a44122, transparent), linear-gradient(180deg, #11283d, #0c1c2b);
+  border: 1px solid #d9a44155; border-radius: 6px; }
+.side { text-align: center; }
+.side img { width: 150px; height: 96px; object-fit: cover; border: 3px solid var(--brass); box-shadow: 0 0 30px #c8642a55; animation: sway 4s ease-in-out infinite; }
+.side:last-child img { animation-delay: -2s; }
+@keyframes sway { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+.side h3 { margin: 10px 0 0; font-size: 22px; }
+.sabres { width: 110px; height: 110px; }
+.sabres .l { transform-origin: 50% 50%; animation: clash-l 2.4s ease-in-out infinite; }
+.sabres .r { transform-origin: 50% 50%; animation: clash-r 2.4s ease-in-out infinite; }
+@keyframes clash-l { 0%, 100% { transform: rotate(-12deg); } 45% { transform: rotate(4deg); } 55% { transform: rotate(0); } }
+@keyframes clash-r { 0%, 100% { transform: rotate(12deg); } 45% { transform: rotate(-4deg); } 55% { transform: rotate(0); } }
+.spark { transform-origin: 55px 40px; animation: spark 2.4s ease-out infinite; opacity: 0; }
+@keyframes spark { 45% { opacity: 0; transform: scale(.3); } 52% { opacity: 1; transform: scale(1.2); } 70% { opacity: 0; transform: scale(1.6); } }
+.gauge { grid-column: 1 / -1; }
+.gauge-bar { position: relative; height: 26px; border-radius: 13px; background: #00000055; border: 1px solid #d9a44166; overflow: hidden; }
+.gauge-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(90deg, var(--copper), var(--brass-2)); animation: fill 2.2s cubic-bezier(.2,.8,.2,1) forwards .4s; }
+.gauge-bar i::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(115deg, #fff2 0 10px, transparent 10px 20px); animation: march 1s linear infinite; }
+@keyframes march { to { background-position: 40px 0; } }
+.gauge-legend { display: flex; justify-content: space-between; color: var(--muted); font: 13px system-ui; margin-top: 8px; }
+.verdict { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.verdict div { padding: 14px; background: #0006; border-left: 3px solid var(--brass); border-radius: 3px; opacity: 0; animation: muster .6s forwards; }
+.verdict div:nth-child(2) { animation-delay: .2s; } .verdict div:nth-child(3) { animation-delay: .4s; }
+.verdict strong { display: block; color: var(--brass-2); margin-bottom: 4px; }
+.verdict p { margin: 0; font: 14px/1.45 system-ui; color: #cfd6de; }
+
+@media (max-width: 760px) {
+  header { flex-wrap: wrap; gap: 8px; padding: 10px 16px; } nav { flex-wrap: wrap; }
+  .compass { width: 120px; height: 120px; top: auto; bottom: 120px; right: 10px; opacity: .5; }
+  .hero-copy { left: 18px; right: 18px; top: 40px; }
+  .roll-row { grid-template-columns: 48px 1fr 80px; } .roll-row .tags { display: none; }
+  .advisor { grid-template-columns: 1fr; } .sabres { margin: 0 auto; } .verdict { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="sea-bg"></div>
+<span class="mock-tag">Mockup · not live</span>
+<header>
+  <a class="brand" href="#"><img src="/img/marks/aoe3de.webp" alt="" /> SomeGames<b>Geek</b></a>
+  <nav>
+    <a class="on" href="#">Overview</a><a href="#civs">Civilizations</a><a href="#units">Units</a><a class="cta" href="#advisor">Matchup Advisor</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <svg class="route" viewBox="0 0 1200 430" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-20 330 C 200 250, 340 360, 560 260 S 900 120, 1240 180" fill="none" stroke="#d9a441" stroke-width="2" opacity=".55" />
+    <circle cx="560" cy="260" r="5" fill="#c8642a"><animate attributeName="r" values="4;9;4" dur="2.4s" repeatCount="indefinite" /></circle>
+  </svg>
+  <div class="hero-copy">
+    <div class="eyebrow">Age of Empires III · Definitive Edition</div>
+    <h1>Chart your conquest</h1>
+    <p>Every civilization, unit and Home City card, and a matchup advisor that reads both sides of the map before you sail.</p>
+    <div class="stats"><div><strong data-count="civs">0</strong><span>Civilizations</span></div><div><strong data-count="units">0</strong><span>Units</span></div><div><strong data-count="cards">0</strong><span>Home City cards</span></div></div>
+  </div>
+  <svg class="compass" viewBox="0 0 200 200" aria-hidden="true">
+    <circle cx="100" cy="100" r="96" fill="#0a1826aa" stroke="#d9a441" stroke-width="2" />
+    <circle cx="100" cy="100" r="84" fill="none" stroke="#d9a44166" stroke-dasharray="2 6" />
+    <g class="rose">
+      <polygon points="100,10 110,100 100,190 90,100" fill="#d9a441" opacity=".85" />
+      <polygon points="10,100 100,90 190,100 100,110" fill="#c8642a" opacity=".85" />
+      <polygon points="36,36 104,96 164,164 96,104" fill="#d9a44155" />
+      <polygon points="164,36 104,104 36,164 96,96" fill="#d9a44155" />
+      <text x="100" y="30" text-anchor="middle" fill="#f3cf7a" font-size="14" font-family="Georgia">N</text>
+    </g>
+    <g class="needle"><polygon points="100,40 106,100 100,160 94,100" fill="#f1e7d2" /><circle cx="100" cy="100" r="6" fill="#c8642a" /></g>
+  </svg>
+  <span class="gull" style="left:-20px; top:120px">︶ ︶</span>
+  <div class="ship"><svg viewBox="0 0 120 100" aria-hidden="true">
+    <path d="M10 70 L110 70 L96 88 L24 88 Z" fill="#3a2414" stroke="#1d1209" stroke-width="2" />
+    <line x1="60" y1="8" x2="60" y2="70" stroke="#2a1a0e" stroke-width="3" />
+    <line x1="34" y1="22" x2="34" y2="70" stroke="#2a1a0e" stroke-width="2.5" />
+    <path d="M62 12 Q 92 36 62 62 Z" fill="#efe2c4" /><path d="M36 24 Q 58 44 36 64 Z" fill="#e5d5b0" />
+    <path d="M60 8 L78 12 L60 16 Z" fill="#c4533a" />
+  </svg></div>
+  <div class="waves" aria-hidden="true">
+    <svg class="w1" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 60 Q 75 30 150 60 T 300 60 T 450 60 T 600 60 T 750 60 T 900 60 T 1050 60 T 1200 60 V120 H0 Z" fill="#173451" /></svg>
+    <svg class="w2" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 70 Q 100 40 200 70 T 400 70 T 600 70 T 800 70 T 1000 70 T 1200 70 V120 H0 Z" fill="#12304a" /></svg>
+    <svg class="w3" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 80 Q 60 60 120 80 T 240 80 T 360 80 T 480 80 T 600 80 T 720 80 T 840 80 T 960 80 T 1080 80 T 1200 80 V120 H0 Z" fill="#0a1826" /></svg>
+  </div>
+</section>
+
+<main>
+  <h2 class="section-title" id="civs">Civilizations</h2>
+  <div class="civs" id="civ-grid"></div>
+
+  <h2 class="section-title" id="units">Muster roll</h2>
+  <div class="roll" id="unit-roll"></div>
+
+  <h2 class="section-title" id="advisor">Matchup Advisor</h2>
+  <div class="advisor" id="adv"></div>
+</main>
+
+<script>
+const M = window.MOCK.aoe3;
+const tilt = () => (Math.random() * 4 - 2).toFixed(2) + 'deg';
+document.getElementById('civ-grid').innerHTML = M.civs.map((c, i) => `
+  <a class="civ" style="--tilt:${tilt()}; --d:${i * 60}ms">
+    <span class="seal">${c.name[0]}</span>
+    <img src="${c.flag}" alt="" loading="lazy" />
+    <h3>${c.name}</h3><small>${c.group ?? ''}${c.homeCity ? ' · ' + c.homeCity : ''}</small><span class="ink"></span>
+  </a>`).join('');
+const maxHp = Math.max(...M.units.map((u) => u.hp));
+document.getElementById('unit-roll').innerHTML = M.units.map((u, i) => `
+  <div class="roll-row" style="--d:${i * 70}ms">
+    <img src="${u.icon}" alt="" loading="lazy" /><b>${u.name}</b>
+    <span class="tags">${u.types.join(' · ')}</span>
+    <span class="hp" title="${u.hp} HP"><i style="--w:${(u.hp / maxHp) * 100}%; --d:${i * 70}ms"></i></span>
+  </div>`).join('');
+const [a, b] = [M.civs[0], M.civs[3]];
+document.getElementById('adv').innerHTML = `
+  <div class="side"><img src="${a.flag}" alt="" /><h3>${a.name}</h3></div>
+  <svg class="sabres" viewBox="0 0 110 110" aria-hidden="true">
+    <g class="l"><line x1="15" y1="95" x2="90" y2="20" stroke="#e6e1d4" stroke-width="5" stroke-linecap="round" /><line x1="22" y1="72" x2="38" y2="88" stroke="#d9a441" stroke-width="6" /></g>
+    <g class="r"><line x1="95" y1="95" x2="20" y2="20" stroke="#e6e1d4" stroke-width="5" stroke-linecap="round" /><line x1="72" y1="88" x2="88" y2="72" stroke="#d9a441" stroke-width="6" /></g>
+    <g class="spark"><circle cx="55" cy="40" r="6" fill="#ffd27a" /><path d="M55 22 L58 36 L72 40 L58 44 L55 58 L52 44 L38 40 L52 36 Z" fill="#fff3c4" /></g>
+  </svg>
+  <div class="side"><img src="${b.flag}" alt="" /><h3>${b.name}</h3></div>
+  <div class="gauge"><div class="gauge-bar"><i style="--w:58%"></i></div>
+    <div class="gauge-legend"><span>${a.name} favoured</span><span>Even</span><span>${b.name} favoured</span></div></div>
+  <div class="verdict">
+    <div><strong>Early game</strong><p>Example text: how the opening plays out for each side.</p></div>
+    <div><strong>Key units</strong><p>Example text: the units to build and the ones to answer.</p></div>
+    <div><strong>Watch for</strong><p>Example text: timings and cards to be ready for.</p></div>
+  </div>`;
+document.querySelectorAll('[data-count]').forEach((el) => {
+  const end = window.MOCK.counts.aoe3[el.dataset.count], t0 = performance.now();
+  const step = (t) => { const k = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(end * (1 - (1 - k) ** 3)).toLocaleString(); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+});
+</script>
+</body>
+</html>

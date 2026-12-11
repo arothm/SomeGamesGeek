@@ -163,8 +163,17 @@ for (const c of civs) {
   }
 }
 
+// The in-game HUD resource icons (food, wood, coin, ...) for costs and stats.
+const misses_ui = [];
+for (const r of ['food', 'wood', 'gold', 'influence', 'export', 'pop', 'shipment', 'xp', 'villagers', 'time']) {
+  const src = `resources/images/hud/resource_${r}.png`;
+  if (findIcon(src)) wanted.set(`/img/aoe3de/ui/resource-${r}.png`, { iconPath: src, kind: 'ui' });
+  else misses_ui.push(r);
+}
+if (misses_ui.length) console.log(`  ui: no HUD icon for ${misses_ui.join(', ')}`);
+
 // --- Write WebP files ------------------------------------------------------------
-const SIZE = { flags: 256, units: 128, buildings: 128, cards: 128, techs: 96 };
+const SIZE = { flags: 256, units: 128, buildings: 128, cards: 128, techs: 96, ui: 64 };
 let written = 0, skipped = 0;
 console.log(`Extracting ${wanted.size} icons…`);
 for (const [dest, { iconPath, kind }] of wanted) {

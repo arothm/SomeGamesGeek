@@ -36,6 +36,8 @@ export function useReveal(root: RefObject<HTMLElement | null>, key: string) {
       el.querySelectorAll(REVEAL).forEach((n) => {
         if (seen.has(n)) return;
         seen.add(n);
+        // Age of Empires III pages run their own reveals.
+        if (n.closest('.a3')) return;
         // Nested matches (a chip inside a panel) ride along with their parent.
         if (n.parentElement?.closest('.rv')) return;
         n.classList.add('rv');

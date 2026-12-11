@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mockup · Age of Empires IV</title>
+<script src="/mockups/data.js"></script>
+<style>
+/* Age of Empires IV: an illuminated chronicle. Slate night, gilt gold, heraldic shields, banners and torchlight. */
+:root {
+  --slate: #0d131d; --slate-2: #151d2b; --slate-3: #1e293b; --line: #2c3a52;
+  --gold: #c9a55a; --gold-2: #ecd08b; --gold-3: #8a6b2c;
+  --azure: #4f8fe6; --crimson: #b8413c; --text: #ece7dc; --muted: #93a0b5;
+  --display: 'Cinzel', 'Trajan Pro', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --body: 'Segoe UI', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--body); color: var(--text); background: var(--slate); overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+.mock-tag { position: fixed; z-index: 99; right: 12px; bottom: 12px; font: 600 11px/1 system-ui; letter-spacing: .1em; text-transform: uppercase; background: #000a; border: 1px solid #fff3; padding: 6px 9px; border-radius: 6px; color: #fff; }
+.bg { position: fixed; inset: 0; z-index: -1; background:
+  radial-gradient(900px 480px at 50% -10%, #2b3c5a 0%, transparent 65%),
+  radial-gradient(500px 400px at 10% 100%, #3a2a1255, transparent 70%),
+  radial-gradient(500px 400px at 90% 100%, #3a2a1255, transparent 70%), var(--slate); }
+.bg::after { content: ''; position: absolute; inset: 0; opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 4 L34 26 L56 30 L34 34 L30 56 L26 34 L4 30 L26 26 Z' fill='%23c9a55a'/%3E%3C/svg%3E"); }
+
+header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: center; gap: 32px; padding: 14px 28px;
+  background: linear-gradient(180deg, #0d131df2, #0d131dd9); backdrop-filter: blur(8px); border-bottom: 1px solid var(--gold-3); }
+header::after { content: ''; position: absolute; left: 50%; bottom: -7px; width: 14px; height: 14px; transform: translateX(-50%) rotate(45deg); background: var(--slate); border: 1px solid var(--gold); }
+.brand { display: flex; align-items: center; gap: 10px; font: 700 20px var(--display); letter-spacing: .08em; text-transform: uppercase; }
+.brand img { width: 32px; height: 32px; }
+.brand b { color: var(--gold-2); }
+nav { display: flex; gap: 6px; }
+nav a { font: 600 13px var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding: 9px 14px; position: relative; transition: color .3s; }
+nav a::before, nav a::after { content: '◆'; position: absolute; top: 50%; font-size: 7px; color: var(--gold); opacity: 0; transform: translateY(-50%); transition: opacity .3s, transform .3s; }
+nav a::before { left: 0; transform: translate(6px, -50%); } nav a::after { right: 0; transform: translate(-6px, -50%); }
+nav a:hover, nav a.on { color: var(--gold-2); }
+nav a:hover::before, nav a.on::before, nav a:hover::after, nav a.on::after { opacity: 1; transform: translate(0, -50%); }
+nav a.cta { color: var(--slate); background: linear-gradient(180deg, var(--gold-2), var(--gold)); clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%); padding: 9px 20px; }
+nav a.cta::before, nav a.cta::after { display: none; }
+
+/* Hero: banners hung from a beam, torches either side, gilt frame drawn in */
+.hero { position: relative; min-height: 520px; display: grid; place-items: center; text-align: center; overflow: hidden; padding: 210px 20px 60px; }
+.beam { position: absolute; top: 0; left: 4%; right: 4%; height: 10px; background: linear-gradient(180deg, #4a3a22, #2a2014); box-shadow: 0 4px 10px #0008; }
+.banners { position: absolute; top: 10px; left: 4%; right: 4%; display: flex; justify-content: space-between; pointer-events: none; }
+.banner { width: 74px; height: 190px; transform-origin: 50% 0; animation: wave 5s ease-in-out infinite; animation-delay: var(--d);
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 50% 100%, 0 88%); background: var(--c); box-shadow: inset 0 -30px 40px #0006; position: relative; opacity: .9; }
+.banner img { position: absolute; top: 40px; left: 50%; width: 54px; height: 54px; object-fit: cover; transform: translateX(-50%); border: 2px solid var(--gold); border-radius: 50%; }
+.banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #0004, transparent 30%, #fff1 50%, transparent 70%, #0004); }
+@keyframes wave { 0%, 100% { transform: rotate(-2deg) skewX(1deg); } 50% { transform: rotate(2.5deg) skewX(-2deg); } }
+.torch { position: absolute; bottom: 80px; width: 10px; height: 60px; background: linear-gradient(#5b4426, #2a1e10); }
+.torch.l { left: 15%; } .torch.r { right: 15%; }
+.torch::before { content: ''; position: absolute; left: 50%; top: -34px; width: 26px; height: 38px; transform: translateX(-50%);
+  background: radial-gradient(ellipse at 50% 80%, #fff4c4, #ffb23f 40%, #e2551f 70%, transparent 72%); border-radius: 50% 50% 40% 40%; filter: blur(.5px);
+  animation: flame .25s ease-in-out infinite alternate; }
+.torch::after { content: ''; position: absolute; left: 50%; top: -120px; width: 320px; height: 320px; transform: translateX(-50%); border-radius: 50%;
+  background: radial-gradient(circle, #ffb23f2a, transparent 60%); animation: glow 1.8s ease-in-out infinite alternate; }
+@keyframes flame { from { transform: translateX(-50%) scale(1, 1) skewX(-3deg); } to { transform: translateX(-50%) scale(.92, 1.08) skewX(4deg); } }
+@keyframes glow { from { opacity: .6; } to { opacity: 1; } }
+.ember { position: absolute; bottom: 140px; width: 3px; height: 3px; border-radius: 50%; background: #ffcf6a; box-shadow: 0 0 6px #ff9c2a; animation: rise var(--t) linear infinite; animation-delay: var(--d); opacity: 0; }
+@keyframes rise { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), -260px); } }
+.frame { position: relative; z-index: 2; padding: 34px 54px; max-width: 720px; }
+.frame svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.frame rect { stroke-dasharray: 2400; stroke-dashoffset: 2400; animation: draw 2.4s ease-out forwards .3s; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.eyebrow { font: 600 12px var(--display); letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+h1 { font: 700 clamp(34px, 5vw, 60px)/1.05 var(--display); text-transform: uppercase; letter-spacing: .06em; margin: 14px 0;
+  background: linear-gradient(180deg, #fff6dc, var(--gold-2) 45%, var(--gold) 55%, var(--gold-3)); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 0 #0008); opacity: 0; animation: reveal 1.2s ease forwards .6s; }
+@keyframes reveal { from { opacity: 0; letter-spacing: .3em; } to { opacity: 1; letter-spacing: .06em; } }
+.hero p { color: #c9d1de; font-size: 17px; line-height: 1.55; margin: 0 auto; max-width: 560px; }
+.ages { display: flex; justify-content: center; gap: 0; margin-top: 26px; }
+.ages span { width: 64px; text-align: center; font: 700 15px var(--display); color: var(--muted); position: relative; padding-top: 22px; }
+.ages span::before { content: ''; position: absolute; top: 0; left: 50%; width: 14px; height: 14px; transform: translateX(-50%) rotate(45deg); border: 1px solid var(--gold); background: var(--slate); }
+.ages span::after { content: ''; position: absolute; top: 7px; left: calc(50% + 10px); width: 44px; height: 1px; background: var(--gold-3); }
+.ages span:last-child::after { display: none; }
+.ages span.lit { color: var(--gold-2); }
+.ages span.lit::before { background: var(--gold); box-shadow: 0 0 12px var(--gold); animation: lit .6s ease backwards; animation-delay: var(--d); }
+@keyframes lit { from { background: var(--slate); box-shadow: none; } }
+
+main { max-width: 1200px; margin: 0 auto; padding: 20px 28px 80px; }
+h2 { font: 700 24px var(--display); text-transform: uppercase; letter-spacing: .12em; text-align: center; color: var(--gold-2); margin: 48px 0 24px; }
+h2::after { content: '❦'; display: block; font-size: 16px; color: var(--gold); margin-top: 6px; }
+
+/* Civilizations as heraldic shields */
+.civs { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 26px 18px; }
+.shield { position: relative; text-align: center; cursor: pointer; opacity: 0; transform: translateY(24px); animation: up .7s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: var(--d); }
+@keyframes up { to { opacity: 1; transform: none; } }
+.shield .crest { position: relative; margin: 0 auto; width: 132px; height: 152px; padding: 4px; background: linear-gradient(160deg, var(--gold-2), var(--gold-3));
+  clip-path: path('M66 0 L132 14 L132 70 C132 112 102 138 66 152 C30 138 0 112 0 70 L0 14 Z'); transition: transform .4s cubic-bezier(.2,.9,.3,1.4); }
+.shield .crest img { width: 100%; height: 100%; object-fit: cover; clip-path: path('M62 0 L124 13 L124 66 C124 106 96 130 62 144 C28 130 0 106 0 66 L0 13 Z'); }
+.shield .crest::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, #fff8 50%, transparent 65%); transform: translateX(-120%); transition: transform .8s; }
+.shield:hover .crest { transform: translateY(-8px) scale(1.06); }
+.shield:hover .crest::after { transform: translateX(120%); }
+.shield h3 { font: 700 15px var(--display); letter-spacing: .06em; text-transform: uppercase; margin: 12px 0 2px; }
+.shield small { color: var(--muted); font-size: 12px; display: block; }
+.pips { display: flex; justify-content: center; gap: 4px; margin-top: 6px; }
+.pips i { width: 8px; height: 8px; transform: rotate(45deg); border: 1px solid var(--gold); }
+.pips i.on { background: var(--gold); }
+
+/* Units as stained glass tiles */
+.glass { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 12px; }
+.pane { position: relative; aspect-ratio: 3 / 4; border: 2px solid #11161f; outline: 1px solid var(--gold-3); border-radius: 60px 60px 4px 4px; overflow: hidden; cursor: pointer;
+  background: linear-gradient(160deg, var(--c1), var(--c2)); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 10px; transition: transform .3s, box-shadow .3s; }
+.pane img { width: 72%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 2px solid var(--gold); margin-bottom: auto; margin-top: 14px; transition: transform .4s; }
+.pane span { font: 600 11px var(--display); text-transform: uppercase; letter-spacing: .06em; text-align: center; text-shadow: 0 1px 2px #000; }
+.pane::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 30%, #fff3, transparent 60%); opacity: .5; animation: shimmer 4s ease-in-out infinite; animation-delay: var(--d); }
+@keyframes shimmer { 50% { opacity: 1; } }
+.pane:hover { transform: translateY(-6px); box-shadow: 0 0 24px #c9a55a55; }
+.pane:hover img { transform: scale(1.08) rotate(-3deg); }
+
+/* 1v1 advisor: a war council table */
+.council { display: grid; grid-template-columns: 1fr 120px 1fr; gap: 20px; align-items: center; padding: 30px; border: 1px solid var(--gold-3);
+  background: linear-gradient(180deg, #172133, #10172399); position: relative; }
+.council::before, .council::after { content: '✠'; position: absolute; top: 10px; color: var(--gold); font-size: 18px; } .council::before { left: 14px; } .council::after { right: 14px; }
+.camp { text-align: center; }
+.camp .crest { margin: 0 auto; width: 120px; height: 138px; padding: 4px; background: linear-gradient(160deg, var(--gold-2), var(--gold-3)); clip-path: path('M60 0 L120 13 L120 64 C120 102 92 125 60 138 C28 125 0 102 0 64 L0 13 Z'); }
+.camp .crest img { width: 100%; height: 100%; object-fit: cover; clip-path: path('M56 0 L112 12 L112 60 C112 96 86 117 56 130 C26 117 0 96 0 60 L0 12 Z'); }
+.camp h3 { font: 700 18px var(--display); text-transform: uppercase; margin: 10px 0 0; }
+.camp.a h3 { color: #9cc3ff; } .camp.b h3 { color: #ff9c93; }
+.vs { position: relative; width: 120px; height: 120px; display: grid; place-items: center; }
+.vs::before { content: ''; position: absolute; inset: 10px; border: 1px solid var(--gold); transform: rotate(45deg); animation: spin 20s linear infinite; }
+.vs b { font: 700 30px var(--display); color: var(--gold-2); animation: pulse 2s ease-in-out infinite; }
+@keyframes spin { to { transform: rotate(405deg); } }
+@keyframes pulse { 50% { transform: scale(1.15); text-shadow: 0 0 18px var(--gold); } }
+.timeline { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.age-col { background: #0006; border-top: 2px solid var(--gold-3); padding: 12px; opacity: 0; animation: up .6s forwards; animation-delay: var(--d); }
+.age-col strong { font: 700 13px var(--display); letter-spacing: .1em; color: var(--gold-2); display: block; margin-bottom: 8px; }
+.tug { height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--azure) var(--a), var(--crimson) var(--a)); position: relative; }
+.tug::after { content: ''; position: absolute; top: -4px; left: calc(var(--a) - 2px); width: 4px; height: 18px; background: var(--gold-2); box-shadow: 0 0 8px var(--gold); }
+.age-col p { margin: 8px 0 0; font-size: 13px; color: #c3cad6; line-height: 1.4; }
+
+@media (max-width: 760px) {
+  header { flex-wrap: wrap; gap: 8px; } nav { flex-wrap: wrap; justify-content: center; }
+  .banner { width: 46px; height: 120px; } .banner img { width: 34px; height: 34px; top: 26px; } .banners .banner:nth-child(n+5) { display: none; }
+  .hero { padding-top: 140px; } .frame { padding: 24px 18px; } .council { grid-template-columns: 1fr; } .vs { margin: 0 auto; } .timeline { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<span class="mock-tag">Mockup · not live</span>
+<header>
+  <a class="brand" href="#"><img src="/img/marks/aoe4.webp" alt="" /> SomeGames<b>Geek</b></a>
+  <nav><a class="on" href="#">Overview</a><a href="#civs">Civilizations</a><a href="#units">Units</a><a class="cta" href="#advisor">1v1 Advisor</a></nav>
+</header>
+
+<section class="hero">
+  <div class="beam"></div>
+  <div class="banners" id="banners"></div>
+  <span class="torch l"></span><span class="torch r"></span>
+  <div id="embers"></div>
+  <div class="frame">
+    <svg aria-hidden="true"><rect x="0" y="0" width="100%" height="100%" fill="none" stroke="#c9a55a" stroke-width="1.5" /></svg>
+    <div class="eyebrow">Age of Empires IV</div>
+    <h1>The War Council</h1>
+    <p id="lead"></p>
+    <div class="ages"><span class="lit" style="--d:1.4s">I</span><span class="lit" style="--d:1.7s">II</span><span class="lit" style="--d:2s">III</span><span class="lit" style="--d:2.3s">IV</span></div>
+  </div>
+</section>
+
+<main>
+  <h2 id="civs">Civilizations</h2>
+  <div class="civs" id="civ-grid"></div>
+  <h2 id="units">Units</h2>
+  <div class="glass" id="unit-grid"></div>
+  <h2 id="advisor">1v1 Advisor</h2>
+  <div class="council" id="council"></div>
+</main>
+
+<script>
+const M = window.MOCK.aoe4, N = window.MOCK.counts.aoe4;
+document.getElementById('lead').textContent = `${N.civs} civilizations, ${N.units} units and ${N.techs} technologies, and an advisor that plans your game age by age.`;
+const colours = ['#7a1f24', '#1f3f7a', '#5b4a1a', '#1f5a3c', '#4a1f6a', '#7a4a1f', '#1f5a6a', '#6a1f3c'];
+document.getElementById('banners').innerHTML = M.civs.slice(0, 8).map((c, i) => `<div class="banner" style="--c:${colours[i]}; --d:${-i * .6}s"><img src="${c.flag}" alt="" /></div>`).join('');
+document.getElementById('embers').innerHTML = Array.from({ length: 18 }, (_, i) => `<span class="ember" style="left:${i % 2 ? 15 : 85}%; --x:${(Math.random() * 80 - 40).toFixed(0)}px; --t:${(3 + Math.random() * 3).toFixed(1)}s; --d:${(Math.random() * 5).toFixed(1)}s"></span>`).join('');
+document.getElementById('civ-grid').innerHTML = M.civs.map((c, i) => `
+  <a class="shield" style="--d:${i * 70}ms">
+    <div class="crest"><img src="${c.flag}" alt="" loading="lazy" /></div>
+    <h3>${c.name}</h3><small>${c.period ?? ''}</small>
+    <div class="pips" title="Difficulty">${[1, 2, 3].map((n) => `<i class="${n <= (c.difficulty ?? 0) ? 'on' : ''}"></i>`).join('')}</div>
+  </a>`).join('');
+const glass = [['#24406e', '#0e1a30'], ['#6e2430', '#2a0e14'], ['#2f5e3a', '#0f2414'], ['#5e4a1e', '#241a08'], ['#4a2f6e', '#1a0e30']];
+document.getElementById('unit-grid').innerHTML = M.units.map((u, i) => `
+  <div class="pane" style="--c1:${glass[i % 5][0]}; --c2:${glass[i % 5][1]}; --d:${-i * .4}s"><img src="${u.icon}" alt="" loading="lazy" /><span>${u.name}</span></div>`).join('');
+const [a, b] = [M.civs[5], M.civs[2]];
+document.getElementById('council').innerHTML = `
+  <div class="camp a"><div class="crest"><img src="${a.flag}" alt="" /></div><h3>${a.name}</h3></div>
+  <div class="vs"><b>VS</b></div>
+  <div class="camp b"><div class="crest"><img src="${b.flag}" alt="" /></div><h3>${b.name}</h3></div>
+  <div class="timeline">${['Dark Age', 'Feudal Age', 'Castle Age', 'Imperial Age'].map((n, i) => `
+    <div class="age-col" style="--d:${.3 + i * .2}s"><strong>${n}</strong><div class="tug" style="--a:${[55, 62, 48, 44][i]}%"></div><p>Example text: what each side wants in this age.</p></div>`).join('')}</div>`;
+</script>
+</body>
+</html>

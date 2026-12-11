@@ -484,6 +484,9 @@ img.rounded, .img-fallback.rounded { border-radius: 8px; }
 .game-menu-item[aria-current] { box-shadow: inset 3px 0 0 var(--accent); }
 .game-menu-mark { font-size: 1.3rem; color: var(--accent); width: 1.6rem; text-align: center; }
 img.game-menu-mark { width: 2.25rem; height: 2.25rem; object-fit: contain; flex: none; }
+/* The site logo (mark and wordmark in one file) on pages outside the games. */
+.brand-logo { display: block; height: 32px; width: auto; }
+@media (max-width: 420px) { .brand-logo { height: 27px; } }
 img.brand-mark { display: inline-block; width: 1.6rem; height: 1.6rem; object-fit: contain; vertical-align: -0.3rem; margin-right: .1rem; }
 .game-menu-text { display: flex; flex-direction: column; flex: 1; }
 .game-menu-text strong { font-family: var(--display); text-transform: var(--heading-transform); letter-spacing: var(--heading-spacing); }

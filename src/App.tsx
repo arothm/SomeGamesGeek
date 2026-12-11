@@ -1,15 +1,16 @@
 import { lazy, Suspense } from 'react';
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
 import NotFound from './pages/NotFound';
-import { defaultGame } from './games/registry';
+import Landing from './pages/Landing';
 
-const Hub = lazy(() => import('./games/aoe3de/pages/Hub'));
-const CivList = lazy(() => import('./games/aoe3de/pages/CivList'));
-const CivPage = lazy(() => import('./games/aoe3de/pages/CivPage'));
-const UnitsPage = lazy(() => import('./games/aoe3de/pages/UnitsPage'));
-const UnitPage = lazy(() => import('./games/aoe3de/pages/UnitPage'));
-const MatchupPage = lazy(() => import('./games/aoe3de/pages/MatchupPage'));
+const aoe3 = () => import('./games/aoe3de/pages');
+const Hub = lazy(() => aoe3().then((m) => ({ default: m.Hub })));
+const CivList = lazy(() => aoe3().then((m) => ({ default: m.CivList })));
+const CivPage = lazy(() => aoe3().then((m) => ({ default: m.CivPage })));
+const UnitsPage = lazy(() => aoe3().then((m) => ({ default: m.UnitsList })));
+const UnitPage = lazy(() => aoe3().then((m) => ({ default: m.UnitPage })));
+const MatchupPage = lazy(() => aoe3().then((m) => ({ default: m.Matchup })));
 const A4Hub = lazy(() => import('./games/aoe4/pages/Hub'));
 const A4Civs = lazy(() => import('./games/aoe4/pages/CivList'));
 const A4Civ = lazy(() => import('./games/aoe4/pages/CivPage'));
@@ -43,7 +44,7 @@ export default function App() {
       <Suspense fallback={<div className="loading">Loading…</div>}>
         <Routes>
           {/* No landing page: the header's game menu switches games, and "/" opens the last one used. */}
-          <Route path="/" element={<Navigate to={`/${defaultGame().id}`} replace />} />
+          <Route path="/" element={<Landing />} />
           <Route path="/aoe3de" element={<Hub />} />
           <Route path="/aoe3de/civs" element={<CivList />} />
           <Route path="/aoe3de/civs/:id" element={<CivPage />} />

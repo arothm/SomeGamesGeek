@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mockup · Forge Master</title>
+<script src="/mockups/data.js"></script>
+<style>
+/* Forge Master: a cartoon forge. Chunky outlines, bouncy buttons, molten orange, sparks, and the game's rarity colours. */
+:root {
+  --coal: #1b120d; --coal-2: #2a1c14; --coal-3: #3a281c; --outline: #0b0604;
+  --fire: #ff8a1f; --fire-2: #ffb347; --fire-3: #e2521b; --gold: #ffd23f;
+  --text: #fff6ea; --muted: #c8b4a2;
+  --common: #a8a8a8; --rare: #4d9bff; --epic: #4cc95a; --legendary: #ffd23f; --ultimate: #ff4b3e; --mythic: #b267ff;
+  --round: 'Arial Rounded MT Bold', 'Segoe UI Black', 'Arial Black', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; color: var(--text); background: var(--coal); overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+.mock-tag { position: fixed; z-index: 99; right: 12px; bottom: 12px; font: 600 11px/1 system-ui; letter-spacing: .1em; text-transform: uppercase; background: #000a; border: 1px solid #fff3; padding: 6px 9px; border-radius: 6px; color: #fff; }
+.bg { position: fixed; inset: 0; z-index: -1; background:
+  radial-gradient(800px 500px at 50% 10%, #ff7a1a33, transparent 60%),
+  radial-gradient(600px 400px at 50% 100%, #ff4b1a22, transparent 70%), linear-gradient(180deg, #24160f, #160d09); }
+.bg::before { content: ''; position: absolute; inset: 0; opacity: .06;
+  background-image: radial-gradient(circle at 25% 25%, #fff 1.5px, transparent 2px), radial-gradient(circle at 75% 75%, #fff 1.5px, transparent 2px); background-size: 36px 36px; }
+
+/* Chunky game buttons */
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px 12px; border-radius: 14px; font: 900 15px var(--round); letter-spacing: .02em; color: #fff; cursor: pointer;
+  background: linear-gradient(180deg, var(--b1, #ffb347), var(--b2, #ff7a1a)); border: 3px solid var(--outline); box-shadow: inset 0 -5px 0 #0004, inset 0 3px 0 #fff5, 0 4px 0 var(--outline);
+  text-shadow: 0 2px 0 #0007; transition: transform .1s, box-shadow .1s; }
+.btn:hover { transform: translateY(-2px); box-shadow: inset 0 -5px 0 #0004, inset 0 3px 0 #fff5, 0 6px 0 var(--outline); }
+.btn:active { transform: translateY(3px); box-shadow: inset 0 -2px 0 #0004, inset 0 3px 0 #fff5, 0 1px 0 var(--outline); }
+.btn.blue { --b1: #6fb6ff; --b2: #2f7cf0; } .btn.green { --b1: #7fe08a; --b2: #35a845; } .btn.grey { --b1: #6b5a4c; --b2: #46382d; }
+
+header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 18px; padding: 10px 22px; background: linear-gradient(180deg, #3a281ce6, #24160fe6); backdrop-filter: blur(8px);
+  border-bottom: 4px solid var(--outline); box-shadow: 0 3px 0 #ff8a1f44; }
+.brand { display: flex; align-items: center; gap: 10px; font: 900 22px var(--round); text-shadow: 0 3px 0 var(--outline); }
+.brand img { width: 40px; height: 40px; filter: drop-shadow(0 3px 0 var(--outline)); animation: tap 3s ease-in-out infinite; }
+@keyframes tap { 0%, 80%, 100% { transform: rotate(0); } 85% { transform: rotate(-12deg) scale(1.1); } 90% { transform: rotate(6deg); } }
+.brand b { color: var(--fire-2); }
+nav { display: flex; gap: 6px; margin-left: 10px; }
+nav a { padding: 8px 12px; border-radius: 12px; font: 900 13px var(--round); color: var(--muted); border: 3px solid transparent; transition: background .2s, color .2s, transform .2s; }
+nav a:hover { color: var(--text); background: #ffffff10; transform: translateY(-2px); }
+nav a.on { color: var(--text); background: var(--coal-3); border-color: var(--outline); box-shadow: inset 0 -3px 0 #0005; }
+header .btn { margin-left: auto; }
+
+/* Hero: the forge */
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 20px; padding: 40px 6vw 30px; max-width: 1280px; margin: 0 auto; }
+h1 { font: 900 clamp(38px, 5.4vw, 68px)/1 var(--round); margin: 10px 0 14px; color: #fff; text-shadow: 0 4px 0 var(--outline), 0 0 30px #ff8a1f66; -webkit-text-stroke: 2px var(--outline); paint-order: stroke fill; }
+h1 span { color: var(--fire-2); }
+.hero p { font-size: 18px; color: var(--muted); line-height: 1.5; max-width: 480px; }
+.tag { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--coal-3); border: 3px solid var(--outline); font: 900 12px var(--round); letter-spacing: .08em; color: var(--gold); }
+.counters { display: flex; gap: 10px; margin: 20px 0; flex-wrap: wrap; }
+.counter { display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 999px; background: #0006; border: 3px solid var(--outline); font: 900 16px var(--round); }
+.counter img { width: 30px; height: 30px; border-radius: 50%; background: var(--coal-3); }
+.forge { position: relative; height: 450px; overflow: hidden; }
+.forge-glow { position: absolute; left: 50%; bottom: 40px; width: 420px; height: 200px; transform: translateX(-50%); background: radial-gradient(ellipse, #ff7a1a66, transparent 65%); animation: breathe 2s ease-in-out infinite; }
+@keyframes breathe { 50% { opacity: .55; transform: translateX(-50%) scale(1.06); } }
+.anvil { position: absolute; left: 50%; bottom: 50px; width: 300px; transform: translateX(-50%); }
+.anvil.hit { animation: thud .18s ease-out; }
+@keyframes thud { 40% { transform: translateX(-50%) translateY(4px) scaleY(.96); } }
+.hammer { position: absolute; left: calc(50% - 20px); bottom: 174px; width: 210px; transform-origin: 96% 52%; animation: swing 1.6s cubic-bezier(.6,0,.3,1) infinite; filter: drop-shadow(0 6px 0 #0006); }
+@keyframes swing { 0% { transform: rotate(48deg); } 55% { transform: rotate(52deg); } 70% { transform: rotate(-2deg); } 76% { transform: rotate(3deg); } 100% { transform: rotate(48deg); } }
+.spark { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #fff3b0; box-shadow: 0 0 8px #ffb347, 0 0 14px #ff7a1a; pointer-events: none; }
+.ember { position: absolute; bottom: 60px; width: 5px; height: 5px; border-radius: 50%; background: #ffb347; box-shadow: 0 0 8px #ff7a1a; animation: float var(--t) linear infinite; animation-delay: var(--d); opacity: 0; }
+@keyframes float { 0% { opacity: 0; transform: translate(0, 0) scale(1); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), -340px) scale(.3); } }
+.loot { position: absolute; left: 28%; top: 10px; width: 120px; height: 120px; margin-left: -60px; border-radius: 26px; border: 4px solid var(--outline); display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 35%, #fff5, transparent 60%), var(--rc); box-shadow: 0 0 0 4px #fff2, 0 0 40px var(--rc), 0 6px 0 var(--outline); transform: scale(0); }
+.loot img { width: 84px; height: 84px; filter: drop-shadow(0 3px 0 #0008); }
+.loot.show { animation: loot 1.6s cubic-bezier(.2,.9,.3,1.5) forwards; }
+@keyframes loot { 0% { transform: translateY(160px) scale(0) rotate(-30deg); } 35% { transform: translateY(0) scale(1.15) rotate(6deg); } 50%, 85% { transform: scale(1) rotate(0); } 100% { transform: scale(1) rotate(0); } }
+.loot-name { position: absolute; left: 28%; top: 140px; opacity: 0; transform: translateX(-50%); white-space: nowrap; font: 900 16px var(--round); text-shadow: 0 2px 0 var(--outline); }
+.loot-name small { display: block; text-align: center; font-size: 12px; color: var(--rc); }
+.burst { position: absolute; left: 28%; top: 70px; width: 260px; height: 260px; margin: -130px 0 0 -130px; border-radius: 50%; opacity: 0;
+  background: repeating-conic-gradient(var(--rc) 0 8deg, transparent 8deg 24deg); mask-image: radial-gradient(circle, #000 20%, transparent 70%); }
+.burst.show { animation: rays 1.6s ease-out forwards; }
+@keyframes rays { 0% { opacity: 0; transform: rotate(0) scale(.4); } 30% { opacity: .8; } 100% { opacity: 0; transform: rotate(90deg) scale(1.2); } }
+
+main { max-width: 1240px; margin: 0 auto; padding: 0 22px 80px; }
+h2 { font: 900 28px var(--round); text-shadow: 0 3px 0 var(--outline); margin: 44px 0 16px; display: flex; align-items: center; gap: 10px; }
+h2::before { content: ''; width: 34px; height: 34px; border-radius: 10px; background: var(--fire) url('/img/marks/forgemaster.webp') center / 80% no-repeat; border: 3px solid var(--outline); }
+
+/* Ages track */
+.ages { display: flex; gap: 10px; overflow-x: auto; padding: 8px 4px 16px; }
+.age { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 86px; padding: 10px 6px; border-radius: 16px; background: var(--coal-2); border: 3px solid var(--outline);
+  box-shadow: inset 0 -4px 0 #0005; font: 900 11px var(--round); text-align: center; opacity: 0; transform: translateY(20px) scale(.8); animation: bounce-in .5s cubic-bezier(.2,.9,.3,1.6) forwards; animation-delay: var(--d); }
+.age img { width: 46px; height: 46px; }
+.age:hover { transform: translateY(-4px) rotate(-3deg); background: var(--coal-3); }
+@keyframes bounce-in { to { opacity: 1; transform: none; } }
+
+/* Collection cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+.card { position: relative; border-radius: 20px; padding: 12px; text-align: center; cursor: pointer; overflow: hidden; border: 4px solid var(--outline);
+  background: radial-gradient(circle at 50% 0, #fff4, transparent 55%), linear-gradient(180deg, var(--rc), color-mix(in srgb, var(--rc) 45%, #000)); box-shadow: 0 5px 0 var(--outline);
+  opacity: 0; transform: translateY(30px) scale(.8); animation: bounce-in .55s cubic-bezier(.2,.9,.3,1.5) forwards; animation-delay: var(--d); transition: transform .2s cubic-bezier(.2,.9,.3,1.6); }
+.card:hover { transform: translateY(-8px) rotate(-2deg) scale(1.04); }
+.card img { width: 92px; height: 92px; filter: drop-shadow(0 4px 0 #0007); transition: transform .3s cubic-bezier(.2,.9,.3,1.8); }
+.card:hover img { transform: scale(1.15) rotate(6deg); }
+.card b { display: block; font: 900 16px var(--round); text-shadow: 0 2px 0 var(--outline); margin-top: 6px; }
+.card .r { display: inline-block; margin-top: 6px; padding: 2px 10px; border-radius: 999px; background: #0007; font: 900 11px var(--round); letter-spacing: .06em; text-transform: uppercase; }
+.card.shine::after { content: ''; position: absolute; inset: -20%; background: linear-gradient(110deg, transparent 40%, #fffa 50%, transparent 60%); transform: translateX(-100%); animation: card-shine 3s ease-in-out infinite; animation-delay: var(--d); }
+@keyframes card-shine { 50%, 100% { transform: translateX(100%); } }
+.card.mythic { animation: bounce-in .55s cubic-bezier(.2,.9,.3,1.5) forwards, mythic 2.4s ease-in-out infinite; animation-delay: var(--d), 0s; }
+@keyframes mythic { 50% { box-shadow: 0 5px 0 var(--outline), 0 0 30px var(--mythic), 0 0 60px #b267ff66; } }
+
+/* Build Compare */
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.panel { background: var(--coal-2); border: 4px solid var(--outline); border-radius: 22px; padding: 16px; box-shadow: inset 0 -5px 0 #0004, 0 5px 0 var(--outline); }
+.swap { display: grid; grid-template-columns: 1fr 44px 1fr; align-items: center; gap: 8px; }
+.slot { border-radius: 18px; border: 4px solid var(--outline); padding: 12px; text-align: center; background: radial-gradient(circle at 50% 0, #fff3, transparent 60%), var(--coal-3); }
+.slot.new { background: radial-gradient(circle at 50% 0, #fff4, transparent 60%), linear-gradient(180deg, var(--rc), color-mix(in srgb, var(--rc) 40%, #000)); animation: wiggle 2.5s ease-in-out infinite; }
+@keyframes wiggle { 0%, 80%, 100% { transform: rotate(0); } 85% { transform: rotate(-3deg); } 90% { transform: rotate(3deg); } 95% { transform: rotate(-1deg); } }
+.slot img { width: 72px; height: 72px; filter: drop-shadow(0 3px 0 #0008); }
+.slot b { display: block; font: 900 15px var(--round); }
+.slot small { color: #fffb; font-size: 12px; font-weight: 700; }
+.arrow { font: 900 30px var(--round); color: var(--fire-2); text-shadow: 0 3px 0 var(--outline); animation: nudge 1s ease-in-out infinite; text-align: center; }
+@keyframes nudge { 50% { transform: translateX(5px); } }
+.verdict { font: 900 26px var(--round); text-align: center; color: var(--epic); text-shadow: 0 3px 0 var(--outline); margin: 4px 0 10px; animation: pump 1.2s ease-in-out infinite; }
+@keyframes pump { 50% { transform: scale(1.06); } }
+.winbar { display: flex; height: 34px; border-radius: 17px; border: 4px solid var(--outline); overflow: hidden; background: #0006; }
+.winbar i { display: grid; place-items: center; font: 900 13px var(--round); font-style: normal; text-shadow: 0 2px 0 #0008; width: 0; animation: grow 1.4s cubic-bezier(.2,.9,.3,1.2) forwards .3s; }
+.winbar .a { background: linear-gradient(180deg, #8f7d6e, #5d4c3f); } .winbar .d { background: #3a2c22; } .winbar .b { background: linear-gradient(180deg, #7fe08a, #35a845); }
+@keyframes grow { to { width: var(--w); } }
+.legend { display: flex; justify-content: space-between; font: 900 12px var(--round); color: var(--muted); margin: 6px 4px 14px; }
+.delta { display: flex; flex-direction: column; gap: 8px; }
+.delta div { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; padding: 8px 12px; border-radius: 12px; background: #0005; border: 3px solid var(--outline); font-weight: 800;
+  opacity: 0; transform: translateX(30px); animation: slide .4s cubic-bezier(.2,.9,.3,1.4) forwards; animation-delay: var(--d); }
+@keyframes slide { to { opacity: 1; transform: none; } }
+.delta .up { color: var(--epic); } .delta .down { color: var(--ultimate); }
+.delta em { font-style: normal; padding: 2px 8px; border-radius: 8px; background: #0006; font: 900 12px var(--round); }
+.equip { width: 100%; justify-content: center; margin-top: 14px; font-size: 20px; padding: 14px; }
+
+@media (max-width: 860px) {
+  header { flex-wrap: wrap; } nav { margin: 0; flex-wrap: wrap; } header .btn { margin-left: 0; }
+  .hero { grid-template-columns: 1fr; } .forge { height: 360px; } .anvil { width: 240px; } .compare { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<span class="mock-tag">Mockup · not live</span>
+<header>
+  <a class="brand" href="#"><img src="/img/marks/forgemaster.webp" alt="" /> SomeGames<b>Geek</b></a>
+  <nav><a class="on" href="#">Overview</a><a href="#">Items</a><a href="#">Pets</a><a href="#">Mounts</a><a href="#">Skills</a><a href="#">My Build</a></nav>
+  <a class="btn" href="#compare">⚒ Build Compare</a>
+</header>
+
+<section class="hero">
+  <div>
+    <span class="tag">FORGE MASTER · IDLE RPG</span>
+    <h1>Forge it.<br /><span>Equip it?</span></h1>
+    <p>Every item, pet, mount and skill, and a 1v1 simulator that tells you if the piece you just forged beats the one you wear.</p>
+    <div class="counters" id="counters"></div>
+    <a class="btn green" href="#compare">Try a new piece</a> <a class="btn blue" href="#">My Build</a>
+  </div>
+  <div class="forge" id="forge">
+    <div class="forge-glow"></div>
+    <div class="burst" id="burst"></div>
+    <div class="loot" id="loot"><img alt="" /></div>
+    <div class="loot-name" id="loot-name"></div>
+    <svg class="hammer" viewBox="0 0 170 120" aria-hidden="true">
+      <rect x="60" y="54" width="104" height="14" rx="7" fill="#8a5a33" stroke="#0b0604" stroke-width="4" />
+      <rect x="10" y="22" width="64" height="70" rx="12" fill="#9aa3ad" stroke="#0b0604" stroke-width="5" />
+      <rect x="18" y="28" width="48" height="14" rx="6" fill="#ffffff66" />
+    </svg>
+    <svg class="anvil" id="anvil" viewBox="0 0 300 170" aria-hidden="true">
+      <path d="M20 20 H230 Q 290 22 296 50 Q 250 52 232 70 H70 Q 40 70 30 46 Q 18 40 20 20 Z" fill="#7d8792" stroke="#0b0604" stroke-width="6" stroke-linejoin="round" />
+      <path d="M28 26 H228 Q 270 28 284 42" fill="none" stroke="#ffffff66" stroke-width="6" stroke-linecap="round" />
+      <path d="M100 70 H200 L190 120 H110 Z" fill="#5f6871" stroke="#0b0604" stroke-width="6" stroke-linejoin="round" />
+      <path d="M70 120 H230 Q 236 150 220 160 H80 Q 64 150 70 120 Z" fill="#4c535b" stroke="#0b0604" stroke-width="6" stroke-linejoin="round" />
+      <rect x="120" y="14" width="60" height="10" rx="5" fill="#ff8a1f" opacity=".9"><animate attributeName="opacity" values=".9;.4;.9" dur="1.6s" repeatCount="indefinite" /></rect>
+    </svg>
+    <div id="embers"></div>
+  </div>
+</section>
+
+<main>
+  <h2>Ages</h2>
+  <div class="ages" id="ages"></div>
+  <h2>Pets</h2>
+  <div class="cards" id="pets"></div>
+  <h2 id="compare">Build Compare</h2>
+  <div class="compare" id="cmp"></div>
+</main>
+
+<script>
+const F = window.MOCK.forgemaster, N = window.MOCK.counts.forgemaster;
+const RAR = ['common', 'rare', 'epic', 'legendary', 'ultimate', 'mythic'];
+const RNAME = { common: 'Common', rare: 'Rare', epic: 'Epic', legendary: 'Legendary', ultimate: 'Ultimate', mythic: 'Mythic' };
+const css = (r) => `var(--${r})`;
+document.getElementById('counters').innerHTML = [['items', F.weapons[3].id, N.items, 'Items'], ['pets', F.pets[5].id, N.pets, 'Pets'], ['skills', F.skills[0].id, N.skills, 'Skills']]
+  .map(([k, id, n, l]) => `<span class="counter"><img src="/img/forgemaster/${k}/${id}.webp" alt="" />${n} ${l}</span>`).join('');
+document.getElementById('ages').innerHTML = F.ages.map((a, i) => `<div class="age" style="--d:${i * 50}ms"><img src="/img/forgemaster/ages/${a.id}.webp" alt="" loading="lazy" />${a.name}</div>`).join('');
+document.getElementById('pets').innerHTML = F.pets.map((p, i) => `
+  <div class="card ${RAR.indexOf(p.rarity) >= 3 ? 'shine' : ''} ${p.rarity === 'mythic' ? 'mythic' : ''}" style="--rc:${css(p.rarity)}; --d:${i * 90}ms">
+    <img src="/img/forgemaster/pets/${p.id}.webp" alt="" loading="lazy" /><b>${p.name}</b><span class="r">${RNAME[p.rarity]}</span></div>`).join('');
+
+// Forge loop: the hammer lands at 70% of each 1.6 s swing; sparks fly, the anvil thuds, and every third hit forges an item.
+const forge = document.getElementById('forge'), anvil = document.getElementById('anvil');
+document.getElementById('embers').innerHTML = Array.from({ length: 14 }, (_, i) => `<span class="ember" style="left:${30 + Math.random() * 40}%; --x:${(Math.random() * 120 - 60).toFixed(0)}px; --t:${(2.5 + Math.random() * 2).toFixed(1)}s; --d:${(Math.random() * 4).toFixed(1)}s"></span>`).join('');
+let hits = 0, lootIdx = 0;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function strike() {
+  anvil.classList.remove('hit'); void anvil.offsetWidth; anvil.classList.add('hit');
+  const r = forge.getBoundingClientRect(), a = anvil.getBoundingClientRect();
+  const cx = a.left - r.left + a.width * .5, cy = a.top - r.top + 14;
+  for (let i = 0; i < 16; i++) {
+    const s = document.createElement('span'); s.className = 'spark'; s.style.left = cx + 'px'; s.style.top = cy + 'px'; forge.appendChild(s);
+    const ang = -Math.PI / 2 + (Math.random() - .5) * 2.6, v = 60 + Math.random() * 110;
+    s.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${Math.cos(ang) * v}px, ${Math.sin(ang) * v + 60}px) scale(.2)`, opacity: 0 }], { duration: 600 + Math.random() * 400, easing: 'cubic-bezier(.2,.8,.4,1)' }).onfinish = () => s.remove();
+  }
+  if (++hits % 3 === 0) {
+    const item = F.weapons[lootIdx % F.weapons.length], rar = RAR[lootIdx % RAR.length]; lootIdx++;
+    const loot = document.getElementById('loot'), burst = document.getElementById('burst'), name = document.getElementById('loot-name');
+    [loot, burst, name].forEach((el) => el.style.setProperty('--rc', css(rar)));
+    loot.querySelector('img').src = `/img/forgemaster/items/${item.id}.webp`;
+    name.innerHTML = `${item.name}<small>${RNAME[rar]} · ${item.age}</small>`;
+    [loot, burst].forEach((el) => { el.classList.remove('show'); void el.offsetWidth; el.classList.add('show'); });
+    name.animate([{ opacity: 0, transform: 'translate(-50%, 10px)' }, { opacity: 1, transform: 'translate(-50%, 0)', offset: .3 }, { opacity: 1, transform: 'translate(-50%, 0)', offset: .85 }, { opacity: 0, transform: 'translate(-50%, 0)' }], { duration: 4600, fill: 'forwards' });
+  }
+}
+if (!reduce) setTimeout(() => { strike(); setInterval(strike, 1600); }, 1600 * .7);
+
+// Build Compare preview
+const now = F.weapons[2], next = F.weapons[3];
+document.getElementById('cmp').innerHTML = `
+  <div class="panel">
+    <div class="swap">
+      <div class="slot"><small>NOW</small><img src="/img/forgemaster/items/${now.id}.webp" alt="" /><b>${now.name}</b><small>${now.age}</small></div>
+      <div class="arrow">➜</div>
+      <div class="slot new" style="--rc:var(--legendary)"><small>NEW</small><img src="/img/forgemaster/items/${next.id}.webp" alt="" /><b>${next.name}</b><small>${next.age}</small></div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="verdict">EQUIP IT!</div>
+    <div class="winbar"><i class="a" style="--w:24%">24%</i><i class="d" style="--w:6%"></i><i class="b" style="--w:70%">70%</i></div>
+    <div class="legend"><span>Current build</span><span>With ${next.name}</span></div>
+    <div class="delta">
+      <div class="up" style="--d:.5s"><span>Damage</span><span>Example</span><em>▲ +18%</em></div>
+      <div class="up" style="--d:.62s"><span>Power</span><span>Example</span><em>▲ +9%</em></div>
+      <div class="down" style="--d:.74s"><span>Attack speed</span><span>Example</span><em>▼ −4%</em></div>
+    </div>
+    <a class="btn green equip" href="#">EQUIP ${next.name.toUpperCase()}</a>
+  </div>`;
+</script>
+</body>
+</html>

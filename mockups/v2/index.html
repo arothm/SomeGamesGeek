@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redesign mockups v2</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, "Segoe UI", sans-serif; background: #111; color: #eee; padding: clamp(16px, 4vw, 48px); }
+  h1 { margin: 0 0 6px; font-size: clamp(1.4rem, 4vw, 2rem); }
+  p { margin: 0 0 24px; color: #aaa; max-width: 70ch; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+  a { display: block; padding: 20px; border-radius: 10px; color: inherit; text-decoration: none; border: 1px solid #333; transition: transform .2s, border-color .2s; }
+  a:hover { transform: translateY(-3px); border-color: #888; }
+  a b { display: block; font-size: 1.15rem; margin-bottom: 4px; }
+  a span { color: #bbb; font-size: .9rem; }
+  .aoe3 { background: linear-gradient(160deg, #3b2814, #120a04); } .aoe3 b { color: #fcdd94; }
+  .aoe4 { background: linear-gradient(160deg, #0b3b55, #050713); } .aoe4 b { color: #FFDB88; }
+  .wr { background: linear-gradient(160deg, #0a1428, #010a13); } .wr b { color: #c8aa6e; }
+  .fm { background: linear-gradient(160deg, #e9dcb8, #c9b68a); color: #26262e; } .fm span { color: #4b4d5a; }
+  ul { color: #aaa; font-size: .92rem; margin: 28px 0 0; padding-left: 20px; max-width: 80ch; }
+  @media (prefers-reduced-motion: reduce) { a { transition: none; } }
+</style>
+</head>
+<body>
+  <h1>Redesign mockups, version 2</h1>
+  <p>Each game is styled after its own in-game menus. Every mockup has three pages: a home page, a list page and a detail page. All facts come from the site's real data. Try them at any window size.</p>
+  <div class="grid">
+    <a class="aoe3" href="aoe3de.html"><b>Age of Empires III: DE</b><span>Carved wood, gold-rimmed leather buttons, trapezoid tabs, Home City cards</span></a>
+    <a class="aoe4" href="aoe4.html"><b>Age of Empires IV</b><span>Navy panels, gold hairlines, Roman-numeral age diamonds, landmark timeline</span></a>
+    <a class="wr" href="wildrift.html"><b>Wild Rift</b><span>Hextech gold frames, loading-screen cards, tier list, phone tab bar</span></a>
+    <a class="fm" href="forgemaster.html"><b>Forge Master</b><span>Outlined white panels, red ribbons, chunky buttons, ages track, equipment screen</span></a>
+  </div>
+  <ul>
+    <li>Colours for both Age of Empires games come from the games' own interface files.</li>
+    <li>Animations switch off when the device asks for reduced motion.</li>
+    <li>Buttons that lead to pages outside these mockups show a short "Not part of this mockup" note.</li>
+  </ul>
+</body>
+</html>

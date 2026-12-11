@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mockup · Wild Rift</title>
+<script src="/mockups/data.js"></script>
+<style>
+/* Wild Rift: a bright mobile arena. Electric azure, gold rims, light streaks, quick snappy motion. */
+:root {
+  --deep: #051231; --deep-2: #0a1d4a; --blue: #1a8cff; --azure: #29b6ff; --cyan: #6fe7ff;
+  --gold: #f2c14e; --gold-2: #ffe18a; --gold-3: #b8862b; --text: #eef6ff; --muted: #9fb6d6;
+  --pink: #ff4f8b; --green: #3ee08f; --display: 'Bahnschrift', 'DIN Alternate', 'Arial Narrow', sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; color: var(--text); background: var(--deep); overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+.mock-tag { position: fixed; z-index: 99; right: 12px; bottom: 12px; font: 600 11px/1 system-ui; letter-spacing: .1em; text-transform: uppercase; background: #000a; border: 1px solid #fff3; padding: 6px 9px; border-radius: 6px; color: #fff; }
+.bg { position: fixed; inset: 0; z-index: -1; background:
+  radial-gradient(1000px 600px at 75% -10%, #1f6dff66, transparent 60%),
+  radial-gradient(800px 600px at -10% 40%, #00c2ff33, transparent 60%),
+  linear-gradient(180deg, #061640, #040d27 60%, #030a1f); }
+.bg::before { content: ''; position: absolute; inset: 0; opacity: .08;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='48'%3E%3Cpath d='M14 0 L42 0 L56 24 L42 48 L14 48 L0 24 Z' fill='none' stroke='%236fe7ff'/%3E%3C/svg%3E"); }
+
+header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 24px; padding: 12px 28px; background: #051231d9; backdrop-filter: blur(10px);
+  border-bottom: 1px solid #29b6ff44; box-shadow: 0 1px 0 #6fe7ff22, 0 10px 30px #0006; }
+.brand { display: flex; align-items: center; gap: 10px; font: 800 21px var(--display); letter-spacing: .04em; text-transform: uppercase; font-style: italic; }
+.brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 16px #29b6ff88; }
+.brand b { color: var(--gold); }
+nav { position: relative; display: flex; gap: 2px; padding: 4px; background: #ffffff0d; border-radius: 999px; }
+nav a { position: relative; z-index: 1; padding: 8px 16px; border-radius: 999px; font: 700 13px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); transition: color .25s; }
+nav a.on { color: var(--deep); }
+nav .pill { position: absolute; z-index: 0; top: 4px; bottom: 4px; border-radius: 999px; background: linear-gradient(90deg, var(--cyan), var(--azure)); box-shadow: 0 0 18px #29b6ffaa; transition: left .35s cubic-bezier(.2,.9,.3,1.2), width .35s cubic-bezier(.2,.9,.3,1.2); }
+.cta { margin-left: auto; padding: 10px 20px; font: 800 13px var(--display); letter-spacing: .1em; text-transform: uppercase; color: #1d1302;
+  background: linear-gradient(180deg, var(--gold-2), var(--gold)); clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); position: relative; overflow: hidden; }
+.cta::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, #fff9 50%, transparent 70%); transform: translateX(-100%); animation: sweep 2.8s ease-in-out infinite; }
+@keyframes sweep { 60%, 100% { transform: translateX(100%); } }
+
+/* Hero: light streaks, hextech ring, a fanned hand of champion cards that follows the mouse */
+.hero { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 20px; padding: 50px 6vw 40px; min-height: 500px; overflow: hidden; }
+#streaks { position: absolute; inset: 0; pointer-events: none; }
+.streak { position: absolute; height: 2px; width: 40vw; background: linear-gradient(90deg, transparent, #bff4ff, transparent); transform: rotate(-24deg); opacity: 0; animation: streak 3.6s ease-in infinite; animation-delay: var(--d); top: var(--y); left: -40vw; filter: drop-shadow(0 0 6px #6fe7ff); }
+@keyframes streak { 0% { opacity: 0; transform: translate(0, 0) rotate(-24deg); } 10% { opacity: 1; } 60%, 100% { opacity: 0; transform: translate(150vw, -60vh) rotate(-24deg); } }
+.eyebrow { display: inline-flex; gap: 8px; align-items: center; font: 700 12px var(--display); letter-spacing: .25em; text-transform: uppercase; color: var(--cyan); }
+.eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); animation: blink 1.4s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: .3; } }
+h1 { font: 800 clamp(40px, 6vw, 76px)/.95 var(--display); font-style: italic; text-transform: uppercase; margin: 14px 0; letter-spacing: .01em; }
+h1 span { display: block; background: linear-gradient(180deg, #fff, var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 22px #29b6ff88); }
+h1 em { font-style: italic; background: linear-gradient(180deg, var(--gold-2), var(--gold) 60%, var(--gold-3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p { color: #c7d8ee; font-size: 17px; line-height: 1.5; max-width: 480px; }
+.chips { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+.chips span { padding: 8px 14px; border-radius: 10px; background: #ffffff10; border: 1px solid #29b6ff44; font: 700 14px var(--display); }
+.chips b { color: var(--gold); font-size: 18px; margin-right: 6px; }
+.stage { position: relative; height: 420px; perspective: 900px; }
+.ring { position: absolute; left: 50%; top: 50%; width: 420px; height: 420px; transform: translate(-50%, -50%); }
+.ring circle { transform-origin: 50% 50%; }
+.r1 { animation: spin 18s linear infinite; } .r2 { animation: spin 26s linear infinite reverse; } .r3 { animation: spin 9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.hand { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .2s ease-out; }
+.card { position: absolute; left: 50%; top: 50%; width: 170px; height: 300px; margin: -150px 0 0 -85px; border-radius: 14px; overflow: hidden;
+  border: 2px solid var(--gold); box-shadow: 0 20px 40px #000a, 0 0 0 1px #000, 0 0 30px #29b6ff44; background: #0a1d4a;
+  transform: rotate(var(--r)) translateX(var(--x)) translateY(30px); opacity: 0; animation: deal .8s cubic-bezier(.2,.9,.3,1.3) forwards; animation-delay: var(--d); }
+.card img { width: 100%; height: 100%; object-fit: cover; }
+.card::after { content: attr(data-name); position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 12px 10px; font: 800 18px var(--display); text-transform: uppercase; font-style: italic;
+  background: linear-gradient(transparent, #051231ee); }
+@keyframes deal { to { opacity: 1; transform: rotate(var(--r)) translateX(var(--x)) translateY(0); } }
+
+main { max-width: 1240px; margin: 0 auto; padding: 10px 28px 80px; }
+h2 { display: flex; align-items: center; gap: 12px; font: 800 26px var(--display); font-style: italic; text-transform: uppercase; letter-spacing: .03em; margin: 46px 0 18px; }
+h2::before { content: ''; width: 6px; height: 26px; background: linear-gradient(var(--cyan), var(--blue)); transform: skewX(-15deg); box-shadow: 0 0 12px var(--azure); }
+h2 small { margin-left: auto; font: 600 12px system-ui; letter-spacing: .1em; color: var(--muted); font-style: normal; }
+
+/* Tier list */
+.tiers { display: flex; flex-direction: column; gap: 8px; }
+.tier { display: grid; grid-template-columns: 78px 1fr; align-items: stretch; background: #ffffff08; border: 1px solid #ffffff12; border-radius: 10px; overflow: hidden; }
+.badge { display: grid; place-items: center; font: 900 30px var(--display); font-style: italic; color: #071029; background: var(--tc); position: relative; overflow: hidden; }
+.badge::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, #fff8 50%, transparent 70%); animation: sweep 3.5s ease-in-out infinite; animation-delay: var(--d); transform: translateX(-100%); }
+.tier .row { display: flex; gap: 10px; padding: 10px; flex-wrap: wrap; }
+.champ { position: relative; width: 70px; text-align: center; cursor: pointer; opacity: 0; transform: scale(.6); animation: pop .5s cubic-bezier(.2,.9,.3,1.6) forwards; animation-delay: var(--d); }
+@keyframes pop { to { opacity: 1; transform: none; } }
+.champ img { width: 64px; height: 64px; border-radius: 12px; border: 2px solid #29b6ff66; transition: transform .2s, border-color .2s, box-shadow .2s; }
+.champ:hover img { transform: translateY(-4px) scale(1.1); border-color: var(--gold); box-shadow: 0 0 18px #f2c14e88; }
+.champ span { display: block; font: 700 12px var(--display); margin-top: 4px; }
+.champ small { display: block; font-size: 11px; color: var(--green); }
+
+/* Champion carousel */
+.rail { display: flex; gap: 16px; overflow-x: auto; padding: 6px 4px 18px; scroll-snap-type: x mandatory; }
+.rail::-webkit-scrollbar { height: 6px; } .rail::-webkit-scrollbar-thumb { background: #29b6ff55; border-radius: 3px; }
+.big { position: relative; flex: 0 0 200px; height: 340px; border-radius: 16px; scroll-snap-align: start; cursor: pointer; padding: 2px; isolation: isolate; overflow: hidden; }
+.big::before { content: ''; position: absolute; inset: -50%; z-index: -1; background: conic-gradient(from 0deg, var(--gold), transparent 25%, var(--cyan) 50%, transparent 75%, var(--gold)); animation: spin 4s linear infinite; opacity: .25; transition: opacity .3s; }
+.big:hover::before { opacity: 1; }
+.big .in { position: relative; height: 100%; border-radius: 14px; overflow: hidden; background: #0a1d4a; }
+.big img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.big:hover img { transform: scale(1.08); }
+.big .info { position: absolute; left: 0; right: 0; bottom: 0; padding: 50px 14px 14px; background: linear-gradient(transparent, #051231f2 55%); }
+.big h3 { margin: 0; font: 800 22px var(--display); font-style: italic; text-transform: uppercase; }
+.big p { margin: 2px 0 8px; font-size: 12px; color: var(--muted); }
+.bars { display: grid; grid-template-columns: auto 1fr; gap: 3px 8px; font: 600 10px system-ui; color: var(--muted); align-items: center; text-transform: uppercase; letter-spacing: .05em; }
+.bars i { height: 5px; border-radius: 3px; background: #ffffff1a; overflow: hidden; }
+.bars i b { display: block; height: 100%; width: var(--v); background: linear-gradient(90deg, var(--azure), var(--cyan)); transform-origin: left; transform: scaleX(0); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.big:hover .bars i b, .rail.seen .bars i b { transform: scaleX(1); }
+
+/* Matchup */
+.duel { display: grid; grid-template-columns: 1fr 220px 1fr; gap: 20px; align-items: center; padding: 26px; border-radius: 18px; border: 1px solid #29b6ff44;
+  background: radial-gradient(500px 220px at 50% 50%, #1a8cff33, transparent), #ffffff06; }
+.fighter { display: flex; align-items: center; gap: 14px; }
+.fighter.r { flex-direction: row-reverse; text-align: right; }
+.fighter img { width: 96px; height: 96px; border-radius: 18px; border: 3px solid var(--azure); box-shadow: 0 0 24px #29b6ff66; animation: float 3s ease-in-out infinite; }
+.fighter.r img { border-color: var(--pink); box-shadow: 0 0 24px #ff4f8b66; animation-delay: -1.5s; }
+@keyframes float { 50% { transform: translateY(-6px); } }
+.fighter h3 { margin: 0; font: 800 24px var(--display); font-style: italic; text-transform: uppercase; }
+.fighter span { color: var(--muted); font-size: 13px; }
+.gauge { position: relative; width: 200px; height: 200px; margin: 0 auto; }
+.gauge svg { transform: rotate(-90deg); }
+.gauge .arc { stroke-dasharray: 534; stroke-dashoffset: 534; animation: arc 1.8s cubic-bezier(.2,.8,.2,1) forwards .3s; }
+@keyframes arc { to { stroke-dashoffset: var(--off); } }
+.gauge .val { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+.gauge strong { font: 900 42px var(--display); font-style: italic; display: block; color: var(--gold-2); text-shadow: 0 0 18px #f2c14e88; }
+.gauge small { color: var(--muted); font: 600 11px system-ui; letter-spacing: .12em; text-transform: uppercase; }
+
+@media (max-width: 860px) {
+  header { flex-wrap: wrap; gap: 10px; padding: 10px 14px; } .cta { margin-left: 0; } nav { overflow-x: auto; max-width: 100%; }
+  .hero { grid-template-columns: 1fr; padding-top: 24px; } .stage { height: 360px; } .ring { width: 320px; height: 320px; }
+  .card { width: 130px; height: 230px; margin: -115px 0 0 -65px; }
+  .duel { grid-template-columns: 1fr; } .fighter.r { flex-direction: row; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<span class="mock-tag">Mockup · not live</span>
+<header>
+  <a class="brand" href="#"><img src="/img/marks/wildrift.webp" alt="" /> SomeGames<b>Geek</b></a>
+  <nav id="nav"><span class="pill"></span><a class="on" href="#">Overview</a><a href="#">Champions</a><a href="#">Items</a><a href="#">Runes</a><a href="#">Counters</a></nav>
+  <a class="cta" href="#duel">Matchups</a>
+</header>
+
+<section class="hero">
+  <div id="streaks"></div>
+  <div>
+    <div class="eyebrow"><i></i><span id="patch"></span></div>
+    <h1><span>Own your lane.</span><em>Win the Rift.</em></h1>
+    <p>Tier lists, builds, counters and lane matchups for every champion, refreshed each patch.</p>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="stage" id="stage">
+    <svg class="ring" viewBox="0 0 420 420" aria-hidden="true">
+      <circle class="r1" cx="210" cy="210" r="200" fill="none" stroke="#29b6ff66" stroke-width="2" stroke-dasharray="40 14" />
+      <circle class="r2" cx="210" cy="210" r="176" fill="none" stroke="#f2c14e77" stroke-width="1.5" stroke-dasharray="4 10" />
+      <circle class="r3" cx="210" cy="210" r="150" fill="none" stroke="#6fe7ff55" stroke-width="6" stroke-dasharray="90 380" stroke-linecap="round" />
+    </svg>
+    <div class="hand" id="hand"></div>
+  </div>
+</section>
+
+<main>
+  <h2>Tier list <small id="tier-note"></small></h2>
+  <div class="tiers" id="tiers"></div>
+  <h2>Champions</h2>
+  <div class="rail" id="rail"></div>
+  <h2 id="duel">Lane matchup</h2>
+  <div class="duel" id="duel-box"></div>
+</main>
+
+<script>
+const W = window.MOCK.wildrift, N = window.MOCK.counts.wildrift;
+document.getElementById('patch').textContent = `Patch ${W.patch} · live`;
+document.getElementById('tier-note').textContent = `Diamond+ · patch ${W.patch}`;
+document.getElementById('chips').innerHTML = `<span><b>${N.champions}</b>Champions</span><span><b>${N.items}</b>Items</span>`;
+document.getElementById('streaks').innerHTML = Array.from({ length: 7 }, (_, i) => `<span class="streak" style="--d:${(i * .55).toFixed(2)}s; --y:${40 + i * 70}px"></span>`).join('');
+const hand = W.champions.slice(0, 5);
+document.getElementById('hand').innerHTML = hand.map((c, i) => `<div class="card" data-name="${c.name}" style="--r:${(i - 2) * 9}deg; --x:${(i - 2) * 70}px; --d:${.2 + i * .12}s"><img src="${c.splash}" alt="" /></div>`).join('');
+const stage = document.getElementById('stage'), handEl = document.getElementById('hand');
+stage.addEventListener('pointermove', (e) => { const r = stage.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; handEl.style.transform = `rotateY(${x * 18}deg) rotateX(${-y * 14}deg)`; });
+stage.addEventListener('pointerleave', () => { handEl.style.transform = ''; });
+const order = ['S+', 'S', 'A', 'B'], colours = { 'S+': 'linear-gradient(135deg,#ffe18a,#f2a93b)', S: 'linear-gradient(135deg,#ff8db3,#ff4f8b)', A: 'linear-gradient(135deg,#8ff0ff,#29b6ff)', B: 'linear-gradient(135deg,#a6f5c8,#3ee08f)' };
+let k = 0;
+document.getElementById('tiers').innerHTML = order.map((t, ti) => {
+  const list = W.champions.filter((c) => c.tier?.tier === t);
+  return `<div class="tier"><div class="badge" style="--tc:${colours[t]}; --d:${ti * .4}s">${t}</div><div class="row">${list.map((c) => `
+    <div class="champ" style="--d:${(k++) * 60}ms" title="${c.tier.lane}"><img src="${c.icon}" alt="" /><span>${c.name}</span><small>${c.tier.win.toFixed(1)}%</small></div>`).join('') || '<span style="color:#9fb6d6;padding:20px">—</span>'}</div></div>`;
+}).join('');
+document.getElementById('rail').innerHTML = W.champions.map((c) => `
+  <div class="big"><div class="in"><img src="${c.splash}" alt="" loading="lazy" />
+    <div class="info"><h3>${c.name}</h3><p>${c.title} · ${c.classes.join(' / ')}</p>
+      <div class="bars">${['damage', 'toughness', 'utility', 'difficulty'].map((s) => `<span>${s}</span><i><b style="--v:${(c.ratings[s] / 3) * 100}%"></b></i>`).join('')}</div></div></div></div>`).join('');
+const [a, b] = [W.champions[0], W.champions[2]];
+const pct = 54.2; // example value for the mockup
+document.getElementById('duel-box').innerHTML = `
+  <div class="fighter"><img src="${a.icon}" alt="" /><div><h3>${a.name}</h3><span>${a.tier?.lane ?? ''}</span></div></div>
+  <div class="gauge"><svg width="200" height="200" viewBox="0 0 200 200"><circle cx="100" cy="100" r="85" fill="none" stroke="#ffffff14" stroke-width="14" />
+    <circle class="arc" cx="100" cy="100" r="85" fill="none" stroke="url(#g)" stroke-width="14" stroke-linecap="round" style="--off:${534 * (1 - pct / 100)}" />
+    <defs><linearGradient id="g"><stop offset="0" stop-color="#6fe7ff" /><stop offset="1" stop-color="#f2c14e" /></linearGradient></defs></svg>
+    <div class="val"><div><strong>${pct}%</strong><small>${a.name} win rate<br>(example)</small></div></div></div>
+  <div class="fighter r"><img src="${b.icon}" alt="" /><div><h3>${b.name}</h3><span>${b.tier?.lane ?? ''}</span></div></div>`;
+const nav = document.getElementById('nav'), pill = nav.querySelector('.pill');
+const place = (a) => { pill.style.left = a.offsetLeft + 'px'; pill.style.width = a.offsetWidth + 'px'; nav.querySelectorAll('a').forEach((x) => x.classList.toggle('on', x === a)); };
+nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); place(a); }));
+requestAnimationFrame(() => place(nav.querySelector('a.on')));
+new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add('seen')), { threshold: .6 }).observe(document.getElementById('rail'));
+</script>
+</body>
+</html>

@@ -16,7 +16,8 @@ export default function Layout({ children }: { children: ReactNode }) {
   const own = gameForPath(pathname);
   // Site-wide pages like the account page keep the look and menu of the game you came from.
   const game = own ?? (SITE_PAGES.has(pathname) ? defaultGame() : undefined);
-  const theme = game?.id ?? 'base';
+  const landing = pathname === '/';
+  const theme = game?.id ?? (landing ? 'landing' : 'base');
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -32,11 +33,17 @@ export default function Layout({ children }: { children: ReactNode }) {
     <div className={`app theme-${theme}`}>
       <header className="topbar">
         <div className="topbar-in">
-          <Link to={game ? `/${game.id}` : '/'} className="brand">
-            {game ? <GameMark game={game} className="brand-mark" /> : <span className="brand-mark">◈</span>}
-            <span className="brand-text">SomeGames<span className="accent">Geek</span></span>
+          <Link to="/" className="brand" aria-label="SomeGamesGeek: all games">
+            {game ? (
+              <>
+                <GameMark game={game} className="brand-mark" />
+                <span className="brand-text">SomeGames<span className="accent">Geek</span></span>
+              </>
+            ) : (
+              <img className="brand-logo" src="/brand/logo.svg" alt="SomeGamesGeek" width={212} height={32} />
+            )}
           </Link>
-          <GameSwitcher current={game} />
+          {!landing && <GameSwitcher current={game} />}
           {game && (
             <nav className="mainnav" aria-label={game.title}>
               {game.nav.map((n) => (
