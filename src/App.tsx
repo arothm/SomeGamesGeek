@@ -18,13 +18,15 @@ const A4Civ = lazy(() => aoe4().then((m) => ({ default: m.CivPage })));
 const A4Units = lazy(() => aoe4().then((m) => ({ default: m.UnitsList })));
 const A4Unit = lazy(() => aoe4().then((m) => ({ default: m.UnitPage })));
 const A4Matchup = lazy(() => aoe4().then((m) => ({ default: m.Matchup })));
-const WrHub = lazy(() => import('./games/wildrift/pages/Hub'));
-const WrChampions = lazy(() => import('./games/wildrift/pages/ChampionList'));
-const WrChampion = lazy(() => import('./games/wildrift/pages/ChampionPage'));
-const WrItems = lazy(() => import('./games/wildrift/pages/ItemsPage'));
-const WrRunes = lazy(() => import('./games/wildrift/pages/RunesPage'));
-const WrMatchup = lazy(() => import('./games/wildrift/pages/MatchupPage'));
-const WrCounters = lazy(() => import('./games/wildrift/pages/CountersPage'));
+const wildrift = () => import('./games/wildrift/pages');
+const WrHub = lazy(() => wildrift().then((m) => ({ default: m.Hub })));
+const WrChampions = lazy(() => wildrift().then((m) => ({ default: m.Champions })));
+const WrChampion = lazy(() => wildrift().then((m) => ({ default: m.ChampionPage })));
+const WrItems = lazy(() => wildrift().then((m) => ({ default: m.Items })));
+const WrRunes = lazy(() => wildrift().then((m) => ({ default: m.Runes })));
+const WrCounters = lazy(() => wildrift().then((m) => ({ default: m.Counters })));
+const WrMatchup = lazy(() => import('./games/wildrift/matchup').then((m) => ({ default: m.MatchupPage })));
+const WrNotFound = lazy(() => wildrift().then((m) => ({ default: m.NotFound })));
 const FmHub = lazy(() => import('./games/forgemaster/pages/Hub'));
 const FmItems = lazy(() => import('./games/forgemaster/pages/ItemsPage'));
 const FmPets = lazy(() => import('./games/forgemaster/pages/PetsPage'));
@@ -65,6 +67,7 @@ export default function App() {
           <Route path="/wildrift/runes" element={<WrRunes />} />
           <Route path="/wildrift/1v1" element={<WrMatchup />} />
           <Route path="/wildrift/counters" element={<WrCounters />} />
+          <Route path="/wildrift/*" element={<WrNotFound />} />
           <Route path="/forgemaster" element={<FmHub />} />
           <Route path="/forgemaster/items" element={<FmItems />} />
           <Route path="/forgemaster/pets" element={<FmPets />} />

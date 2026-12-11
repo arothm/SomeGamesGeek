@@ -1,0 +1,438 @@
+/* Shared pieces of the Wild Rift v3 mockup. Data and engines come straight from the site (src/games/wildrift). */
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode, type RefObject } from 'react';
+import { flushSync } from 'react-dom';
+import { Link } from 'react-router-dom';
+import Img from '../../src/components/Img';
+import { champions, POSITIONS } from '../../src/games/wildrift/data';
+import type { Champion, Item, Position, Rune, Spell } from '../../src/games/wildrift/types';
+import { mountCore, mountSeam, reducedMotion, webglAvailable, type CoreHandle } from './scenes';
+
+export { Img };
+export const fmt = (n: number) => n.toLocaleString('en-US');
+export const pct = (v: number | null | undefined, d = 1) => (v == null ? '—' : `${v.toFixed(d)}%`);
+/** The engines build links for the live site (/wildrift/...); the mockup's router has no prefix. */
+export const href = (p: string) => p.replace(/^\/wildrift/, '') || '/';
+export const laneLabel = (p: Position) => POSITIONS.find((x) => x.id === p)?.label ?? p;
+export const laneShort = (p: Position) => POSITIONS.find((x) => x.id === p)?.short ?? p;
+
+/** Runs a state change inside a view transition where the browser has them, so lists glide into their new order. */
+export function vt(fn: () => void) {
+  const d = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+  if (d.startViewTransition && !reducedMotion()) d.startViewTransition(() => flushSync(fn));
+  else fn();
+}
+
+/* ---------- lanes ---------- */
+
+/** Each lane's accent: the hero's crystal, the minimap and the lane chips take it. */
+export const LANE_COLOR: Record<Position, string> = {
+  'Baron lane': '#a98bff', Jungle: '#5ee69a', Mid: '#0ac8b9', 'Dragon lane': '#ff9b4a', Support: '#f0d36e',
+};
+
+/** A small map square with the lane drawn bright: the usual way MOBAs mark positions. */
+export function LaneGlyph({ lane, size = 18 }: { lane: Position; size?: number }) {
+  const on = { stroke: 'currentColor', strokeWidth: 2.6, fill: 'none', strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
+  const off = { stroke: 'currentColor', strokeWidth: 1.2, fill: 'none', opacity: 0.32 };
+  return (
+    <svg className="lane-glyph" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="2" {...off} />
+      {lane === 'Baron lane' && <path d="M4 20V4h16" {...on} />}
+      {lane === 'Mid' && <path d="M5 19 19 5" {...on} />}
+      {lane === 'Dragon lane' && <path d="M4 20h16V4" {...on} />}
+      {lane === 'Jungle' && <><path d="M8 7l4 3-4 3z" fill="currentColor" stroke="none" /><path d="M16 11l-4 3 4 3z" fill="currentColor" stroke="none" /></>}
+      {lane === 'Support' && <path d="M12 6l5 2v4c0 3-2.2 5.2-5 6-2.8-.8-5-3-5-6V8z" fill="currentColor" stroke="none" />}
+    </svg>
+  );
+}
+
+/**
+ * The lane picker on the overview: a small Rift drawn in SVG. Three lanes run between the bases, the river crosses
+ * the middle and the jungle fills the space between. The chosen lane glows and its minions march.
+ */
+export function Minimap({ value, onChange }: { value: Position; onChange: (p: Position) => void }) {
+  const lanes: { id: Position; d: string; label: [number, number] }[] = [
+    { id: 'Baron lane', d: 'M40 262V52q0-12 12-12h210', label: [62, 64] },
+    { id: 'Mid', d: 'M52 248 248 52', label: [150, 136] },
+    { id: 'Dragon lane', d: 'M52 260h196q12 0 12-12V38', label: [238, 238] },
+  ];
+  const active = (p: Position) => value === p || (value === 'Support' && p === 'Dragon lane');
+  const pick = (p: Position) => () => onChange(p);
+  const key = (p: Position) => (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onChange(p); } };
+  return (
+    <svg className="minimap" viewBox="0 0 300 300" role="group" aria-label="Choose a lane on the map" style={{ '--lane': LANE_COLOR[value] } as CSSProperties}>
+      <defs>
+        <linearGradient id="mm-river" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#0ac8b9" stopOpacity=".05" /><stop offset=".5" stopColor="#0ac8b9" stopOpacity=".28" /><stop offset="1" stopColor="#0ac8b9" stopOpacity=".05" />
+        </linearGradient>
+        <radialGradient id="mm-blue"><stop offset="0" stopColor="#3aa0ff" /><stop offset="1" stopColor="#3aa0ff" stopOpacity="0" /></radialGradient>
+        <radialGradient id="mm-red"><stop offset="0" stopColor="#ff4e5b" /><stop offset="1" stopColor="#ff4e5b" stopOpacity="0" /></radialGradient>
+      </defs>
+      <rect x="8" y="8" width="284" height="284" rx="14" className="mm-ground" />
+      <path d="M30 120 120 30M180 270 270 180" className="mm-edge" />
+      <path d="M96 96 204 204" className="mm-river" stroke="url(#mm-river)" />
+      {/* the jungle, between the lanes on both sides of the river */}
+      <g className={`mm-jungle ${value === 'Jungle' ? 'on' : ''}`} onClick={pick('Jungle')} onKeyDown={key('Jungle')} tabIndex={0} role="button" aria-pressed={value === 'Jungle'} aria-label="Jungle">
+        <path d="M56 84v134l66-67z" /><path d="M84 56h134l-67 66z" />
+        <path d="M244 82v134l-66-67z" /><path d="M82 244h134l-67-66z" />
+      </g>
+      <circle cx="44" cy="256" r="26" fill="url(#mm-blue)" opacity=".7" />
+      <circle cx="256" cy="44" r="26" fill="url(#mm-red)" opacity=".7" />
+      {lanes.map((l) => (
+        <g key={l.id} className={`mm-lane ${active(l.id) ? 'on' : ''}`} onClick={pick(l.id)} onKeyDown={key(l.id)} tabIndex={0} role="button" aria-pressed={value === l.id} aria-label={laneLabel(l.id)}>
+          <path d={l.d} className="mm-hit" />
+          <path d={l.d} className="mm-road" />
+          <path d={l.d} className="mm-flow" />
+        </g>
+      ))}
+      <path d="M44 244l8-14 8 14z" className="mm-nexus blue" transform="translate(-8 4)" />
+      <path d="M252 46l8-14 8 14z" className="mm-nexus red" transform="translate(-8 0)" />
+      <g className={`mm-support ${value === 'Support' ? 'on' : ''}`} onClick={pick('Support')} onKeyDown={key('Support')} tabIndex={0} role="button" aria-pressed={value === 'Support'} aria-label="Support">
+        <circle cx="206" cy="232" r="17" className="mm-pin" />
+        <path d="M206 222l8 3v6c0 5-3.5 8.3-8 9.6-4.5-1.3-8-4.6-8-9.6v-6z" />
+      </g>
+      <text x="58" y="24" className={`mm-label ${value === 'Baron lane' ? 'on' : ''}`}>BARON</text>
+      <text x="150" y="160" className={`mm-label ${value === 'Mid' ? 'on' : ''}`} transform="rotate(-45 150 160)" textAnchor="middle">MID</text>
+      <text x="282" y="290" className={`mm-label ${value === 'Dragon lane' ? 'on' : ''}`} textAnchor="end">DRAGON</text>
+      <text x="112" y="104" className={`mm-label ${value === 'Jungle' ? 'on' : ''}`} textAnchor="middle">JUNGLE</text>
+      <text x="206" y="210" className={`mm-label ${value === 'Support' ? 'on' : ''}`} textAnchor="middle">SUPPORT</text>
+    </svg>
+  );
+}
+
+/* ---------- headings ---------- */
+
+/** A section title with a hextech diamond and a teal line that draws in. */
+export function Orn({ children, as: Tag = 'h2', id, aside }: { children: ReactNode; as?: 'h2' | 'h3'; id?: string; aside?: ReactNode }) {
+  return (
+    <div className="orn" data-rv>
+      <Tag id={id}><i aria-hidden="true" />{children}</Tag>
+      {aside && <span className="orn-aside">{aside}</span>}
+    </div>
+  );
+}
+
+export function PageHead({ eyebrow, title, lead, children }: { eyebrow: ReactNode; title: ReactNode; lead?: ReactNode; children?: ReactNode }) {
+  return (
+    <header className="ph wrap">
+      <p className="eyebrow">{eyebrow}</p>
+      <h1 className="ph-title"><SplitTitle text={title} /></h1>
+      {lead && <p className="lead">{lead}</p>}
+      {children}
+    </header>
+  );
+}
+
+/** Titles slide in letter by letter. */
+export function SplitTitle({ text }: { text: ReactNode }) {
+  if (typeof text !== 'string') return <>{text}</>;
+  let n = 0;
+  return (
+    <span className="split" aria-label={text}>
+      {text.split(' ').map((w, wi, all) => (
+        <Fragment key={wi}>
+          <span className="split-w" aria-hidden="true">
+            {[...w].map((ch, ci) => <span key={ci} className="split-c" style={{ '--c': n++ } as CSSProperties}>{ch}</span>)}
+          </span>
+          {wi < all.length - 1 ? ' ' : null}
+        </Fragment>
+      ))}
+    </span>
+  );
+}
+
+/* ---------- numbers ---------- */
+
+export function CountUp({ to, dur = 1300, decimals = 0 }: { to: number; dur?: number; decimals?: number }) {
+  const [v, setV] = useState(reducedMotion() ? to : 0);
+  const el = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (reducedMotion()) { setV(to); return; }
+    let raf = 0;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now();
+      const tick = (t: number) => {
+        const p = Math.min(1, Math.max(0, t - t0) / dur); // the first frame can be stamped before t0
+        setV(to * (1 - Math.pow(1 - p, 4)));
+        if (p < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    });
+    if (el.current) io.observe(el.current);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+  }, [to, dur]);
+  return <span ref={el} className="num">{decimals ? v.toFixed(decimals) : fmt(Math.round(v))}</span>;
+}
+
+/* ---------- motion helpers ---------- */
+
+/** Anything marked data-rv fades up when it scrolls into view. */
+export function useReveal(root: RefObject<HTMLElement | null>, key: string) {
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    if (reducedMotion() || !('IntersectionObserver' in window)) { el.querySelectorAll('[data-rv]').forEach((e) => e.classList.add('in')); return; }
+    const io = new IntersectionObserver((es) => {
+      for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    // Kept per run: React runs effects twice in development, and a mark on the element would stop the second run.
+    const seen = new WeakSet<Element>();
+    const scan = () => el.querySelectorAll('[data-rv]:not(.in)').forEach((e) => { if (seen.has(e)) return; seen.add(e); io.observe(e); });
+    scan();
+    let raf = 0;
+    const mo = new MutationObserver(() => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; scan(); }); });
+    mo.observe(el, { childList: true, subtree: true });
+    return () => { io.disconnect(); mo.disconnect(); cancelAnimationFrame(raf); };
+  }, [root, key]);
+}
+
+/** Cards light up where the pointer is (--mx/--my) and tilt toward it (--rx/--ry). */
+export function usePointerFx() {
+  useEffect(() => {
+    if (reducedMotion() || !matchMedia('(hover: hover)').matches) return;
+    let cur: HTMLElement | null = null;
+    const move = (e: PointerEvent) => {
+      const el = (e.target as HTMLElement | null)?.closest?.('.spot, .tilt') as HTMLElement | null;
+      if (cur && cur !== el) { cur.style.removeProperty('--rx'); cur.style.removeProperty('--ry'); }
+      cur = el;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      el.style.setProperty('--mx', `${x * 100}%`);
+      el.style.setProperty('--my', `${y * 100}%`);
+      if (el.classList.contains('tilt')) {
+        el.style.setProperty('--rx', `${(0.5 - y) * 8}deg`);
+        el.style.setProperty('--ry', `${(x - 0.5) * 10}deg`);
+      }
+    };
+    document.addEventListener('pointermove', move, { passive: true });
+    return () => document.removeEventListener('pointermove', move);
+  }, []);
+}
+
+/* ---------- segmented control with a sliding marker ---------- */
+
+export function Seg<T extends string | number>({ items, value, onChange, label, className = '' }: {
+  items: { v: T; label: ReactNode; n?: number }[]; value: T; onChange: (v: T) => void; label: string; className?: string;
+}) {
+  const box = useRef<HTMLDivElement>(null);
+  const [mark, setMark] = useState<CSSProperties>({ opacity: 0 });
+  useLayoutEffect(() => {
+    const place = () => {
+      const b = box.current?.querySelector<HTMLElement>('[aria-pressed="true"]');
+      if (!b || !box.current) { setMark({ opacity: 0 }); return; }
+      setMark({ width: b.offsetWidth, transform: `translateX(${b.offsetLeft}px)`, height: b.offsetHeight, top: b.offsetTop, opacity: 1 });
+      const s = box.current;
+      if (b.offsetLeft < s.scrollLeft || b.offsetLeft + b.offsetWidth > s.scrollLeft + s.clientWidth) s.scrollTo({ left: b.offsetLeft - 16, behavior: 'smooth' });
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    if (box.current) ro.observe(box.current);
+    return () => ro.disconnect();
+  }, [value, items.length]);
+  return (
+    <div className={`seg ${className}`} ref={box} role="group" aria-label={label}>
+      <i className="seg-mark" style={mark} aria-hidden="true" />
+      {items.map((it) => (
+        <button key={String(it.v)} type="button" aria-pressed={it.v === value} onClick={() => onChange(it.v)}>
+          {it.label}{it.n !== undefined && <small>{it.n}</small>}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** The lanes as a Seg, each with its map glyph. */
+export function LaneSeg({ value, onChange, all, lanes = POSITIONS.map((p) => p.id), className }: {
+  value: Position | ''; onChange: (p: Position | '') => void; all?: string; lanes?: Position[]; className?: string;
+}) {
+  const items: { v: Position | ''; label: ReactNode }[] = [
+    ...(all ? [{ v: '' as const, label: all }] : []),
+    ...lanes.map((p) => ({ v: p, label: <><LaneGlyph lane={p} size={16} /><span>{laneShort(p)}</span></> })),
+  ];
+  return <Seg items={items} value={value} onChange={onChange} label="Lane" className={`lane-seg ${className ?? ''}`} />;
+}
+
+/* ---------- badges ---------- */
+
+/** The tier letter (S+ … D) in a small hexagon, coloured by rank. */
+export function Tier({ tier, size = 'md' }: { tier: string | null | undefined; size?: 'sm' | 'md' | 'lg' }) {
+  if (!tier) return null;
+  return <span className={`tier tier-${size} t-${tier.replace('+', 'p').toLowerCase()}`} title={`Tier ${tier}`}><b>{tier}</b></span>;
+}
+
+/** Win rate with a colour cue around 50%. */
+export function Win({ v, d = 1 }: { v: number | null | undefined; d?: number }) {
+  if (v == null) return <span className="muted">—</span>;
+  return <span className={`win ${v >= 51 ? 'hi' : v <= 49 ? 'lo' : ''}`}>{v.toFixed(d)}%</span>;
+}
+
+/** The game rates champions 1 to 3 on damage, toughness, utility and difficulty. */
+export function Rating({ label, value, max = 3 }: { label: string; value: number; max?: number }) {
+  return (
+    <div className="rating">
+      <span>{label}</span>
+      <span className="rating-bar" aria-label={`${value} of ${max}`}>
+        {Array.from({ length: max }, (_, k) => <i key={k} className={k < value ? 'on' : ''} style={{ '--k': k } as CSSProperties} />)}
+      </span>
+    </div>
+  );
+}
+
+/* ---------- icons ---------- */
+
+export function ChampIcon({ c, size = 48, className = '' }: { c: Champion; size?: number; className?: string }) {
+  return <span className={`cicon ${className}`} style={{ width: size, height: size }}><Img src={c.icon} alt={c.name} size={size} /></span>;
+}
+
+const itemTip = (i: Item) =>
+  [i.name + (i.cost ? ` — ${i.cost} gold` : ''), ...i.stats.map((s) => `+${s.value}${s.percent ? '%' : ''} ${s.label}`), ...i.effects.map((e) => `${e.kind}${e.name ? ` – ${e.name}` : ''}: ${e.text}`)].join('\n');
+
+export function ItemIcon({ i, size = 40, label = false }: { i: Item; size?: number; label?: boolean }) {
+  return (
+    <Link to={`/items?item=${i.id}`} className={`iicon ${label ? 'with-label' : ''}`} title={itemTip(i)}>
+      <span className="iicon-f" style={{ width: size, height: size }}><Img src={i.icon} alt={i.name} size={size} /></span>
+      {label && <span className="iicon-l">{i.name}</span>}
+    </Link>
+  );
+}
+
+export function RuneIcon({ r, size = 36 }: { r: Rune; size?: number }) {
+  return (
+    <span className={`ricon ${r.path === 'Keystone' ? 'key' : ''}`} title={`${r.name} (${r.path})\n${r.description}`} style={{ width: size, height: size }}>
+      <Img src={r.icon} alt={r.name} size={size} />
+    </span>
+  );
+}
+
+export function SpellIcon({ s, size = 36 }: { s: Spell; size?: number }) {
+  return (
+    <span className="sicon" title={`${s.name}${s.cooldown ? ` (${s.cooldown}s)` : ''}\n${s.effect}`} style={{ width: size, height: size }}>
+      <Img src={s.icon} alt={s.name} size={size} />
+    </span>
+  );
+}
+
+/** A champion as a small link chip with a caption. */
+export function ChampChip({ c, sub, to }: { c: Champion; sub?: ReactNode; to?: string }) {
+  return (
+    <Link to={to ?? `/champions/${c.id}`} className="chip spot">
+      <ChampIcon c={c} size={36} />
+      <span><b>{c.name}</b>{sub && <small>{sub}</small>}</span>
+    </Link>
+  );
+}
+
+/** A tug-of-war bar: blue share on the left, red on the right. */
+export function FavorBar({ score, label }: { score: number; label?: string }) {
+  const p = Math.round(50 + score * 50);
+  return (
+    <span className="favor" title={label ?? `${p}% / ${100 - p}%`} style={{ '--p': `${p}%` } as CSSProperties}>
+      <i className="favor-b" /><i className="favor-r" /><i className="favor-mid" />
+    </span>
+  );
+}
+
+export function Verdict({ tone, children }: { tone: 'up' | 'down' | 'even'; children: ReactNode }) {
+  return <span className={`verdict v-${tone}`}>{children}</span>;
+}
+
+/* ---------- champion picker, in a sheet ---------- */
+
+/** Search, lane filter and a grid of portraits. */
+export function ChampGrid({ value, onPick, exclude = [], initialLane, side = 'blue' }: {
+  value?: string; onPick: (id: string) => void; exclude?: string[]; initialLane?: Position; side?: 'blue' | 'red';
+}) {
+  const [q, setQ] = useState('');
+  const [lane, setLane] = useState<Position | ''>(initialLane ?? '');
+  const list = useMemo(() => {
+    const s = q.trim().toLowerCase();
+    return champions.filter((c) => (!s || c.name.toLowerCase().includes(s)) && (!lane || c.positions.includes(lane)));
+  }, [q, lane]);
+  return (
+    <div className={`cgrid side-${side}`}>
+      <div className="cgrid-tools">
+        <input className="search" type="search" placeholder="Search champions" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search champions" autoFocus={matchMedia('(hover: hover)').matches} />
+        <LaneSeg value={lane} onChange={setLane} all="All" />
+      </div>
+      <div className="cgrid-list">
+        {list.map((c) => {
+          const off = value !== c.id && exclude.includes(c.id);
+          return (
+            <button key={c.id} type="button" className={`cpick ${value === c.id ? 'on' : ''}`} disabled={off} onClick={() => onPick(c.id)} title={c.name}>
+              <ChampIcon c={c} size={56} />
+              <span>{c.name}</span>
+            </button>
+          );
+        })}
+        {!list.length && <p className="empty">No champion matches.</p>}
+      </div>
+    </div>
+  );
+}
+
+/** A dialog that rises from the bottom on phones and sits in the middle on wider screens. */
+export function Sheet({ title, onClose, children, side }: { title: ReactNode; onClose: () => void; children: ReactNode; side?: 'blue' | 'red' }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const d = ref.current;
+    if (d && !d.open) d.showModal();
+  }, []);
+  const close = () => {
+    const d = ref.current;
+    if (!d) return onClose();
+    d.classList.add('closing');
+    setTimeout(onClose, 200);
+  };
+  return (
+    <dialog ref={ref} className={`sheet ${side ? `side-${side}` : ''}`} onCancel={(e) => { e.preventDefault(); close(); }} onClick={(e) => e.target === ref.current && close()}>
+      <div className="sheet-in">
+        <div className="sheet-hd">
+          <h2 className="sheet-t">{title}</h2>
+          <button type="button" className="x" onClick={close} aria-label="Close">×</button>
+        </div>
+        {children}
+      </div>
+    </dialog>
+  );
+}
+
+/* ---------- 3D canvases (the CSS look stands in without WebGL) ---------- */
+
+const has3d = typeof window !== 'undefined' && webglAvailable();
+
+export function CoreCanvas({ color }: { color: string }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const h = useRef<CoreHandle | null>(null);
+  useEffect(() => {
+    if (!has3d || !canvas.current) return;
+    h.current = mountCore(canvas.current);
+    return () => { h.current?.dispose(); h.current = null; };
+  }, []);
+  useEffect(() => { h.current?.pulse(color); }, [color]);
+  if (!has3d) return <div className="core-flat" aria-hidden="true" />;
+  return <canvas ref={canvas} className="core-canvas" aria-hidden="true" />;
+}
+
+export function SeamCanvas({ score }: { score: number }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    if (!has3d || !canvas.current) return;
+    const h = mountSeam(canvas.current, score);
+    return () => h.dispose();
+  }, [score]);
+  if (!has3d) return <i className="seam-flat" aria-hidden="true" />;
+  return <canvas ref={canvas} className="seam-canvas" aria-hidden="true" />;
+}
+
+/** A small "not in this mockup" note for links that leave it. */
+export function useToast() {
+  const [msg, setMsg] = useState('');
+  useEffect(() => {
+    if (!msg) return;
+    const t = setTimeout(() => setMsg(''), 2200);
+    return () => clearTimeout(t);
+  }, [msg]);
+  return { msg, show: setMsg };
+}
