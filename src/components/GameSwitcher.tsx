@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { GAMES, type GameShell } from '../games/registry';
 import GameMark from './GameMark';
 
-/** Header dropdown that picks the game. Each entry previews its game's own theme. */
+/** The game's logo in the middle of the header; it opens the list of games. Each entry previews its game's own theme. */
 export default function GameSwitcher({ current }: { current?: GameShell }) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -43,9 +43,10 @@ export default function GameSwitcher({ current }: { current?: GameShell }) {
         className="game-switcher-btn"
         aria-haspopup="true"
         aria-expanded={open}
+        aria-label={current ? `${current.fullTitle}: change game` : 'Choose a game'}
         onClick={() => setOpen((o) => !o)}
       >
-        <span className="game-switcher-label">Game</span>
+        {current && <GameMark game={current} className="game-switcher-mark" />}
         <span className="game-switcher-current">{current?.title ?? 'Choose a game'}</span>
         <span className="game-switcher-chevron" aria-hidden="true">▾</span>
       </button>

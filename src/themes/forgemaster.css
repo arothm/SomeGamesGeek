@@ -38,8 +38,7 @@
   --heading-transform: none; --heading-spacing: 0;
   --topbar-bg: #262433;
 }
-/* --hd is the header's height, border included. Between phone and wide screens the game's links take a second header row. */
-@media (max-width: 1280px) and (min-width: 861px) { [data-theme='forgemaster'] { --hd: 118px; } }
+/* --hd is the header's height, both rows and the border included; the layout measures it and sets it on the page. */
 @media (max-width: 860px) { [data-theme='forgemaster'] { --hd: 61px; --tab: calc(64px + env(safe-area-inset-bottom)); } }
 [data-theme='forgemaster'] body { background: var(--page-bg) fixed, #f6f1e4; font-family: var(--font); -webkit-font-smoothing: antialiased; }
 html[data-theme='forgemaster'] { scroll-padding-top: calc(var(--hd) + 12px); }
@@ -54,13 +53,16 @@ html[data-theme='forgemaster'] { scroll-padding-top: calc(var(--hd) + 12px); }
 .theme-forgemaster .brand { display: flex; align-items: center; gap: 10px; color: #fff; font: 900 1.05rem/1 var(--font); text-decoration: none; }
 .theme-forgemaster .brand .accent { color: var(--yellow); }
 .theme-forgemaster .brand:hover { text-decoration: none; }
-.theme-forgemaster img.brand-mark { width: 42px; height: 42px; margin: 0; border-radius: 12px; border: var(--bw) solid var(--ink); background: #fff; box-shadow: 0 3px 0 #000; transition: transform .3s var(--spring); }
-.theme-forgemaster .brand:hover img.brand-mark { transform: rotate(-8deg) scale(1.06); }
+.theme-forgemaster img.game-switcher-mark { width: 40px; height: 40px; margin: 0; border-radius: 12px; border: var(--bw) solid var(--ink); background: #fff; box-shadow: 0 3px 0 #000; transition: transform .3s var(--spring); }
+.theme-forgemaster .game-switcher-btn:hover img.game-switcher-mark { transform: rotate(-8deg) scale(1.06); }
+.theme-forgemaster img.brand-site { width: 38px; height: 38px; border-radius: 11px; border: 2px solid var(--ink); box-shadow: 0 3px 0 #000; }
 .theme-forgemaster .game-switcher-btn { color: #fff; background: rgba(255, 255, 255, .1); border: 2px solid rgba(255, 255, 255, .45); border-radius: 12px; font-weight: 800; }
 .theme-forgemaster .game-switcher-btn:hover { border-color: var(--yellow); }
-.theme-forgemaster .game-switcher-label { color: #b9b5cc; }
 .theme-forgemaster .game-switcher-chevron { color: var(--yellow); }
-.theme-forgemaster .mainnav { gap: 4px; margin-left: auto; padding: 4px 2px; }
+.theme-forgemaster .game-switcher-btn { gap: 10px; padding: 3px 12px 3px 3px; }
+/* The game's sections: a strip under the header, tabs centred. */
+.theme-forgemaster .gamenav { border-top: 2px solid rgba(255, 255, 255, .08); }
+.theme-forgemaster .gamenav .mainnav { gap: 4px; padding-top: 6px; padding-bottom: 9px; }
 .theme-forgemaster .mainnav a {
   padding: 6px 12px; border-radius: 12px; border: var(--bw) solid transparent; color: #e9e6f5; font-weight: 800; font-size: .94rem; text-decoration: none;
   transition: background .2s, color .2s, transform .3s var(--spring);
@@ -76,14 +78,9 @@ html[data-theme='forgemaster'] { scroll-padding-top: calc(var(--hd) + 12px); }
 }
 .theme-forgemaster .account-dot { background: var(--yellow); color: var(--ink); }
 .theme-forgemaster .account-member { color: var(--yellow); }
-@media (max-width: 1280px) and (min-width: 861px) {
-  .theme-forgemaster .topbar-in { flex-wrap: wrap; }
-  .theme-forgemaster .topbar-end { margin-left: auto; }
-  .theme-forgemaster .mainnav { order: 5; flex-basis: 100%; justify-content: center; margin: 0; }
-}
 @media (max-width: 860px) {
   .theme-forgemaster .topbar-in { min-height: 58px; padding: 6px .9rem; }
-  .theme-forgemaster img.brand-mark { width: 36px; height: 36px; }
+  .theme-forgemaster img.game-switcher-mark { width: 36px; height: 36px; }
 }
 
 /* Phone tab bar, like the game's bottom bar: the current tab's icon rises on a yellow tile. */

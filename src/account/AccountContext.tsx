@@ -54,7 +54,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   return (
     <Ctx.Provider value={value}>
       {children}
-      {dialog && <SignInDialog mode={dialog.mode} reason={dialog.reason} onClose={() => setDialog(null)} onDone={(u) => { setUser(u); setDialog(null); }} />}
+      {dialog && <SignInDialog mode={dialog.mode} reason={dialog.reason} onClose={() => setDialog(null)} onDone={(u) => { setUser(u); setDialog(null); refresh(); }} />}
     </Ctx.Provider>
   );
 }

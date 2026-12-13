@@ -27,7 +27,9 @@ function LegalPage({ title, lead, children }: { title: string; lead?: string; ch
   );
 }
 
-const PAYPAL = <>Payments are taken by PayPal on its own pages, with your PayPal account or a card. We are the seller; PayPal only processes the payment.</>;
+const GUMROAD = <>Payments are taken by Gumroad, which runs the checkout, takes the card payment and adds any sales tax or VAT due. You don't need a Gumroad account; Gumroad asks for your email to send receipts.</>;
+const OLD_PAYPAL = <>Memberships started through PayPal before we moved to Gumroad keep running through PayPal.</>;
+const CANCEL = <>Cancel any time from Manage membership in your latest Gumroad receipt email (for a PayPal membership: under Account, Cancel membership, or in your PayPal account under Automatic payments)</>;
 
 export function PricingPage() {
   const { user, entitled, billing } = useAccount();
@@ -59,10 +61,10 @@ export function PricingPage() {
       </div>
       <h2>Good to know</h2>
       <ul>
-        <li>Billed monthly and renews on its own until you cancel. Cancel any time from <Link to="/account">your account</Link>; you keep member features until the end of the month you paid for.</li>
+        <li>Billed monthly and renews on its own until you cancel. Cancel any time from Manage membership in your Gumroad receipt email (<Link to="/account">your account</Link> says how); you keep member features until the end of the month you paid for.</li>
         <li>Not happy? Get a full refund within {REFUND_DAYS} days of any payment. See the <Link to="/refunds">refund policy</Link>.</li>
-        <li>Prices are in US dollars. PayPal may show the charge in your own currency at its exchange rate.</li>
-        <li>{PAYPAL} PayPal emails you a receipt for each payment.</li>
+        <li>Prices are in US dollars. The checkout may show the price in your own currency; your bank may convert it at its own rate.</li>
+        <li>{GUMROAD} Gumroad emails you a receipt for each payment.</li>
       </ul>
     </LegalPage>
   );
@@ -101,10 +103,11 @@ export function TermsPage() {
       </ul>
       <h2>6. Membership and payments</h2>
       <ul>
-        <li>{PAYPAL} PayPal's own <a href="https://www.paypal.com/legalhub/home" target="_blank" rel="noopener noreferrer">user agreement</a> also covers how you pay.</li>
-        <li>The membership costs {MEMBERSHIP_PRICE} a month in US dollars, shown on PayPal's page before you agree. It is paid monthly in advance.</li>
-        <li>It renews automatically each month until you cancel. Cancel any time under Account, Cancel membership, or in your PayPal account under Automatic payments; you keep member features until the end of the period you paid for, and you won't be charged again.</li>
-        <li>If a payment fails, PayPal may retry it. If it keeps failing, the membership ends.</li>
+        <li>{GUMROAD} Gumroad's own <a href="https://gumroad.com/terms" target="_blank" rel="noopener noreferrer">terms</a> also cover how you pay. {OLD_PAYPAL}</li>
+        <li>The membership costs {MEMBERSHIP_PRICE} a month in US dollars, plus any sales tax or VAT, shown at checkout before you pay. It is paid monthly in advance.</li>
+        <li>It renews automatically each month until you cancel. {CANCEL}; you keep member features until the end of the period you paid for, and you won't be charged again.</li>
+        <li>If a payment fails, Gumroad may retry it. If it keeps failing, the membership ends.</li>
+        <li>A membership belongs to the site account it was bought for. One bought on Gumroad without the site's button can be linked to your account with the license key from the receipt.</li>
         <li>If we change the price, the new price applies from your next renewal after we've given you at least 30 days' notice on the site. You can cancel before it applies.</li>
         <li>Refunds are covered by our <Link to="/refunds">refund policy</Link>.</li>
         <li>We may change or improve member features. If we remove the main ones, we'll tell you and refund the current month on request.</li>
@@ -150,16 +153,17 @@ export function PrivacyPage() {
         <tbody>
           <tr><td>Account: your username, your PIN (stored only as a salted, one-way hash), when the account was made, wrong-PIN counts and lock times</td><td>To give you an account and protect it from PIN guessing</td><td>Contract; legitimate interests (security)</td></tr>
           <tr><td>Data you save, such as your Forge Master build</td><td>To keep it for you on every device</td><td>Contract</td></tr>
-          <tr><td>Membership: PayPal's subscription ID, the membership status and its renewal or end date</td><td>To know who is a member</td><td>Contract</td></tr>
+          <tr><td>Membership: Gumroad's subscription ID, sale ID and license key (or, for a membership started through PayPal, PayPal's subscription ID), the membership status and its renewal or end date</td><td>To know who is a member</td><td>Contract</td></tr>
           <tr><td>Feedback you send with the Feedback button: your message, its category, the game and page you sent it from, the time, any reply address you choose to add, and your username only if you tick the box to include it. Your IP address is not stored with it.</td><td>To read and answer feedback and improve the site</td><td>Legitimate interests; consent for the optional reply address</td></tr>
           <tr><td>IP address, held only in the server's memory for up to 24 hours</td><td>Rate limits and lockouts against abuse</td><td>Legitimate interests (security)</td></tr>
           <tr><td>Web server logs: IP address, time and the page asked for</td><td>Security and fixing problems</td><td>Legitimate interests</td></tr>
         </tbody>
       </table>
-      <p>We never receive your card or bank details. PayPal collects your payment details under its own privacy notice. As the seller, we can see in our PayPal account the payer name and email address PayPal shows with each payment; we use them only to handle that payment, refunds and disputes.</p>
+      <p>We never receive your card or bank details. Gumroad collects your email and payment details at checkout under its own privacy policy. Gumroad tells our server the buyer's email with each payment, but the server doesn't store it. We can see the buyer's name and email in our Gumroad account, and use them only to handle that payment, refunds and disputes.</p>
       <h2>Who we share it with</h2>
       <ul>
-        <li><strong>PayPal</strong>, which processes membership payments, gets your account name with your subscription so we know whose it is. See <a href="https://www.paypal.com/myaccount/privacy/privacyhub" target="_blank" rel="noopener noreferrer">PayPal's privacy notice</a>.</li>
+        <li><strong>Gumroad</strong>, which takes membership payments, gets your username with your purchase (in the checkout link) so we know whose membership it is. See <a href="https://gumroad.com/privacy" target="_blank" rel="noopener noreferrer">Gumroad's privacy policy</a>.</li>
+        <li><strong>PayPal</strong>, for memberships started through PayPal, has your username with that subscription. See <a href="https://www.paypal.com/myaccount/privacy/privacyhub" target="_blank" rel="noopener noreferrer">PayPal's privacy notice</a>.</li>
         <li><strong>Our hosting provider</strong>, which runs the server in <S k="hostingCountry" />.</li>
         <li><strong>Notifications:</strong> a copy of new feedback may be sent to a private chat channel only the site owner reads, so it is seen quickly.</li>
         <li><strong>Image hosts:</strong> some game images load from other websites, which see your IP address and browser details like any website you visit.</li>
@@ -170,7 +174,7 @@ export function PrivacyPage() {
       <ul>
         <li>One cookie, <code>sgg_session</code>, keeps you signed in for up to 30 days. It is strictly necessary, so there is no consent banner.</li>
         <li>Your browser's local storage keeps the last game you opened and your Forge Master build and test piece, so they're there next time. They stay on your device until you clear them.</li>
-        <li>The site loads no payment scripts: becoming a member takes you to PayPal's own website, which has its own cookies.</li>
+        <li>The site loads no payment scripts: becoming a member opens Gumroad's own checkout page in a new tab, which has its own cookies.</li>
         <li>No analytics, advertising or tracking cookies.</li>
       </ul>
       <h2>How long we keep it</h2>
@@ -178,7 +182,7 @@ export function PrivacyPage() {
         <li>Account, saved data and membership status: until you delete the account. Deleting it removes them from the server at once; backup copies are overwritten within 30 days.</li>
         <li>Feedback: up to 12 months, or sooner if you ask us to delete it. It isn't removed when you delete your account, because it isn't linked to it; write to us with the message's date and we'll delete it.</li>
         <li>Server memory used for rate limits: up to 24 hours. Web server logs: up to 14 days.</li>
-        <li>Payment records in our PayPal account are kept for as long as the law requires.</li>
+        <li>Payment records in our Gumroad and PayPal accounts are kept for as long as the law requires.</li>
       </ul>
       <h2>Your rights</h2>
       <p>
@@ -189,7 +193,7 @@ export function PrivacyPage() {
       </p>
       <h2>Transfers</h2>
       <p>
-        Your data is kept on our server in <S k="hostingCountry" />. PayPal may handle payment data in other countries under its own safeguards.
+        Your data is kept on our server in <S k="hostingCountry" />. Gumroad and PayPal may handle payment data in other countries under their own safeguards.
         Where data leaves the UK or EEA, it is protected by an adequacy decision or standard contractual clauses.
       </p>
       <h2>Security</h2>
@@ -214,16 +218,16 @@ export function RefundsPage() {
       <ul>
         <li>Write to <S k="email" /> with your username and the date of the payment, or use the Feedback button with your username included.</li>
       </ul>
-      <p>Refunds are made through PayPal and go back to the PayPal account or card you paid with. Your bank may take a few days to show it.</p>
+      <p>Refunds are made through Gumroad (or PayPal, for a PayPal membership) and go back to the card or account you paid with. Your bank may take a few days to show it.</p>
       <h2>After a refund</h2>
       <p>A refunded payment ends the membership time it paid for, and the membership is cancelled so you aren't charged again.</p>
       <h2>Cancelling</h2>
       <p>
-        You can cancel any time under Account, Cancel membership, or in your PayPal account under Automatic payments. You keep member features until the end of the period you've paid for, and you
+        {CANCEL}. You keep member features until the end of the period you've paid for, and you
         won't be charged again. After {REFUND_DAYS} days a payment isn't refunded, but it always buys you the full month.
       </p>
       <h2>Your legal rights</h2>
-      <p>This policy doesn't affect your rights as a consumer under the law where you live. {PAYPAL}</p>
+      <p>This policy doesn't affect your rights as a consumer under the law where you live. {GUMROAD}</p>
     </LegalPage>
   );
 }

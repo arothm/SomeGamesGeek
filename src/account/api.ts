@@ -1,6 +1,6 @@
 // Calls to the account server (server/index.mjs). One account, a username and a 6-digit PIN, works for every game.
 
-export interface Subscription { status: string; renewsAt: string | null; endsAt: string | null }
+export interface Subscription { provider: 'gumroad' | 'paypal'; status: string; renewsAt: string | null; endsAt: string | null }
 export interface User {
   username: string;
   created: number;
@@ -10,7 +10,15 @@ export interface User {
   /** Can read the feedback inbox. */
   admin?: boolean;
 }
-export interface Billing { enabled: boolean; sandbox?: boolean; price?: string }
+export interface Billing {
+  enabled: boolean;
+  /** Who takes new memberships. */
+  provider?: 'gumroad' | 'paypal';
+  sandbox?: boolean;
+  price?: string;
+  /** Gumroad checkout for the signed-in account. */
+  checkoutUrl?: string;
+}
 
 export type ApiError = { ok: false; error: string; status: number; signedOut?: boolean; members?: boolean };
 export type ApiResult<T> = ({ ok: true } & T) | ApiError;

@@ -1,8 +1,8 @@
-// Who runs the site, for the terms, privacy notice and refund policy. Use the name on the PayPal account that takes the
+// Who runs the site, for the terms, privacy notice and refund policy. Use the name on the Gumroad account that takes the
 // payments (your own full name if you sell as an individual).
 // Anything left empty shows as a red [missing] mark on those pages.
 export const SELLER = {
-  /** Legal name of the person or company on the PayPal account. */
+  /** Legal name of the person or company on the Gumroad account. */
   legalName: 'somegamesgeek',
   /** Registered or postal address, one line. */
   address: '26 Gharb ElQashlaq St., Abbasia, Cairo 11517, Egypt',

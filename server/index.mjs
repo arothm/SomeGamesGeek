@@ -14,7 +14,16 @@
 //   FEEDBACK_WEBHOOK_URL=   optional: Discord or Slack incoming webhook that gets each new feedback message
 //   SESSION_SECRET=...      optional: signs sign-in cookies; made and kept in DATA_DIR/session-secret if not set
 //
-// Membership (all optional: until all four PayPal values are set, billing is off and members-only features are open to everyone):
+// Membership through Gumroad (until GUMROAD_PRODUCT_ID, GUMROAD_PRODUCT_URL and GUMROAD_PING_KEY are set, new memberships are off):
+//   GUMROAD_PRODUCT_ID      the membership's product id (Gumroad > product > Content > license key block)
+//   GUMROAD_PRODUCT_URL     its page, e.g. https://you.gumroad.com/l/membership
+//   GUMROAD_PING_KEY        a long random string; Gumroad's Ping URL is PUBLIC_URL/api/gumroad/ping/<this key>
+//   GUMROAD_PING_SECRET     optional: Gumroad's ping signing secret (or GUMROAD_PING_SECRET_FILE), checked when set
+//   GUMROAD_PRICE_LABEL     price shown on the site, default "monthly"
+// Every purchase is checked with Gumroad's license API before it counts, so a ping is only ever a hint.
+// When neither Gumroad nor PayPal is set up, members-only features are open to everyone.
+//
+// PayPal (memberships taken before the move to Gumroad keep working; new ones go to Gumroad when it is set up):
 //   PAYPAL_CLIENT_ID        client id of the REST app (developer.paypal.com > Apps & Credentials)
 //   PAYPAL_CLIENT_SECRET    its secret (or PAYPAL_CLIENT_SECRET_FILE: a file holding it). Never put it in the site.
 //   PAYPAL_PLAN_ID          the monthly plan (scripts/paypal-setup.mjs makes it)
@@ -32,9 +41,12 @@
 //   POST /api/auth/delete  { pin }                   -> { ok }
 //   GET  /api/data/:game                             -> { ok, data, savedAt }
 //   PUT  /api/data/:game   { data }                  -> { ok, savedAt } members only while billing is on
-//   POST /api/billing/subscribe                      -> { ok, url }    PayPal's page to approve the subscription
-//   POST /api/billing/confirm { subscriptionId }     -> { ok, user, pending? }   checks it with PayPal after the return
-//   POST /api/billing/cancel                         -> { ok, user }   cancels at PayPal; membership runs to the paid date
+//   POST /api/billing/subscribe                      -> { ok, url }    Gumroad checkout (or PayPal's page when only PayPal is set up)
+//   POST /api/billing/link { licenseKey }            -> { ok, user }   links a Gumroad purchase made without the site's checkout link
+//   POST /api/billing/refresh                        -> { ok, user }   re-reads the membership from Gumroad or PayPal now
+//   POST /api/billing/confirm { subscriptionId }     -> { ok, user, pending? }   PayPal: checks it after the return
+//   POST /api/billing/cancel                         -> { ok, user }   PayPal: cancels; membership runs to the paid date
+//   POST /api/gumroad/ping/:key                      Gumroad Ping (sales and refunds); each purchase is re-checked with Gumroad
 //   POST /api/paypal/webhook                         PayPal notifications (checked with PayPal, then re-read from it)
 //   POST /api/feedback     { game, page, kind, message, contact?, named? } -> { ok }   anyone, rate limited
 //   GET  /api/admin/feedback?status=new|done|all     -> { ok, items }     admins only
@@ -114,6 +126,22 @@ const PAYPAL = {
 };
 PAYPAL.api = PAYPAL.sandbox ? 'https://api-m.sandbox.paypal.com' : 'https://api-m.paypal.com';
 PAYPAL.enabled = !!(PAYPAL.clientId && PAYPAL.secret && PAYPAL.planId && PAYPAL.webhookId);
+
+// --- Gumroad settings -------------------------------------------------------------------------
+const GUMROAD = {
+  productId: process.env.GUMROAD_PRODUCT_ID ?? '',
+  productUrl: String(process.env.GUMROAD_PRODUCT_URL ?? '').replace(/\/+$/, ''),
+  pingKey: process.env.GUMROAD_PING_KEY ?? '',
+  pingSecret: process.env.GUMROAD_PING_SECRET || (process.env.GUMROAD_PING_SECRET_FILE ? readKeyFile(process.env.GUMROAD_PING_SECRET_FILE) : ''),
+  priceLabel: process.env.GUMROAD_PRICE_LABEL || 'monthly',
+  api: String(process.env.GUMROAD_API_BASE || 'https://api.gumroad.com').replace(/\/+$/, ''), // only changed for tests
+};
+GUMROAD.urlOk = /^https:\/\/[a-z0-9-]+\.gumroad\.com\/l\/[A-Za-z0-9_-]+$/.test(GUMROAD.productUrl);
+GUMROAD.enabled = !!(GUMROAD.productId && GUMROAD.urlOk && GUMROAD.pingKey.length >= 16);
+const gumroadMissing = Object.entries({ GUMROAD_PRODUCT_ID: GUMROAD.productId, GUMROAD_PRODUCT_URL: GUMROAD.urlOk, GUMROAD_PING_KEY: GUMROAD.pingKey.length >= 16 })
+  .filter(([, v]) => !v).map(([k]) => k);
+/** Members-only features need a membership once either provider is set up. */
+const BILLING_ON = GUMROAD.enabled || PAYPAL.enabled;
 const missing = Object.entries({ PAYPAL_CLIENT_ID: PAYPAL.clientId, PAYPAL_CLIENT_SECRET: PAYPAL.secret, PAYPAL_PLAN_ID: PAYPAL.planId, PAYPAL_WEBHOOK_ID: PAYPAL.webhookId })
   .filter(([, v]) => !v).map(([k]) => k);
 
@@ -284,8 +312,8 @@ async function requireAccount(ctx) {
 }
 
 // --- Membership ---------------------------------------------------------------------------------
-// A membership is on while PayPal says the subscription is active (it stays active while PayPal retries a failed
-// payment), and after a cancel until the end of the month already paid for.
+// A membership is on while Gumroad or PayPal says the subscription is running (also while a failed payment is being
+// retried), and after a cancel until the end of the month already paid for.
 const isMember = (rec) => {
   const b = rec?.billing;
   if (!b) return false;
@@ -293,29 +321,41 @@ const isMember = (rec) => {
   return !!b.paidThrough && Date.parse(b.paidThrough) > Date.now();
 };
 /** Members-only features are open to everyone while billing is off. */
-const entitled = (rec) => !PAYPAL.enabled || isMember(rec);
+const entitled = (rec) => !BILLING_ON || isMember(rec);
+const running = (b) => b?.status === 'active' || b?.status === 'past_due';
 
 function publicUser(rec) {
   const b = rec.billing;
-  const running = b && (b.status === 'active' || b.status === 'past_due');
+  const on = running(b);
   return {
     username: rec.username,
     created: rec.created,
     member: isMember(rec),
-    subscription: b ? { status: b.status, renewsAt: running ? b.nextBillingAt ?? null : null, endsAt: running ? null : b.paidThrough ?? null } : null,
+    subscription: b ? {
+      provider: b.provider ?? 'paypal', status: b.status,
+      renewsAt: on ? b.nextBillingAt ?? null : null, endsAt: on ? null : b.paidThrough ?? null,
+    } : null,
     games: Object.fromEntries(Object.entries(rec.games ?? {}).map(([g, v]) => [g, { savedAt: v.savedAt ?? null }])),
     ...(ADMINS.has(rec.username) ? { admin: true } : {}),
   };
 }
-const billingInfo = () => ({
-  enabled: PAYPAL.enabled,
-  ...(PAYPAL.enabled ? { sandbox: PAYPAL.sandbox, price: PAYPAL.priceLabel } : {}),
-});
+/** What the site needs to offer a membership. The Gumroad checkout link carries a signed reference to the account. */
+function billingInfo(rec) {
+  if (GUMROAD.enabled) {
+    return { enabled: true, provider: 'gumroad', price: GUMROAD.priceLabel, ...(rec ? { checkoutUrl: gumroadCheckoutUrl(rec.username) } : {}) };
+  }
+  if (PAYPAL.enabled) return { enabled: true, provider: 'paypal', sandbox: PAYPAL.sandbox, price: PAYPAL.priceLabel };
+  return { enabled: false };
+}
 
-/** Subscription id -> username, so notifications still find the account. */
+/** Subscription id or Gumroad license key -> username, so notifications and checks still find the account. */
 const billingIndex = new Map();
 function indexBilling(rec) {
   if (rec.billing?.subscriptionId) billingIndex.set(rec.billing.subscriptionId, rec.username);
+  if (rec.billing?.licenseKey) billingIndex.set(rec.billing.licenseKey, rec.username);
+}
+function unindexBilling(b) {
+  for (const k of [b?.subscriptionId, b?.licenseKey, b?.customerId]) if (k) billingIndex.delete(k);
 }
 for (const f of fs.readdirSync(ACCOUNT_DIR)) {
   if (!f.endsWith('.json')) continue;
@@ -400,13 +440,24 @@ async function applySubscription(sub, hint) {
   });
 }
 
-/** Re-read a membership from PayPal once in a while, in case a notification went missing. */
-async function refreshBilling(rec) {
+/** Re-read a membership from Gumroad or PayPal once in a while (or now, with force), in case a notification went missing. */
+async function refreshBilling(rec, force = false) {
   const b = rec?.billing;
-  if (!PAYPAL.enabled || !b?.subscriptionId || Date.now() - (b.checkedAt ?? 0) < 12 * 3600e3) return rec;
-  if (b.status === 'canceled' || b.status === 'expired') { if (!isMember(rec)) return rec; }
-  try { return (await applySubscription(await getSubscription(b.subscriptionId), rec.username)) ?? rec; }
-  catch { return rec; }
+  if (!b) return rec;
+  if (!force && Date.now() - (b.checkedAt ?? 0) < (b.provider === 'gumroad' ? 6 : 12) * 3600e3) return rec;
+  if (!force && !running(b) && !isMember(rec)) return rec; // ended long ago: nothing will change by itself
+  try {
+    if (b.provider === 'gumroad') {
+      if (!GUMROAD.productId || !b.licenseKey) return rec;
+      const purchase = await verifyLicense(b.licenseKey);
+      return (purchase ? await applyPurchase(purchase, rec.username) : null) ?? rec;
+    }
+    if (!PAYPAL.enabled || !b.subscriptionId) return rec;
+    return (await applySubscription(await getSubscription(b.subscriptionId), rec.username)) ?? rec;
+  } catch (e) {
+    if (force) throw e;
+    return rec;
+  }
 }
 
 /** PayPal checks its own signature. The event is sent back exactly as it came, since re-encoding it can break the check. */
@@ -430,6 +481,111 @@ async function webhook(req) {
   const id = type.startsWith('BILLING.SUBSCRIPTION.') ? r.id : r.billing_agreement_id;
   // Whatever the notification says, the state stored is the one PayPal gives when asked.
   if (SUB_ID.test(String(id ?? ''))) await applySubscription(await getSubscription(id));
+  return { ok: true };
+}
+
+// --- Gumroad ------------------------------------------------------------------------------------
+const LICENSE_RE = /^[A-F0-9]{8}-[A-F0-9]{8}-[A-F0-9]{8}-[A-F0-9]{8}$/i;
+const safeEqual = (a, b) => {
+  const x = Buffer.from(String(a)), y = Buffer.from(String(b));
+  return x.length === y.length && crypto.timingSafeEqual(x, y);
+};
+
+/** username.signature: tells the ping which account a checkout was for, and can't be made up for another account. */
+const gumroadRef = (username) => `${username}.${sign(`gumroad:${username}`).slice(0, 22)}`;
+function refUser(ref) {
+  const s = String(ref ?? '');
+  const i = s.lastIndexOf('.');
+  const u = s.slice(0, i);
+  return i > 0 && USER_RE.test(u) && safeEqual(s, gumroadRef(u)) ? u : null;
+}
+const gumroadCheckoutUrl = (username) => `${GUMROAD.productUrl}?wanted=true&sgg=${encodeURIComponent(gumroadRef(username))}`;
+
+/** Gumroad's own answer about a purchase, found by its license key. null when Gumroad doesn't know the key. */
+async function verifyLicense(licenseKey) {
+  const res = await fetch(`${GUMROAD.api}/v2/licenses/verify`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ product_id: GUMROAD.productId, license_key: licenseKey, increment_uses_count: 'false' }).toString(),
+    signal: AbortSignal.timeout(4000),
+  }).catch(() => null);
+  const json = res ? await res.json().catch(() => null) : null;
+  if (res?.ok && json?.success && json.purchase) return json.purchase;
+  if (res && res.status === 404) return null;
+  console.error(`Gumroad license check: ${res?.status ?? 'no response'} ${json?.message ?? ''}`);
+  throw new HttpError(502, 'Gumroad did not answer. Try again in a minute.');
+}
+
+const stamp = (v) => { const t = Date.parse(v ?? ''); return Number.isFinite(t) ? t : null; };
+/** The next monthly charge after now, counted from the day the membership started. */
+function nextCharge(startIso) {
+  const start = stamp(startIso);
+  if (!start) return null;
+  let d = new Date(start);
+  for (let i = 0; i < 1200 && d.getTime() <= Date.now(); i++) d = new Date(addMonth(d.toISOString()));
+  return d.toISOString();
+}
+
+/** Store a Gumroad purchase (as the license API describes it) on its account. */
+async function applyPurchase(purchase, hint, opts = {}) {
+  if (purchase.product_id !== GUMROAD.productId) { console.warn(`Gumroad purchase ${purchase.sale_id} is for another product`); return null; }
+  const key = String(purchase.license_key ?? '');
+  const subId = String(purchase.subscription_id ?? '') || null;
+  // An account a purchase is already linked to wins over a checkout reference.
+  const username = [billingIndex.get(key), subId && billingIndex.get(subId), hint].map((u) => String(u ?? '')).find((u) => USER_RE.test(u));
+  if (!username) { console.warn(`Gumroad purchase ${purchase.sale_id} has no account`); return null; }
+  if (opts.test && !ADMINS.has(username)) { console.warn(`Gumroad test purchase for ${username} ignored (not an admin)`); return null; }
+  return withUser(username, async () => {
+    const rec = await readAccount(username);
+    if (!rec) { console.warn(`Gumroad purchase ${purchase.sale_id} for missing account ${username}`); return null; }
+    const now = Date.now();
+    const ended = stamp(purchase.subscription_ended_at), cancelled = stamp(purchase.subscription_cancelled_at), failed = stamp(purchase.subscription_failed_at);
+    let status, paidThrough = null;
+    if (purchase.refunded || purchase.chargebacked || (purchase.disputed && !purchase.dispute_won)) status = 'refunded';
+    else if (ended && ended <= now) { status = 'ended'; paidThrough = new Date(ended).toISOString(); }
+    else if (cancelled) { status = 'canceled'; paidThrough = new Date(cancelled).toISOString(); }
+    else if (failed) status = 'past_due';
+    else status = 'active';
+    const old = rec.billing;
+    const same = old && (old.licenseKey === key || (subId && old.subscriptionId === subId));
+    // Another membership that isn't running must not replace a live one.
+    if (old && !same && isMember(rec) && !running({ status })) return rec;
+    if (old && !same) unindexBilling(old);
+    rec.billing = {
+      provider: 'gumroad', subscriptionId: subId, licenseKey: key, saleId: purchase.sale_id ?? null,
+      status, nextBillingAt: running({ status }) ? nextCharge(purchase.sale_timestamp ?? purchase.created_at) : null,
+      paidThrough, checkedAt: now, updatedAt: now,
+    };
+    await writeAccount(rec);
+    return rec;
+  });
+}
+
+/** Gumroad signs pings when signing is on: HMAC-SHA256 of "t.body", with t within five minutes. */
+function gumroadSignatureOk(raw, header) {
+  const parts = Object.fromEntries(String(header ?? '').split(',').map((kv) => kv.trim().split('=')));
+  const t = parts.t, v1 = parts.v1;
+  if (!/^\d+$/.test(t ?? '') || !v1 || Math.abs(Date.now() / 1000 - Number(t)) > 300) return false;
+  const expected = crypto.createHmac('sha256', GUMROAD.pingSecret).update(`${t}.`).update(raw).digest('hex');
+  return safeEqual(expected, v1);
+}
+
+/** A ping only says "look at this purchase": what counts is what the license API says about it. */
+async function gumroadPing(req, key) {
+  if (!GUMROAD.enabled) throw new HttpError(503, 'Not set up.');
+  if (!safeEqual(key, GUMROAD.pingKey)) throw new HttpError(404, 'Not found.');
+  if (count('gumroad:ping', 60e3) >= 120) throw new HttpError(429, 'Slow down.');
+  note('gumroad:ping', 60e3);
+  const raw = await readBody(req);
+  if (GUMROAD.pingSecret && !gumroadSignatureOk(raw, req.headers['x-gumroad-signature'])) throw new HttpError(401, 'Bad signature.');
+  const p = new URLSearchParams(raw);
+  if (p.get('product_id') !== GUMROAD.productId) return { ok: true };
+  const licenseKey = p.get('license_key') ?? '';
+  if (!LICENSE_RE.test(licenseKey)) { console.warn(`Gumroad ping ${p.get('sale_id')} has no license key: turn license keys on for the product`); return { ok: true }; }
+  let ref = p.get('url_params[sgg]');
+  if (!ref) { try { ref = JSON.parse(p.get('url_params') ?? '{}').sgg; } catch { /* not JSON */ } }
+  const purchase = await verifyLicense(licenseKey); // a failure answers 502, so Gumroad tries again
+  if (purchase) await applyPurchase(purchase, refUser(ref), { test: p.get('test') === 'true' });
   return { ok: true };
 }
 
@@ -495,7 +651,7 @@ async function logout(ctx) {
 
 async function me(ctx) {
   const rec = await refreshBilling(await currentAccount(ctx));
-  return { ok: true, user: rec ? publicUser(rec) : null, billing: billingInfo() };
+  return { ok: true, user: rec ? publicUser(rec) : null, billing: billingInfo(rec) };
 }
 
 async function changePin(ctx) {
@@ -520,10 +676,13 @@ async function deleteAccount(ctx) {
   return withUser(username, async () => {
     const rec = await readAccount(username);
     await verify(rec, pin, ctx.ip);
-    if (isMember(rec) && !rec.billing.cancelAt) throw new HttpError(409, 'Cancel your membership first (Manage membership), then delete the account.');
+    if (running(rec.billing)) {
+      throw new HttpError(409, rec.billing.provider === 'gumroad'
+        ? 'Cancel your membership first (Manage membership in your Gumroad receipt email), then delete the account.'
+        : 'Cancel your membership first, then delete the account.');
+    }
     await fsp.rm(accountFile(username), { force: true });
-    if (rec.billing?.subscriptionId) billingIndex.delete(rec.billing.subscriptionId);
-    if (rec.billing?.customerId) billingIndex.delete(rec.billing.customerId);
+    unindexBilling(rec.billing);
     clearSession(ctx);
     return { ok: true };
   });
@@ -569,9 +728,10 @@ function siteUrl(req) {
 }
 
 async function subscribe(ctx) {
-  if (!PAYPAL.enabled) throw new HttpError(503, 'Payments are not set up.');
+  if (!BILLING_ON) throw new HttpError(503, 'Payments are not set up.');
   const rec = await requireAccount(ctx);
-  if (isMember(rec) && (rec.billing.status === 'active' || rec.billing.status === 'past_due')) throw new HttpError(409, 'You are a member already.');
+  if (isMember(rec) && running(rec.billing)) throw new HttpError(409, 'You are a member already.');
+  if (GUMROAD.enabled) return { ok: true, url: gumroadCheckoutUrl(rec.username) };
   if (count(`sub:${rec.username}`, 3600e3) >= 10) throw new HttpError(429, 'Too many tries. Try again in an hour.', { retryAfter: 3600 });
   note(`sub:${rec.username}`, 3600e3);
   const site = siteUrl(ctx.req);
@@ -604,12 +764,42 @@ async function confirm(ctx) {
 }
 
 async function cancel(ctx) {
-  if (!PAYPAL.enabled) throw new HttpError(503, 'Payments are not set up.');
   const rec = await requireAccount(ctx);
+  if (rec.billing?.provider === 'gumroad') throw new HttpError(409, 'Cancel from Manage membership in your latest Gumroad receipt email.');
+  if (!PAYPAL.enabled) throw new HttpError(503, 'Payments are not set up.');
   const id = rec.billing?.subscriptionId;
   if (!id || !['active', 'past_due', 'suspended'].includes(rec.billing.status)) throw new HttpError(404, 'No running membership on this account.');
   await paypal('POST', `/v1/billing/subscriptions/${encodeURIComponent(id)}/cancel`, { reason: 'Cancelled on the site' });
   const updated = await applySubscription(await getSubscription(id), rec.username);
+  return { ok: true, user: publicUser(updated ?? rec) };
+}
+
+/** Links a Gumroad purchase by its license key (from the receipt), for buyers who didn't come through the site. */
+async function linkPurchase(ctx) {
+  if (!GUMROAD.enabled) throw new HttpError(503, 'Payments are not set up.');
+  const licenseKey = String(ctx.body?.licenseKey ?? '').trim().toUpperCase();
+  const rec = await requireAccount(ctx);
+  if (count(`link:${rec.username}`, 3600e3) >= 10) throw new HttpError(429, 'Too many tries. Try again in an hour.', { retryAfter: 3600 });
+  note(`link:${rec.username}`, 3600e3);
+  if (!LICENSE_RE.test(licenseKey)) throw new HttpError(400, 'A license key looks like XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX.');
+  const owner = billingIndex.get(licenseKey);
+  if (owner && owner !== rec.username) throw new HttpError(409, 'This purchase is linked to another account.');
+  const purchase = await verifyLicense(licenseKey);
+  if (!purchase || purchase.product_id !== GUMROAD.productId) throw new HttpError(404, 'Gumroad does not know this license key for the membership.');
+  const subId = String(purchase.subscription_id ?? '');
+  if (subId && billingIndex.get(subId) && billingIndex.get(subId) !== rec.username) throw new HttpError(409, 'This purchase is linked to another account.');
+  const updated = await applyPurchase(purchase, rec.username);
+  if (!updated) throw new HttpError(400, 'This purchase could not be linked.');
+  if (updated.billing?.licenseKey !== licenseKey) throw new HttpError(409, 'Your account already has a running membership.');
+  return { ok: true, user: publicUser(updated) };
+}
+
+/** Re-reads the membership now, e.g. right after a cancel or a card change on Gumroad. */
+async function refreshNow(ctx) {
+  const rec = await requireAccount(ctx);
+  if (count(`refresh:${rec.username}`, 3600e3) >= 20) throw new HttpError(429, 'Too many tries. Try again in an hour.', { retryAfter: 3600 });
+  note(`refresh:${rec.username}`, 3600e3);
+  const updated = await refreshBilling(rec, true);
   return { ok: true, user: publicUser(updated ?? rec) };
 }
 
@@ -711,6 +901,8 @@ const ROUTES = [
   ['POST', /^\/api\/billing\/subscribe$/, subscribe],
   ['POST', /^\/api\/billing\/confirm$/, confirm],
   ['POST', /^\/api\/billing\/cancel$/, cancel],
+  ['POST', /^\/api\/billing\/link$/, linkPurchase],
+  ['POST', /^\/api\/billing\/refresh$/, refreshNow],
 ];
 
 // --- Static site (optional) -------------------------------------------------------------------------
@@ -750,6 +942,12 @@ const server = http.createServer(async (req, res) => {
       res.end(JSON.stringify(body));
     };
     try {
+      const ping = /^\/api\/gumroad\/ping\/([A-Za-z0-9_-]{1,200})$/.exec(pathname);
+      if (ping) {
+        if (req.method !== 'POST') throw new HttpError(405, 'Use POST.');
+        send(200, await gumroadPing(req, ping[1]));
+        return;
+      }
       if (pathname === '/api/paypal/webhook') {
         if (req.method !== 'POST') throw new HttpError(405, 'Use POST.');
         send(200, await webhook(req));
@@ -781,7 +979,9 @@ const server = http.createServer(async (req, res) => {
 });
 server.listen(PORT, HOST, () => {
   console.log(`Accounts on http://${HOST}:${PORT} (data in ${DATA_DIR}${STATIC_DIR ? `, site from ${STATIC_DIR}` : ''})`);
-  console.log(PAYPAL.enabled
-    ? `Memberships on (PayPal ${PAYPAL.sandbox ? 'sandbox' : 'live'}).`
-    : `Memberships off: members-only features are open to everyone.${missing.length < 4 ? ` Missing: ${missing.join(', ')}.` : ''}`);
+  if (GUMROAD.enabled) console.log(`Memberships on (Gumroad${GUMROAD.pingSecret ? ', signed pings' : ''}).`);
+  else if (gumroadMissing.length < 3) console.log(`Gumroad memberships off. Missing or wrong: ${gumroadMissing.join(', ')}.`);
+  if (PAYPAL.enabled) console.log(`PayPal ${PAYPAL.sandbox ? 'sandbox' : 'live'} on${GUMROAD.enabled ? ' for memberships taken through PayPal' : ''}.`);
+  else if (missing.length < 4) console.log(`PayPal off. Missing: ${missing.join(', ')}.`);
+  if (!BILLING_ON) console.log('Memberships off: members-only features are open to everyone.');
 });

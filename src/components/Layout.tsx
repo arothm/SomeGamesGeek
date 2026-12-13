@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import GameSwitcher from './GameSwitcher';
-import GameMark from './GameMark';
 import AccountButton from '../account/AccountButton';
 import FeedbackButton from '../feedback/FeedbackButton';
 import { defaultGame, gameForPath, rememberGame, type GameShell } from '../games/registry';
@@ -28,33 +27,40 @@ export default function Layout({ children }: { children: ReactNode }) {
   }, [pathname]);
   const main = useRef<HTMLElement>(null);
   useReveal(main, pathname);
+  // --hd is the header's real height (both rows), for sticky bars and pages that start under it.
+  const header = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const el = header.current;
+    if (!el) return;
+    const set = () => document.documentElement.style.setProperty('--hd', `${Math.round(el.getBoundingClientRect().height)}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    return () => { ro.disconnect(); document.documentElement.style.removeProperty('--hd'); };
+  }, [theme]);
 
   return (
     <div className={`app theme-${theme}`}>
-      <header className="topbar">
+      <header className="topbar" ref={header}>
         <div className="topbar-in">
           <Link to="/" className="brand" aria-label="SomeGamesGeek: all games">
-            {game ? (
-              <>
-                <GameMark game={game} className="brand-mark" />
-                <span className="brand-text">SomeGames<span className="accent">Geek</span></span>
-              </>
-            ) : (
-              <img className="brand-logo" src="/brand/logo.svg" alt="SomeGamesGeek" width={212} height={32} />
-            )}
+            <img className="brand-site" src="/brand/mark.svg" alt="" width={36} height={36} />
+            <span className="brand-text">SomeGames<span className="accent">Geek</span></span>
           </Link>
-          {!landing && <GameSwitcher current={game} />}
-          {game && (
-            <nav className="mainnav" aria-label={game.title}>
+          <div className="topbar-mid">{game && <GameSwitcher current={game} />}</div>
+          <span className="topbar-end"><AccountButton /></span>
+        </div>
+        {game && (
+          <nav className="gamenav" aria-label={game.title}>
+            <div className="mainnav">
               {game.nav.map((n) => (
                 <NavLink key={n.to} to={n.to} end={n.end} className={n.cta ? 'nav-cta' : undefined}>
                   <span>{n.label}</span>
                 </NavLink>
               ))}
-            </nav>
-          )}
-          <span className="topbar-end"><AccountButton /></span>
-        </div>
+            </div>
+          </nav>
+        )}
       </header>
       <main className="content" ref={main}>
         <div className="page-enter" key={pathname}>{children}</div>

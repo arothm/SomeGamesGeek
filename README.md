@@ -145,19 +145,32 @@ The site has one account system for every game: a username and a 6-digit PIN, no
 
 Locally, run `npm run server` next to `npm run dev` (Vite proxies `/api` to port 8787).
 
-### Memberships (PayPal)
+### Memberships (Gumroad)
 
-Members-only features sit behind `<Members>` (`src/account/Members.tsx`) and, for saved data, `MEMBERS_ONLY_DATA` in the server. Today that is Forge Master's My Build. While PayPal isn't configured, memberships are off and those features are open to everyone.
+Members-only features sit behind `<Members>` (`src/account/Members.tsx`) and, for saved data, `MEMBERS_ONLY_DATA` in the server. Today that is Forge Master's My Build. While neither Gumroad nor PayPal is configured, memberships are off and those features are open to everyone.
 
-PayPal subscriptions need a PayPal Business account (an individual seller is fine). To turn them on:
+New memberships go through Gumroad, which takes cards, Apple Pay and Google Pay with no buyer account and pays out to a bank account. The product is a Gumroad **Membership** with a **license key** block in its content (the server checks every purchase by its key). To turn it on, set in `DATA_DIR/server.env`:
 
-1. At developer.paypal.com > Apps & Credentials, make a REST app (Sandbox to test, Live for real money). Put its secret alone in a file outside the repo.
-2. `node scripts/paypal-setup.mjs --client-id=... --secret-file=/path/to/secret.txt --site=https://your-domain --env=sandbox` shows what it will make: the "SomeGamesGeek Membership" product, a $1.99 USD monthly plan (`--amount=`) and a webhook to `https://your-domain/api/paypal/webhook`. Add `--yes` to make them. It writes the PayPal settings and `PUBLIC_URL` to `DATA_DIR/server.env` and prints no secrets. Run it again with `--env=live` and the live app for real payments.
-3. Restart; the log says `Memberships on (PayPal sandbox)` or `(PayPal live)`.
+```sh
+GUMROAD_PRODUCT_ID=...            # from the license key block on the product's Content tab
+GUMROAD_PRODUCT_URL=https://you.gumroad.com/l/membership
+GUMROAD_PRICE_LABEL=$1.99 a month
+GUMROAD_PING_KEY=...              # long random string, e.g. node -e "console.log(require('crypto').randomBytes(24).toString('base64url'))"
+GUMROAD_PING_SECRET_FILE=...      # optional: file holding Gumroad's ping signing secret
+```
 
-"Become a member" asks the server for a PayPal subscription (with the account name as `custom_id`) and goes to PayPal's own page, so the site loads no payment scripts. PayPal sends the member back to `/account?paypal=return`, where the server reads the subscription from PayPal and turns the membership on. Webhooks (checked with PayPal, then re-read from it) keep it current: renewals, cancels, failed payments. Members can cancel on the account page or in their PayPal account; they keep the features to the end of the paid month.
+Then in Gumroad, Settings > Advanced > Ping endpoint: `https://your-domain/api/gumroad/ping/<GUMROAD_PING_KEY>`, and preferably turn on "Sign my pings" and put that secret in the file. Restart; the log says `Memberships on (Gumroad)`.
 
-Refunds are made by hand in PayPal (Activity > the payment > Refund). After refunding, cancel that member's subscription in PayPal too, so it doesn't renew.
+How it works:
+
+- "Become a member" opens Gumroad's checkout in a new tab (`?wanted=true`). The link carries `sgg=<username>.<signature>`, which Gumroad sends back in the ping's `url_params`, so the payment lands on the right account and can't be pointed at someone else's. The site loads no payment scripts.
+- A ping is only a hint: the server takes its license key and asks Gumroad's license API (no secret needed) for the real state, then turns the membership on. The account tab checks every 5 seconds and turns "member" by itself.
+- Memberships are re-read from Gumroad every 6 hours (and on "Check my membership"): cancelled ones run to the end of the paid month, failed payments keep access while Gumroad retries, ended or refunded ones stop.
+- Bought on Gumroad without the site's button? The member enters the license key from the receipt under "Paid already? Link your purchase".
+- Members cancel or change their card from "Manage membership" in their Gumroad receipt email (Gumroad has no cancel API). Refunds: Gumroad > Sales > the sale > Refund.
+- Testing: buying your own product on Gumroad makes a free test purchase. The server only accepts test purchases for `ADMIN_USERS` accounts.
+
+PayPal (the previous setup) still runs for memberships taken through it: keep its `PAYPAL_*` settings while any are active. With only PayPal configured, new memberships go to PayPal as before (`scripts/paypal-setup.mjs` makes its product, plan and webhook).
 
 ### On a VPS
 
