@@ -145,18 +145,19 @@ The site has one account system for every game: a username and a 6-digit PIN, no
 
 Locally, run `npm run server` next to `npm run dev` (Vite proxies `/api` to port 8787).
 
-### Memberships (Paddle)
+### Memberships (PayPal)
 
-Members-only features sit behind `<Members>` (`src/account/Members.tsx`) and, for saved data, `MEMBERS_ONLY_DATA` in the server. Today that is Forge Master's My Build. While Paddle isn't configured, memberships are off and those features are open to everyone.
+Members-only features sit behind `<Members>` (`src/account/Members.tsx`) and, for saved data, `MEMBERS_ONLY_DATA` in the server. Today that is Forge Master's My Build. While PayPal isn't configured, memberships are off and those features are open to everyone.
 
-To turn them on:
+PayPal subscriptions need a PayPal Business account (an individual seller is fine). To turn them on:
 
-1. `node scripts/paddle-setup.mjs --key-file=/path/to/key.txt --site=https://your-domain` shows what it will make: the "SomeGamesGeek Membership" product, a USD monthly price with tax added on top (`--amount=199` cents by default, which leaves about $1.39 a month after Paddle's 5% + 50¢) and a webhook to `https://your-domain/api/paddle/webhook`. Add `--yes` to make them. It writes `PADDLE_PRICE_ID`, `PADDLE_WEBHOOK_SECRET` and `PADDLE_PRICE_LABEL` to `DATA_DIR/server.env` and prints no secrets.
-2. In the Paddle dashboard: make a client-side token (Developer tools > Authentication) and add `PADDLE_CLIENT_TOKEN=...` to `server.env`; set the default payment link to `https://your-domain/account`; get the domain approved (Paddle wants pricing, terms, privacy and refund pages).
-3. Give the server the API key, either `PADDLE_API_KEY=...` in `server.env` or `PADDLE_API_KEY_FILE=/path/to/key.txt` (a leading `API Key:` label is ignored). Keep the key out of git and out of the site. Sandbox or live follows the key's prefix.
-4. Restart; the log says `Memberships on (Paddle live)`.
+1. At developer.paypal.com > Apps & Credentials, make a REST app (Sandbox to test, Live for real money). Put its secret alone in a file outside the repo.
+2. `node scripts/paypal-setup.mjs --client-id=... --secret-file=/path/to/secret.txt --site=https://your-domain --env=sandbox` shows what it will make: the "SomeGamesGeek Membership" product, a $1.99 USD monthly plan (`--amount=`) and a webhook to `https://your-domain/api/paypal/webhook`. Add `--yes` to make them. It writes the PayPal settings and `PUBLIC_URL` to `DATA_DIR/server.env` and prints no secrets. Run it again with `--env=live` and the live app for real payments.
+3. Restart; the log says `Memberships on (PayPal sandbox)` or `(PayPal live)`.
 
-Checkout opens Paddle's overlay with the account name as custom data. The server then checks the transaction with Paddle, and webhooks keep the state current (renewal, cancel, failed payment). "Manage membership" opens Paddle's customer portal.
+"Become a member" asks the server for a PayPal subscription (with the account name as `custom_id`) and goes to PayPal's own page, so the site loads no payment scripts. PayPal sends the member back to `/account?paypal=return`, where the server reads the subscription from PayPal and turns the membership on. Webhooks (checked with PayPal, then re-read from it) keep it current: renewals, cancels, failed payments. Members can cancel on the account page or in their PayPal account; they keep the features to the end of the paid month.
+
+Refunds are made by hand in PayPal (Activity > the payment > Refund). After refunding, cancel that member's subscription in PayPal too, so it doesn't renew.
 
 ### On a VPS
 

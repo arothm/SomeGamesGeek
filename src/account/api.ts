@@ -10,7 +10,7 @@ export interface User {
   /** Can read the feedback inbox. */
   admin?: boolean;
 }
-export interface Billing { enabled: boolean; clientToken?: string; priceId?: string; sandbox?: boolean; price?: string }
+export interface Billing { enabled: boolean; sandbox?: boolean; price?: string }
 
 export type ApiError = { ok: false; error: string; status: number; signedOut?: boolean; members?: boolean };
 export type ApiResult<T> = ({ ok: true } & T) | ApiError;

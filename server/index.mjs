@@ -1,5 +1,5 @@
 // Small API server for SomeGamesGeek accounts: a username and a 6-digit PIN, no email. One account works for every
-// game on the site, keeps a little saved data per game, and can hold a monthly membership paid through Paddle.
+// game on the site, keeps a little saved data per game, and can hold a monthly membership paid through PayPal.
 // No dependencies: Node 18+ only. Each account is one JSON file.
 //
 //   node server/index.mjs
@@ -14,13 +14,14 @@
 //   FEEDBACK_WEBHOOK_URL=   optional: Discord or Slack incoming webhook that gets each new feedback message
 //   SESSION_SECRET=...      optional: signs sign-in cookies; made and kept in DATA_DIR/session-secret if not set
 //
-// Membership (all optional: with no PADDLE_PRICE_ID, billing is off and members-only features are open to everyone):
-//   PADDLE_API_KEY          server-side API key (or PADDLE_API_KEY_FILE: a file holding it). Never put it in the site.
-//   PADDLE_CLIENT_TOKEN     client-side token from the Paddle dashboard (safe to show in the page)
-//   PADDLE_PRICE_ID         the monthly price (scripts/paddle-setup.mjs makes it)
-//   PADDLE_WEBHOOK_SECRET   secret of the notification destination (scripts/paddle-setup.mjs makes it)
-//   PADDLE_PRICE_LABEL      price shown on the site (scripts/paddle-setup.mjs sets it), default "monthly"
-//   The environment (sandbox or live) follows the API key's prefix.
+// Membership (all optional: until all four PayPal values are set, billing is off and members-only features are open to everyone):
+//   PAYPAL_CLIENT_ID        client id of the REST app (developer.paypal.com > Apps & Credentials)
+//   PAYPAL_CLIENT_SECRET    its secret (or PAYPAL_CLIENT_SECRET_FILE: a file holding it). Never put it in the site.
+//   PAYPAL_PLAN_ID          the monthly plan (scripts/paypal-setup.mjs makes it)
+//   PAYPAL_WEBHOOK_ID       id of the webhook that points at /api/paypal/webhook (scripts/paypal-setup.mjs makes it)
+//   PAYPAL_ENV=live         or sandbox, for testing with PayPal's sandbox accounts
+//   PAYPAL_PRICE_LABEL      price shown on the site (scripts/paypal-setup.mjs sets it), default "monthly"
+//   PUBLIC_URL              the site's address, e.g. https://somegamesgeek.online, where PayPal sends people back
 //
 // API (JSON):
 //   GET  /api/auth/me                                -> { ok, user|null, billing }
@@ -31,9 +32,10 @@
 //   POST /api/auth/delete  { pin }                   -> { ok }
 //   GET  /api/data/:game                             -> { ok, data, savedAt }
 //   PUT  /api/data/:game   { data }                  -> { ok, savedAt } members only while billing is on
-//   POST /api/billing/checkout-complete { transactionId } -> { ok, user }   checks the payment with Paddle
-//   POST /api/billing/portal                         -> { ok, url }    Paddle's page to cancel or change the card
-//   POST /api/paddle/webhook                         Paddle notifications (signature checked)
+//   POST /api/billing/subscribe                      -> { ok, url }    PayPal's page to approve the subscription
+//   POST /api/billing/confirm { subscriptionId }     -> { ok, user, pending? }   checks it with PayPal after the return
+//   POST /api/billing/cancel                         -> { ok, user }   cancels at PayPal; membership runs to the paid date
+//   POST /api/paypal/webhook                         PayPal notifications (checked with PayPal, then re-read from it)
 //   POST /api/feedback     { game, page, kind, message, contact?, named? } -> { ok }   anyone, rate limited
 //   GET  /api/admin/feedback?status=new|done|all     -> { ok, items }     admins only
 //   POST /api/admin/feedback/:id { status }          -> { ok }            new, done or deleted
@@ -97,21 +99,22 @@ function loadEnvFile(file) {
   }
 }
 
-// --- Paddle settings --------------------------------------------------------------------------
+// --- PayPal settings --------------------------------------------------------------------------
 function readKeyFile(file) {
-  try { return fs.readFileSync(file, 'utf8').trim().replace(/^API Key:\s*/i, '').trim(); } catch { return ''; }
+  try { return fs.readFileSync(file, 'utf8').trim().replace(/^(client\s*)?secret:\s*/i, '').trim(); } catch { return ''; }
 }
-const PADDLE = {
-  apiKey: process.env.PADDLE_API_KEY || (process.env.PADDLE_API_KEY_FILE ? readKeyFile(process.env.PADDLE_API_KEY_FILE) : ''),
-  clientToken: process.env.PADDLE_CLIENT_TOKEN ?? '',
-  priceId: process.env.PADDLE_PRICE_ID ?? '',
-  webhookSecret: process.env.PADDLE_WEBHOOK_SECRET ?? '',
-  priceLabel: process.env.PADDLE_PRICE_LABEL || 'monthly',
+const PAYPAL = {
+  clientId: process.env.PAYPAL_CLIENT_ID ?? '',
+  secret: process.env.PAYPAL_CLIENT_SECRET || (process.env.PAYPAL_CLIENT_SECRET_FILE ? readKeyFile(process.env.PAYPAL_CLIENT_SECRET_FILE) : ''),
+  planId: process.env.PAYPAL_PLAN_ID ?? '',
+  webhookId: process.env.PAYPAL_WEBHOOK_ID ?? '',
+  priceLabel: process.env.PAYPAL_PRICE_LABEL || 'monthly',
+  sandbox: (process.env.PAYPAL_ENV ?? 'live').toLowerCase() === 'sandbox',
+  publicUrl: String(process.env.PUBLIC_URL ?? '').replace(/\/+$/, ''),
 };
-PADDLE.sandbox = PADDLE.apiKey.startsWith('pdl_sdbx') || PADDLE.clientToken.startsWith('test_');
-PADDLE.api = PADDLE.sandbox ? 'https://sandbox-api.paddle.com' : 'https://api.paddle.com';
-PADDLE.enabled = !!(PADDLE.apiKey && PADDLE.clientToken && PADDLE.priceId && PADDLE.webhookSecret);
-const missing = Object.entries({ PADDLE_API_KEY: PADDLE.apiKey, PADDLE_CLIENT_TOKEN: PADDLE.clientToken, PADDLE_PRICE_ID: PADDLE.priceId, PADDLE_WEBHOOK_SECRET: PADDLE.webhookSecret })
+PAYPAL.api = PAYPAL.sandbox ? 'https://api-m.sandbox.paypal.com' : 'https://api-m.paypal.com';
+PAYPAL.enabled = !!(PAYPAL.clientId && PAYPAL.secret && PAYPAL.planId && PAYPAL.webhookId);
+const missing = Object.entries({ PAYPAL_CLIENT_ID: PAYPAL.clientId, PAYPAL_CLIENT_SECRET: PAYPAL.secret, PAYPAL_PLAN_ID: PAYPAL.planId, PAYPAL_WEBHOOK_ID: PAYPAL.webhookId })
   .filter(([, v]) => !v).map(([k]) => k);
 
 // --- Helpers ----------------------------------------------------------------------------------
@@ -281,101 +284,152 @@ async function requireAccount(ctx) {
 }
 
 // --- Membership ---------------------------------------------------------------------------------
-const ACTIVE = new Set(['active', 'trialing', 'past_due']);
-const isMember = (rec) => !!rec?.billing && ACTIVE.has(rec.billing.status);
+// A membership is on while PayPal says the subscription is active (it stays active while PayPal retries a failed
+// payment), and after a cancel until the end of the month already paid for.
+const isMember = (rec) => {
+  const b = rec?.billing;
+  if (!b) return false;
+  if (b.status === 'active' || b.status === 'past_due') return true;
+  return !!b.paidThrough && Date.parse(b.paidThrough) > Date.now();
+};
 /** Members-only features are open to everyone while billing is off. */
-const entitled = (rec) => !PADDLE.enabled || isMember(rec);
+const entitled = (rec) => !PAYPAL.enabled || isMember(rec);
 
 function publicUser(rec) {
   const b = rec.billing;
+  const running = b && (b.status === 'active' || b.status === 'past_due');
   return {
     username: rec.username,
     created: rec.created,
     member: isMember(rec),
-    subscription: b ? { status: b.status, renewsAt: b.cancelAt ? null : b.nextBilledAt ?? null, endsAt: b.cancelAt ?? (b.status === 'canceled' ? b.periodEnd : null) } : null,
+    subscription: b ? { status: b.status, renewsAt: running ? b.nextBillingAt ?? null : null, endsAt: running ? null : b.paidThrough ?? null } : null,
     games: Object.fromEntries(Object.entries(rec.games ?? {}).map(([g, v]) => [g, { savedAt: v.savedAt ?? null }])),
     ...(ADMINS.has(rec.username) ? { admin: true } : {}),
   };
 }
 const billingInfo = () => ({
-  enabled: PADDLE.enabled,
-  ...(PADDLE.enabled ? { clientToken: PADDLE.clientToken, priceId: PADDLE.priceId, sandbox: PADDLE.sandbox, price: PADDLE.priceLabel } : {}),
+  enabled: PAYPAL.enabled,
+  ...(PAYPAL.enabled ? { sandbox: PAYPAL.sandbox, price: PAYPAL.priceLabel } : {}),
 });
 
-/** Subscription id / customer id -> username, so webhooks without our custom data still find the account. */
+/** Subscription id -> username, so notifications still find the account. */
 const billingIndex = new Map();
 function indexBilling(rec) {
   if (rec.billing?.subscriptionId) billingIndex.set(rec.billing.subscriptionId, rec.username);
-  if (rec.billing?.customerId) billingIndex.set(rec.billing.customerId, rec.username);
 }
 for (const f of fs.readdirSync(ACCOUNT_DIR)) {
   if (!f.endsWith('.json')) continue;
   try { indexBilling(JSON.parse(fs.readFileSync(path.join(ACCOUNT_DIR, f), 'utf8'))); } catch { /* skip a bad file */ }
 }
 
-async function paddle(method, url, body) {
-  if (!PADDLE.apiKey) throw new HttpError(503, 'Payments are not set up.');
-  const res = await fetch(PADDLE.api + url, {
-    method,
-    headers: { Authorization: `Bearer ${PADDLE.apiKey}`, 'Content-Type': 'application/json', 'Paddle-Version': '1' },
-    body: body ? JSON.stringify(body) : undefined,
+let token = { value: '', until: 0 };
+async function paypalToken() {
+  if (token.value && Date.now() < token.until) return token.value;
+  const res = await fetch(`${PAYPAL.api}/v1/oauth2/token`, {
+    method: 'POST',
+    headers: { Authorization: `Basic ${Buffer.from(`${PAYPAL.clientId}:${PAYPAL.secret}`).toString('base64')}`, 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: 'grant_type=client_credentials',
     signal: AbortSignal.timeout(15000),
   }).catch(() => null);
   const json = res ? await res.json().catch(() => null) : null;
-  if (!res?.ok) {
-    console.error(`Paddle ${method} ${url}: ${res?.status ?? 'no response'} ${json?.error?.code ?? ''}`);
+  if (!res?.ok || !json?.access_token) {
+    console.error(`PayPal sign-in: ${res?.status ?? 'no response'} ${json?.error ?? ''}`);
     throw new HttpError(502, 'The payment provider did not answer. Try again in a minute.');
   }
-  return json.data;
+  token = { value: json.access_token, until: Date.now() + Math.max(60, (json.expires_in ?? 3600) - 120) * 1000 };
+  return token.value;
 }
 
-/** Store a Paddle subscription on its account, unless we already have a newer state of it. */
+/** A PayPal REST call. body may be an object or a ready JSON string. */
+async function paypal(method, url, body) {
+  if (!PAYPAL.clientId || !PAYPAL.secret) throw new HttpError(503, 'Payments are not set up.');
+  const res = await fetch(PAYPAL.api + url, {
+    method,
+    headers: { Authorization: `Bearer ${await paypalToken()}`, 'Content-Type': 'application/json', Prefer: 'return=representation' },
+    body: body === undefined ? undefined : typeof body === 'string' ? body : JSON.stringify(body),
+    signal: AbortSignal.timeout(15000),
+  }).catch(() => null);
+  if (res?.status === 204) return {};
+  const json = res ? await res.json().catch(() => null) : null;
+  if (!res?.ok) {
+    console.error(`PayPal ${method} ${url}: ${res?.status ?? 'no response'} ${json?.name ?? ''} ${json?.details?.[0]?.issue ?? ''}`);
+    if (res?.status === 401) token = { value: '', until: 0 };
+    throw new HttpError(502, 'The payment provider did not answer. Try again in a minute.');
+  }
+  return json ?? {};
+}
+
+const getSubscription = (id) => paypal('GET', `/v1/billing/subscriptions/${encodeURIComponent(id)}`);
+const SUB_ID = /^I-[A-Z0-9]{6,40}$/;
+const addMonth = (iso) => { const d = new Date(iso); d.setUTCMonth(d.getUTCMonth() + 1); return d.toISOString(); };
+
+/** Store a PayPal subscription on its account, unless we already have a newer state of it. */
 async function applySubscription(sub, hint) {
-  const username = [sub.custom_data?.account, hint, billingIndex.get(sub.id), billingIndex.get(sub.customer_id)]
+  if (sub.plan_id !== PAYPAL.planId) { console.warn(`PayPal subscription ${sub.id} is for another plan`); return null; }
+  const username = [sub.custom_id, hint, billingIndex.get(sub.id)]
     .map((u) => String(u ?? '').toLowerCase()).find((u) => USER_RE.test(u));
-  if (!username) { console.warn(`Paddle subscription ${sub.id} has no account`); return null; }
+  if (!username) { console.warn(`PayPal subscription ${sub.id} has no account`); return null; }
   return withUser(username, async () => {
     const rec = await readAccount(username);
-    if (!rec) { console.warn(`Paddle subscription ${sub.id} for missing account ${username}`); return null; }
-    const updatedAt = Date.parse(sub.updated_at ?? '') || Date.now();
+    if (!rec) { console.warn(`PayPal subscription ${sub.id} for missing account ${username}`); return null; }
+    const raw = String(sub.status ?? '').toLowerCase();
+    const info = sub.billing_info ?? {};
+    const status = raw === 'active' ? ((info.failed_payments_count ?? 0) > 0 ? 'past_due' : 'active')
+      : raw === 'cancelled' ? 'canceled' : raw === 'approval_pending' || raw === 'approved' ? 'pending' : raw; // suspended, expired
+    const updatedAt = Date.parse(sub.status_update_time ?? sub.update_time ?? '') || Date.now();
     const old = rec.billing;
-    // A different, older subscription must not overwrite a live one.
-    if (old && old.subscriptionId !== sub.id && ACTIVE.has(old.status) && !ACTIVE.has(sub.status)) return rec;
-    if (old && old.subscriptionId === sub.id && old.updatedAt > updatedAt) return rec;
+    const same = old?.subscriptionId === sub.id;
+    // A different subscription that never got going must not overwrite a live membership.
+    if (old && !same && isMember(rec) && status !== 'active') return rec;
+    // Paid up to: the next billing date while it runs; after a cancel, what we knew, or a month after the last payment.
+    const lastPaid = info.last_payment?.time ?? null;
+    let paidThrough = same ? old.paidThrough ?? null : null;
+    if (status === 'active' && info.next_billing_time) paidThrough = info.next_billing_time;
+    else if (lastPaid && (!paidThrough || Date.parse(addMonth(lastPaid)) > Date.parse(paidThrough))) paidThrough = addMonth(lastPaid);
+    if (status === 'pending') paidThrough = same ? old.paidThrough ?? null : null;
     rec.billing = {
       subscriptionId: sub.id,
-      customerId: sub.customer_id,
-      status: sub.status,
-      nextBilledAt: sub.next_billed_at ?? null,
-      periodEnd: sub.current_billing_period?.ends_at ?? null,
-      cancelAt: sub.scheduled_change?.action === 'cancel' ? sub.scheduled_change.effective_at : sub.status === 'canceled' ? sub.canceled_at ?? null : null,
-      updatedAt,
+      status,
+      nextBillingAt: info.next_billing_time ?? null,
+      paidThrough,
+      checkedAt: Date.now(),
+      updatedAt: same && old.updatedAt > updatedAt ? old.updatedAt : updatedAt,
     };
     await writeAccount(rec);
     return rec;
   });
 }
 
-function verifyWebhook(raw, header) {
-  const parts = Object.fromEntries(String(header ?? '').split(';').map((p) => p.split('=')).filter((p) => p.length === 2));
-  const ts = +parts.ts;
-  if (!ts || !parts.h1 || Math.abs(Date.now() / 1000 - ts) > 300) return false;
-  const want = Buffer.from(crypto.createHmac('sha256', PADDLE.webhookSecret).update(`${ts}:${raw}`).digest('hex'));
-  const got = Buffer.from(String(parts.h1));
-  return want.length === got.length && crypto.timingSafeEqual(want, got);
+/** Re-read a membership from PayPal once in a while, in case a notification went missing. */
+async function refreshBilling(rec) {
+  const b = rec?.billing;
+  if (!PAYPAL.enabled || !b?.subscriptionId || Date.now() - (b.checkedAt ?? 0) < 12 * 3600e3) return rec;
+  if (b.status === 'canceled' || b.status === 'expired') { if (!isMember(rec)) return rec; }
+  try { return (await applySubscription(await getSubscription(b.subscriptionId), rec.username)) ?? rec; }
+  catch { return rec; }
+}
+
+/** PayPal checks its own signature. The event is sent back exactly as it came, since re-encoding it can break the check. */
+async function verifyWebhook(raw, h) {
+  const header = (k) => JSON.stringify(String(h[k] ?? ''));
+  const body = `{"auth_algo":${header('paypal-auth-algo')},"cert_url":${header('paypal-cert-url')},"transmission_id":${header('paypal-transmission-id')},`
+    + `"transmission_sig":${header('paypal-transmission-sig')},"transmission_time":${header('paypal-transmission-time')},`
+    + `"webhook_id":${JSON.stringify(PAYPAL.webhookId)},"webhook_event":${raw}}`;
+  const r = await paypal('POST', '/v1/notifications/verify-webhook-signature', body);
+  return r.verification_status === 'SUCCESS';
 }
 
 async function webhook(req) {
-  if (!PADDLE.webhookSecret) throw new HttpError(503, 'Not set up.');
+  if (!PAYPAL.enabled) throw new HttpError(503, 'Not set up.');
   const raw = await readBody(req);
-  if (!verifyWebhook(raw, req.headers['paddle-signature'])) throw new HttpError(401, 'Bad signature.');
   let event;
   try { event = JSON.parse(raw); } catch { throw new HttpError(400, 'Bad JSON.'); }
+  if (!(await verifyWebhook(raw, req.headers))) throw new HttpError(401, 'Bad signature.');
   const type = String(event.event_type ?? '');
-  if (type.startsWith('subscription.')) await applySubscription(event.data);
-  else if (type === 'transaction.completed' && event.data?.subscription_id) {
-    await applySubscription(await paddle('GET', `/subscriptions/${encodeURIComponent(event.data.subscription_id)}`), event.data.custom_data?.account);
-  }
+  const r = event.resource ?? {};
+  const id = type.startsWith('BILLING.SUBSCRIPTION.') ? r.id : r.billing_agreement_id;
+  // Whatever the notification says, the state stored is the one PayPal gives when asked.
+  if (SUB_ID.test(String(id ?? ''))) await applySubscription(await getSubscription(id));
   return { ok: true };
 }
 
@@ -440,7 +494,7 @@ async function logout(ctx) {
 }
 
 async function me(ctx) {
-  const rec = await currentAccount(ctx);
+  const rec = await refreshBilling(await currentAccount(ctx));
   return { ok: true, user: rec ? publicUser(rec) : null, billing: billingInfo() };
 }
 
@@ -506,27 +560,57 @@ async function putData(ctx) {
   });
 }
 
-async function checkoutComplete(ctx) {
-  if (!PADDLE.enabled) throw new HttpError(503, 'Payments are not set up.');
-  const id = String(ctx.body?.transactionId ?? '');
-  if (!/^txn_[a-z0-9]{10,40}$/.test(id)) throw new HttpError(400, 'Bad transaction.');
-  const rec = await requireAccount(ctx);
-  const txn = await paddle('GET', `/transactions/${id}`);
-  if (String(txn.custom_data?.account ?? '').toLowerCase() !== rec.username) throw new HttpError(403, 'This payment belongs to another account.');
-  if (!txn.subscription_id) {
-    // The subscription is made a moment after the payment; the webhook will catch up.
-    return { ok: true, pending: true, user: publicUser(rec) };
-  }
-  const updated = await applySubscription(await paddle('GET', `/subscriptions/${txn.subscription_id}`), rec.username);
-  return { ok: true, user: publicUser(updated ?? rec) };
+/** Where PayPal sends people back: PUBLIC_URL, or the address this request came to. */
+function siteUrl(req) {
+  if (PAYPAL.publicUrl) return PAYPAL.publicUrl;
+  const host = String((TRUST_PROXY && req.headers['x-forwarded-host']) || req.headers.host || '').split(',')[0].trim();
+  if (!/^[a-z0-9.-]+(:\d+)?$/i.test(host)) throw new HttpError(400, 'Bad host.');
+  return `${isHttps(req) ? 'https' : 'http'}://${host}`;
 }
 
-async function portal(ctx) {
-  if (!PADDLE.apiKey) throw new HttpError(503, 'Payments are not set up.');
+async function subscribe(ctx) {
+  if (!PAYPAL.enabled) throw new HttpError(503, 'Payments are not set up.');
   const rec = await requireAccount(ctx);
-  if (!rec.billing?.customerId) throw new HttpError(404, 'No membership on this account.');
-  const data = await paddle('POST', `/customers/${rec.billing.customerId}/portal-sessions`, rec.billing.subscriptionId ? { subscription_ids: [rec.billing.subscriptionId] } : {});
-  return { ok: true, url: data?.urls?.general?.overview ?? null };
+  if (isMember(rec) && (rec.billing.status === 'active' || rec.billing.status === 'past_due')) throw new HttpError(409, 'You are a member already.');
+  if (count(`sub:${rec.username}`, 3600e3) >= 10) throw new HttpError(429, 'Too many tries. Try again in an hour.', { retryAfter: 3600 });
+  note(`sub:${rec.username}`, 3600e3);
+  const site = siteUrl(ctx.req);
+  const sub = await paypal('POST', '/v1/billing/subscriptions', {
+    plan_id: PAYPAL.planId,
+    custom_id: rec.username,
+    application_context: {
+      brand_name: 'SomeGamesGeek',
+      shipping_preference: 'NO_SHIPPING',
+      user_action: 'SUBSCRIBE_NOW',
+      return_url: `${site}/account?paypal=return`,
+      cancel_url: `${site}/account?paypal=cancel`,
+    },
+  });
+  const url = sub.links?.find((l) => l.rel === 'approve')?.href;
+  if (!url) throw new HttpError(502, 'The payment provider did not answer. Try again in a minute.');
+  return { ok: true, url };
+}
+
+async function confirm(ctx) {
+  if (!PAYPAL.enabled) throw new HttpError(503, 'Payments are not set up.');
+  const id = String(ctx.body?.subscriptionId ?? '');
+  if (!SUB_ID.test(id)) throw new HttpError(400, 'Bad subscription.');
+  const rec = await requireAccount(ctx);
+  const sub = await getSubscription(id);
+  if (String(sub.custom_id ?? '').toLowerCase() !== rec.username) throw new HttpError(403, 'This subscription belongs to another account.');
+  const updated = await applySubscription(sub, rec.username);
+  if (!updated) throw new HttpError(400, 'This is not a membership subscription.');
+  return { ok: true, pending: !isMember(updated), user: publicUser(updated) };
+}
+
+async function cancel(ctx) {
+  if (!PAYPAL.enabled) throw new HttpError(503, 'Payments are not set up.');
+  const rec = await requireAccount(ctx);
+  const id = rec.billing?.subscriptionId;
+  if (!id || !['active', 'past_due', 'suspended'].includes(rec.billing.status)) throw new HttpError(404, 'No running membership on this account.');
+  await paypal('POST', `/v1/billing/subscriptions/${encodeURIComponent(id)}/cancel`, { reason: 'Cancelled on the site' });
+  const updated = await applySubscription(await getSubscription(id), rec.username);
+  return { ok: true, user: publicUser(updated ?? rec) };
 }
 
 // --- Feedback -----------------------------------------------------------------------------------
@@ -624,8 +708,9 @@ const ROUTES = [
   ['POST', /^\/api\/auth\/delete$/, deleteAccount],
   ['GET', /^\/api\/data\/(?<game>[a-z0-9]+)$/, getData],
   ['PUT', /^\/api\/data\/(?<game>[a-z0-9]+)$/, putData],
-  ['POST', /^\/api\/billing\/checkout-complete$/, checkoutComplete],
-  ['POST', /^\/api\/billing\/portal$/, portal],
+  ['POST', /^\/api\/billing\/subscribe$/, subscribe],
+  ['POST', /^\/api\/billing\/confirm$/, confirm],
+  ['POST', /^\/api\/billing\/cancel$/, cancel],
 ];
 
 // --- Static site (optional) -------------------------------------------------------------------------
@@ -665,7 +750,7 @@ const server = http.createServer(async (req, res) => {
       res.end(JSON.stringify(body));
     };
     try {
-      if (pathname === '/api/paddle/webhook') {
+      if (pathname === '/api/paypal/webhook') {
         if (req.method !== 'POST') throw new HttpError(405, 'Use POST.');
         send(200, await webhook(req));
         return;
@@ -696,7 +781,7 @@ const server = http.createServer(async (req, res) => {
 });
 server.listen(PORT, HOST, () => {
   console.log(`Accounts on http://${HOST}:${PORT} (data in ${DATA_DIR}${STATIC_DIR ? `, site from ${STATIC_DIR}` : ''})`);
-  console.log(PADDLE.enabled
-    ? `Memberships on (Paddle ${PADDLE.sandbox ? 'sandbox' : 'live'}).`
+  console.log(PAYPAL.enabled
+    ? `Memberships on (PayPal ${PAYPAL.sandbox ? 'sandbox' : 'live'}).`
     : `Memberships off: members-only features are open to everyone.${missing.length < 4 ? ` Missing: ${missing.join(', ')}.` : ''}`);
 });

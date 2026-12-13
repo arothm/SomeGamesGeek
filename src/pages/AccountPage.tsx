@@ -1,8 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAccount } from '../account/AccountContext';
 import { api, PIN_RE, type User } from '../account/api';
-import { openCheckout } from '../account/paddle';
 import { GAMES } from '../games/registry';
 
 /** What a membership adds, shown on the account page. Keep it to features that exist. */
@@ -62,11 +61,39 @@ function SignedIn({ user }: { user: User }) {
   );
 }
 
+/** PayPal's own pages only: the server gives the address, and nothing else is followed. */
+const PAYPAL_PAGE = /^https:\/\/www\.(sandbox\.)?paypal\.com\//;
+
 function Membership({ user }: { user: User }) {
   const { billing, setUser, refresh } = useAccount();
   const [busy, setBusy] = useState(false);
+  const [sure, setSure] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const returned = useRef(false);
   const sub = user.subscription;
+
+  // Back from PayPal: /account?paypal=return&subscription_id=I-… (or paypal=cancel).
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const how = q.get('paypal');
+    if (!how || returned.current) return;
+    returned.current = true;
+    window.history.replaceState(null, '', window.location.pathname);
+    if (how === 'cancel') { setMsg({ ok: false, text: 'Checkout cancelled. Nothing was charged.' }); return; }
+    const id = q.get('subscription_id');
+    if (how !== 'return' || !id) return;
+    setBusy(true);
+    setMsg({ ok: true, text: 'Turning on your membership…' });
+    api<{ user: User; pending?: boolean }>('POST', '/api/billing/confirm', { subscriptionId: id }).then((r) => {
+      setBusy(false);
+      if (r.ok && r.user.member) { setUser(r.user); setMsg({ ok: true, text: 'You are a member now. Thank you!' }); }
+      else if (r.ok) {
+        // PayPal can take a moment to take the first payment; its notification turns the membership on.
+        setMsg({ ok: true, text: 'PayPal is finishing the payment. Your membership turns on within a few minutes; reload if it does not.' });
+        setTimeout(refresh, 8000);
+      } else setMsg({ ok: false, text: r.error });
+    });
+  }, [setUser, refresh]);
 
   if (!billing.enabled) {
     return (
@@ -79,28 +106,19 @@ function Membership({ user }: { user: User }) {
 
   const subscribe = async () => {
     setBusy(true); setMsg(null);
-    try {
-      await openCheckout(billing, user.username, async (txn) => {
-        setMsg({ ok: true, text: 'Payment received. Turning on your membership…' });
-        const r = await api<{ user: User; pending?: boolean }>('POST', '/api/billing/checkout-complete', { transactionId: txn });
-        if (r.ok && r.user.member) { setUser(r.user); setMsg({ ok: true, text: 'You are a member now. Thank you!' }); }
-        else {
-          // The webhook may land a moment later.
-          setTimeout(async () => { await refresh(); setMsg({ ok: true, text: 'Payment received. Your membership turns on within a minute; reload if it does not.' }); }, 4000);
-        }
-      }, () => setBusy(false));
-    } catch {
-      setBusy(false);
-      setMsg({ ok: false, text: 'The checkout could not load. Turn off anything that blocks scripts from cdn.paddle.com and try again.' });
-    }
-  };
-  const manage = async () => {
-    setBusy(true); setMsg(null);
-    const r = await api<{ url: string | null }>('POST', '/api/billing/portal');
+    const r = await api<{ url: string }>('POST', '/api/billing/subscribe');
+    if (r.ok && PAYPAL_PAGE.test(r.url)) { window.location.assign(r.url); return; }
     setBusy(false);
-    if (r.ok && r.url) window.location.assign(r.url);
-    else setMsg({ ok: false, text: r.ok ? 'Could not open the membership page.' : r.error });
+    setMsg({ ok: false, text: r.ok ? 'Could not open PayPal. Try again in a minute.' : r.error });
   };
+  const cancel = async () => {
+    setBusy(true); setMsg(null);
+    const r = await api<{ user: User }>('POST', '/api/billing/cancel');
+    setBusy(false); setSure(false);
+    if (r.ok) { setUser(r.user); setMsg({ ok: true, text: 'Cancelled. You keep the membership until the end of the month you paid for.' }); }
+    else setMsg({ ok: false, text: r.error });
+  };
+  const running = sub?.status === 'active' || sub?.status === 'past_due';
 
   return (
     <div className={`panel ${user.member ? 'good' : ''}`}>
@@ -109,22 +127,30 @@ function Membership({ user }: { user: User }) {
         <>
           <p>
             {sub?.status === 'past_due'
-              ? 'Your last payment did not go through. Update your card to keep your membership.'
-              : sub?.endsAt ? <>You are a member until <strong>{date(sub.endsAt)}</strong>. It won't renew.</>
+              ? 'Your last payment did not go through. PayPal will try again; check the card or balance in your PayPal account to keep your membership.'
+              : !running && sub?.endsAt ? <>You are a member until <strong>{date(sub.endsAt)}</strong>. It won't renew.</>
               : <>You are a member. Next payment on <strong>{date(sub?.renewsAt)}</strong>.</>}
           </p>
-          <button className="btn" disabled={busy} onClick={manage}>Manage membership</button>
-          <p className="muted small" style={{ marginBottom: 0 }}>Cancel, change your card or get receipts. Payments are handled by Paddle, our reseller.</p>
+          {running && (sure ? (
+            <div className="hero-actions">
+              <button className="btn" disabled={busy} onClick={cancel}>Yes, cancel it</button>
+              <button className="btn btn-primary" disabled={busy} onClick={() => setSure(false)}>Keep my membership</button>
+            </div>
+          ) : <button className="btn" disabled={busy} onClick={() => setSure(true)}>Cancel membership</button>)}
+          <p className="muted small" style={{ marginBottom: 0 }}>
+            Payments run through PayPal. Change how you pay, see receipts or cancel from your PayPal account too, under Automatic payments.
+          </p>
         </>
       ) : (
         <>
           <p className="lead" style={{ marginTop: 0 }}>{billing.price}. Cancel any time.</p>
           <ul className="members-perks">{MEMBER_PERKS.map((p) => <li key={p}>{p}</li>)}</ul>
-          {sub?.status === 'canceled' && <p className="muted small">Your last membership ended {date(sub.endsAt)}.</p>}
-          <button className="btn btn-primary" disabled={busy} onClick={subscribe}>Become a member</button>
+          {(sub?.status === 'canceled' || sub?.status === 'expired') && sub.endsAt && <p className="muted small">Your last membership ended {date(sub.endsAt)}.</p>}
+          {sub?.status === 'suspended' && <p className="muted small">Your last membership stopped after payments failed.</p>}
+          <button className="btn btn-primary" disabled={busy} onClick={subscribe}>{busy ? 'Opening PayPal…' : 'Become a member with PayPal'}</button>
           <p className="muted small" style={{ marginBottom: 0 }}>
-            Checkout is run by Paddle, our reseller, and asks for an email for your receipts. We never see your card. By joining you
-            agree to the <Link to="/terms">terms</Link>; refunds within 30 days under the <Link to="/refunds">refund policy</Link>.
+            You pay on PayPal's own page, with your PayPal account or a card. We never see your card. By joining you agree to
+            the <Link to="/terms">terms</Link>; refunds within 30 days under the <Link to="/refunds">refund policy</Link>.
           </p>
         </>
       )}
