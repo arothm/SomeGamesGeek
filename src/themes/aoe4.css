@@ -39,20 +39,14 @@
 .theme-aoe4 :focus-visible { outline: 2px solid var(--gold-l); outline-offset: 3px; }
 
 /* ---------- 2. shell ---------- */
-.theme-aoe4 .topbar {
+/* The header row is the same neutral bar on every page (themes/base.css); the game's look starts at its menu strip. */
+.theme-aoe4 .gamenav {
   background: linear-gradient(180deg, rgba(14, 21, 34, .96), rgba(7, 11, 19, .93)); border: 0; backdrop-filter: blur(10px);
   box-shadow: 0 1px 0 var(--line), 0 10px 30px rgba(0, 0, 0, .45); transition: background .4s, box-shadow .4s;
 }
-.theme-aoe4 .topbar-in { max-width: 1440px; min-height: 64px; padding: 0 clamp(12px, 3vw, 32px); gap: clamp(10px, 2vw, 24px); flex-wrap: nowrap; }
-.theme-aoe4 .brand { gap: 12px; font: 700 .95rem/1.15 var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--gold-l); }
-.theme-aoe4 .brand .accent { color: var(--gold-m); }
-.theme-aoe4 img.game-switcher-mark { width: 38px; height: 38px; border-radius: 6px; margin: 0; vertical-align: middle; box-shadow: 0 0 0 1px #000, 0 0 0 2px var(--gold-m), 0 6px 14px rgba(0, 0, 0, .5); }
-.theme-aoe4 .game-switcher-btn { background: rgba(0, 0, 0, .25); border: 1px solid var(--line-2); border-radius: 2px; color: var(--gold-l); font: 600 .7rem/1 var(--display); letter-spacing: .12em; text-transform: uppercase; }
-.theme-aoe4 .game-switcher-btn:hover { border-color: var(--gold-l); }
-.theme-aoe4 img.brand-site { width: 36px; height: 36px; border-radius: 6px; box-shadow: 0 0 0 1px #000, 0 4px 10px rgba(0, 0, 0, .45); }
-.theme-aoe4 .game-switcher-btn { gap: 10px; padding: 4px 12px 4px 4px; font-size: .74rem; }
+
 /* The game's sections: a strip under the header, tabs centred. */
-.theme-aoe4 .gamenav { border-top: 1px solid var(--line); background: rgba(0, 0, 0, .22); }
+.theme-aoe4 .gamenav { border-top: 1px solid var(--line); }
 .theme-aoe4 .gamenav .mainnav { gap: 2px; overflow: visible; }
 .theme-aoe4 .mainnav a {
   position: relative; padding: 12px 14px; border-radius: 0; background: none; font: 600 .72rem/1 var(--display); letter-spacing: .16em; text-transform: uppercase;
@@ -75,27 +69,14 @@
 }
 .theme-aoe4 .mainnav a.nav-cta::after, .theme-aoe4 .mainnav a.nav-cta::before { display: none; }
 .theme-aoe4 .mainnav a.nav-cta:hover, .theme-aoe4 .mainnav a.nav-cta.active { color: #121826; filter: brightness(1.1) drop-shadow(0 0 8px rgba(243, 223, 166, .5)); }
-.theme-aoe4 .account-btn {
-  min-height: 0; padding: .62em 1.4em; border: 0; border-radius: 0; color: #121826; font: 700 .64rem/1.1 var(--display); letter-spacing: .16em; text-transform: uppercase;
-  background: linear-gradient(180deg, var(--gold-xl), var(--gold-m) 45%, var(--gold) 70%, var(--gold-d));
-  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%); box-shadow: none;
-}
-.theme-aoe4 .account-btn:hover { filter: brightness(1.08); text-decoration: none; }
-.theme-aoe4 .account-dot { background: var(--navy-1); color: var(--gold-l); }
+
 @media (max-width: 1180px) {
   .theme-aoe4 .mainnav a { padding: 12px 10px; letter-spacing: .12em; }
   .theme-aoe4 .mainnav a::after { left: 10px; right: 10px; }
 }
-@media (max-width: 860px) {
-  .theme-aoe4 .topbar-in { min-height: 54px; padding: 0 .9rem; }
-  .theme-aoe4 img.game-switcher-mark { width: 32px; height: 32px; }
-  .theme-aoe4 .brand-text { display: inline; font-size: .8rem; }
-}
-@media (max-width: 420px) { .theme-aoe4 .brand-text { display: none; } }
 
 /* The overview's header floats over the globe until the page scrolls (classes set by A4Page). */
-html.a4-hero .theme-aoe4 .topbar { position: fixed; left: 0; right: 0; top: 0; background: transparent; box-shadow: none; backdrop-filter: none; }
-html.a4-hero.a4-scrolled .theme-aoe4 .topbar { background: linear-gradient(180deg, rgba(14, 21, 34, .96), rgba(7, 11, 19, .93)); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--line), 0 10px 30px rgba(0, 0, 0, .45); }
+html.a4-hero .theme-aoe4 .topbar { position: fixed; left: 0; right: 0; top: 0; }
 
 /* Phone tab bar */
 @media (max-width: 860px) {
@@ -199,7 +180,6 @@ html.a4-hero.a4-scrolled .theme-aoe4 .topbar { background: linear-gradient(180de
 .a4 .prose a:hover, .a4 .dl a:hover { text-decoration: underline; }
 .a4 input, .a4 select, .a4 textarea { font: inherit; color: var(--text); }
 .a4 option { background: var(--navy-1); color: var(--text); }
-
 
 .a4 * { box-sizing: border-box; }
 .a4 ::selection { background: rgba(201, 166, 90, .4); color: #fff; }

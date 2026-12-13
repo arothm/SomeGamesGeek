@@ -41,20 +41,14 @@
 .theme-wildrift :focus-visible { outline: 2px solid var(--teal-l); outline-offset: 3px; }
 
 /* ---------- 2. shell ---------- */
-.theme-wildrift .topbar {
+/* The header row is the same neutral bar on every page (themes/base.css); the game's look starts at its menu strip. */
+.theme-wildrift .gamenav {
   background: linear-gradient(180deg, rgba(8, 18, 31, .96), rgba(5, 11, 20, .92)); border: 0; backdrop-filter: blur(12px);
   box-shadow: 0 1px 0 var(--line), 0 12px 30px rgba(0, 0, 0, .5); transition: background .4s, box-shadow .4s;
 }
-.theme-wildrift .topbar-in { max-width: 1440px; min-height: 64px; padding: 0 clamp(12px, 3vw, 32px); gap: clamp(10px, 2vw, 22px); flex-wrap: nowrap; }
-.theme-wildrift .brand { gap: 11px; font: 800 .95rem/1.15 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--gold-l); }
-.theme-wildrift .brand .accent { color: var(--teal-l); }
-.theme-wildrift img.game-switcher-mark { width: 38px; height: 38px; border-radius: 9px; margin: 0; vertical-align: middle; box-shadow: 0 0 0 1px #000, 0 0 0 2px var(--gold), 0 6px 14px rgba(0, 0, 0, .5); }
-.theme-wildrift .game-switcher-btn { background: rgba(3, 9, 16, .6); border: 1px solid var(--line); border-radius: 0; color: var(--gold-l); font: 600 .7rem/1 var(--display); letter-spacing: .12em; text-transform: uppercase; }
-.theme-wildrift .game-switcher-btn:hover { border-color: var(--teal); }
-.theme-wildrift img.brand-site { width: 36px; height: 36px; border-radius: 9px; box-shadow: 0 0 0 1px #000, 0 4px 10px rgba(0, 0, 0, .45); }
-.theme-wildrift .game-switcher-btn { gap: 10px; padding: 4px 12px 4px 4px; font-size: .74rem; }
+
 /* The game's sections: a strip under the header, tabs centred. */
-.theme-wildrift .gamenav { border-top: 1px solid var(--line); background: rgba(0, 0, 0, .22); }
+.theme-wildrift .gamenav { border-top: 1px solid var(--line); }
 .theme-wildrift .gamenav .mainnav { gap: 2px; overflow: visible; }
 .theme-wildrift .mainnav a {
   position: relative; padding: 12px 12px; border-radius: 0; background: none; box-shadow: none; font: 600 .7rem/1 var(--display); letter-spacing: .14em; text-transform: uppercase;
@@ -73,28 +67,14 @@
 }
 .theme-wildrift .mainnav a.nav-cta::after { display: none; }
 .theme-wildrift .mainnav a.nav-cta:hover, .theme-wildrift .mainnav a.nav-cta.active { color: #fff; filter: brightness(1.12) drop-shadow(0 0 10px rgba(10, 200, 185, .6)); }
-.theme-wildrift .account-btn {
-  position: relative; isolation: isolate; min-height: 0; padding: .7em 1.5em; border: 0; border-radius: 0; color: var(--gold-l); font: 700 .64rem/1.1 var(--display); letter-spacing: .14em; text-transform: uppercase;
-  background: linear-gradient(180deg, var(--gold-m), var(--gold-d)); clip-path: var(--pillpoly); box-shadow: none;
-}
-.theme-wildrift .account-btn::before { content: ''; position: absolute; inset: 1px; z-index: -1; clip-path: var(--pillpoly); background: linear-gradient(180deg, #0f1d2e, #08111d); transition: background .3s; }
-.theme-wildrift .account-btn:hover { color: #fff; text-decoration: none; }
-.theme-wildrift .account-btn:hover::before { background: linear-gradient(180deg, #123346, #0a1d2a); }
-.theme-wildrift .account-dot { background: var(--teal); color: #04141a; }
+
 @media (max-width: 1180px) {
   .theme-wildrift .mainnav a { padding: 12px 8px; letter-spacing: .1em; }
   .theme-wildrift .mainnav a::after { left: 8px; right: 8px; }
 }
-@media (max-width: 860px) {
-  .theme-wildrift .topbar-in { min-height: 56px; padding: 0 .9rem; }
-  .theme-wildrift img.game-switcher-mark { width: 32px; height: 32px; }
-  .theme-wildrift .brand-text { display: inline; font-size: .8rem; }
-}
-@media (max-width: 420px) { .theme-wildrift .brand-text { display: none; } }
 
 /* On the overview and champion pages, the header floats over the art until the page scrolls (classes set by WrPage). */
-html.wr-hero .theme-wildrift .topbar { position: fixed; left: 0; right: 0; top: 0; background: transparent; box-shadow: none; backdrop-filter: none; }
-html.wr-hero.wr-scrolled .theme-wildrift .topbar { background: linear-gradient(180deg, rgba(8, 18, 31, .96), rgba(5, 11, 20, .92)); backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--line), 0 12px 30px rgba(0, 0, 0, .5); }
+html.wr-hero .theme-wildrift .topbar { position: fixed; left: 0; right: 0; top: 0; }
 
 /* Phone tab bar */
 @media (max-width: 860px) {

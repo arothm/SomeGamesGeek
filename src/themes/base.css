@@ -4,19 +4,42 @@
 html { -webkit-text-size-adjust: 100%; }
 body { overflow-x: hidden; }
 .app { overflow-x: clip; }
-/* The header is the same on every page: SomeGamesGeek on the left, the game's logo in the middle (it opens the list of
-   games), the account on the right. A game's sections sit in a strip under it, tabs centred; on phones they move to
-   the bottom tab bar. Each theme only dresses these. */
-.topbar-in { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; }
-.brand { justify-self: start; min-width: 0; }
-img.brand-site { display: block; width: 34px; height: 34px; flex: none; }
+/* The header is one neutral bar on every page, whatever the game: SomeGamesGeek on the left, the game's logo in the
+   middle (it opens the list of games), the account on the right. It sets its own colours, so no theme reaches it.
+   A game's look starts at its sections strip under the bar (themed per game); on phones the sections move to the
+   bottom tab bar. */
+.topbar { background: rgba(9, 10, 14, .95); border-bottom: 1px solid rgba(255, 255, 255, .07); backdrop-filter: blur(10px); box-shadow: 0 8px 24px rgba(0, 0, 0, .25); }
+.topbar-in {
+  --bg: #07080b; --surface: #12141b; --surface-2: #191c25; --border: #2a2d37; --text: #ece7dc; --text-2: #cfc9bc; --muted: #9a958a;
+  --accent: #e6c27a; --accent-2: #f3d89c; --accent-ink: #1a1206;
+  --body-font: 'Rubik Variable', system-ui, -apple-system, 'Segoe UI', sans-serif; --display: var(--body-font); --heading-transform: none; --heading-spacing: normal;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center;
+  max-width: 1440px; min-height: 60px; margin: 0 auto; padding: 0 clamp(12px, 3vw, 32px); gap: clamp(10px, 2vw, 24px);
+  font: 400 15px/1.3 var(--body-font); color: var(--text); letter-spacing: normal; text-transform: none;
+}
+.topbar-in :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.brand { justify-self: start; min-width: 0; display: inline-flex; align-items: center; gap: 10px; font: 700 1.05rem/1 var(--display); letter-spacing: -.01em; color: var(--text); }
+.brand:hover { text-decoration: none; }
+.brand .accent { color: var(--accent); }
+img.brand-site { display: block; width: 34px; height: 34px; flex: none; border-radius: 9px; }
 .brand-text { white-space: nowrap; }
 .topbar-mid { justify-self: center; min-width: 0; }
 .topbar-end { justify-self: end; margin-left: 0; }
-.game-switcher-btn { max-width: 100%; }
-img.game-switcher-mark { display: block; width: 36px; height: 36px; flex: none; object-fit: contain; }
+.game-switcher-btn {
+  max-width: 100%; gap: 10px; padding: 4px 12px 4px 4px; background: rgba(255, 255, 255, .04); border: 1px solid var(--border); border-radius: 12px;
+  color: var(--text); font: 600 .9rem/1 var(--body-font); transition: border-color .2s, background .2s;
+}
+.game-switcher-btn:hover, .game-switcher-btn[aria-expanded='true'] { border-color: rgba(230, 194, 122, .6); background: rgba(255, 255, 255, .07); }
+img.game-switcher-mark { display: block; width: 36px; height: 36px; flex: none; object-fit: contain; border-radius: 9px; }
 .game-switcher-current { overflow: hidden; text-overflow: ellipsis; }
 .game-menu { left: 50%; transform: translateX(-50%); }
+.account-btn {
+  min-height: 36px; padding: .4rem .95rem; border: 1px solid rgba(230, 194, 122, .45); border-radius: 999px; background: rgba(230, 194, 122, .08);
+  color: var(--text); font: 600 .85rem/1 var(--body-font); cursor: pointer; transition: background .2s, border-color .2s;
+}
+.account-btn:has(.account-dot) { padding-left: .35rem; }
+.account-btn:hover { background: rgba(230, 194, 122, .16); border-color: var(--accent); text-decoration: none; }
+.account-dot { background: var(--accent); color: var(--accent-ink); }
 .gamenav .mainnav {
   display: flex; flex-wrap: nowrap; justify-content: safe center; gap: 2px; max-width: 1440px; margin: 0 auto; padding: 0 clamp(12px, 3vw, 32px);
   overflow-x: auto; scrollbar-width: none;
@@ -38,7 +61,9 @@ svg.tab-icon { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linec
 img.tab-icon { width: 26px; height: 26px; object-fit: contain; }
 @media (max-width: 860px) {
   .gamenav { display: none; }
-  .topbar-in { padding: .55rem .9rem; gap: .6rem; }
+  .topbar-in { min-height: 54px; padding: .45rem .9rem; gap: .6rem; }
+  .game-switcher-btn { padding: 2px 9px 2px 2px; gap: 6px; border-radius: 10px; }
+  img.game-switcher-mark { width: 34px; height: 34px; border-radius: 8px; }
   .game-switcher-current { display: none; }
   .tabbar {
     display: grid; grid-template-columns: repeat(var(--tabs, 4), minmax(0, 1fr)); position: fixed; z-index: 45; left: 0; right: 0; bottom: 0;
@@ -67,8 +92,8 @@ img.tab-icon { width: 26px; height: 26px; object-fit: contain; }
 @media (max-width: 560px) { .brand-text { display: none; } }
 @media (max-width: 380px) {
   .app .tabbar > a span, .app .tabbar > button span { font-size: .58rem; letter-spacing: 0; }
-  .account-btn { padding: .3em .55em; }
-  .game-switcher-btn { padding: .35rem .55rem; }
+  .account-btn { padding: .35rem .7rem; }
+  .account-btn:has(.account-dot) { padding-left: .3rem; }
 }
 
 /* Tables never push the page sideways. */

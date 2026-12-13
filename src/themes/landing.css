@@ -1,7 +1,8 @@
 /* The landing page: four tall tiles, one per game, each dressed in that game's own look.
    Desktop: four columns, the one under the pointer widens. Tablets: two by two. Phones: one under another. */
 
-[data-theme='landing'] {
+/* The site's own neutral look, shared by the landing page and the site-wide pages (account, pricing, legal). */
+[data-theme='landing'], [data-theme='site'] {
   --page-bg: radial-gradient(900px 420px at 50% -8%, rgba(230, 194, 122, .12), transparent 60%), #07080b;
   --bg: #07080b; --bg-2: #0e1015; --surface: #12141b; --surface-2: #191c25; --border: #23262f;
   --text: #ece7dc; --text-2: #cfc9bc; --muted: #9a958a;
@@ -11,7 +12,8 @@
   --lt-ease: cubic-bezier(.2, .8, .2, 1);
 }
 
-.theme-landing .topbar { border-bottom-color: rgba(255, 255, 255, .06); }
+/* The site-wide pages use the site's font throughout, like the header. */
+[data-theme='site'] { --body-font: 'Rubik Variable', system-ui, -apple-system, 'Segoe UI', sans-serif; --display: var(--body-font); }
 .theme-landing .content { max-width: none; padding: 0; }
 .theme-landing .footer { border-top-color: rgba(255, 255, 255, .06); }
 

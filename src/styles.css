@@ -438,7 +438,6 @@ img.game-menu-mark { width: 2.25rem; height: 2.25rem; object-fit: contain; flex:
 [data-theme='aoe3de'] .section-title { font-family: var(--display); border-bottom: 1px solid #3a3222; }
 [data-theme='aoe3de'] .section-title::before { content: '❖ '; color: var(--accent); font-size: .85em; }
 [data-theme='aoe3de'] .panel { box-shadow: inset 0 0 0 1px rgba(214, 168, 78, .05), 0 1px 0 rgba(0, 0, 0, .3); }
-[data-theme='aoe3de'] .topbar { border-bottom: 1px solid #3a3222; box-shadow: 0 1px 0 rgba(214, 168, 78, .08); }
 
 /* Age of Empires IV: the page styles live in themes/aoe4.css. */
 [data-theme='aoe4'].game-menu-item { border-radius: 2px; border-left: 3px solid #34507d; }

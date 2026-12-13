@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import GameSwitcher from './GameSwitcher';
 import AccountButton from '../account/AccountButton';
 import FeedbackButton from '../feedback/FeedbackButton';
-import { defaultGame, gameForPath, rememberGame, type GameShell } from '../games/registry';
+import { gameForPath, rememberGame, type GameShell } from '../games/registry';
 import TabIcon from './TabIcon';
 import { useReveal } from './motion';
 
@@ -13,10 +13,10 @@ const SITE_PAGES = new Set(['/account', '/pricing', '/terms', '/privacy', '/refu
 export default function Layout({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   const own = gameForPath(pathname);
-  // Site-wide pages like the account page keep the look and menu of the game you came from.
-  const game = own ?? (SITE_PAGES.has(pathname) ? defaultGame() : undefined);
+  // Site-wide pages (account, pricing, legal) are one neutral page for the whole site, not one per game.
+  const game = own;
   const landing = pathname === '/';
-  const theme = game?.id ?? (landing ? 'landing' : 'base');
+  const theme = game?.id ?? (landing ? 'landing' : SITE_PAGES.has(pathname) ? 'site' : 'base');
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;

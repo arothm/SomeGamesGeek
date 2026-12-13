@@ -5,9 +5,9 @@ import { useAccount } from './AccountContext';
 export default function AccountButton() {
   const { loading, available, user, openSignIn } = useAccount();
   if (loading || !available) return null;
-  if (!user) return <button className="btn small-btn account-btn" onClick={() => openSignIn('login')}>Sign in</button>;
+  if (!user) return <button className="account-btn" onClick={() => openSignIn('login')}>Sign in</button>;
   return (
-    <Link to="/account" className="btn small-btn account-btn" title="Your account">
+    <Link to="/account" className="account-btn" title="Your account">
       <span aria-hidden="true" className="account-dot">{user.username[0].toUpperCase()}</span>
       {user.username}
       {user.member && <span className="account-member" title="Member">★</span>}

@@ -43,20 +43,14 @@
 .theme-aoe3de :focus-visible { outline: 2px solid var(--gold-l); outline-offset: 3px; }
 
 /* ---------- 2. shell ---------- */
-.theme-aoe3de .topbar {
+/* The header row is the same neutral bar on every page (themes/base.css); the game's look starts at its menu strip. */
+.theme-aoe3de .gamenav {
   background: linear-gradient(180deg, rgba(22, 12, 5, .96), rgba(13, 7, 3, .93)); border: 0; backdrop-filter: blur(10px);
   box-shadow: 0 1px 0 var(--line), 0 10px 30px rgba(0, 0, 0, .45); transition: background .4s, box-shadow .4s;
 }
-.theme-aoe3de .topbar-in { max-width: 1440px; min-height: 64px; padding: 0 clamp(12px, 3vw, 32px); gap: clamp(10px, 2vw, 24px); flex-wrap: nowrap; }
-.theme-aoe3de .brand { gap: 12px; font: 700 .95rem/1.15 var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--gold-l); }
-.theme-aoe3de .brand .accent { color: var(--gold-m); }
-.theme-aoe3de img.game-switcher-mark { width: 38px; height: 38px; border-radius: 8px; margin: 0; vertical-align: middle; box-shadow: 0 0 0 1px #000, 0 0 0 2px var(--gold-m), 0 6px 14px rgba(0, 0, 0, .5); }
-.theme-aoe3de .game-switcher-btn { background: rgba(0, 0, 0, .25); border: 1px solid var(--line-2); border-radius: 4px; color: var(--gold-l); font: 600 .7rem/1 var(--display); letter-spacing: .12em; text-transform: uppercase; }
-.theme-aoe3de .game-switcher-btn:hover { border-color: var(--gold-l); }
-.theme-aoe3de img.brand-site { width: 36px; height: 36px; border-radius: 8px; box-shadow: 0 0 0 1px #000, 0 4px 10px rgba(0, 0, 0, .45); }
-.theme-aoe3de .game-switcher-btn { gap: 10px; padding: 4px 12px 4px 4px; font-size: .74rem; }
+
 /* The game's sections: a strip under the header, tabs centred. */
-.theme-aoe3de .gamenav { border-top: 1px solid var(--line); background: rgba(0, 0, 0, .22); }
+.theme-aoe3de .gamenav { border-top: 1px solid var(--line); }
 .theme-aoe3de .gamenav .mainnav { gap: 2px; overflow: visible; }
 .theme-aoe3de .mainnav a {
   position: relative; padding: 12px 14px; border-radius: 0; background: none; font: 600 .72rem/1 var(--display); letter-spacing: .16em; text-transform: uppercase;
@@ -74,26 +68,14 @@
 }
 .theme-aoe3de .mainnav a.nav-cta::after { display: none; }
 .theme-aoe3de .mainnav a.nav-cta:hover, .theme-aoe3de .mainnav a.nav-cta.active { border-color: var(--gold-l); box-shadow: inset 0 1px 0 rgba(255, 220, 150, .3), 0 0 18px rgba(252, 221, 148, .25); }
-.theme-aoe3de .account-btn {
-  min-height: 0; padding: .62em 1.05em; border: 2px solid #b8873f; border-radius: 4px; color: var(--gold-l); font: 700 .64rem/1.1 var(--display); letter-spacing: .16em; text-transform: uppercase;
-  background: linear-gradient(180deg, #9a4220, var(--leather) 55%, #4c1b0b); box-shadow: inset 0 1px 0 rgba(255, 220, 150, .3), 0 6px 14px rgba(0, 0, 0, .4);
-}
-.theme-aoe3de .account-btn:hover { border-color: var(--gold-l); text-decoration: none; }
-.theme-aoe3de .account-dot { background: var(--gold-m); color: #1c1004; }
+
 @media (max-width: 1180px) {
   .theme-aoe3de .mainnav a { padding: 12px 10px; letter-spacing: .12em; }
   .theme-aoe3de .mainnav a::after { left: 10px; right: 10px; }
 }
-@media (max-width: 860px) {
-  .theme-aoe3de .topbar-in { min-height: 54px; padding: 0 .9rem; }
-  .theme-aoe3de img.game-switcher-mark { width: 32px; height: 32px; }
-  .theme-aoe3de .brand-text { display: inline; font-size: .8rem; }
-}
-@media (max-width: 420px) { .theme-aoe3de .brand-text { display: none; } }
 
 /* The overview's header floats over the flag ring until the page scrolls (classes set by A3Page). */
-html.a3-hero .theme-aoe3de .topbar { position: fixed; left: 0; right: 0; top: 0; background: transparent; box-shadow: none; backdrop-filter: none; }
-html.a3-hero.a3-scrolled .theme-aoe3de .topbar { background: linear-gradient(180deg, rgba(22, 12, 5, .96), rgba(13, 7, 3, .93)); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--line), 0 10px 30px rgba(0, 0, 0, .45); }
+html.a3-hero .theme-aoe3de .topbar { position: fixed; left: 0; right: 0; top: 0; }
 
 /* Phone tab bar */
 @media (max-width: 860px) {
@@ -174,12 +156,12 @@ to { background-position: 0 0; }
 .theme-aoe3de .btn:hover:not(.a3 *) { border-color: var(--a3-gold-mid); text-decoration: none; }
 .theme-aoe3de .btn:hover:not(.a3 *)::after { transform: translateX(130%); }
 .theme-aoe3de .btn:active:not(.a3 *) { transform: translateY(1px); }
-.theme-aoe3de .btn-primary:not(.a3 *), .theme-aoe3de .account-btn:not(.a3 *) { border-color: var(--a3-gold-mid); color: var(--a3-gold-hi);
+.theme-aoe3de .btn-primary:not(.a3 *){ border-color: var(--a3-gold-mid); color: var(--a3-gold-hi);
   background: linear-gradient(180deg, var(--a3-leather-hi), var(--a3-leather) 52%, var(--a3-leather-lo));
   box-shadow: inset 0 0 0 1px #1a0d05, inset 0 2px 0 rgba(255, 214, 150, .14), 0 3px 8px rgba(0, 0, 0, .55); }
-.theme-aoe3de .btn-primary:hover:not(.a3 *), .theme-aoe3de .account-btn:hover:not(.a3 *) { background: linear-gradient(180deg, var(--a3-leather-hi), var(--a3-leather) 52%, var(--a3-leather-lo)); border-color: var(--a3-gold-hi); box-shadow: inset 0 0 0 1px #1a0d05, 0 0 16px rgba(219, 197, 100, .35), 0 3px 8px rgba(0, 0, 0, .55); }
+.theme-aoe3de .btn-primary:hover:not(.a3 *){ background: linear-gradient(180deg, var(--a3-leather-hi), var(--a3-leather) 52%, var(--a3-leather-lo)); border-color: var(--a3-gold-hi); box-shadow: inset 0 0 0 1px #1a0d05, 0 0 16px rgba(219, 197, 100, .35), 0 3px 8px rgba(0, 0, 0, .55); }
 .theme-aoe3de .small-btn:not(.a3 *) { min-height: 34px; padding: .5em 1em; font-size: .68rem; }
-.theme-aoe3de .account-dot:not(.a3 *) { background: var(--a3-gold); color: #1c1004; }
+
 .theme-aoe3de input:not([type='checkbox']):not([type='radio']):not([type='range']):not(.a3 *), .theme-aoe3de select:not(.a3 *), .theme-aoe3de textarea:not(.a3 *) { min-height: 42px; border-radius: 3px; border: 1px solid var(--a3-line); color: var(--text); font-family: var(--body-font);
   background: linear-gradient(180deg, #0d0804, #1a1209); box-shadow: inset 0 2px 6px rgba(0, 0, 0, .8), 0 1px 0 rgba(219, 197, 100, .15); }
 .theme-aoe3de input:focus:not(.a3 *), .theme-aoe3de select:focus:not(.a3 *), .theme-aoe3de textarea:focus:not(.a3 *) { outline: none; border-color: var(--a3-gold-mid); }
@@ -861,7 +843,6 @@ to { background-position: 0 0; }
   .a3 [data-rv] { opacity: 1; translate: none; }
   .a3 .tilt:hover { transform: none; }
 }
-
 
 /* In the site the header is solid and in the page flow, so the civilization header starts below it. */
 .a3 .chero { margin-top: 0; padding-top: 0; }
