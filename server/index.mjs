@@ -31,6 +31,7 @@
 //   PAYPAL_ENV=live         or sandbox, for testing with PayPal's sandbox accounts
 //   PAYPAL_PRICE_LABEL      price shown on the site (scripts/paypal-setup.mjs sets it), default "monthly"
 //   PUBLIC_URL              the site's address, e.g. https://somegamesgeek.online, where PayPal sends people back
+//                           and where Gumroad's "Continue shopping" button leads
 //
 // API (JSON):
 //   GET  /api/auth/me                                -> { ok, user|null, billing }
@@ -499,7 +500,9 @@ function refUser(ref) {
   const u = s.slice(0, i);
   return i > 0 && USER_RE.test(u) && safeEqual(s, gumroadRef(u)) ? u : null;
 }
-const gumroadCheckoutUrl = (username) => `${GUMROAD.productUrl}?wanted=true&sgg=${encodeURIComponent(gumroadRef(username))}`;
+// referrer: where Gumroad's "Continue shopping" button goes (otherwise it's Gumroad's marketplace). Gumroad keeps it out of url_params.
+const gumroadCheckoutUrl = (username) => `${GUMROAD.productUrl}?wanted=true&sgg=${encodeURIComponent(gumroadRef(username))}`
+  + (PAYPAL.publicUrl ? `&referrer=${encodeURIComponent(`${PAYPAL.publicUrl}/account`)}` : '');
 
 /** Gumroad's own answer about a purchase, found by its license key. null when Gumroad doesn't know the key. */
 async function verifyLicense(licenseKey) {
