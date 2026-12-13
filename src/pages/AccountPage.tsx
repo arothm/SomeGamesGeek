@@ -64,7 +64,6 @@ function SignedIn({ user }: { user: User }) {
 /** Payment pages the site may send you to: the server gives the address, and nothing else is followed. */
 const PAYPAL_PAGE = /^https:\/\/www\.(sandbox\.)?paypal\.com\//;
 const GUMROAD_PAGE = /^https:\/\/[a-z0-9-]+\.gumroad\.com\/l\//;
-const LICENSE_RE = /^[A-F0-9]{8}-[A-F0-9]{8}-[A-F0-9]{8}-[A-F0-9]{8}$/i;
 
 function Membership({ user }: { user: User }) {
   const { billing, setUser, refresh } = useAccount();
@@ -194,44 +193,10 @@ function Membership({ user }: { user: User }) {
             <button className="btn btn-primary" disabled={busy} onClick={subscribe}>{busy ? 'One moment…' : 'Become a member'}</button>
           )}
           {waiting && <p className="account-msg ok">Finish paying in the Gumroad tab. Your membership turns on here as soon as the payment goes through.</p>}
-          <p className="muted small">
-            {gumroad
-              ? "Gumroad's secure checkout opens in a new tab: pay by card, Apple Pay or Google Pay, no account needed. We never see your card."
-              : "You pay on PayPal's own page, with your PayPal account or a card. We never see your card."}{' '}
-            By joining you agree to the <Link to="/terms">terms</Link>; refunds within 30 days under the <Link to="/refunds">refund policy</Link>.
-          </p>
-          {gumroad && <LinkPurchase />}
         </>
       )}
       <p role="status" className={`account-msg ${msg ? (msg.ok ? 'ok' : 'bad') : ''}`}>{msg?.text}</p>
     </div>
-  );
-}
-
-/** For a membership bought on Gumroad without the site's button: the license key in the receipt links it. */
-function LinkPurchase() {
-  const { setUser } = useAccount();
-  const [key, setKey] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setBusy(true); setMsg(null);
-    const r = await api<{ user: User }>('POST', '/api/billing/link', { licenseKey: key.trim() });
-    setBusy(false);
-    if (r.ok) { setUser(r.user); setKey(''); } else setMsg({ ok: false, text: r.error });
-  };
-  return (
-    <details className="link-purchase">
-      <summary>Paid already? Link your purchase</summary>
-      <form className="account-form" onSubmit={submit}>
-        <label className="account-field">License key from your Gumroad receipt
-          <input value={key} onChange={(e) => setKey(e.target.value)} placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" autoComplete="off" spellCheck={false} />
-        </label>
-        <button type="submit" className="btn small-btn" disabled={busy || !LICENSE_RE.test(key.trim())}>{busy ? 'Checking…' : 'Link it'}</button>
-      </form>
-      <p role="status" className={`account-msg ${msg ? (msg.ok ? 'ok' : 'bad') : ''}`}>{msg?.text}</p>
-    </details>
   );
 }
 

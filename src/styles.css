@@ -473,10 +473,6 @@ img.game-menu-mark { width: 2.25rem; height: 2.25rem; object-fit: contain; flex:
 .members-gate { max-width: 720px; }
 .members-perks { margin: .4rem 0 1rem; padding-left: 1.2rem; color: var(--text-2); }
 .members-perks li { margin: .25rem 0; }
-.link-purchase { margin-top: .9rem; }
-.link-purchase summary { cursor: pointer; color: var(--muted); font-size: .88rem; }
-.link-purchase summary:hover { color: var(--text); }
-.link-purchase .account-form { margin-top: .6rem; }
 @media (max-width: 700px) { .account-btn { font-size: .8rem; } }
 
 /* Footer links and the pricing / legal pages. */

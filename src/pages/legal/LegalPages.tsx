@@ -107,7 +107,7 @@ export function TermsPage() {
         <li>The membership costs {MEMBERSHIP_PRICE} a month in US dollars, plus any sales tax or VAT, shown at checkout before you pay. It is paid monthly in advance.</li>
         <li>It renews automatically each month until you cancel. {CANCEL}; you keep member features until the end of the period you paid for, and you won't be charged again.</li>
         <li>If a payment fails, Gumroad may retry it. If it keeps failing, the membership ends.</li>
-        <li>A membership belongs to the site account it was bought for. One bought on Gumroad without the site's button can be linked to your account with the license key from the receipt.</li>
+        <li>A membership belongs to the site account it was bought for, so start it from the Account page while signed in.</li>
         <li>If we change the price, the new price applies from your next renewal after we've given you at least 30 days' notice on the site. You can cancel before it applies.</li>
         <li>Refunds are covered by our <Link to="/refunds">refund policy</Link>.</li>
         <li>We may change or improve member features. If we remove the main ones, we'll tell you and refund the current month on request.</li>
