@@ -217,7 +217,7 @@ img.rounded, .img-fallback.rounded { border-radius: 8px; }
 .meta-row { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; color: var(--muted); font-size: .9rem; }
 .meta-row .tag { margin-left: 0; }
 .rich p { color: var(--text-2); }
-.rich ul { margin-bottom: .75em; }
+.rich ul, .rich ol { margin-bottom: .75em; }
 
 /* Civ page */
 .civ-header { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }

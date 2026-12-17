@@ -282,8 +282,8 @@ to { background-position: 0 0; }
 .a3 .dl li { position: relative; margin: .5rem 0; padding-left: 1.35rem; line-height: 1.55; }
 .a3 .dl li::before { content: ''; position: absolute; left: .2rem; top: .58em; width: 7px; height: 7px; background: var(--gold-m); transform: rotate(45deg); box-shadow: 0 0 0 2px rgba(214, 170, 92, .18); }
 .a3 .parch .dl li::before { background: var(--leather-l); box-shadow: 0 0 0 2px rgba(142, 58, 27, .18); }
-.a3 .prose p, .a3 .prose ul { margin: .6em 0; max-width: 82ch; line-height: 1.7; }
-.a3 .prose ul { padding-left: 1.2rem; }
+.a3 .prose p, .a3 .prose ul, .a3 .prose ol { margin: .6em 0; max-width: 82ch; line-height: 1.7; }
+.a3 .prose ul, .a3 .prose ol { padding-left: 1.2rem; }
 .a3 .prose li { margin: .3em 0; }
 .a3 .stack { display: grid; gap: clamp(14px, 2vw, 22px); align-content: start; }
 .a3 .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 22px); align-items: start; margin-bottom: clamp(14px, 2vw, 22px); }
@@ -777,4 +777,42 @@ to { background-position: 0 0; }
 }
 @media (max-width: 480px) {
   .a3 .hero-only .stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 10px; }
+}
+
+/* The civilization page's waving flag fills its column. */
+.a3 .banner-canvas { display: block; width: 100%; height: 100%; }
+.a3 .banner-flat { display: block; width: 80%; margin: 10% auto; border-radius: 4px; box-shadow: 0 0 0 2px var(--gold-d), 0 20px 40px rgba(0, 0, 0, .5); }
+
+/* Text on parchment is ink, not the light text the dark panels use. */
+.a3 .parch .rich p, .a3 .parch .rich li { color: var(--ink); }
+
+/* Matchup result: a full-width panel keeps the same gap below it as the column rows. */
+.a3 .result > .panel { margin-bottom: clamp(14px, 2vw, 22px); }
+
+/* The overview fits one screen, like the game picker: the ring fills what the header and footer leave. */
+html.a3-hero:has(.a3 .hero-only), html.a3-hero:has(.a3 .hero-only) body { height: 100%; overflow: hidden; }
+html.a3-hero .app.theme-aoe3de:has(.hero-only) { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
+.app.theme-aoe3de:has(.hero-only) .content, .app.theme-aoe3de:has(.hero-only) .page-enter, .a3:has(> .hero-only) { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.a3 .hero.hero-only { flex: 1 1 auto; height: auto; min-height: 0; }
+.app.theme-aoe3de:has(.hero-only) .footer { flex: none; margin: 0; padding: .45rem 1rem .55rem; font-size: .72rem; line-height: 1.4; }
+.app.theme-aoe3de:has(.hero-only) .footer p { margin: 0; }
+.app.theme-aoe3de:has(.hero-only) .footer::before { display: none; }
+@media (max-width: 860px) { .app.theme-aoe3de:has(.hero-only) .footer { padding-left: 64px; padding-right: 64px; font-size: .66rem; } }
+.app.theme-aoe3de:has(.hero-only) .footer-links { margin-top: .15rem; }
+@media (max-width: 999px) {
+  .a3 .hero.hero-only { min-height: 0; padding: 0 0 clamp(16px, 4svh, 36px); justify-content: flex-end; }
+  .a3 .hero-only .hero-stage { height: 62%; min-height: 0; }
+  .a3 .hero-only .hero-copy { margin: 0 clamp(16px, 5vw, 40px); }
+  .a3 .hero-only .hero-title { font-size: clamp(2rem, 9vw, 3.4rem); }
+  .a3 .hero-only .hero-sub { margin: .6rem 0 .9rem; }
+  .a3 .hero-only .stats { margin-top: 0; }
+}
+@media (max-height: 520px) and (max-width: 999px) {
+  .a3 .hero-only .hero-sub { display: none; }
+  .a3 .hero-only .hero-title { font-size: 1.8rem; }
+}
+@media (max-width: 480px) {
+  .a3 .hero-only .stats { gap: 8px; }
+  .a3 .hero-only .stats > div { padding-left: 8px; }
+  .a3 .hero-only .stats dt { letter-spacing: .1em; white-space: nowrap; }
 }
