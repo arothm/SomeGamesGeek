@@ -249,7 +249,7 @@ export function analyzeMatchup(youId: string, oppId: string, laneIn?: Position):
   else if (fo.late - fm.late > 0.08) plan.push({ phase: 'Mid game', text: `${opp.name} outscales you. Turn your lead into towers and objectives now: group for Dragon and Rift Herald, invade with your jungler, and end before they finish their build.` });
   else plan.push({ phase: 'Mid game', text: `Scaling is even. Win through tempo: push your wave before every objective so you arrive first, and track ${opp.name}'s ultimate before you fight.` });
   if (lane === 'Jungle') plan.push({ phase: 'Jungle', text: fm.early > fo.early ? `Invade ${opp.name}'s jungle early and fight over buffs and scuttle crabs.` : `Path away from ${opp.name}: farm the opposite side, gank where they are not, and trade objectives rather than fight.` });
-  if (lane === 'Support') plan.push({ phase: 'Duo lane', text: `${me.hardCC.length ? `Your crowd control sets up kills for your marksman — ` : ''}${op.hardCC.length ? `keep your carry out of ${opp.name}'s ${list(op.hardCC.map((t) => t.ability.name))} range.` : `they have little crowd control, so you can play forward.`}` });
+  if (lane === 'Support') plan.push({ phase: 'Dragon Lane', text: `${me.hardCC.length ? `Your crowd control sets up kills for your marksman — ` : ''}${op.hardCC.length ? `keep your carry out of ${opp.name}'s ${list(op.hardCC.map((t) => t.ability.name))} range.` : `they have little crowd control, so you can play forward.`}` });
   plan.push({
     phase: 'Teamfights',
     text: me.archetype === 'marksman' || me.archetype === 'artillery' ? 'Stay at max range behind your frontline and hit whatever is closest; positioning beats damage.'

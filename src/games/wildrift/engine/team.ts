@@ -9,9 +9,9 @@ import { kitOf, isTanky, type Kit } from './kit';
 export type Mode = 'baron' | 'mid' | 'dragon' | 'team' | 'duel';
 export interface ModeInfo { id: Mode; label: string; slots: Position[]; blurb: string }
 export const MODES: ModeInfo[] = [
-  { id: 'baron', label: 'Baron lane 1v1', slots: ['Baron lane'], blurb: 'Top lane: you against your lane opponent.' },
-  { id: 'mid', label: 'Mid lane 1v1', slots: ['Mid'], blurb: 'Mid lane: you against your lane opponent.' },
-  { id: 'dragon', label: 'Dragon lane 2v2', slots: ['Dragon lane', 'Support'], blurb: 'Bottom lane: marksman and support against theirs.' },
+  { id: 'baron', label: 'Baron Lane 1v1', slots: ['Baron lane'], blurb: 'Baron Lane: you against your lane opponent.' },
+  { id: 'mid', label: 'Mid Lane 1v1', slots: ['Mid'], blurb: 'Mid Lane: you against your lane opponent.' },
+  { id: 'dragon', label: 'Dragon Lane 2v2', slots: ['Dragon lane', 'Support'], blurb: 'Dragon Lane: marksman and support against theirs.' },
   { id: 'team', label: 'Full 5v5', slots: ['Baron lane', 'Jungle', 'Mid', 'Dragon lane', 'Support'], blurb: 'Both full teams: every lane, the team fight and a build for each of your picks.' },
 ];
 /** A 1v1 in any lane (opened from a lane in the 5v5 or from a champion's counters). Not one of the four tabs. */

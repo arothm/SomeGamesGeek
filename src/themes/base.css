@@ -40,6 +40,17 @@ img.game-switcher-mark { display: block; width: 36px; height: 36px; flex: none; 
 .account-btn:has(.account-dot) { padding-left: .35rem; }
 .account-btn:hover { background: rgba(230, 194, 122, .16); border-color: var(--accent); text-decoration: none; }
 .account-dot { background: var(--accent); color: var(--accent-ink); }
+.topbar-end { gap: clamp(.35rem, 1.4vw, 1rem); }
+.topbar-link { padding: .45rem .2rem; color: var(--text-2); font: 500 .88rem/1 var(--body-font); white-space: nowrap; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
+.topbar-link:hover { color: var(--text); text-decoration: none; }
+.topbar-link.active { color: var(--accent); border-bottom-color: var(--accent); }
+.account-name { max-width: 14ch; overflow: hidden; text-overflow: ellipsis; }
+/* Narrow phones: the signed-in button shows just the initial, so Pricing fits beside it. */
+@media (max-width: 480px) {
+  .account-btn:has(.account-dot) { padding: .2rem; }
+  .account-btn:has(.account-dot) .account-name { display: none; }
+  .topbar-link { font-size: .8rem; }
+}
 .gamenav .mainnav {
   display: flex; flex-wrap: nowrap; justify-content: safe center; gap: 2px; max-width: 1440px; margin: 0 auto; padding: 0 clamp(12px, 3vw, 32px);
   overflow-x: auto; scrollbar-width: none;

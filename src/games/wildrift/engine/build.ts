@@ -3,15 +3,18 @@
 // shown), else an archetype template, then adapts boots, defensive items, anti-heal and spells.
 // (Boot enchantments left the game in patch 7.2: tier-3 boots and full items such as Zhonya's Hourglass replace them.)
 import type { Champion, Item, Position, Rune, Spell } from '../types';
-import { itemByName, runeByName, spellByName, runes, metaInfo, canonRune } from '../data';
+import { itemByName, runeByName, spellByName, runes, metaInfo, canonRune, POSITIONS } from '../data';
 import { itemWhy } from './itemReasons';
 import { kitOf, isSquishy, isTanky, type AbilityTraits, type Archetype, type Kit } from './kit';
+import { runeFit } from './runeWhy';
 
 export interface Pick<T> { value: T; why?: string; changed?: boolean }
 
 export interface BuildPlan {
   source: string;
   boots: Pick<Item> | undefined;
+  /** Where the boots go in the buy order: after this many items (the current builds buy them second). */
+  bootsAfter: number;
   items: Pick<Item>[];
   keystone: Pick<Rune> | undefined;
   primary: Pick<Rune>[];
@@ -273,15 +276,19 @@ export function buildAgainst(you: Champion, x: Opposition, lane: Position | unde
   const chosen = useMeta ? undefined : wikiLoadouts[0];
   const baseItems = useMeta ? metaItems : chosen ? chosen.items : tpl.items.map((n) => itemByName.get(n)).filter((i): i is Item => !!i);
   const source = useMeta
-    ? `Current ${mb!.role ?? ''} build${metaInfo.patch ? ` (patch ${metaInfo.patch})` : ''}, adapted to ${x.name}`.replace('  ', ' ')
+    ? `Current ${POSITIONS.find((p) => p.id === mb!.role)?.label ?? ''} build${metaInfo.patch ? ` (patch ${metaInfo.patch})` : ''}, adapted to ${x.name}`.replace('  ', ' ')
     : chosen
       ? `Recommended loadout “${chosen.b.title}”${you.buildDate ? ` (${you.buildDate})` : ''}, adapted to ${x.name}`
       : `${you.name}'s ${me.archetype.replace('-', ' ')} template, adapted to ${x.name}`;
 
-  // The current build lists the boots and their tier-3 upgrade: take the final pair.
-  const metaBoots = useMeta ? mb!.boots.map((n) => itemByName.get(n)).filter((i): i is Item => !!i) : [];
+  // The current build lists boots options, first choice first, with their tier-3 upgrades: take the first choice
+  // (the pair the build itself buys, when it names one), upgraded when its upgrade is listed.
+  const metaBoots = useMeta ? mb!.boots.map((n) => itemByName.get(n)).filter((i): i is Item => !!i && isBoots(i)) : [];
+  const inBuild = useMeta ? metaItems.find(isBoots) : undefined;
+  const firstBoots = inBuild ?? metaBoots.find((b) => b.tier !== 3) ?? metaBoots[0];
+  const upgrade = firstBoots && metaBoots.find((b) => firstBoots.buildsInto.includes(b.name));
   const why = (i: Item | undefined) => i && itemWhy(i);
-  const bootsItem = metaBoots.at(-1) ?? baseItems.find(isBoots) ?? itemByName.get(tpl.boots);
+  const bootsItem = upgrade ?? firstBoots ?? baseItems.find(isBoots) ?? itemByName.get(tpl.boots);
   let boots = pick(bootsItem, why(bootsItem));
   const core: Pick<Item>[] = baseItems.filter((i) => !isBoots(i) && i.category === 'legendary')
     .map((i) => ({ value: i, why: itemWhy(i) }));
@@ -385,9 +392,9 @@ export function buildAgainst(you: Champion, x: Opposition, lane: Position | unde
   const runeNames = metaRunesValid ? metaRunes : wikiRunesValid ? chosen!.b.runes : tpl.runes;
   const rs = runeNames.map((n) => runeByName.get(n));
   const ks0 = rs[0] ?? runeByName.get(tpl.runes[0]);
-  let keystone = pick(ks0, ks0 && runeGist(ks0));
-  const primary = rs.slice(1, 4).filter((r): r is Rune => !!r).map((r) => ({ value: r, why: runeGist(r) }));
-  let secondary = pick(rs[4], rs[4] && runeGist(rs[4]));
+  let keystone = pick(ks0, ks0 && runeFit(ks0, me));
+  const primary = rs.slice(1, 4).filter((r): r is Rune => !!r).map((r) => ({ value: r, why: runeFit(r, me) }));
+  let secondary = pick(rs[4], rs[4] && runeFit(rs[4], me));
 
   if (!wikiRunesValid) {
     if ((me.archetype === 'battlemage' || me.archetype === 'artillery') && !op.ranged && op.dashes.length) {
@@ -413,7 +420,7 @@ export function buildAgainst(you: Champion, x: Opposition, lane: Position | unde
   const secWhy = (n: string, r: Rune) => n === 'Bone Plating' ? `Reduces ${burstWho}'s burst combo.`
     : n === 'Nullifying Orb' ? `A shield against ${x.bursters.length ? names(magicBursters) : opp.name}'s magic burst.`
     : n === 'Second Wind' ? `Regenerate after ${opp.name}'s poke.`
-    : n === 'Perseverance' ? `Shorter crowd control from ${x.team ? 'their lockdown' : opp.name}.` : runeGist(r);
+    : n === 'Perseverance' ? `Shorter crowd control from ${x.team ? 'their lockdown' : opp.name}.` : runeFit(r, me);
   for (const n of secPref) {
     // Already the build's pick: keep it, with the reason it fits.
     if (secondary?.value.name === n) { secondary = { ...secondary, why: secWhy(n, secondary.value) }; break; }
@@ -447,7 +454,11 @@ export function buildAgainst(you: Champion, x: Opposition, lane: Position | unde
   if (!sp.some((y) => y.value.name === 'Flash') && spellByName.get('Flash')) sp.unshift({ value: spellByName.get('Flash')! });
   for (const s of sp) s.why ??= SPELL_GIST[s.value.name] ?? s.value.effect.split(/(?<=\.)\s/)[0];
 
-  return { source, boots, items, keystone, primary, secondary, spells: sp.slice(0, 2) };
+  // Boots usually come second; the current build's full order says exactly where.
+  const order = useMeta ? mb!.example.map((n) => itemByName.get(n)) : [];
+  const bootsAt = order.findIndex((i) => i && isBoots(i));
+  const bootsAfter = Math.min(items.length, bootsAt > 0 ? order.slice(0, bootsAt).filter((i) => i && !isBoots(i)).length : 1);
+  return { source, boots, bootsAfter, items, keystone, primary, secondary, spells: sp.slice(0, 2) };
 }
 
 /** Why a summoner spell is taken when nothing about the opposition changed it. */

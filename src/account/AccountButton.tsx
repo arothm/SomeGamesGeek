@@ -9,7 +9,7 @@ export default function AccountButton() {
   return (
     <Link to="/account" className="account-btn" title="Your account">
       <span aria-hidden="true" className="account-dot">{user.username[0].toUpperCase()}</span>
-      {user.username}
+      <span className="account-name">{user.username}</span>
       {user.member && <span className="account-member" title="Member">★</span>}
     </Link>
   );

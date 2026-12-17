@@ -8,15 +8,18 @@ import {
 } from './data';
 import type { Bracket, Champion, Item, MetaBuild, Position, Rune, SynergyLevel, ThreatLevel } from './types';
 import { ARCHETYPE_LABEL, kitOf } from './engine/kit';
+import { runeFit } from './engine/runeWhy';
 import { analyzeMatchup } from './engine/matchup';
 import { duelHref, findCounters, type CounterPick } from './engine/team';
 import { runeRows } from './engine/build';
 import {
   ChampChip, ChampGrid, ChampIcon, CoreCanvas, CountUp, FavorBar, Img, ItemIcon, LANE_COLOR, LaneGlyph, laneLabel, LaneSeg,
-  laneShort, Minimap, Orn, PageHead, pct, Rating, RuneIcon, Seg, Sheet, SpellIcon, SplitTitle, Tier, Verdict, vt, Win, WrPage,
+  laneShort, Minimap, Orn, PageHead, PositionPicker, pct, Rating, RuneIcon, RuneReason, Seg, Sheet, ShopTag, SpellIcon, SplitTitle, Tier, Verdict, vt, Win, WrPage,
 } from './ui';
 
 const BRACKETS: Bracket[] = ['Diamond+', 'Master+', 'Challenger', 'Legendary'];
+/** Ranked brackets, plus Legendary Queue: a separate high-rank queue with its own ladder, not a rank. */
+const BRACKET_LABEL: Record<Bracket, string> = { 'Diamond+': 'Diamond+', 'Master+': 'Master+', Challenger: 'Challenger', Legendary: 'Legendary Queue' };
 const tierRank = (t?: string | null) => (t ? TIER_ORDER.indexOf(t) : 99);
 const patch = metaInfo.patch;
 
@@ -55,7 +58,7 @@ function HubView() {
             <h1 className="hero-title"><SplitTitle text="Wild Rift" /></h1>
             <p className="lead">
               Every champion's abilities, stats and builds, the item shop and rune pages, and an advisor for Baron and Mid 1v1s,
-              the Dragon lane 2v2 and full 5v5 drafts. Plus a counter finder for any champion.
+              the Dragon Lane 2v2 and full 5v5 drafts. Plus a counter finder for any champion.
             </p>
             <dl className="hero-stats">
               <div><dt>Champions</dt><dd><CountUp to={champions.length} /></dd></div>
@@ -146,11 +149,10 @@ function LaneTiers() {
   return (
     <section className="lanes" style={{ '--lane': LANE_COLOR[lane] } as CSSProperties}>
       <Orn aside={<>Diamond+ · patch {patch}</>}>Tier list by lane</Orn>
+      <PositionPicker value={lane} onChange={(p) => vt(() => setLane(p))} label="Lane" />
       <div className="lanes-in">
         <div className="lanes-map" data-rv>
           <Minimap value={lane} onChange={(p) => vt(() => setLane(p))} />
-          <p className="small muted center">Pick a lane on the map.</p>
-          <LaneSeg value={lane} onChange={(p) => p && vt(() => setLane(p))} className="lanes-seg" />
         </div>
         <div className="frame tl" data-rv>
           <div className="tl-hd">
@@ -267,7 +269,8 @@ function ChampionsView() {
             </label>
             <label className="sel"><span>Rank</span>
               <select value={bracket} onChange={(e) => set('rank', e.target.value === 'Diamond+' ? '' : e.target.value)}>
-                {BRACKETS.map((b) => <option key={b}>{b}</option>)}
+                <optgroup label="Ranked">{BRACKETS.filter((b) => b !== 'Legendary').map((b) => <option key={b} value={b}>{BRACKET_LABEL[b]}</option>)}</optgroup>
+                <optgroup label="Other queue"><option value="Legendary">{BRACKET_LABEL.Legendary}</option></optgroup>
               </select>
             </label>
             <span className="count">{list.length} shown</span>
@@ -290,7 +293,7 @@ function ChampionsView() {
           ))}
           {!list.length && <p className="empty">No champion matches.</p>}
         </div>
-        <p className="note">Tiers and rates: {bracket}{pos ? `, ${laneLabel(pos)}` : ', each champion’s main lane'}{metaInfo.scraped && ` · updated ${metaInfo.scraped}`}.</p>
+        <p className="note">Tiers and rates: {BRACKET_LABEL[bracket]}{pos ? `, ${laneLabel(pos)}` : ', each champion’s main lane'}{metaInfo.scraped && ` · updated ${metaInfo.scraped}`}.</p>
       </div>
     </>
   );
@@ -443,7 +446,7 @@ function PatchRates({ c }: { c: Champion }) {
     <section className="frame pad span2" data-rv>
       <div className="pane-hd">
         <h3>This patch {patch && <small>· {patch}</small>}</h3>
-        <Seg items={BRACKETS.map((b) => ({ v: b, label: b }))} value={bracket} onChange={setBracket} label="Rank bracket" />
+        <Seg items={BRACKETS.map((b) => ({ v: b, label: BRACKET_LABEL[b] }))} value={bracket} onChange={setBracket} label="Rank bracket" />
       </div>
       <div className="rates">
         {(Object.entries(rates) as [Position, NonNullable<(typeof rates)[Position]>][]).map(([lane, by]) => {
@@ -505,8 +508,10 @@ function ChampAbilities({ c }: { c: Champion }) {
   );
 }
 
+const findItem = (n: string) => itemByName.get(n.replace(/[’‘]/g, "'"));
+
 function ItemRow({ names, label }: { names: string[]; label: string }) {
-  const known = names.map((n) => ({ n, i: itemByName.get(n.replace(/[’‘]/g, "'")) }));
+  const known = names.map((n) => ({ n, i: findItem(n) }));
   if (!known.length) return null;
   return (
     <div className="stage">
@@ -516,20 +521,42 @@ function ItemRow({ names, label }: { names: string[]; label: string }) {
   );
 }
 
-function MetaBuildView({ b }: { b: MetaBuild }) {
+/** The full build as a numbered buy order, each item with the shop tab it's under. */
+function BuyOrder({ names }: { names: string[] }) {
+  if (!names.length) return null;
+  return (
+    <div className="stage">
+      <h4>Buy order</h4>
+      <ol className="buy-order">
+        {names.map((n, k) => {
+          const i = findItem(n);
+          return (
+            <li key={k} style={{ '--i': k } as CSSProperties}>
+              <span className="bn">{k + 1}</span>
+              {i ? <ItemIcon i={i} size={44} /> : null}
+              <span className="bo-text"><b>{i?.name ?? n}</b>{i && <ShopTag i={i} />}</span>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+}
+
+function MetaBuildView({ b, c }: { b: MetaBuild; c: Champion }) {
+  const kit = useMemo(() => kitOf(c), [c]);
   const rs = b.runes ? [b.runes.keystone, ...b.runes.primary, b.runes.secondary].map((n) => ({ n, r: runeByName.get(canonRune(n)) })) : [];
   return (
     <div className="mbuild">
       <div className="stages">
         <ItemRow names={b.start} label="Start" />
-        <ItemRow names={b.core} label="Core" />
-        <ItemRow names={b.boots} label="Boots" />
-        <ItemRow names={b.example} label="Full build" />
+        <BuyOrder names={b.example.length ? b.example : b.core} />
+        <ItemRow names={b.boots} label="Boots options" />
       </div>
       <div className="stages side">
         {rs.length > 0 && (
-          <div className="stage"><h4>Runes</h4>
-            <div className="icons">{rs.map(({ n, r }, k) => (r ? <RuneIcon key={k} r={r} size={k === 0 ? 54 : 38} /> : <span key={k} className="tag">{n}</span>))}</div>
+          <div className="stage"><h4>Runes, and why</h4>
+            <div className="whys">{rs.map(({ n, r }, k) => (r ? <RuneReason key={k} r={r} why={runeFit(r, kit)} size={k === 0 ? 46 : 34} /> : <span key={k} className="tag">{n}</span>))}</div>
           </div>
         )}
         <div className="stage"><h4>Summoner spells</h4>
@@ -557,7 +584,7 @@ function ChampBuilds({ c }: { c: Champion }) {
             <h3>Current build {b.role && <small>· {laneLabel(b.role)}</small>}</h3>
             {builds.length > 1 && <Seg items={builds.map((x, i) => ({ v: i, label: x.role ? laneShort(x.role) : `Build ${i + 1}` }))} value={k} onChange={setK} label="Lane" />}
           </div>
-          <MetaBuildView b={b} />
+          <MetaBuildView b={b} c={c} />
           {patch && <p className="small muted">Patch {patch}{c.meta?.updated && ` · updated ${c.meta.updated.toLowerCase()}`}</p>}
         </section>
       )}

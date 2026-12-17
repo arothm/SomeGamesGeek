@@ -134,7 +134,9 @@ const wikiChampions = (championsJson as unknown as Champion[]).map((c): Champion
   const ms = m && metaStats(m, c.stats);
   // Lanes: WR-META's current ones, else the wiki's, else the curated fallback.
   const mPos = m ? metaPositions(m) : [];
-  const positions = mPos.length ? mPos : c.positions.length ? c.positions : fb?.[0] ?? [];
+  // The wiki writes 'Baron Lane' / 'Dragon Lane'; the site's ids are 'Baron lane' / 'Dragon lane'.
+  const wikiPos = c.positions.map((p) => p.replace(/ Lane$/, ' lane') as Position);
+  const positions = mPos.length ? mPos : wikiPos.length ? wikiPos : fb?.[0] ?? [];
   const estimatedRole = !c.roles.length && !!fb;
   return {
     ...c,
@@ -251,3 +253,18 @@ export function ratesOf(c: Champion, lane?: Position, bracket: keyof NonNullable
 }
 export const TIER_ORDER = ['S+', 'S', 'A', 'B', 'C', 'D'];
 
+
+/** The in-game shop tabs an item sits under, so players know where to look for it mid-game. */
+export type ShopTab = 'Physical' | 'Magic' | 'Defense' | 'Support' | 'Boots';
+const MENU_TAB: Record<string, ShopTab> = { physical: 'Physical', magical: 'Magic', magic: 'Magic', defense: 'Defense', support: 'Support' };
+export function shopTabs(i: Item): ShopTab[] {
+  if (i.category === 'boots') return ['Boots'];
+  const tabs = [...new Set(i.menu.map((m) => MENU_TAB[m]).filter((t): t is ShopTab => !!t))];
+  if (tabs.length) return tabs;
+  // Items with no listed tab: read it from their stats.
+  const has = (...k: string[]) => i.stats.some((s) => k.includes(s.key));
+  if (has('ad', 'as', 'crit', 'armpen', 'armpenflat', 'lifesteal')) return ['Physical'];
+  if (has('ap', 'mpen', 'mpenflat')) return ['Magic'];
+  if (has('armor', 'mr', 'hp')) return ['Defense'];
+  return [];
+}

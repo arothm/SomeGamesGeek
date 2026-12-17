@@ -64,12 +64,14 @@ function SignedIn({ user }: { user: User }) {
 /** Payment pages the site may send you to: the server gives the address, and nothing else is followed. */
 const PAYPAL_PAGE = /^https:\/\/www\.(sandbox\.)?paypal\.com\//;
 const GUMROAD_PAGE = /^https:\/\/[a-z0-9-]+\.gumroad\.com\/l\//;
+const GUMROAD_MANAGE = /^https:\/\/gumroad\.com\/subscriptions\/[^/]+\/manage$/;
 
 function Membership({ user }: { user: User }) {
   const { billing, setUser, refresh } = useAccount();
   const [busy, setBusy] = useState(false);
   const [sure, setSure] = useState(false);
   const [waiting, setWaiting] = useState(false);
+  const [managing, setManaging] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const returned = useRef(false);
   const sub = user.subscription;
@@ -110,6 +112,18 @@ function Membership({ user }: { user: User }) {
     return () => { clearInterval(timer); clearTimeout(stop); window.removeEventListener('focus', look); };
   }, [waiting, user.member, refresh]);
 
+  // After opening Gumroad's membership page: when this tab is back in front, read the membership again (a cancel shows here).
+  useEffect(() => {
+    if (!managing) return;
+    const back = () => {
+      if (document.visibilityState !== 'visible') return;
+      api<{ user: User }>('POST', '/api/billing/refresh').then((r) => { if (r.ok) setUser(r.user); });
+    };
+    window.addEventListener('focus', back);
+    const stop = setTimeout(() => setManaging(false), 30 * 60e3);
+    return () => { window.removeEventListener('focus', back); clearTimeout(stop); };
+  }, [managing, setUser]);
+
   if (!billing.enabled) {
     return (
       <div className="panel">
@@ -141,6 +155,7 @@ function Membership({ user }: { user: User }) {
   };
   const running = sub?.status === 'active' || sub?.status === 'past_due';
   const viaGumroad = sub?.provider === 'gumroad';
+  const manage = viaGumroad && sub?.manageUrl && GUMROAD_MANAGE.test(sub.manageUrl) ? sub.manageUrl : null;
 
   return (
     <div className={`panel ${user.member ? 'good' : ''}`}>
@@ -150,7 +165,7 @@ function Membership({ user }: { user: User }) {
           <p>
             {sub?.status === 'past_due'
               ? (viaGumroad
-                ? 'Your last payment did not go through. Gumroad will try again; update your card from Manage membership in your Gumroad receipt email to keep your membership.'
+                ? 'Your last payment did not go through. Gumroad will try again; to keep your membership, update your card on your Gumroad membership page (the Unsubscribe button below opens it).'
                 : 'Your last payment did not go through. PayPal will try again; check the card or balance in your PayPal account to keep your membership.')
               : !running && sub?.endsAt ? <>You are a member until <strong>{date(sub.endsAt)}</strong>. It won't renew.</>
               : sub?.renewsAt ? <>You are a member. Next payment on <strong>{date(sub.renewsAt)}</strong>.</>
@@ -158,9 +173,14 @@ function Membership({ user }: { user: User }) {
           </p>
           {viaGumroad ? (
             <>
+              {running && manage && (
+                <a className="btn" href={manage} target="_blank" rel="noopener noreferrer" onClick={() => { setManaging(true); setMsg(null); }}>Unsubscribe</a>
+              )}
               <p className="muted small">
-                To cancel or change your card, open your latest Gumroad receipt email and choose Manage membership. You keep
-                member features until the end of the month you paid for.
+                {running && manage
+                  ? "Cancel or change your card on Gumroad; it may email you a link first to confirm it's you. "
+                  : running ? 'To cancel or change your card, open your latest Gumroad receipt email and choose Manage membership. ' : ''}
+                You keep member features until the end of the month you paid for.
               </p>
               <button className="btn small-btn" disabled={busy} onClick={check}>{busy ? 'Checking…' : 'Check my membership'}</button>
             </>
@@ -171,7 +191,7 @@ function Membership({ user }: { user: User }) {
                   <button className="btn" disabled={busy} onClick={cancel}>Yes, cancel it</button>
                   <button className="btn btn-primary" disabled={busy} onClick={() => setSure(false)}>Keep my membership</button>
                 </div>
-              ) : <button className="btn" disabled={busy} onClick={() => setSure(true)}>Cancel membership</button>)}
+              ) : <button className="btn" disabled={busy} onClick={() => setSure(true)}>Unsubscribe</button>)}
               <p className="muted small" style={{ marginBottom: 0 }}>
                 Payments run through PayPal. Change how you pay, see receipts or cancel from your PayPal account too, under Automatic payments.
               </p>

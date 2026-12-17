@@ -982,3 +982,65 @@ html.wr-hero .theme-wildrift .topbar { position: fixed; left: 0; right: 0; top: 
 .wr .rune-btns:only-child { grid-column: 1 / -1; }
 .wr .duo { width: fit-content; max-width: 100%; margin: 12px auto 0; padding: 8px 16px; font-size: .86rem; color: var(--text-2); background: rgba(3, 9, 16, .5); border: 1px solid var(--line); }
 .wr .duo.blue { border-left: 3px solid var(--blue); } .wr .duo.red { border-left: 3px solid var(--red); }
+
+/* ---------- tooltips (drawn in a layer over the page, outside .wr) ---------- */
+[data-theme='wildrift'] .tip-anchor { display: inline-flex; }
+[data-theme='wildrift'] .wr-tip { position: fixed; z-index: 120; left: 0; top: 0; width: max-content; max-width: min(320px, calc(100vw - 16px)); padding: 12px 14px;
+  font: 400 .8rem/1.45 var(--body); color: var(--text-2); pointer-events: none;
+  background: linear-gradient(180deg, rgba(16, 34, 54, .98), rgba(5, 11, 20, .98)); border: 1px solid var(--gold-d);
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .6), 0 18px 40px rgba(0, 0, 0, .6); animation: wr-tip-in .16s var(--ease) both; }
+[data-theme='wildrift'] .wr-tip::before { content: ''; position: absolute; left: 10px; right: 10px; top: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-m), transparent); }
+[data-theme='wildrift'] .wr-tip[data-side='below'] { animation-name: wr-tip-in-below; }
+@keyframes wr-tip-in { from { opacity: 0; translate: 0 4px; } }
+@keyframes wr-tip-in-below { from { opacity: 0; translate: 0 -4px; } }
+[data-theme='wildrift'] .wr-tip-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+[data-theme='wildrift'] .wr-tip-hd img { width: 40px; height: 40px; flex: none; box-shadow: 0 0 0 1px var(--gold-d); }
+[data-theme='wildrift'] .wr-tip-hd b { display: block; font: 700 .92rem/1.25 var(--display); color: var(--gold-l); }
+[data-theme='wildrift'] .wr-tip-hd small { display: block; font-size: .72rem; color: var(--muted); }
+[data-theme='wildrift'] .wr-tip-hd .gold { color: var(--gold); }
+[data-theme='wildrift'] .wr-tip-stats { list-style: none; margin: 0 0 6px; padding: 0; color: var(--teal-l); }
+[data-theme='wildrift'] .wr-tip p { margin: 6px 0 0; }
+[data-theme='wildrift'] .wr-tip .kind { color: var(--gold-m); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { [data-theme='wildrift'] .wr-tip { animation: none; } }
+
+/* ---------- shop tabs, buy order and rune reasons ---------- */
+.wr .shop-tag { display: inline-block; margin-left: 8px; padding: 2px 7px; vertical-align: 2px; font: 700 .6rem/1.2 var(--display); letter-spacing: .08em; text-transform: uppercase;
+  border: 1px solid currentColor; clip-path: var(--pillpoly); padding-inline: 10px; }
+.wr .st-physical { color: #ff9b4a; background: rgba(255, 155, 74, .1); }
+.wr .st-magic { color: #a98bff; background: rgba(169, 139, 255, .1); }
+.wr .st-defense { color: #5ee69a; background: rgba(94, 230, 154, .1); }
+.wr .st-support { color: #f0d36e; background: rgba(240, 211, 110, .1); }
+.wr .st-boots { color: var(--teal-l); background: rgba(10, 200, 185, .1); }
+.wr .buy-note { margin: 0 0 10px; font-size: .8rem; color: var(--muted); }
+.wr .buy-order { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.wr .buy-order li { display: grid; grid-template-columns: 30px auto minmax(0, 1fr); align-items: center; gap: 12px; padding: 5px 10px 5px 6px; background: rgba(3, 9, 16, .4); border: 1px solid rgba(200, 170, 110, .12); }
+.wr .bo-text { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; min-width: 0; }
+.wr .bo-text b { font: 700 .9rem/1.3 var(--display); color: var(--text); }
+.wr .mbuild .whys { margin-bottom: 0; }
+.wr .mbuild .why { padding: 4px 0; }
+
+/* ---------- position picker (like the game's position select) ---------- */
+.wr .pospick { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(6px, 1vw, 12px); margin: 0 0 clamp(16px, 2.4vw, 26px); }
+.wr .pospick button { --lc: var(--teal); position: relative; display: grid; justify-items: center; gap: 8px; padding: 14px 6px 12px; cursor: pointer; color: var(--text-2);
+  background: linear-gradient(180deg, rgba(16, 34, 54, .85), rgba(5, 11, 20, .9)); border: 1px solid var(--line); clip-path: var(--poly);
+  font: 600 .74rem/1.2 var(--display); letter-spacing: .1em; text-transform: uppercase; transition: color .25s, border-color .25s, background .25s, transform .25s var(--ease); }
+.wr .pospick button::after { content: ''; position: absolute; left: 18%; right: 18%; bottom: 0; height: 2px; background: var(--lc); transform: scaleX(0); transition: transform .35s var(--ease); }
+.wr .pospick button:hover { color: var(--text); border-color: var(--line-2); transform: translateY(-2px); }
+.wr .pospick button.on { color: var(--gold-l); border-color: var(--gold-m);
+  background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--lc) 26%, transparent), transparent 70%), linear-gradient(180deg, rgba(16, 34, 54, .95), rgba(5, 11, 20, .95)); }
+.wr .pospick button.on::after { transform: scaleX(1); }
+.wr .pospick button:focus-visible { outline: 2px solid var(--teal-l); outline-offset: -4px; }
+.wr .pos-badge { display: grid; place-items: center; width: 46px; height: 40px; clip-path: var(--hexpoly); color: var(--lc);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(0, 0, 0, .3)); box-shadow: inset 0 0 0 1px rgba(200, 170, 110, .3); transition: background .25s, color .25s; }
+.wr .pospick button.on .pos-badge { color: #06101a; background: var(--lc); }
+.wr .pos-name { white-space: nowrap; }
+@media (max-width: 980px) { .wr .lanes-map { display: none; } }
+@media (max-width: 560px) {
+  .wr .pospick { gap: 4px; }
+  .wr .pospick button { padding: 10px 2px 9px; gap: 6px; font-size: .56rem; letter-spacing: .04em; --cut: 7px; }
+  .wr .pos-badge { width: 36px; height: 31px; }
+  .wr .pos-badge .lane-glyph { width: 20px; height: 20px; }
+  .wr .pos-name { white-space: normal; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .wr .pospick button, .wr .pospick button::after { transition: none; } }

@@ -26,7 +26,6 @@ interface TileArt {
   mosaic?: string[];
   focal: ReactNode;
   blurb: string;
-  enter: string;
 }
 
 const ART: Record<string, TileArt> = {
@@ -40,7 +39,6 @@ const ART: Record<string, TileArt> = {
       </span>
     ),
     blurb: 'Every civilization, unit and Home City card, and a 1v1 Matchup Advisor.',
-    enter: 'Enter',
   },
   aoe4: {
     mosaic: AOE4_CRESTS,
@@ -52,12 +50,10 @@ const ART: Record<string, TileArt> = {
       </span>
     ),
     blurb: 'Every civilization, unit, landmark and technology, and a 1v1 Advisor.',
-    enter: 'Enter',
   },
   wildrift: {
     focal: null,
     blurb: 'Tier lists, builds, counters, items and runes for every champion, and matchups.',
-    enter: 'Play',
   },
   forgemaster: {
     mosaic: FM_ITEMS,
@@ -69,7 +65,6 @@ const ART: Record<string, TileArt> = {
       </span>
     ),
     blurb: 'Every item, pet, mount and skill, My Build, and a 1v1 Build Compare.',
-    enter: 'Start',
   },
 };
 
@@ -119,7 +114,6 @@ export default function Landing() {
                 <span className="lt-genre">{g.genre}</span>
                 <span className="lt-title">{g.fullTitle}</span>
                 <span className="lt-blurb">{art.blurb}</span>
-                <span className="lt-go">{art.enter}<span aria-hidden="true">→</span></span>
               </span>
               {last?.id === g.id && <span className="lt-last">Last visited</span>}
             </Link>

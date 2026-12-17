@@ -10,8 +10,8 @@ import type { BuildPlan, Pick } from './engine/build';
 import type { Item, Rune } from './types';
 import { analyzeTeams, DUEL, duelHref, modeInfo, MODES, type Mode, type TeamReport } from './engine/team';
 import {
-  ChampGrid, ChampIcon, FavorBar, Img, ItemIcon, LANE_COLOR, LaneGlyph, laneLabel, laneShort, Orn, PageHead, RuneIcon, SeamCanvas, Seg,
-  Sheet, SpellIcon, Tier, Verdict, vt, Win, WrPage,
+  ChampGrid, ChampIcon, FavorBar, Img, ItemIcon, LANE_COLOR, LaneGlyph, laneLabel, laneShort, Orn, PageHead, SeamCanvas, Seg,
+  RuneReason, Sheet, ShopTag, SpellIcon, Tier, Verdict, vt, Win, WrPage,
 } from './ui';
 
 const LANES = POSITIONS.map((p) => p.id);
@@ -89,7 +89,7 @@ function MatchupView() {
   const laneParam = params.get('lane');
   const lane: Position = mode === 'baron' ? 'Baron lane' : mode === 'mid' ? 'Mid' : isLane(laneParam) ? laneParam : 'Jungle';
   const switchMode = (m: Mode) => vt(() => setParams(writePicks(m, readPicks(mode, params, lane)), { replace: true }));
-  const title = mode === 'team' ? 'Draft both teams' : mode === 'dragon' ? 'Bottom lane 2v2' : 'Who are you facing?';
+  const title = mode === 'team' ? 'Draft both teams' : mode === 'dragon' ? 'Dragon Lane 2v2' : 'Who are you facing?';
 
   return (
     <>
@@ -295,40 +295,34 @@ function Result({ m }: { m: Matchup }) {
 const gist = (i: Item) => i.stats.slice(0, 3).map((s) => `${s.value}${s.percent ? '%' : ''} ${s.label.toLowerCase()}`).join(', ');
 
 function RuneWhy({ p, size }: { p: Pick<Rune>; size: number }) {
-  return (
-    <div className={`why ${p.changed ? 'changed' : ''}`}>
-      <RuneIcon r={p.value} size={size} />
-      <div><b>{p.value.name}</b>{p.why && <small>{p.why}</small>}</div>
-    </div>
-  );
+  return <RuneReason r={p.value} why={p.why} size={size} changed={p.changed} />;
 }
 
 function BuildView({ b, title, note }: { b: BuildPlan; title: string; note?: ReactNode }) {
+  // The buy order: items 1…5 with the boots slotted where the build buys them (usually second).
+  const steps: { p: Pick<Item>; boots: boolean }[] = b.items.map((p) => ({ p, boots: false }));
+  if (b.boots) steps.splice(b.bootsAfter, 0, { p: b.boots, boots: true });
   return (
     <section className="build frame pad" data-rv>
       <div className="pane-hd"><h2>{title}</h2><small className="muted">{b.source}</small></div>
       {note}
       <div className="build-in">
-        <ol className="build-items">
-          {b.boots && (
-            <li className={`bpick ${b.boots.changed ? 'changed' : ''}`}>
-              <span className="bn">B</span>
-              <ItemIcon i={b.boots.value} size={52} />
-              <div><b>{b.boots.value.name}</b><small>Boots · {b.boots.why}</small></div>
-            </li>
-          )}
-          {b.items.map((p, k) => (
-            <li key={p.value.id} className={`bpick ${p.changed ? 'changed' : ''}`} style={{ '--i': k } as CSSProperties}>
-              <span className="bn">{k + 1}</span>
-              <ItemIcon i={p.value} size={52} />
-              <div>
-                <b>{p.value.name}</b>
-                <small>{p.why}</small>
-                {p.value.stats.length > 0 && <small className="gist">{p.value.cost ? `${p.value.cost} gold · ` : ''}{gist(p.value)}</small>}
-              </div>
-            </li>
-          ))}
-        </ol>
+        <div>
+          <p className="buy-note">Buy in this order, top to bottom. The tag shows the shop tab each item is under.</p>
+          <ol className="build-items">
+            {steps.map(({ p, boots }, k) => (
+              <li key={p.value.id} className={`bpick ${p.changed ? 'changed' : ''}`} style={{ '--i': k } as CSSProperties}>
+                <span className="bn">{k + 1}</span>
+                <ItemIcon i={p.value} size={52} />
+                <div>
+                  <b>{p.value.name}<ShopTag i={p.value} /></b>
+                  <small>{boots ? `Boots · ${p.why ?? ''}` : p.why}</small>
+                  {!boots && p.value.stats.length > 0 && <small className="gist">{p.value.cost ? `${p.value.cost} gold · ` : ''}{gist(p.value)}</small>}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
         <div className="build-side">
           <h4>Runes</h4>
           <div className="whys">
@@ -345,7 +339,7 @@ function BuildView({ b, title, note }: { b: BuildPlan; title: string; note?: Rea
               </div>
             ))}
           </div>
-          <p className="small muted"><i className="changed-key" /> Changed for this matchup. Hover an icon for its full text.</p>
+          <p className="small muted"><i className="changed-key" /> Changed for this matchup. Hover or tap an icon for its full text.</p>
         </div>
       </div>
     </section>
@@ -447,7 +441,7 @@ function TeamResult({ report, mode }: { report: TeamReport; mode: Mode }) {
   return (
     <div className="result">
       <Orn aside={overall != null && <Verdict tone={tone}>{tone === 'up' ? 'Your lanes are ahead' : tone === 'down' ? 'Their lanes are ahead' : 'Lanes are even'}</Verdict>}>
-        {duo ? 'Bottom lane' : 'Lane by lane'}
+        {duo ? 'Dragon Lane' : 'Lane by lane'}
       </Orn>
       <div className="lduels">
         {report.lanes.map((l, i) => (

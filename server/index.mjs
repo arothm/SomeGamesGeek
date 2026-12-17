@@ -335,6 +335,10 @@ function publicUser(rec) {
     subscription: b ? {
       provider: b.provider ?? 'paypal', status: b.status,
       renewsAt: on ? b.nextBillingAt ?? null : null, endsAt: on ? null : b.paidThrough ?? null,
+      // Gumroad's own page for this membership, where the member cancels or changes the card (Gumroad has no cancel API).
+      // A buyer who isn't signed in to Gumroad gets a one-time link by email to confirm it's them.
+      ...(on && b.provider === 'gumroad' && b.subscriptionId
+        ? { manageUrl: `https://gumroad.com/subscriptions/${encodeURIComponent(b.subscriptionId)}/manage` } : {}),
     } : null,
     games: Object.fromEntries(Object.entries(rec.games ?? {}).map(([g, v]) => [g, { savedAt: v.savedAt ?? null }])),
     ...(ADMINS.has(rec.username) ? { admin: true } : {}),

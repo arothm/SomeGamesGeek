@@ -48,7 +48,10 @@ export default function Layout({ children }: { children: ReactNode }) {
             <span className="brand-text">SomeGames<span className="accent">Geek</span></span>
           </Link>
           <div className="topbar-mid">{game && <GameSwitcher current={game} />}</div>
-          <span className="topbar-end"><AccountButton /></span>
+          <span className="topbar-end">
+            <NavLink to="/pricing" className="topbar-link">Pricing</NavLink>
+            <AccountButton />
+          </span>
         </div>
         {game && (
           <nav className="gamenav" aria-label={game.title}>
@@ -69,15 +72,14 @@ export default function Layout({ children }: { children: ReactNode }) {
       {pathname !== '/admin/feedback' && <FeedbackButton game={own?.id} />}
       <footer className="footer">
         <p>
-          SomeGamesGeek is an unofficial fan project.{' '}
-          {game ? game.credit : 'Game names and images belong to their publishers.'}
+          {game
+            ? <>SomeGamesGeek is an unofficial fan project. {game.credit}</>
+            : 'SomeGamesGeek is an indie project and all game names and images belong to their publishers.'}
         </p>
         <nav className="footer-links" aria-label="Site">
-          <Link to="/pricing">Pricing</Link>
           <Link to="/terms">Terms</Link>
           <Link to="/privacy">Privacy</Link>
           <Link to="/refunds">Refunds</Link>
-          <Link to="/account">Account</Link>
         </nav>
       </footer>
     </div>

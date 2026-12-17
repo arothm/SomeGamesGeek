@@ -1,6 +1,10 @@
 // Calls to the account server (server/index.mjs). One account, a username and a 6-digit PIN, works for every game.
 
-export interface Subscription { provider: 'gumroad' | 'paypal'; status: string; renewsAt: string | null; endsAt: string | null }
+export interface Subscription {
+  provider: 'gumroad' | 'paypal'; status: string; renewsAt: string | null; endsAt: string | null;
+  /** Gumroad's page for this membership (cancel, change card), while it runs. */
+  manageUrl?: string;
+}
 export interface User {
   username: string;
   created: number;

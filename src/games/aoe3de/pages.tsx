@@ -34,150 +34,30 @@ function HubView() {
   const ring = useMemo<RingCiv[]>(() => civs.map((c) => ({ id: c.id, name: c.name, flag: resolveImage(c.flag) ?? '' })).filter((c) => c.flag), []);
   const [front, setFront] = useState<RingCiv | null>(null);
   const fc = front ? civById.get(front.id) : undefined;
-  const ways = useRef<HTMLDivElement>(null);
 
+  // The overview is the 3D flag ring and the game's numbers; the sections live in the tabs above.
   return (
-    <>
-      <section className="hero">
-        <div className="hero-stage"><FlagRingHero civs={ring} onFront={setFront} /></div>
-        <div className="hero-veil" aria-hidden="true" />
-        <div className="hero-copy">
-          <p className="eyebrow hero-eyebrow">Definitive Edition · Field guide &amp; Matchup Advisor</p>
-          <h1 className="hero-title"><SplitTitle text="Age of Empires III" /></h1>
-          <p className="hero-sub">Definitive Edition</p>
-          <p className="lead">Every civilization, unit and Home City card, and an advisor that plans your next game against any civilization.</p>
-          <div className="actions">
-            <Link className="btn btn-leather btn-lg" to="/aoe3de/1v1">Plan a matchup</Link>
-            <Link className="btn btn-ghost btn-lg" to="/aoe3de/civs">Browse civilizations</Link>
-          </div>
-          <dl className="stats">
-            <div><dt>Civilizations</dt><dd><CountUp to={counts.civs} /></dd></div>
-            <div><dt>Units</dt><dd><CountUp to={counts.units} /></dd></div>
-            <div><dt>Home City cards</dt><dd><CountUp to={counts.cards} dur={1800} /></dd></div>
-          </dl>
-        </div>
-        {fc && (
-          <Link to={`/aoe3de/civs/${fc.id}`} className="hero-front" key={fc.id}>
-            <Flag civ={fc} className="flag-sm" />
-            <span><small>Facing you</small><b>{fc.name}</b><em>{tagline(fc)}</em></span>
-            <span className="arrow" aria-hidden="true">→</span>
-          </Link>
-        )}
-        <p className="hero-hint" aria-hidden="true">Drag to turn the ring · click a flag</p>
-        <button type="button" className="hero-scroll" aria-label="Scroll down" onClick={() => ways.current?.scrollIntoView({ behavior: 'smooth' })}><i /></button>
-      </section>
-
-      <div className="wrap" ref={ways}>
-        <section className="ways">
-          <WayCard to="/aoe3de/civs" title="Civilizations" n={counts.civs} text="Bonuses, units, Home City decks, tech trees and strategy for every civilization." art={
-            <span className="way-flags">{civs.slice(0, 5).map((c) => <Flag key={c.id} civ={c} className="flag-md" />)}</span>} i={0} />
-          <WayCard to="/aoe3de/units" title="Units" n={counts.units} text="Full stats, bonus damage, and what each unit beats or loses to." art={
-            <span className="way-ports">{['musketeer', 'hussar', 'falconet', 'grenadier', 'uhlan'].map((id) => { const u = unitById.get(id); return u ? <Portrait key={id} u={u} /> : null; })}</span>} i={1} />
-          <WayCard to="/aoe3de/1v1" title="Matchup Advisor" text="Pick two civilizations: get a game plan, an army, a deck and the full unit matrix." art={
-            <span className="way-duel"><Flag civ={civById.get('british')} className="flag-md" /><span className="seal">VS</span><Flag civ={civById.get('french')} className="flag-md" /></span>} i={2} />
-        </section>
+    <section className="hero hero-only">
+      <div className="hero-stage"><FlagRingHero civs={ring} onFront={setFront} /></div>
+      <div className="hero-veil" aria-hidden="true" />
+      <div className="hero-copy">
+        <h1 className="hero-title"><SplitTitle text="Age of Empires III" /></h1>
+        <p className="hero-sub">Definitive Edition</p>
+        <dl className="stats">
+          <div><dt>Civilizations</dt><dd><CountUp to={counts.civs} /></dd></div>
+          <div><dt>Units</dt><dd><CountUp to={counts.units} /></dd></div>
+          <div><dt>Home City cards</dt><dd><CountUp to={counts.cards} dur={1800} /></dd></div>
+        </dl>
       </div>
-
-
-      <div className="wrap">
-        {CIV_GROUPS.map((g) => {
-          const list = civs.filter((c) => c.group === g);
-          if (!list.length) return null;
-          return (
-            <section key={g} className="group">
-              <Orn>{g === 'Federal American' ? 'Federal' : g} civilizations</Orn>
-              <div className="ctiles">
-                {list.map((c, i) => (
-                  <Link key={c.id} to={`/aoe3de/civs/${c.id}`} className="ctile spot" data-rv style={{ '--i': i } as CSSProperties}>
-                    <Flag civ={c} className="flag-tile" />
-                    <span className="ctile-text"><b>{c.name}</b><small>{tagline(c)}</small></span>
-                  </Link>
-                ))}
-              </div>
-            </section>
-          );
-        })}
-
-        <DeckShowcase />
-
-        <AdvisorTeaser />
-      </div>
-    </>
-  );
-}
-
-function WayCard({ to, title, n, text, art, i }: { to: string; title: string; n?: number; text: string; art: ReactNode; i: number }) {
-  return (
-    <Link to={to} className="way spot tilt" data-rv style={{ '--i': i } as CSSProperties}>
-      <span className="way-art" aria-hidden="true">{art}</span>
-      <span className="way-body">
-        {n !== undefined && <span className="way-n"><CountUp to={n} /></span>}
-        <b>{title}</b>
-        <span>{text}</span>
-        <span className="way-go">Open <span aria-hidden="true">→</span></span>
-      </span>
-    </Link>
-  );
-}
-
-function DeckShowcase() {
-  const civ = civById.get('british')!;
-  const hand = useMemo(() => {
-    const all = cardsByCiv[civ.id] ?? [];
-    const out = [1, 2, 3, 4, 5].map((a) => all.find((c) => c.age === a && c.icon)).filter(Boolean) as typeof all;
-    return out.concat(all.filter((c) => c.icon && !out.includes(c)).slice(0, 7 - out.length));
-  }, [civ.id]);
-  return (
-    <section className="deckshow">
-      <div className="deckshow-text" data-rv>
-        <p className="eyebrow">Home City</p>
-        <h2 className="h-gold"><CountUp to={counts.cards} dur={1800} /> Home City cards</h2>
-        <p>Every civilization's deck, card by card, with the age it unlocks in and what it does. The Matchup Advisor builds a deck for each game from these.</p>
-        <Link to={`/aoe3de/civs/${civ.id}?tab=cards`} className="btn btn-ghost">See the {civ.name} deck</Link>
-      </div>
-      <div className="fan" data-rv>
-        {hand.map((c, i) => (
-          <div key={c.id} className="fan-card" style={{ '--k': i - (hand.length - 1) / 2 } as CSSProperties} title={c.description}>
-            <Img src={c.icon} alt="" />
-            <b>{cardLabel(c.name)}</b>
-            {c.age ? <span className="agegem">{ROMAN[c.age - 1]}</span> : null}
-          </div>
-        ))}
-      </div>
+      {fc && (
+        <Link to={`/aoe3de/civs/${fc.id}`} className="hero-front" key={fc.id}>
+          <Flag civ={fc} className="flag-sm" />
+          <span><small>Facing you</small><b>{fc.name}</b><em>{tagline(fc)}</em></span>
+          <span className="arrow" aria-hidden="true">→</span>
+        </Link>
+      )}
+      <p className="hero-hint" aria-hidden="true">Drag to turn the ring · click a flag</p>
     </section>
-  );
-}
-
-function AdvisorTeaser() {
-  const [a, setA] = useState('british');
-  const [b, setB] = useState('ottomans');
-  const navigate = useNavigate();
-  return (
-    <section className="teaser" data-rv>
-      <div className="teaser-in">
-        <p className="eyebrow">Matchup Advisor</p>
-        <h2 className="h-gold">Who are you facing?</h2>
-        <div className="teaser-pick">
-          <MiniCivSelect value={a} onChange={setA} label="You play" />
-          <span className="seal">VS</span>
-          <MiniCivSelect value={b} onChange={setB} label="They play" />
-        </div>
-        <button className="btn btn-leather btn-lg" onClick={() => navigate(`/aoe3de/1v1?you=${a}&vs=${b}`)}>Plan this matchup</button>
-      </div>
-    </section>
-  );
-}
-
-function MiniCivSelect({ value, onChange, label }: { value: string; onChange: (v: string) => void; label: string }) {
-  const civ = civById.get(value);
-  return (
-    <label className="mcs">
-      <span className="mcs-l">{label}</span>
-      <Flag civ={civ} className="flag-md" />
-      <select value={value} onChange={(e) => onChange(e.target.value)} aria-label={label}>
-        {civs.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-      </select>
-    </label>
   );
 }
 
@@ -196,34 +76,38 @@ function CivListView() {
           items={[{ v: 'All', label: 'All', n: civs.length }, ...groups.map((g) => ({ v: g, label: g, n: civs.filter((c) => c.group === g).length }))]} />
         <label className="search"><span className="sr">Search</span><input type="search" placeholder="Search civilizations" value={q} onChange={(e) => vt(() => setQ(e.target.value))} /></label>
       </div>
-      <div className="banners">
-        {list.map((c, i) => <CivBanner key={c.id} c={c} i={i} />)}
-      </div>
+      {groups.map((g) => {
+        const inGroup = list.filter((c) => c.group === g);
+        if (!inGroup.length) return null;
+        return (
+          <section key={g} className="group">
+            <Orn>{g === 'Federal American' ? 'Federal' : g} civilizations</Orn>
+            <div className="ctiles">{inGroup.map((c, i) => <CivTile key={c.id} c={c} i={i} />)}</div>
+          </section>
+        );
+      })}
       {!list.length && <p className="empty">No civilization matches “{q}”.</p>}
     </div>
   );
 }
 
-function CivBanner({ c, i }: { c: Civ; i: number }) {
+/** Our own 1–5 ratings (profiles.ts): army strength by age, economy and raiding. */
+const POWER = (p: NonNullable<(typeof profileById)[string]>) =>
+  [['Early', p.power[0]], ['Mid', p.power[1]], ['Late', p.power[2]], ['Eco', p.eco], ['Raid', p.mobility]] as const;
+
+function CivTile({ c, i }: { c: Civ; i: number }) {
   const p = profileById[c.id];
   return (
-    <Link to={`/aoe3de/civs/${c.id}`} className="banner" data-rv style={{ '--i': i % 8, viewTransitionName: `civ-${c.id}` } as CSSProperties}>
-      <span className="banner-rod" aria-hidden="true" />
-      <span className="banner-cloth spot">
-        <Flag civ={c} className="banner-flag" />
-        <span className="banner-body">
-          <small>{c.group}</small>
-          <b>{c.name}</b>
-          <span className="banner-id">{tagline(c)}</span>
-          {p && (
-            <span className="banner-pow">
-              {([['Early', p.power[0]], ['Mid', p.power[1]], ['Late', p.power[2]], ['Eco', p.eco], ['Raid', p.mobility]] as const).map(([l, v]) => (
-                <span key={l} title={`${l}: ${v} of 5`}><i style={{ '--h': `${v * 20}%` } as CSSProperties} /><small>{l}</small></span>
-              ))}
-            </span>
-          )}
+    <Link to={`/aoe3de/civs/${c.id}`} className="ctile ctile-pow spot" data-rv style={{ '--i': i % 8, viewTransitionName: `civ-${c.id}` } as CSSProperties}>
+      <Flag civ={c} className="flag-tile" />
+      <span className="ctile-text"><b>{c.name}</b><small>{tagline(c)}</small></span>
+      {p && (
+        <span className="pow" aria-label={POWER(p).map(([l, v]) => `${l} ${v} of 5`).join(', ')}>
+          {POWER(p).map(([l, v]) => (
+            <span key={l}><small>{l}</small><i style={{ '--w': `${v * 20}%` } as CSSProperties} /></span>
+          ))}
         </span>
-      </span>
+      )}
     </Link>
   );
 }

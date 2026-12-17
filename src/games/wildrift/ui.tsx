@@ -1,9 +1,9 @@
 /* Shared pieces of the Wild Rift pages: icons, badges, controls, the Rift minimap, the 3D canvases and the page wrapper. */
-import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode, type RefObject } from 'react';
-import { flushSync } from 'react-dom';
+import { Fragment, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode, type RefObject } from 'react';
+import { createPortal, flushSync } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import Img from '../../components/Img';
-import { champions, POSITIONS } from './data';
+import { champions, POSITIONS, shopTabs } from './data';
 import type { Champion, Item, Position, Rune, Spell } from './types';
 import { reducedMotion } from '../../components/motion';
 import type { CoreHandle } from './scenes';
@@ -255,6 +255,34 @@ export function LaneSeg({ value, onChange, all, lanes = POSITIONS.map((p) => p.i
   return <Seg items={items} value={value} onChange={onChange} label="Lane" className={`lane-seg ${className ?? ''}`} />;
 }
 
+/**
+ * The five positions as the game's position select shows them: a row of framed buttons, each with its lane mark
+ * and full name, the chosen one lit in its lane colour. Arrow keys move between them.
+ */
+export function PositionPicker({ value, onChange, label = 'Position' }: { value: Position; onChange: (p: Position) => void; label?: string }) {
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const move = (e: KeyboardEvent, k: number) => {
+    const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+    if (!d) return;
+    e.preventDefault();
+    const n = (k + d + POSITIONS.length) % POSITIONS.length;
+    refs.current[n]?.focus();
+    onChange(POSITIONS[n].id);
+  };
+  return (
+    <div className="pospick" role="radiogroup" aria-label={label}>
+      {POSITIONS.map((p, k) => (
+        <button key={p.id} ref={(el) => { refs.current[k] = el; }} type="button" role="radio" aria-checked={value === p.id} tabIndex={value === p.id ? 0 : -1}
+          className={value === p.id ? 'on' : ''} style={{ '--lc': LANE_COLOR[p.id] } as CSSProperties}
+          onClick={() => onChange(p.id)} onKeyDown={(e) => move(e, k)}>
+          <span className="pos-badge"><LaneGlyph lane={p.id} size={26} /></span>
+          <span className="pos-name">{p.label}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
 /* ---------- badges ---------- */
 
 /** The tier letter (S+ … D) in a small hexagon, coloured by rank. */
@@ -287,31 +315,118 @@ export function ChampIcon({ c, size = 48, className = '' }: { c: Champion; size?
   return <span className={`cicon ${className}`} style={{ width: size, height: size }}><Img src={c.icon} alt={c.name} size={size} /></span>;
 }
 
-const itemTip = (i: Item) =>
-  [i.name + (i.cost ? ` — ${i.cost} gold` : ''), ...i.stats.map((s) => `+${s.value}${s.percent ? '%' : ''} ${s.label}`), ...i.effects.map((e) => `${e.kind}${e.name ? ` – ${e.name}` : ''}: ${e.text}`)].join('\n');
+/* ---------- tooltips ---------- */
+
+/**
+ * A hextech-framed tooltip. Opens on hover or keyboard focus; on touch screens the first tap opens it and a second
+ * tap follows the link (if the icon is one). It sits in a layer over the page, flipped below when there's no room above.
+ */
+export function Tip({ content, children, className = '' }: { content: ReactNode; children: ReactNode; className?: string }) {
+  const id = useId();
+  const anchor = useRef<HTMLSpanElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+  const touch = useRef(false);
+  const place = useCallback(() => {
+    const a = anchor.current?.getBoundingClientRect(), b = box.current;
+    if (!a || !b) return;
+    const w = b.offsetWidth, h = b.offsetHeight, vw = document.documentElement.clientWidth;
+    const below = a.top - h - 10 < 8;
+    b.style.left = `${Math.max(8, Math.min(vw - w - 8, a.left + a.width / 2 - w / 2))}px`;
+    b.style.top = `${below ? a.bottom + 10 : a.top - h - 10}px`;
+    b.dataset.side = below ? 'below' : 'above';
+  }, []);
+  useLayoutEffect(() => { if (open) place(); }, [open, place]);
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: Event) => { if (!anchor.current?.contains(e.target as Node)) setOpen(false); };
+    const hide = () => setOpen(false);
+    document.addEventListener('pointerdown', close);
+    window.addEventListener('scroll', hide, { passive: true, capture: true });
+    window.addEventListener('resize', hide);
+    return () => { document.removeEventListener('pointerdown', close); window.removeEventListener('scroll', hide, { capture: true }); window.removeEventListener('resize', hide); };
+  }, [open]);
+  return (
+    <span ref={anchor} className={`tip-anchor ${className}`} aria-describedby={open ? id : undefined}
+      onPointerDown={(e) => { touch.current = e.pointerType !== 'mouse'; }}
+      onPointerEnter={(e) => { if (e.pointerType === 'mouse') setOpen(true); }}
+      onPointerLeave={(e) => { if (e.pointerType === 'mouse') setOpen(false); }}
+      onFocus={() => { if (!touch.current) setOpen(true); }} onBlur={() => setOpen(false)}
+      onKeyDown={(e) => { if (e.key === 'Escape') setOpen(false); }}
+      onClickCapture={(e) => { if (touch.current && !open) { e.preventDefault(); e.stopPropagation(); setOpen(true); } touch.current = false; }}>
+      {children}
+      {open && createPortal(<div ref={box} id={id} role="tooltip" className="wr-tip">{content}</div>, document.body)}
+    </span>
+  );
+}
+
+const statLine = (s: Item['stats'][number]) => `+${s.value}${s.percent ? '%' : ''} ${s.label}`;
+
+export function ItemTip({ i }: { i: Item }) {
+  const tabs = shopTabs(i);
+  return (
+    <>
+      <div className="wr-tip-hd">
+        <Img src={i.icon} alt="" size={40} />
+        <div><b>{i.name}</b><small>{i.cost ? <span className="gold">{fmt(i.cost)} gold</span> : null}{tabs.length > 0 && <> · Shop: {tabs.join(' / ')}</>}</small></div>
+      </div>
+      {i.stats.length > 0 && <ul className="wr-tip-stats">{i.stats.map((s) => <li key={s.key + s.label}>{statLine(s)}</li>)}</ul>}
+      {i.effects.map((e, k) => <p key={k}><b className="kind">{e.kind}{e.name ? ` – ${e.name}` : ''}:</b> {e.text}</p>)}
+    </>
+  );
+}
 
 export function ItemIcon({ i, size = 40, label = false }: { i: Item; size?: number; label?: boolean }) {
   return (
-    <Link to={`/wildrift/items?item=${i.id}`} className={`iicon ${label ? 'with-label' : ''}`} title={itemTip(i)}>
-      <span className="iicon-f" style={{ width: size, height: size }}><Img src={i.icon} alt={i.name} size={size} /></span>
-      {label && <span className="iicon-l">{i.name}</span>}
-    </Link>
+    <Tip content={<ItemTip i={i} />}>
+      <Link to={`/wildrift/items?item=${i.id}`} className={`iicon ${label ? 'with-label' : ''}`} aria-label={i.name}>
+        <span className="iicon-f" style={{ width: size, height: size }}><Img src={i.icon} alt={i.name} size={size} /></span>
+        {label && <span className="iicon-l">{i.name}</span>}
+      </Link>
+    </Tip>
+  );
+}
+
+/** The shop tab an item sits under, as a small tag. */
+export function ShopTag({ i }: { i: Item }) {
+  const tabs = shopTabs(i);
+  if (!tabs.length) return null;
+  return <span className={`shop-tag st-${tabs[0].toLowerCase()}`}>{tabs.join(' / ')}</span>;
+}
+
+/** A rune with the reason it was picked. */
+export function RuneReason({ r, why, size = 34, changed = false }: { r: Rune; why?: string; size?: number; changed?: boolean }) {
+  return (
+    <div className={`why ${changed ? 'changed' : ''}`}>
+      <RuneIcon r={r} size={size} />
+      <div><b>{r.name}</b>{why && <small>{why}</small>}</div>
+    </div>
   );
 }
 
 export function RuneIcon({ r, size = 36 }: { r: Rune; size?: number }) {
   return (
-    <span className={`ricon ${r.path === 'Keystone' ? 'key' : ''}`} title={`${r.name} (${r.path})\n${r.description}`} style={{ width: size, height: size }}>
-      <Img src={r.icon} alt={r.name} size={size} />
-    </span>
+    <Tip content={<>
+      <div className="wr-tip-hd"><Img src={r.icon} alt="" size={40} /><div><b>{r.name}</b><small>{r.path === 'Keystone' ? 'Keystone' : `${r.path} rune`}</small></div></div>
+      <p>{r.description}</p>
+    </>}>
+      <span className={`ricon ${r.path === 'Keystone' ? 'key' : ''}`} tabIndex={0} role="img" aria-label={r.name} style={{ width: size, height: size }}>
+        <Img src={r.icon} alt={r.name} size={size} />
+      </span>
+    </Tip>
   );
 }
 
 export function SpellIcon({ s, size = 36 }: { s: Spell; size?: number }) {
   return (
-    <span className="sicon" title={`${s.name}${s.cooldown ? ` (${s.cooldown}s)` : ''}\n${s.effect}`} style={{ width: size, height: size }}>
-      <Img src={s.icon} alt={s.name} size={size} />
-    </span>
+    <Tip content={<>
+      <div className="wr-tip-hd"><Img src={s.icon} alt="" size={40} /><div><b>{s.name}</b><small>Summoner spell{s.cooldown ? ` · ${s.cooldown}s cooldown` : ''}</small></div></div>
+      <p>{s.effect}</p>
+    </>}>
+      <span className="sicon" tabIndex={0} role="img" aria-label={s.name} style={{ width: size, height: size }}>
+        <Img src={s.icon} alt={s.name} size={size} />
+      </span>
+    </Tip>
   );
 }
 
