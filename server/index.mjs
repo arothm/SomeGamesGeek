@@ -11,6 +11,7 @@
 //   TRUST_PROXY=1           take the client IP and https from X-Forwarded-For / X-Forwarded-Proto (behind a proxy)
 //   STATIC_DIR=dist         optional: also serve the built site from this folder (single-page app fallback)
 //   ADMIN_USERS=name,name   accounts that can read the feedback inbox (/admin/feedback on the site)
+//   GIFTED_MEMBERS=name,name  accounts that are members for good, free (no payment, nothing to cancel)
 //   FEEDBACK_WEBHOOK_URL=   optional: Discord or Slack incoming webhook that gets each new feedback message
 //   SESSION_SECRET=...      optional: signs sign-in cookies; made and kept in DATA_DIR/session-secret if not set
 //
@@ -95,6 +96,7 @@ const FEEDBACK_PER_IP_DAY = 20;
 const FEEDBACK_PER_DAY = 500; // everyone together, so a flood can't fill the disk
 const FEEDBACK_KEEP_MS = 365 * 24 * 3600e3; // the privacy notice promises at most 12 months
 const ADMINS = new Set(String(process.env.ADMIN_USERS ?? '').split(',').map((u) => u.trim().toLowerCase()).filter(Boolean));
+const GIFTED = new Set(String(process.env.GIFTED_MEMBERS ?? '').split(',').map((u) => u.trim().toLowerCase()).filter(Boolean));
 const FEEDBACK_WEBHOOK = process.env.FEEDBACK_WEBHOOK_URL ?? '';
 const COOKIE = 'sgg_session';
 const SESSION_DAYS = 30;
@@ -314,8 +316,10 @@ async function requireAccount(ctx) {
 
 // --- Membership ---------------------------------------------------------------------------------
 // A membership is on while Gumroad or PayPal says the subscription is running (also while a failed payment is being
-// retried), and after a cancel until the end of the month already paid for.
+// retried), and after a cancel until the end of the month already paid for. Accounts in GIFTED_MEMBERS are members for good.
+const gifted = (rec) => !!rec && GIFTED.has(rec.username);
 const isMember = (rec) => {
+  if (gifted(rec)) return true;
   const b = rec?.billing;
   if (!b) return false;
   if (b.status === 'active' || b.status === 'past_due') return true;
@@ -342,6 +346,7 @@ function publicUser(rec) {
     } : null,
     games: Object.fromEntries(Object.entries(rec.games ?? {}).map(([g, v]) => [g, { savedAt: v.savedAt ?? null }])),
     ...(ADMINS.has(rec.username) ? { admin: true } : {}),
+    ...(gifted(rec) ? { gifted: true } : {}),
   };
 }
 /** What the site needs to offer a membership. The Gumroad checkout link carries a signed reference to the account. */
@@ -737,7 +742,7 @@ function siteUrl(req) {
 async function subscribe(ctx) {
   if (!BILLING_ON) throw new HttpError(503, 'Payments are not set up.');
   const rec = await requireAccount(ctx);
-  if (isMember(rec) && running(rec.billing)) throw new HttpError(409, 'You are a member already.');
+  if (gifted(rec) || (isMember(rec) && running(rec.billing))) throw new HttpError(409, 'You are a member already.');
   if (GUMROAD.enabled) return { ok: true, url: gumroadCheckoutUrl(rec.username) };
   if (count(`sub:${rec.username}`, 3600e3) >= 10) throw new HttpError(429, 'Too many tries. Try again in an hour.', { retryAfter: 3600 });
   note(`sub:${rec.username}`, 3600e3);
@@ -990,5 +995,6 @@ server.listen(PORT, HOST, () => {
   else if (gumroadMissing.length < 3) console.log(`Gumroad memberships off. Missing or wrong: ${gumroadMissing.join(', ')}.`);
   if (PAYPAL.enabled) console.log(`PayPal ${PAYPAL.sandbox ? 'sandbox' : 'live'} on${GUMROAD.enabled ? ' for memberships taken through PayPal' : ''}.`);
   else if (missing.length < 4) console.log(`PayPal off. Missing: ${missing.join(', ')}.`);
+  if (GIFTED.size) console.log(`Gifted memberships: ${GIFTED.size} account${GIFTED.size > 1 ? 's' : ''}.`);
   if (!BILLING_ON) console.log('Memberships off: members-only features are open to everyone.');
 });

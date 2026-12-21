@@ -13,6 +13,8 @@ export interface User {
   games: Record<string, { savedAt: number | null }>;
   /** Can read the feedback inbox. */
   admin?: boolean;
+  /** A membership given for good: no payment and nothing to cancel. */
+  gifted?: boolean;
 }
 export interface Billing {
   enabled: boolean;

@@ -160,7 +160,9 @@ function Membership({ user }: { user: User }) {
   return (
     <div className={`panel ${user.member ? 'good' : ''}`}>
       <h2 style={{ marginTop: 0 }}>Membership</h2>
-      {user.member ? (
+      {user.gifted ? (
+        <p style={{ marginBottom: 0 }}>You have a <strong>lifetime membership</strong>, a gift from SomeGamesGeek. There is nothing to pay or renew. Thank you!</p>
+      ) : user.member ? (
         <>
           <p>
             {sub?.status === 'past_due'
