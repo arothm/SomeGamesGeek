@@ -1,0 +1,15 @@
+{
+ "build": "101.103.57257.0",
+ "steamBuild": "26272505",
+ "dataVersion": "VER 8.9",
+ "dataDate": "2026-11-11",
+ "extracted": "2026-12-22",
+ "counts": {
+  "civs": 56,
+  "units": 236,
+  "unitLines": 125,
+  "techs": 199,
+  "unitUpgrades": 108,
+  "buildings": 38
+ }
+}

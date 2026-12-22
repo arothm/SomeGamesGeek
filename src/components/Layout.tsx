@@ -39,8 +39,12 @@ export default function Layout({ children }: { children: ReactNode }) {
     return () => { ro.disconnect(); document.documentElement.style.removeProperty('--hd'); };
   }, [theme]);
 
+  // Every screen is exactly one screen tall, with paged content (themes/fit.css). The landing page has its own rules.
+  const fit = !landing;
+  const inner = !!own && pathname !== `/${own.id}`;
+
   return (
-    <div className={`app theme-${theme}`}>
+    <div className={`app theme-${theme}${fit ? ' fit' : ''}${inner ? ' inner' : ''}`}>
       <header className="topbar" ref={header}>
         <div className="topbar-in">
           <Link to="/" className="brand" aria-label="SomeGamesGeek: all games">

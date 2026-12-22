@@ -11,11 +11,11 @@ export default function Members({ feature, children, perks }: { feature: string;
     <div className="panel members-gate">
       <p className="eyebrow">Members</p>
       <h2 style={{ marginTop: 0 }}>{feature} is for members</h2>
-      <p className="lead">Membership is {billing.price ?? 'monthly'} and keeps this site running. Cancel any time.</p>
+      <p className="lead">{billing.trialDays ? `Try it free for ${billing.trialDays} days, then` : 'Membership is'} {billing.price ?? 'monthly'}. It keeps this site running, and you can cancel any time.</p>
       {perks && <ul className="members-perks">{perks.map((p) => <li key={p}>{p}</li>)}</ul>}
       <div className="hero-actions">
         {user
-          ? <Link to="/account" className="btn btn-primary">Become a member</Link>
+          ? <Link to="/account" className="btn btn-primary">{billing.trialDays && !user.subscription ? `Start the ${billing.trialDays}-day free trial` : 'Become a member'}</Link>
           : <>
               <button className="btn btn-primary" onClick={() => openSignIn('signup', 'Create a free account first, then pick the membership.')}>Create an account</button>
               <button className="btn" onClick={() => openSignIn('login')}>Sign in</button>

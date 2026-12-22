@@ -19,6 +19,21 @@ export interface GameShell {
 /** Every game on the site. Each has its own theme ([data-theme] in styles.css), nav and credits. */
 export const GAMES: GameShell[] = [
   {
+    id: 'aoe2de',
+    icon: '/img/marks/aoe2de.webp',
+    title: 'AoE II: DE',
+    fullTitle: 'Age of Empires II: Definitive Edition',
+    genre: 'Real-time strategy',
+    mark: '♞',
+    nav: [
+      { to: '/aoe2de', label: 'Overview', icon: 'home', end: true },
+      { to: '/aoe2de/civs', label: 'Civilizations', icon: 'flag' },
+      { to: '/aoe2de/units', label: 'Units', icon: 'soldier' },
+      { to: '/aoe2de/1v1', label: 'Matchup Advisor', short: 'Advisor', icon: 'swords', cta: true },
+    ],
+    credit: <>Age of Empires II and its images are © Microsoft / World's Edge.</>,
+  },
+  {
     id: 'aoe3de',
     icon: '/img/marks/aoe3de.webp',
     title: 'AoE III: DE',
@@ -47,6 +62,22 @@ export const GAMES: GameShell[] = [
       { to: '/aoe4/1v1', label: 'Matchup Advisor', short: 'Advisor', icon: 'swords', cta: true },
     ],
     credit: <>Age of Empires IV and its images are © Microsoft / World's Edge / Relic Entertainment.</>,
+  },
+  {
+    // Riot doesn't allow its logos on fan sites, so this one keeps a text mark.
+    id: 'lol',
+    title: 'LoL',
+    fullTitle: 'League of Legends',
+    genre: 'PC MOBA',
+    mark: 'L',
+    nav: [
+      { to: '/lol', label: 'Overview', short: 'Home', icon: 'home', end: true },
+      { to: '/lol/champions', label: 'Champions', short: 'Champs', icon: 'helmet' },
+      { to: '/lol/items', label: 'Items', icon: 'bag' },
+      { to: '/lol/runes', label: 'Runes & Spells', short: 'Runes', icon: 'rune' },
+      { to: '/lol/1v1', label: 'Matchups', short: '1v1', icon: 'swords', cta: true },
+    ],
+    credit: <>League of Legends and its images are © Riot Games. SomeGamesGeek isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games.</>,
   },
   {
     id: 'wildrift',

@@ -1,9 +1,10 @@
 /* Every Age of Empires III page: overview, civilizations, units and the Matchup Advisor. Each page is wrapped in A3Page,
    which scopes the theme's page styles (.a3), runs the scroll reveals and sets the tab title. */
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { resolveImage } from '../../components/Img';
 import RichText from '../../components/RichText';
+import { Choice, PagedFlow, PagedGrid, Screen } from '../../components/paged';
 import { CIV_GROUPS, civById, civs, isLandMilitary, meta, unitById, units } from './data';
 import { cardLabel, cardsByCiv, cardTags, isTeamCard } from './cards';
 import { OPENINGS, profileById } from './profiles';
@@ -13,7 +14,7 @@ import { analyzeTeam, TEAM_ROLES, type TeamMember, type TeamResult } from './eng
 import type { Deck } from './engine/deck';
 import type { Civ, Unit, Attack } from './types';
 import {
-  BannerCanvas, cap, ClashCanvas, Cost, CountUp, Flag, FlagRingHero, Img, MAX, mainDamage, Meter, Orn, PageHead, Portrait,
+  BannerCanvas, cap, ClashCanvas, Cost, CountUp, Flag, FlagRingHero, Img, MAX, mainDamage, Meter, Orn, Portrait,
   Radar, Res, roleName, ROMAN, Seg, SplitTitle, UnitCard, UnitMini, vt,
   A3Page,
 } from './ui';
@@ -63,31 +64,34 @@ function HubView() {
 
 /* ======================= Civilizations ======================= */
 
+/** A page's heading in one short row, with its filters under it. */
+function Head({ title, note, children }: { title: string; note?: ReactNode; children?: ReactNode }) {
+  return (
+    <>
+      <header className="shead"><h1 className="shead-t"><SplitTitle text={title} /></h1>{note && <p>{note}</p>}</header>
+      {children && <div className="stools">{children}</div>}
+    </>
+  );
+}
+
 function CivListView() {
   const [group, setGroup] = useState<string>('All');
   const [q, setQ] = useState('');
   const groups = CIV_GROUPS.filter((g) => civs.some((c) => c.group === g));
-  const list = civs.filter((c) => (group === 'All' || c.group === group) && (!q || c.name.toLowerCase().includes(q.toLowerCase())));
+  const list = groups.flatMap((g) => civs.filter((c) => c.group === g))
+    .filter((c) => (group === 'All' || c.group === group) && (!q || c.name.toLowerCase().includes(q.toLowerCase())));
+  const items = [{ v: 'All', label: 'All', n: civs.length }, ...groups.map((g) => ({ v: g as string, label: g as string, n: civs.filter((c) => c.group === g).length }))];
+  const pick = (v: string) => vt(() => setGroup(v));
   return (
-    <div className="wrap">
-      <PageHead eyebrow="Age of Empires III" title="Civilizations" lead={`${civs.length} civilizations, each with its own bonuses, units, Home City deck and way to win.`} />
-      <div className="toolbar" data-rv>
-        <Seg label="Group" value={group} onChange={(v) => vt(() => setGroup(v))}
-          items={[{ v: 'All', label: 'All', n: civs.length }, ...groups.map((g) => ({ v: g, label: g, n: civs.filter((c) => c.group === g).length }))]} />
+    <Screen head={(
+      <Head title="Civilizations" note="Strength by age, economy and raiding at a glance. Open one for its full guide.">
+        <Choice label="Group" value={group} onChange={pick} items={items}><Seg label="Group" value={group} onChange={pick} items={items} /></Choice>
         <label className="search"><span className="sr">Search</span><input type="search" placeholder="Search civilizations" value={q} onChange={(e) => vt(() => setQ(e.target.value))} /></label>
-      </div>
-      {groups.map((g) => {
-        const inGroup = list.filter((c) => c.group === g);
-        if (!inGroup.length) return null;
-        return (
-          <section key={g} className="group">
-            <Orn>{g === 'Federal American' ? 'Federal' : g} civilizations</Orn>
-            <div className="ctiles">{inGroup.map((c, i) => <CivTile key={c.id} c={c} i={i} />)}</div>
-          </section>
-        );
-      })}
-      {!list.length && <p className="empty">No civilization matches “{q}”.</p>}
-    </div>
+      </Head>
+    )}>
+      <PagedGrid label="Civilizations" id={`${group}:${q}`} items={list} min={[158, 236]} row={[92, 112]} gap={10}
+        render={(c, i) => <CivTile key={c.id} c={c} i={i} />} empty={<p className="empty">No civilization matches “{q}”.</p>} />
+    </Screen>
   );
 }
 
@@ -129,62 +133,44 @@ function CivPageView() {
   const [params, setParams] = useSearchParams();
   const tab = (CIV_TABS.find((t) => t.v === params.get('tab'))?.v ?? 'overview') as CivTab;
   const navigate = useNavigate();
-  const tabsRef = useRef<HTMLDivElement>(null);
   if (!civ) return <NotFoundView />;
   const flag = resolveImage(civ.flag) ?? '';
-  const setTab = (t: CivTab) => {
-    vt(() => setParams(t === 'overview' ? {} : { tab: t }, { replace: true }));
-    const top = tabsRef.current?.getBoundingClientRect().top ?? 0;
-    if (top < 60) tabsRef.current?.scrollIntoView({ behavior: 'smooth' });
-  };
-  const nCards = cardsByCiv[civ.id]?.length ?? 0;
+  const setTab = (t: CivTab) => vt(() => setParams(t === 'overview' ? {} : { tab: t }, { replace: true }));
+  const items = CIV_TABS.map((t) => ({ v: t.v, label: t.label }));
 
   return (
-    <>
-      <section className="chero" style={{ '--flag': `url("${flag}")` } as CSSProperties}>
-        <div className="chero-bg" aria-hidden="true" />
-        <div className="wrap chero-in">
-          <div className="chero-copy">
+    <Screen className="civ-screen" head={(
+      <>
+        <section className="cbar" style={{ '--flag': `url("${flag}")` } as CSSProperties}>
+          <div className="cbar-flag"><BannerCanvas flag={flag} name={civ.name} /></div>
+          <div className="cbar-copy">
             <nav className="crumbs" aria-label="Breadcrumb"><Link to="/aoe3de/civs">Civilizations</Link><span aria-hidden="true">›</span><span>{civ.group}</span></nav>
-            <h1 className="chero-title"><SplitTitle text={civ.name} /></h1>
-            <p className="lead">{tagline(civ)}</p>
-            <dl className="chero-meta">
-              {civ.homeCity && <div><dt>Home City</dt><dd>{civ.homeCity}</dd></div>}
-              {civ.personality && <div><dt>Leader</dt><dd>{civ.personality}</dd></div>}
-              {civ.architecture && <div><dt>Architecture</dt><dd>{civ.architecture}</dd></div>}
-            </dl>
-            <label className="chero-vs">
-              <span>Plan a 1v1 against</span>
-              <select defaultValue="" onChange={(e) => e.target.value && navigate(`/aoe3de/1v1?you=${civ.id}&vs=${e.target.value}`)}>
-                <option value="" disabled>Choose an opponent…</option>
-                {civs.filter((c) => c.id !== civ.id).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-              </select>
-            </label>
+            <h1 className="shead-t"><SplitTitle text={civ.name} /></h1>
+            <p className="cbar-tag">{tagline(civ)}</p>
           </div>
-          <div className="chero-flag"><BannerCanvas flag={flag} name={civ.name} /></div>
-        </div>
-        <div className="wrap">
-          <dl className="cstats">
-            <div><dt>Units</dt><dd><CountUp to={civ.units.length} /></dd></div>
-            <div><dt>Home City cards</dt><dd><CountUp to={nCards} /></dd></div>
-            <div><dt>Buildings</dt><dd><CountUp to={civ.buildings.length} /></dd></div>
-            <div><dt>Bonuses</dt><dd><CountUp to={civ.bonuses.length} /></dd></div>
+          <dl className="cbar-meta">
+            {civ.homeCity && <div><dt>Home City</dt><dd>{civ.homeCity}</dd></div>}
+            {civ.personality && <div><dt>Leader</dt><dd>{civ.personality}</dd></div>}
           </dl>
-        </div>
-      </section>
-
-      <div className="ctabs" ref={tabsRef}>
-        <div className="wrap"><Seg label="Sections" className="seg-tabs" value={tab} onChange={setTab} items={CIV_TABS.map((t) => ({ v: t.v, label: t.label }))} /></div>
-      </div>
-
-      <div className="wrap tabpane" key={tab}>
+          <label className="chero-vs">
+            <span>Plan a 1v1 against</span>
+            <select defaultValue="" onChange={(e) => e.target.value && navigate(`/aoe3de/1v1?you=${civ.id}&vs=${e.target.value}`)}>
+              <option value="" disabled>Choose an opponent…</option>
+              {civs.filter((c) => c.id !== civ.id).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+            </select>
+          </label>
+        </section>
+        <Choice label="Section" value={tab} onChange={setTab} items={items}><Seg label="Sections" className="seg-tabs" value={tab} onChange={setTab} items={items} /></Choice>
+      </>
+    )}>
+      <Fragment key={tab}>
         {tab === 'overview' && <CivOverview civ={civ} />}
         {tab === 'units' && <CivUnits civ={civ} />}
         {tab === 'cards' && <CivCards civ={civ} />}
         {tab === 'tree' && <CivTree civ={civ} />}
         {tab === 'strategy' && <CivStrategy civ={civ} />}
-      </div>
-    </>
+      </Fragment>
+    </Screen>
   );
 }
 
@@ -195,8 +181,8 @@ function List({ items, cls = '' }: { items: string[]; cls?: string }) {
 function CivOverview({ civ }: { civ: Civ }) {
   const p = profileById[civ.id];
   return (
-    <div className="cols">
-      <div className="stack">
+    <PagedFlow label="Overview" id="overview" col={330}>
+      <>
         <article className="parch" data-rv>
           <h3 className="ph3">Civilization bonuses</h3>
           <List items={civ.bonuses} />
@@ -204,13 +190,11 @@ function CivOverview({ civ }: { civ: Civ }) {
         {civ.uniqueUnitsText.length > 0 && <article className="panel" data-rv><h3 className="ph3">Unique units</h3><List items={civ.uniqueUnitsText} /></article>}
         {civ.uniqueBuildingsText.length > 0 && <article className="panel" data-rv><h3 className="ph3">Unique buildings</h3><List items={civ.uniqueBuildingsText} /></article>}
         {civ.overview && <article className="panel prose" data-rv><h3 className="ph3">Overview</h3><RichText text={civ.overview} /></article>}
-      </div>
+      </>
       {p && (
-        <div className="stack">
-          <div className="duo">
+        <>
             <article className="panel tone-good" data-rv><h3 className="ph3"><span className="badge-good" aria-hidden="true">▲</span>Strengths</h3><List items={p.strengths} /></article>
             <article className="panel tone-bad" data-rv><h3 className="ph3"><span className="badge-bad" aria-hidden="true">▼</span>Weaknesses</h3><List items={p.weaknesses} /></article>
-          </div>
           <article className="panel" data-rv>
             <h3 className="ph3">Core army</h3>
             {([['Commerce Age', p.army.age2, 'II'], ['Fortress Age', p.army.age3, 'III'], ['Late game', p.army.late, 'IV+']] as const).map(([label, ids, n]) => (
@@ -228,41 +212,47 @@ function CivOverview({ civ }: { civ: Civ }) {
               <div className="chips">{civ.revolutions.map((r) => <span key={r} className="chip">{r}</span>)}</div>
             </article>
           )}
-        </div>
+        </>
       )}
-    </div>
+    </PagedFlow>
   );
 }
 
 function CivUnits({ civ }: { civ: Civ }) {
+  const [kind, setKind] = useState<'mil' | 'other'>('mil');
   const list = civ.units.map((id) => unitById.get(id)).filter((u): u is Unit => !!u);
-  const mil = list.filter(isLandMilitary);
-  const other = list.filter((u) => !isLandMilitary(u));
+  const of = (k: 'mil' | 'other') => list.filter((u) => isLandMilitary(u) === (k === 'mil'));
+  const items = [{ v: 'mil' as const, label: 'Land military', n: of('mil').length }, { v: 'other' as const, label: 'Economy, navy & support', n: of('other').length }];
+  const pick = (v: 'mil' | 'other') => vt(() => setKind(v));
   return (
     <>
-      <Orn as="h3">Land military · {mil.length}</Orn>
-      <div className="ugrid">{mil.map((u, i) => <UnitCard key={u.id} u={u} civ={civ.id} i={i} />)}</div>
-      <Orn as="h3">Economic, naval &amp; support · {other.length}</Orn>
-      <div className="ugrid">{other.map((u, i) => <UnitCard key={u.id} u={u} civ={civ.id} i={i} />)}</div>
+      <div className="stools stools-in"><Choice label="Kind" value={kind} onChange={pick} items={items}><Seg label="Kind" value={kind} onChange={pick} items={items} /></Choice></div>
+      <UnitGrid list={of(kind)} civ={civ.id} id={kind} />
     </>
   );
 }
+
+const UnitGrid = ({ list, civ, id }: { list: Unit[]; civ?: string; id: string }) => (
+  <PagedGrid label="Units" id={id} items={list} min={[158, 140]} row={[52, 184]} gap={8}
+    render={(u, i) => <UnitCard key={u.id} u={u} civ={civ} i={i} />} empty={<p className="empty">No unit matches.</p>} />
+);
 
 function CivCards({ civ }: { civ: Civ }) {
   const all = cardsByCiv[civ.id] ?? [];
   const [age, setAge] = useState(0);
   const [q, setQ] = useState('');
+  const ages = [{ v: 0, label: 'All ages', n: all.length }, ...[1, 2, 3, 4, 5].map((a) => ({ v: a, label: `Age ${ROMAN[a - 1]}`, n: all.filter((c) => c.age === a).length }))];
+  const pick = (v: number) => vt(() => setAge(v));
   const list = useMemo(() => all.filter((c) => (!age || c.age === age) && (!q || `${c.name} ${c.description}`.toLowerCase().includes(q.toLowerCase()))), [all, age, q]);
   return (
     <>
-      <div className="toolbar">
-        <Seg label="Age" value={age} onChange={(v) => vt(() => setAge(v))}
-          items={[{ v: 0, label: 'All', n: all.length }, ...[1, 2, 3, 4, 5].map((a) => ({ v: a, label: `Age ${ROMAN[a - 1]}`, n: all.filter((c) => c.age === a).length }))]} />
+      <div className="stools stools-in">
+        <Choice label="Age" value={age} onChange={pick} items={ages}><Seg label="Age" value={age} onChange={pick} items={ages} /></Choice>
         <label className="search"><span className="sr">Search cards</span><input type="search" placeholder="Search cards" value={q} onChange={(e) => setQ(e.target.value)} /></label>
       </div>
-      <div className="hcgrid">
-        {list.map((c, i) => (
-          <article key={c.id} className="hcc spot" data-rv style={{ '--i': i % 10, viewTransitionName: `hc-${c.id}` } as CSSProperties}>
+      <PagedGrid label="Home City cards" id={`${age}:${q}`} items={list} min={[158, 262]} row={[84, 122]} gap={10} empty={<p className="empty">No card matches.</p>}
+        render={(c, i) => (
+          <article key={c.id} className="hcc spot" title={c.description} data-rv style={{ '--i': i % 10 } as CSSProperties}>
             <span className="hcc-art"><Img src={c.icon} alt="" />{c.age ? <span className="agegem">{ROMAN[c.age - 1]}</span> : null}</span>
             <span className="hcc-body">
               <b>{cardLabel(c.name)}</b>
@@ -270,9 +260,7 @@ function CivCards({ civ }: { civ: Civ }) {
               <span className="hcc-desc">{c.description}</span>
             </span>
           </article>
-        ))}
-      </div>
-      {!list.length && <p className="empty">No card matches.</p>}
+        )} />
     </>
   );
 }
@@ -282,11 +270,10 @@ function CivTree({ civ }: { civ: Civ }) {
   const cats = [...new Set(groups.map((g) => g.category))];
   if (!groups.length) return <p className="empty">No tech tree for this civilization yet.</p>;
   return (
-    <>
+    <PagedFlow label="Tech tree" id="tree" col={300} gap={14}>
       {cats.map((cat) => (
-        <section key={cat}>
+        <Fragment key={cat}>
           <Orn as="h3">{cat}</Orn>
-          <div className="tree">
             {groups.filter((g) => g.category === cat).map((g, gi) => (
               <article key={gi} className="tnode panel" data-rv style={{ '--i': gi % 8 } as CSSProperties}>
                 <header className="tnode-head"><Img src={g.icon} alt="" /><b>{g.label}</b><small>{g.items.length}</small></header>
@@ -300,17 +287,16 @@ function CivTree({ civ }: { civ: Civ }) {
                 </div>
               </article>
             ))}
-          </div>
-        </section>
+        </Fragment>
       ))}
-    </>
+    </PagedFlow>
   );
 }
 
 function CivStrategy({ civ }: { civ: Civ }) {
   const p = profileById[civ.id];
   return (
-    <div className="stack">
+    <PagedFlow label="Strategy" id="strategy" col={360}>
       {p && (
         <article className="panel strat" data-rv>
           <div className="strat-radar"><Radar values={[p.power[0], p.power[1], p.power[2], p.eco, p.mobility]} labels={['Commerce', 'Fortress', 'Late', 'Economy', 'Mobility']} /></div>
@@ -330,7 +316,7 @@ function CivStrategy({ civ }: { civ: Civ }) {
           <RichText text={s.text} />
         </article>
       ))}
-    </div>
+    </PagedFlow>
   );
 }
 
@@ -364,32 +350,33 @@ function UnitsListView() {
       });
   }, [role, q, civ, sort, land]);
   const count = (r: 'all' | Role) => units.filter((u) => isLandMilitary(u) && (r === 'all' || roleOf(u) === r) && (!civ || u.civs.includes(civ))).length;
+  const roles = [{ v: 'all' as const, label: 'Land military', n: count('all') }, ...ROLES.map((r) => ({ v: r, label: ROLE_NAMES[r], n: count(r) })),
+    { v: 'every' as const, label: 'Every unit', n: units.filter((u) => !civ || u.civs.includes(civ)).length }];
+  const kind = land ? role : 'every' as const;
+  const pickRole = (v: 'all' | 'every' | Role) => vt(() => { setLand(v !== 'every'); setRole(v === 'every' ? 'all' : v); });
   return (
-    <div className="wrap">
-      <PageHead eyebrow="Age of Empires III" title="Units" lead="Every unit with its cost, hit points, attacks and bonus damage. Open one to see what it beats." />
-      <div className="toolbar toolbar-stack" data-rv>
-        <Seg label="Role" value={role} onChange={(v) => vt(() => { setRole(v); if (v !== 'all') setLand(true); })}
-          items={[{ v: 'all' as const, label: 'All roles', n: count('all') }, ...ROLES.map((r) => ({ v: r, label: ROLE_NAMES[r], n: count(r) }))]} />
-        <div className="toolbar-row">
+    <Screen head={(
+      <Head title="Units" note={<><b>{list.length}</b> units. Open one to see what it beats.</>}>
+        <div className="choice-wide"><Seg label="Role" value={kind} onChange={pickRole} items={roles} /></div>
+        <div className="srow4">
+          <Choice label="Role" value={kind} onChange={pickRole} items={roles}>{null}</Choice>
           <label className="search"><span className="sr">Search units</span><input type="search" placeholder="Search units" value={q} onChange={(e) => vt(() => setQ(e.target.value))} /></label>
-          <label className="sel"><span>Civilization</span>
+          <label className="sel"><span className="sr">Civilization</span>
             <select value={civ} onChange={(e) => vt(() => setCiv(e.target.value))}>
               <option value="">All civilizations</option>
               {civs.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
           </label>
-          <label className="sel"><span>Sort by</span>
+          <label className="sel"><span className="sr">Sort by</span>
             <select value={sort} onChange={(e) => vt(() => setSort(e.target.value as SortKey))}>
-              {SORTS.map((s) => <option key={s.v} value={s.v}>{s.label}</option>)}
+              {SORTS.map((x) => <option key={x.v} value={x.v}>Sort: {x.label}</option>)}
             </select>
           </label>
-          <label className="switch"><input type="checkbox" checked={land} onChange={(e) => vt(() => { setLand(e.target.checked); if (!e.target.checked) setRole('all'); })} /><i aria-hidden="true" /><span>Land military only</span></label>
         </div>
-      </div>
-      <p className="count" aria-live="polite"><b>{list.length}</b> units</p>
-      <div className="ugrid">{list.map((u, i) => <UnitCard key={u.id} u={u} civ={civ || undefined} i={i} />)}</div>
-      {!list.length && <p className="empty">No unit matches.</p>}
-    </div>
+      </Head>
+    )}>
+      <UnitGrid list={list} civ={civ || undefined} id={[role, q, civ, sort, land].join(':')} />
+    </Screen>
   );
 }
 
@@ -426,29 +413,27 @@ function UnitPageView() {
   const prev = at > 0 ? siblings[at - 1] : undefined, next = at >= 0 && at < siblings.length - 1 ? siblings[at + 1] : undefined;
 
   return (
-    <div className="wrap">
-      <section className="uhero">
-        <div className="uhero-port tilt"><Portrait u={u} size="l" /><i className="glint" aria-hidden="true" /></div>
-        <div className="uhero-copy">
+    <Screen head={(
+      <section className="ubar">
+        <Portrait u={u} size="l" />
+        <div className="cbar-copy">
           <nav className="crumbs" aria-label="Breadcrumb"><Link to="/aoe3de/units">Units</Link><span aria-hidden="true">›</span><span>{roleName(u)}</span></nav>
-          <h1 className="ph-title"><SplitTitle text={u.name} /></h1>
-          <p className="eyebrow">{roleName(u)}{u.age ? ` · ${u.age}` : ''}</p>
-          {u.description && <p className="quote">“{u.description}”</p>}
-          <div className="chips">{u.types.map((t) => <span key={t} className="chip">{t}</span>)}</div>
-          {u.ageByCiv && <p className="small muted">Different age for: {Object.entries(u.ageByCiv).map(([c, a]) => `${civById.get(c)?.name ?? c} (${a})`).join(', ')}</p>}
+          <h1 className="shead-t"><SplitTitle text={u.name} /></h1>
+          <p className="cbar-tag">{roleName(u)}{u.age ? ` · ${u.age}` : ''}</p>
         </div>
-        <div className="uhero-cost panel">
-          <small>Cost</small>
+        <div className="ubar-cost">
           <Cost cost={u.cost} big />
-          <dl className="uhero-mini">
-            {u.pop !== undefined && <div><dt>Population</dt><dd><Res k="pop" />{u.pop}</dd></div>}
-            {u.trainTime !== undefined && <div><dt>Train time</dt><dd><Res k="time" />{u.trainTime}s</dd></div>}
-          </dl>
+          <span className="ubar-mini">{u.pop !== undefined && <span><Res k="pop" label />{u.pop}</span>}{u.trainTime !== undefined && <span><Res k="time" label />{u.trainTime}s</span>}</span>
         </div>
+        {(prev || next) && (
+          <nav className="ubar-nav" aria-label={`Other ${roleName(u).toLowerCase()} units`}>
+            {prev ? <Link to={`/aoe3de/units/${prev.id}`} title={prev.name} aria-label={`Previous: ${prev.name}`}>‹ <Portrait u={prev} size="s" /></Link> : <span />}
+            {next ? <Link to={`/aoe3de/units/${next.id}`} title={next.name} aria-label={`Next: ${next.name}`}><Portrait u={next} size="s" /> ›</Link> : <span />}
+          </nav>
+        )}
       </section>
-
-      <div className="cols">
-        <div className="stack">
+    )}>
+      <PagedFlow label={u.name} id="unit" col={320}>
           <article className="panel" data-rv>
             <h3 className="ph3">Stats</h3>
             <p className="small muted">Bars compare with the strongest land military unit.</p>
@@ -463,11 +448,17 @@ function UnitPageView() {
               {u.resist.siege !== undefined && <span className="shield"><b>{u.resist.siege}%</b><small>Siege resist</small></span>}
             </div>
           </article>
-          <div className="atks">
-            <AttackCard label="Ranged attack" a={u.attacks.ranged} />
-            <AttackCard label="Melee attack" a={u.attacks.hand} />
-            <AttackCard label="Siege attack" a={u.attacks.siege} />
-          </div>
+          <AttackCard label="Ranged attack" a={u.attacks.ranged} />
+          <AttackCard label="Melee attack" a={u.attacks.hand} />
+          <AttackCard label="Siege attack" a={u.attacks.siege} />
+          {(u.description || u.types.length > 0) && (
+            <article className="panel" data-rv>
+              <h3 className="ph3">About</h3>
+              {u.description && <p className="quote">“{u.description}”</p>}
+              <div className="chips">{u.types.map((t) => <span key={t} className="chip">{t}</span>)}</div>
+              {u.ageByCiv && <p className="small muted">Different age for: {Object.entries(u.ageByCiv).map(([c, a]) => `${civById.get(c)?.name ?? c} (${a})`).join(', ')}</p>}
+            </article>
+          )}
           <article className="panel" data-rv>
             <h3 className="ph3">Available to</h3>
             <div className="flagrow">
@@ -478,9 +469,8 @@ function UnitPageView() {
             {u.trainedAt.length > 0 && <p className="small"><b>Trained at:</b> {u.trainedAt.join(', ')}</p>}
           </article>
           {u.overview && <article className="panel prose" data-rv><h3 className="ph3">Overview</h3><RichText text={u.overview} /></article>}
-        </div>
         {ranked && (
-          <div className="stack">
+          <>
             <article className="panel tone-good" data-rv>
               <h3 className="ph3"><span className="badge-good" aria-hidden="true">▲</span>Strong against</h3>
               <div className="minis">{ranked.good.map(({ o }) => <UnitMini key={o.id} u={o} sub={explain(u, o)} />)}</div>
@@ -490,17 +480,10 @@ function UnitPageView() {
               <div className="minis">{ranked.weak.map(({ o }) => <UnitMini key={o.id} u={o} sub={explain(o, u)} />)}</div>
             </article>
             <p className="small muted">Counters are estimated from base stats (damage, bonus multipliers, resists, hit points and cost). Upgrades and micro change real fights.</p>
-          </div>
+          </>
         )}
-      </div>
-
-      {(prev || next) && (
-        <nav className="pager" aria-label={`Other ${roleName(u).toLowerCase()} units`}>
-          {prev ? <Link to={`/aoe3de/units/${prev.id}`} className="pager-a"><span aria-hidden="true">←</span><Portrait u={prev} size="s" /><span><small>Previous</small><b>{prev.name}</b></span></Link> : <span />}
-          {next ? <Link to={`/aoe3de/units/${next.id}`} className="pager-a next"><span><small>Next</small><b>{next.name}</b></span><Portrait u={next} size="s" /><span aria-hidden="true">→</span></Link> : <span />}
-        </nav>
-      )}
-    </div>
+      </PagedFlow>
+    </Screen>
   );
 }
 
@@ -549,36 +532,45 @@ function MatchupView() {
   const label = (s: Slot) => (s.side === 'team' ? (s.i === 0 ? 'You' : `Ally ${s.i}`) : size === 1 ? 'Opponent' : `Enemy ${s.i + 1}`);
   const swap = () => vt(() => write(size, vs, team));
 
+  const done = !!(result || teamResult);
+  const sizes = SIZES.map((n) => ({ v: n, label: `${n}v${n}` }));
+  const setSize = (n: (typeof SIZES)[number]) => vt(() => write(n, team, vs));
+
   return (
-    <div className="wrap">
-      <PageHead eyebrow="Age of Empires III" title="Matchup Advisor"
-        lead={size === 1 ? 'Pick your civilization and your opponent’s. You get a game plan, an army, a deck and the strengths and weaknesses on both sides.'
-          : 'Pick every civilization on both teams. You get your role, a game plan, an army that works with your allies’, a deck with the right TEAM cards, and who answers each enemy unit.'} />
-      <div className="toolbar center" data-rv>
-        <Seg label="Game size" value={size} onChange={(n) => vt(() => write(n, team, vs))} items={SIZES.map((n) => ({ v: n, label: `${n}v${n}` }))} />
-      </div>
-
-      <section className={`duel ${size > 1 ? 'duel-team' : ''}`} data-rv>
-        <div className="duel-side">
-          <small className="duel-l">{size === 1 ? 'You play' : 'Your team'}</small>
-          {team.map((id, i) => <SlotButton key={i} id={id} who={label({ side: 'team', i })} big={size === 1} onClick={() => setSheet({ side: 'team', i })} />)}
-        </div>
-        <div className="duel-mid">
-          <span className="seal seal-lg">VS</span>
-          <button type="button" className="btn btn-ghost btn-sm" onClick={swap} disabled={!you && !vs[0]}>⇄ Swap sides</button>
-        </div>
-        <div className="duel-side right">
-          <small className="duel-l">{size === 1 ? 'Opponent plays' : 'Enemy team'}</small>
-          {vs.map((id, i) => <SlotButton key={i} id={id} who={label({ side: 'enemy', i })} big={size === 1} onClick={() => setSheet({ side: 'enemy', i })} />)}
-        </div>
-      </section>
-      {!result && !teamResult && <p className="empty">Choose {size === 1 ? 'both civilizations' : 'a civilization for every slot'} to see the matchup.</p>}
-
+    <Screen className={`mu-screen ${done ? 'mu-done' : ''}`} head={(
+      <>
+        <header className="shead"><h1 className="shead-t"><SplitTitle text="Matchup Advisor" /></h1><Seg label="Game size" value={size as (typeof SIZES)[number]} onChange={setSize} items={sizes} /></header>
+        {!done && <p className="mu-lead">{size === 1 ? 'Pick your civilization and your opponent’s to get a game plan, an army, a deck and both sides’ strengths and weaknesses.'
+          : 'Pick every civilization on both teams to get your role, a game plan, an army and a deck that fit your allies, and who answers each enemy unit.'}</p>}
+        <section className={`duel ${size > 1 ? 'duel-team' : ''}`} data-rv>
+          <div className="duel-side">
+            {team.map((id, i) => <SlotButton key={i} id={id} who={label({ side: 'team', i })} big={size === 1 && !done} onClick={() => setSheet({ side: 'team', i })} />)}
+          </div>
+          <div className="duel-mid">
+            <button type="button" className="seal seal-lg" onClick={swap} disabled={!you && !vs[0]} title="Swap sides" aria-label="Swap sides">VS</button>
+          </div>
+          <div className="duel-side right">
+            {vs.map((id, i) => <SlotButton key={i} id={id} who={label({ side: 'enemy', i })} big={size === 1 && !done} onClick={() => setSheet({ side: 'enemy', i })} />)}
+          </div>
+        </section>
+      </>
+    )}>
       {result && <Result r={result} key={`${you}-${vs[0]}`} />}
       {teamResult && <TeamView r={teamResult} key={key} />}
-
       {sheet && <CivSheet title={`Choose a civilization: ${label(sheet)}`} value={(sheet.side === 'team' ? team : vs)[sheet.i]} onPick={pick} onClose={() => setSheet(null)} />}
-    </div>
+    </Screen>
+  );
+}
+
+/** The matchup's sections as tabs, each one paged. */
+function Tabs({ tabs }: { tabs: { v: string; label: string; body: ReactNode }[] }) {
+  const [tab, setTab] = useState(tabs[0].v);
+  const go = (v: string) => vt(() => setTab(v));
+  return (
+    <>
+      <div className="stools stools-in"><Choice label="Section" value={tab} onChange={go} items={tabs}><Seg label="Sections" className="seg-tabs" value={tab} onChange={go} items={tabs} /></Choice></div>
+      <Fragment key={tab}>{tabs.find((t) => t.v === tab)?.body}</Fragment>
+    </>
   );
 }
 
@@ -602,24 +594,14 @@ function CivSheet({ title, value, onPick, onClose }: { title: string; value: str
         <button className="dlg-x" onClick={onClose} aria-label="Close">×</button>
         <h2 className="sheet-t">{title}</h2>
         <label className="search"><span className="sr">Search</span><input type="search" autoFocus placeholder="Search civilizations" value={q} onChange={(e) => setQ(e.target.value)} /></label>
-        <div className="sheet-scroll">
-          {CIV_GROUPS.map((g) => {
-            const list = civs.filter((c) => c.group === g && (!q || c.name.toLowerCase().includes(q.toLowerCase())));
-            if (!list.length) return null;
-            return (
-              <section key={g}>
-                <h3 className="sheet-g">{g}</h3>
-                <div className="sheet-grid">
-                  {list.map((c) => (
-                    <button key={c.id} type="button" className={`pickciv spot ${c.id === value ? 'on' : ''}`} onClick={() => onPick(c.id)}>
-                      <Flag civ={c} className="flag-sm" /><span>{c.name}</span>
-                    </button>
-                  ))}
-                </div>
-              </section>
-            );
-          })}
-        </div>
+        <PagedGrid label="Civilizations" id={`sheet:${q}`} min={[140, 176]} row={56} gap={8}
+          items={CIV_GROUPS.flatMap((g) => civs.filter((c) => c.group === g)).filter((c) => !q || c.name.toLowerCase().includes(q.toLowerCase()))}
+          empty={<p className="empty">No civilization matches.</p>}
+          render={(c) => (
+            <button key={c.id} type="button" className={`pickciv spot ${c.id === value ? 'on' : ''}`} onClick={() => onPick(c.id)}>
+              <Flag civ={c} className="flag-sm" /><span>{c.name}</span>
+            </button>
+          )} />
       </div>
     </dialog>
   );
@@ -639,41 +621,46 @@ function Verdict({ favor, label, left, right }: { favor: number; label: string; 
 
 function Result({ r }: { r: MatchupResult }) {
   return (
-    <div className="result">
-      <section className="clash" data-rv>
-        <ClashCanvas left={resolveImage(r.you.flag) ?? ''} right={resolveImage(r.opp.flag) ?? ''} favor={r.favor} />
-        <Verdict favor={r.favor} label={r.favorLabel} left={<Link to={`/aoe3de/civs/${r.you.id}`}>{r.you.name}</Link>} right={<Link to={`/aoe3de/civs/${r.opp.id}`}>{r.opp.name}</Link>} />
-      </section>
-      <Strategy eyebrow="Recommended strategy" name={r.openingName} summary={OPENINGS[r.opening].summary} why={r.openingWhy} plan={r.plan}
-        watch={<><b>What the {r.opp.name} usually do.</b> {r.watchOut}</>} />
-      <div className="cols">
-        <ArmyPanel title="Army · Commerce Age" age="II" picks={r.army.age2} />
-        <ArmyPanel title="Army · Fortress Age" age="III" picks={r.army.age3} />
-      </div>
-      {r.threats.length > 0 && (
-        <article className="panel" data-rv>
-          <h3 className="ph3">Their counters to watch for</h3>
-          <div className="threats">
-            {r.threats.map((t) => (
-              <div key={t.unit.id + t.vs.id} className="threat">
-                <UnitMini u={t.unit} sub={t.reason} /><span className="threat-arrow">beats your</span><UnitMini u={t.vs} />
+    <Tabs tabs={[
+      { v: 'plan', label: 'Game plan', body: (
+        <PagedFlow label="Game plan" id="plan" col={340}>
+          <section className="clash" data-rv>
+            <ClashCanvas left={resolveImage(r.you.flag) ?? ''} right={resolveImage(r.opp.flag) ?? ''} favor={r.favor} />
+            <Verdict favor={r.favor} label={r.favorLabel} left={<Link to={`/aoe3de/civs/${r.you.id}`}>{r.you.name}</Link>} right={<Link to={`/aoe3de/civs/${r.opp.id}`}>{r.opp.name}</Link>} />
+          </section>
+          <Strategy eyebrow="Recommended strategy" name={r.openingName} summary={OPENINGS[r.opening].summary} why={r.openingWhy} plan={r.plan}
+            watch={<><b>What the {r.opp.name} usually do.</b> {r.watchOut}</>} />
+        </PagedFlow>
+      ) },
+      { v: 'army', label: 'Army', body: (
+        <PagedFlow label="Army" id="army" col={340}>
+          <ArmyPanel title="Commerce Age" age="II" picks={r.army.age2} />
+          <ArmyPanel title="Fortress Age" age="III" picks={r.army.age3} />
+          {r.threats.length > 0 && (
+            <article className="panel" data-rv>
+              <h3 className="ph3">Their counters to watch for</h3>
+              <div className="threats">
+                {r.threats.map((t) => (
+                  <div key={t.unit.id + t.vs.id} className="threat">
+                    <UnitMini u={t.unit} sub={t.reason} /><span className="threat-arrow">beats your</span><UnitMini u={t.vs} />
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        </article>
-      )}
-      <div className="cols3">
-        <article className="panel tone-good" data-rv><h3 className="ph3">Your advantages</h3><List items={r.yourAdvantages} /></article>
-        <article className="panel tone-bad" data-rv><h3 className="ph3">Their advantages</h3><List items={r.oppAdvantages} /></article>
-        <article className="panel tone-warn" data-rv>
-          <h3 className="ph3">Their weaknesses</h3><List items={r.oppWeaknesses} />
-          <h4>How to exploit them</h4><List items={r.oppP.exploit} />
-        </article>
-      </div>
-      <DeckView deck={r.deck} note={<>★ marks a core card for the {r.you.name}; the rest fit this army and opening.</>} />
-      <Matrix m={r.matrix} />
-      <p className="small muted center">Advice is generated from unit stats and civilization profiles. Balance patches change things: treat it as a starting point.</p>
-    </div>
+            </article>
+          )}
+        </PagedFlow>
+      ) },
+      { v: 'edges', label: 'Strengths & weaknesses', body: (
+        <PagedFlow label="Strengths and weaknesses" id="edges" col={320}>
+          <article className="panel tone-good" data-rv><h3 className="ph3">Your advantages</h3><List items={r.yourAdvantages} /></article>
+          <article className="panel tone-bad" data-rv><h3 className="ph3">Their advantages</h3><List items={r.oppAdvantages} /></article>
+          <article className="panel tone-warn" data-rv><h3 className="ph3">Their weaknesses</h3><List items={r.oppWeaknesses} /></article>
+          <article className="panel tone-warn" data-rv><h3 className="ph3">How to exploit them</h3><List items={r.oppP.exploit} /></article>
+        </PagedFlow>
+      ) },
+      { v: 'deck', label: 'Deck', body: <DeckView deck={r.deck} note={<>★ marks a core card for the {r.you.name}; the rest fit this army and opening.</>} /> },
+      { v: 'matrix', label: 'Unit matrix', body: <Matrix m={r.matrix} /> },
+    ]} />
   );
 }
 
@@ -713,23 +700,18 @@ function ArmyPanel({ title, age, picks }: { title: string; age: string; picks: A
 }
 
 function DeckView({ deck, note }: { deck: Deck; note: ReactNode }) {
+  const cards = ([1, 2, 3, 4] as const).flatMap((a) => deck.byAge[a].map((c) => ({ ...c, a })));
   return (
-    <section className="deckv" data-rv>
-      <header className="deckv-head"><h3 className="ph3">Your deck · {deck.size} cards</h3><p className="small muted">{note}</p></header>
-      <div className="deckv-cols">
-        {([1, 2, 3, 4] as const).map((a) => (
-          <div key={a} className="deckv-col">
-            <p className="deckv-age"><span className="agegem">{ROMAN[a - 1]}{a === 4 ? '+' : ''}</span>{AGE_LABEL[a]} · {AGE_SUB[a]} <small>{deck.byAge[a].length}</small></p>
-            {deck.byAge[a].map(({ card, key, why }, i) => (
-              <div key={card.id} className={`dcard spot ${key ? 'key' : ''}`} title={card.description} data-rv style={{ '--i': i } as CSSProperties}>
-                <Img src={card.icon} alt="" />
-                <span><b>{key && <span className="star" aria-label="Core card">★</span>}{cardLabel(card.name)}{isTeamCard(card) && <span className="chip chip-xs">Team</span>}</b><small>{why}</small></span>
-              </div>
-            ))}
+    <>
+      <p className="tabnote"><b>{deck.size} cards.</b> {note}</p>
+      <PagedGrid label="Deck" id="deck" items={cards} min={[158, 230]} row={[74, 78]} gap={8} maxCols={5}
+        render={({ card, key, why, a }, i) => (
+          <div key={card.id} className={`dcard spot ${key ? 'key' : ''}`} title={card.description} data-rv style={{ '--i': i } as CSSProperties}>
+            <span className="dcard-art"><Img src={card.icon} alt="" /><span className="agegem" title={`${AGE_LABEL[a]} · ${AGE_SUB[a]}`}>{ROMAN[a - 1]}{a === 4 ? '+' : ''}</span></span>
+            <span><b>{key && <span className="star" aria-label="Core card">★</span>}{cardLabel(card.name)}{isTeamCard(card) && <span className="chip chip-xs">Team</span>}</b><small>{why}</small></span>
           </div>
-        ))}
-      </div>
-    </section>
+        )} />
+    </>
   );
 }
 
@@ -738,33 +720,60 @@ function heat(v: number) {
   return t >= 0 ? `rgba(111, 168, 84, ${0.14 + t * 0.6})` : `rgba(196, 74, 52, ${0.14 - t * 0.6})`;
 }
 
+/** Unit against unit. It shows as many rows and columns as fit; the rest are on the next pages. */
 function Matrix({ m }: { m: MatrixData }) {
   const [all, setAll] = useState(false);
+  const [at, setAt] = useState({ r: 0, c: 0 });
+  const box = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState({ w: 0, h: 0 });
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const read = () => setSize({ w: el.clientWidth, h: el.clientHeight });
+    read();
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const g = all ? m.all : m;
   const extra = m.all.mine.length + m.all.theirs.length - m.mine.length - m.theirs.length;
   const picked = new Set([...m.mine, ...m.theirs].map((u) => u.id));
   const rec = (u: Unit) => (all && picked.has(u.id) ? 'rec' : '');
+  const small = size.w < 700;
+  const nc = Math.max(1, Math.floor((size.w - (small ? 104 : 190)) / (small ? 50 : 76))), nr = Math.max(1, Math.floor((size.h - (small ? 62 : 76)) / 46));
+  const cp = Math.max(1, Math.ceil(g.theirs.length / nc)), rp = Math.max(1, Math.ceil(g.mine.length / nr));
+  const c = Math.min(at.c, cp - 1), r = Math.min(at.r, rp - 1);
+  const cols = g.theirs.slice(c * nc, (c + 1) * nc), rows = g.mine.slice(r * nr, (r + 1) * nr);
+  const step = (what: string, i: number, n: number, set: (i: number) => void) => n > 1 && (
+    <span className="mxstep">
+      <button type="button" className="pgbtn" disabled={!i} onClick={() => set(i - 1)} aria-label={`Previous: ${what}`}>‹</button>
+      <span>{what} {i + 1}/{n}</span>
+      <button type="button" className="pgbtn" disabled={i >= n - 1} onClick={() => set(i + 1)} aria-label={`Next: ${what}`}>›</button>
+    </span>
+  );
   return (
-    <section className="panel" data-rv>
-      <header className="matrix-head">
-        <h3 className="ph3">Unit matchup matrix</h3>
-        {extra > 0 && <label className="switch"><input type="checkbox" checked={all} onChange={(e) => vt(() => setAll(e.target.checked))} /><i aria-hidden="true" /><span>Show all units</span></label>}
-      </header>
-      <p className="small muted">Cost-efficiency of your units (rows) against theirs (columns). Above 1.0, your unit wins an equal-resource fight.{all ? ' Recommended armies are outlined.' : ''}</p>
-      <div className="matrix-wrap">
-        <table className="matrix">
-          <thead><tr><th />{g.theirs.map((t) => <th key={t.id} className={rec(t)} title={t.name}><Portrait u={t} size="s" /><small>{t.name}</small></th>)}</tr></thead>
-          <tbody>
-            {g.mine.map((u, i) => (
-              <tr key={u.id}>
-                <th className={`rowh ${rec(u)}`}><Portrait u={u} size="s" /><span>{u.name}</span></th>
-                {g.values[i].map((v, j) => <td key={j} style={{ background: heat(v) }}>{v.toFixed(2)}</td>)}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+    <>
+      <div className="tabnote matrix-head">
+        <span>Your units (rows) against theirs, at equal cost. Above 1.0, yours wins.</span>
+        {extra > 0 && <label className="switch"><input type="checkbox" checked={all} onChange={(e) => { setAt({ r: 0, c: 0 }); setAll(e.target.checked); }} /><i aria-hidden="true" /><span>All units</span></label>}
       </div>
-    </section>
+      <div className="pgbox" ref={box}>
+        {size.w > 0 && (
+          <table className="matrix">
+            <thead><tr><th />{cols.map((t) => <th key={t.id} className={rec(t)} title={t.name}><Link to={`/aoe3de/units/${t.id}`}><Portrait u={t} size="s" /><small>{t.name}</small></Link></th>)}</tr></thead>
+            <tbody>
+              {rows.map((u, i) => (
+                <tr key={u.id}>
+                  <th className={`rowh ${rec(u)}`}><Portrait u={u} size="s" /><span>{u.name}</span></th>
+                  {cols.map((t, j) => { const v = g.values[r * nr + i][c * nc + j]; return <td key={t.id} style={{ background: heat(v) }}>{v.toFixed(2)}</td>; })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
+      <div className="pgbar">{step('Yours', r, rp, (i) => setAt({ r: i, c }))}{step('Theirs', c, cp, (i) => setAt({ r, c: i }))}</div>
+    </>
   );
 }
 
@@ -772,25 +781,34 @@ function TeamView({ r }: { r: TeamResult }) {
   const you = r.team[0], facing = r.enemies[0];
   const names = (ms: TeamMember[]) => ms.map((m) => m.civ.name).join(' · ');
   return (
-    <div className="result">
-      <section className="clash" data-rv>
-        <ClashCanvas left={resolveImage(you.civ.flag) ?? ''} right={resolveImage(facing.civ.flag) ?? ''} favor={r.favor} />
-        <Verdict favor={r.favor} label={r.favorLabel} left={names(r.team)} right={names(r.enemies)} />
-      </section>
-      <Strategy eyebrow={`Your role · ${TEAM_ROLES[you.role].name}`} name={r.openingName} summary={OPENINGS[r.opening].summary} why={r.openingWhy} plan={r.plan}
-        watch={<><b>What the {facing.civ.name} across from you usually do.</b> {facing.p.gameplan}</>} />
-      <div className="cols">
-        <ArmyPanel title="Your army · Commerce Age" age="II" picks={you.army.age2} />
-        <ArmyPanel title="Your army · Fortress Age" age="III" picks={you.army.age3} />
-      </div>
-      <div className="cols">
-        <article className="panel tone-good" data-rv><h3 className="ph3">Your team</h3>{r.team.map((m, i) => <Member key={i} m={m} you={i === 0} />)}</article>
-        <article className="panel tone-bad" data-rv><h3 className="ph3">Enemy team</h3>{r.enemies.map((m, i) => <Member key={i} m={m} enemy />)}</article>
-      </div>
-      <article className="panel" data-rv>
-        <h3 className="ph3">Who answers each enemy unit</h3>
-        <p className="small muted">Each unit in the enemy Fortress Age armies, and the units on your team that win an equal-resource fight against it.</p>
-        <div className="cover">
+    <Tabs tabs={[
+      { v: 'plan', label: 'Game plan', body: (
+        <PagedFlow label="Game plan" id="tplan" col={340}>
+          <section className="clash" data-rv>
+            <ClashCanvas left={resolveImage(you.civ.flag) ?? ''} right={resolveImage(facing.civ.flag) ?? ''} favor={r.favor} />
+            <Verdict favor={r.favor} label={r.favorLabel} left={names(r.team)} right={names(r.enemies)} />
+          </section>
+          <Strategy eyebrow={`Your role · ${TEAM_ROLES[you.role].name}`} name={r.openingName} summary={OPENINGS[r.opening].summary} why={r.openingWhy} plan={r.plan}
+            watch={<><b>What the {facing.civ.name} across from you usually do.</b> {facing.p.gameplan}</>} />
+        </PagedFlow>
+      ) },
+      { v: 'army', label: 'Your army', body: (
+        <PagedFlow label="Your army" id="tarmy" col={340}>
+          <ArmyPanel title="Commerce Age" age="II" picks={you.army.age2} />
+          <ArmyPanel title="Fortress Age" age="III" picks={you.army.age3} />
+        </PagedFlow>
+      ) },
+      { v: 'teams', label: 'Teams', body: (
+        <PagedFlow label="Teams" id="teams" col={340}>
+          {r.team.map((m, i) => <article key={`t${i}`} className="panel tone-good" data-rv><Member m={m} you={i === 0} /></article>)}
+          {r.enemies.map((m, i) => <article key={`e${i}`} className="panel tone-bad" data-rv><Member m={m} enemy /></article>)}
+          <article className="panel tone-good" data-rv><h3 className="ph3">Your team’s advantages</h3>{r.teamAdvantages.length ? <List items={r.teamAdvantages} /> : <p className="small muted">No clear edge on our ratings.</p>}</article>
+          <article className="panel tone-bad" data-rv><h3 className="ph3">Enemy team’s advantages</h3>{r.enemyAdvantages.length ? <List items={r.enemyAdvantages} /> : <p className="small muted">No clear edge on our ratings.</p>}</article>
+        </PagedFlow>
+      ) },
+      { v: 'cover', label: 'Who answers what', body: (
+        <PagedFlow label="Who answers what" id="cover" col={360}>
+          <p className="small muted">Each unit in the enemy Fortress Age armies, and the units on your team that win an equal-resource fight against it.</p>
           {r.coverage.map((c) => (
             <div key={c.unit.id} className="cover-row">
               <UnitMini u={c.unit} sub={c.owners.map((o) => o.name).join(', ')} />
@@ -801,15 +819,11 @@ function TeamView({ r }: { r: TeamResult }) {
               </div>
             </div>
           ))}
-        </div>
-      </article>
-      <div className="cols">
-        <article className="panel tone-good" data-rv><h3 className="ph3">Your team’s advantages</h3>{r.teamAdvantages.length ? <List items={r.teamAdvantages} /> : <p className="small muted">No clear edge on our ratings.</p>}</article>
-        <article className="panel tone-bad" data-rv><h3 className="ph3">Enemy team’s advantages</h3>{r.enemyAdvantages.length ? <List items={r.enemyAdvantages} /> : <p className="small muted">No clear edge on our ratings.</p>}</article>
-      </div>
-      <DeckView deck={r.deck} note={<>★ marks a core card for the {you.civ.name}. Team cards also help your allies.</>} />
-      <Matrix m={r.matrix} />
-    </div>
+        </PagedFlow>
+      ) },
+      { v: 'deck', label: 'Deck', body: <DeckView deck={r.deck} note={<>★ marks a core card for the {you.civ.name}. Team cards also help your allies.</>} /> },
+      { v: 'matrix', label: 'Unit matrix', body: <Matrix m={r.matrix} /> },
+    ]} />
   );
 }
 

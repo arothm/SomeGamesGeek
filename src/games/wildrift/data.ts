@@ -128,6 +128,13 @@ function metaAbilities(m: WrMetaChampion): Champion['abilities'] {
   }));
 }
 
+/** A few descriptions carry a growth formula, "10 + 5*x for 20" or "1 + (2-1)/17*(x-1) for 20" (x is the level): shown as its range over levels 1 to 15. */
+const n1 = (v: number) => String(Math.round(v * 10) / 10);
+const levelRanges = (s: string) => s
+  .replace(/([\d.]+) \+ \(([\d.]+)-([\d.]+)\)\/(\d+)\*\(x-1\) for \d+/g, (_, a, b, c, d) => `${a} to ${n1(+a + ((+b - +c) / +d) * 14)} by level`)
+  .replace(/([\d.]+) \+ ([\d.]+)\*x for \d+/g, (_, a, b) => `${n1(+a + +b)} to ${n1(+a + +b * 15)} by level`)
+  .replace(/by level of target's/g, "(by level) of the target's");
+
 const wikiChampions = (championsJson as unknown as Champion[]).map((c): Champion => {
   const m = wrmeta.champions[c.id]?.placeholder ? undefined : wrmeta.champions[c.id];
   const fb = FALLBACK[c.id];
@@ -141,7 +148,7 @@ const wikiChampions = (championsJson as unknown as Champion[]).map((c): Champion
   return {
     ...c,
     // A few new champions have no ability write-ups on the wiki yet.
-    abilities: c.abilities.length || !m ? c.abilities : metaAbilities(m),
+    abilities: c.abilities.length || !m ? c.abilities.map((a) => (/\*\(?x/.test(a.description) ? { ...a, description: levelRanges(a.description) } : a)) : metaAbilities(m),
     positions,
     roles: estimatedRole ? [fb[1]] : c.roles,
     classes: c.classes.length ? c.classes : m?.classes.length ? m.classes : fb?.[1] === 'Marksman' ? ['Marksman'] : c.classes,

@@ -1,8 +1,9 @@
 /* Shared pieces of the Wild Rift pages: icons, badges, controls, the Rift minimap, the 3D canvases and the page wrapper. */
-import { Fragment, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode, type RefObject } from 'react';
+import { Fragment, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import { createPortal, flushSync } from 'react-dom';
-import { Link, useLocation } from 'react-router-dom';
-import Img from '../../components/Img';
+import { Link } from 'react-router-dom';
+import BaseImg from '../../components/Img';
+import { PagedFlow, PagedGrid } from '../../components/paged';
 import { champions, POSITIONS, shopTabs } from './data';
 import type { Champion, Item, Position, Rune, Spell } from './types';
 import { reducedMotion } from '../../components/motion';
@@ -10,7 +11,8 @@ import type { CoreHandle } from './scenes';
 // three.js is only fetched by pages that draw a scene.
 const loadScenes = () => import('./scenes');
 
-export { Img };
+/** Only what is on this screen is drawn, so images load at once instead of when scrolled to. */
+export const Img = (p: ComponentProps<typeof BaseImg>) => <BaseImg eager {...p} />;
 export const fmt = (n: number) => n.toLocaleString('en-US');
 export const pct = (v: number | null | undefined, d = 1) => (v == null ? '—' : `${v.toFixed(d)}%`);
 export const laneLabel = (p: Position) => POSITIONS.find((x) => x.id === p)?.label ?? p;
@@ -102,24 +104,14 @@ export function Minimap({ value, onChange }: { value: Position; onChange: (p: Po
 
 /* ---------- headings ---------- */
 
-/** A section title with a hextech diamond and a teal line that draws in. */
-export function Orn({ children, as: Tag = 'h2', id, aside }: { children: ReactNode; as?: 'h2' | 'h3'; id?: string; aside?: ReactNode }) {
+/** The top line of a page: its name, a short note beside it, and the page's tools under both.
+    `plain` titles only repeat the tab bar's word, so phones leave them out and use the room. */
+export function Head({ title, note, plain, children }: { title: string; note?: ReactNode; plain?: boolean; children?: ReactNode }) {
   return (
-    <div className="orn" data-rv>
-      <Tag id={id}><i aria-hidden="true" />{children}</Tag>
-      {aside && <span className="orn-aside">{aside}</span>}
-    </div>
-  );
-}
-
-export function PageHead({ eyebrow, title, lead, children }: { eyebrow: ReactNode; title: ReactNode; lead?: ReactNode; children?: ReactNode }) {
-  return (
-    <header className="ph wrap">
-      <p className="eyebrow">{eyebrow}</p>
-      <h1 className="ph-title"><SplitTitle text={title} /></h1>
-      {lead && <p className="lead">{lead}</p>}
-      {children}
-    </header>
+    <>
+      <header className={`shead ${plain ? 'plain' : ''}`}><h1 className="shead-t"><SplitTitle text={title} /></h1>{note && <p>{note}</p>}</header>
+      {children && <div className="stools">{children}</div>}
+    </>
   );
 }
 
@@ -163,30 +155,10 @@ export function CountUp({ to, dur = 1300, decimals = 0 }: { to: number; dur?: nu
     if (el.current) io.observe(el.current);
     return () => { io.disconnect(); cancelAnimationFrame(raf); };
   }, [to, dur]);
-  return <span ref={el} className="num">{decimals ? v.toFixed(decimals) : fmt(Math.round(v))}</span>;
+  return <span ref={el} className="wr-num">{decimals ? v.toFixed(decimals) : fmt(Math.round(v))}</span>;
 }
 
 /* ---------- motion helpers ---------- */
-
-/** Anything marked data-rv fades up when it scrolls into view. */
-export function useReveal(root: RefObject<HTMLElement | null>, key: string) {
-  useEffect(() => {
-    const el = root.current;
-    if (!el) return;
-    if (reducedMotion() || !('IntersectionObserver' in window)) { el.querySelectorAll('[data-rv]').forEach((e) => e.classList.add('in')); return; }
-    const io = new IntersectionObserver((es) => {
-      for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }, { rootMargin: '0px 0px -8% 0px' });
-    // Kept per run: React runs effects twice in development, and a mark on the element would stop the second run.
-    const seen = new WeakSet<Element>();
-    const scan = () => el.querySelectorAll('[data-rv]:not(.in)').forEach((e) => { if (seen.has(e)) return; seen.add(e); io.observe(e); });
-    scan();
-    let raf = 0;
-    const mo = new MutationObserver(() => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; scan(); }); });
-    mo.observe(el, { childList: true, subtree: true });
-    return () => { io.disconnect(); mo.disconnect(); cancelAnimationFrame(raf); };
-  }, [root, key]);
-}
 
 /** Cards light up where the pointer is (--mx/--my) and tilt toward it (--rx/--ry). */
 export function usePointerFx() {
@@ -224,8 +196,6 @@ export function Seg<T extends string | number>({ items, value, onChange, label, 
       const b = box.current?.querySelector<HTMLElement>('[aria-pressed="true"]');
       if (!b || !box.current) { setMark({ opacity: 0 }); return; }
       setMark({ width: b.offsetWidth, transform: `translateX(${b.offsetLeft}px)`, height: b.offsetHeight, top: b.offsetTop, opacity: 1 });
-      const s = box.current;
-      if (b.offsetLeft < s.scrollLeft || b.offsetLeft + b.offsetWidth > s.scrollLeft + s.clientWidth) s.scrollTo({ left: b.offsetLeft - 16, behavior: 'smooth' });
     };
     place();
     const ro = new ResizeObserver(place);
@@ -244,7 +214,7 @@ export function Seg<T extends string | number>({ items, value, onChange, label, 
   );
 }
 
-/** The lanes as a Seg, each with its map glyph. */
+/** The lanes as a Seg, each with its map glyph (on phones the name sits under it, so all of them fit). */
 export function LaneSeg({ value, onChange, all, lanes = POSITIONS.map((p) => p.id), className }: {
   value: Position | ''; onChange: (p: Position | '') => void; all?: string; lanes?: Position[]; className?: string;
 }) {
@@ -286,7 +256,7 @@ export function PositionPicker({ value, onChange, label = 'Position' }: { value:
 /* ---------- badges ---------- */
 
 /** The tier letter (S+ … D) in a small hexagon, coloured by rank. */
-export function Tier({ tier, size = 'md' }: { tier: string | null | undefined; size?: 'sm' | 'md' | 'lg' }) {
+export function Tier({ tier, size = 'md' }: { tier: string | null | undefined; size?: 'sm' | 'md' }) {
   if (!tier) return null;
   return <span className={`tier tier-${size} t-${tier.replace('+', 'p').toLowerCase()}`} title={`Tier ${tier}`}><b>{tier}</b></span>;
 }
@@ -327,13 +297,14 @@ export function Tip({ content, children, className = '' }: { content: ReactNode;
   const box = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const touch = useRef(false);
+  // Above the icon when it fits there, else below; in both cases held inside the screen.
   const place = useCallback(() => {
     const a = anchor.current?.getBoundingClientRect(), b = box.current;
     if (!a || !b) return;
-    const w = b.offsetWidth, h = b.offsetHeight, vw = document.documentElement.clientWidth;
-    const below = a.top - h - 10 < 8;
+    const w = b.offsetWidth, h = b.offsetHeight, vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    const below = a.top - h - 10 < 8 && vh - a.bottom > a.top;
     b.style.left = `${Math.max(8, Math.min(vw - w - 8, a.left + a.width / 2 - w / 2))}px`;
-    b.style.top = `${below ? a.bottom + 10 : a.top - h - 10}px`;
+    b.style.top = `${Math.max(8, Math.min(vh - h - 8, below ? a.bottom + 10 : a.top - h - 10))}px`;
     b.dataset.side = below ? 'below' : 'above';
   }, []);
   useLayoutEffect(() => { if (open) place(); }, [open, place]);
@@ -342,10 +313,12 @@ export function Tip({ content, children, className = '' }: { content: ReactNode;
     const close = (e: Event) => { if (!anchor.current?.contains(e.target as Node)) setOpen(false); };
     const hide = () => setOpen(false);
     document.addEventListener('pointerdown', close);
-    window.addEventListener('scroll', hide, { passive: true, capture: true });
+    window.addEventListener('wheel', hide, { passive: true });
     window.addEventListener('resize', hide);
-    return () => { document.removeEventListener('pointerdown', close); window.removeEventListener('scroll', hide, { capture: true }); window.removeEventListener('resize', hide); };
-  }, [open]);
+    // Tabbing to an icon on another page turns to it first; place the tooltip again once it has arrived.
+    const t = setTimeout(place, 420);
+    return () => { clearTimeout(t); document.removeEventListener('pointerdown', close); window.removeEventListener('wheel', hide); window.removeEventListener('resize', hide); };
+  }, [open, place]);
   return (
     <span ref={anchor} className={`tip-anchor ${className}`} aria-describedby={open ? id : undefined}
       onPointerDown={(e) => { touch.current = e.pointerType !== 'mouse'; }}
@@ -397,7 +370,7 @@ export function ShopTag({ i }: { i: Item }) {
 /** A rune with the reason it was picked. */
 export function RuneReason({ r, why, size = 34, changed = false }: { r: Rune; why?: string; size?: number; changed?: boolean }) {
   return (
-    <div className={`why ${changed ? 'changed' : ''}`}>
+    <div className={`wr-why ${changed ? 'changed' : ''}`}>
       <RuneIcon r={r} size={size} />
       <div><b>{r.name}</b>{why && <small>{why}</small>}</div>
     </div>
@@ -444,19 +417,19 @@ export function ChampChip({ c, sub, to }: { c: Champion; sub?: ReactNode; to?: s
 export function FavorBar({ score, label }: { score: number; label?: string }) {
   const p = Math.round(50 + score * 50);
   return (
-    <span className="favor" title={label ?? `${p}% / ${100 - p}%`} style={{ '--p': `${p}%` } as CSSProperties}>
+    <span className="wr-favor" title={label ?? `${p}% / ${100 - p}%`} style={{ '--p': `${p}%` } as CSSProperties}>
       <i className="favor-b" /><i className="favor-r" /><i className="favor-mid" />
     </span>
   );
 }
 
 export function Verdict({ tone, children }: { tone: 'up' | 'down' | 'even'; children: ReactNode }) {
-  return <span className={`verdict v-${tone}`}>{children}</span>;
+  return <span className={`wr-verdict v-${tone}`}>{children}</span>;
 }
 
 /* ---------- champion picker, in a sheet ---------- */
 
-/** Search, lane filter and a grid of portraits. */
+/** Search, lane filter and pages of portraits. */
 export function ChampGrid({ value, onPick, exclude = [], initialLane, side = 'blue' }: {
   value?: string; onPick: (id: string) => void; exclude?: string[]; initialLane?: Position; side?: 'blue' | 'red';
 }) {
@@ -472,21 +445,66 @@ export function ChampGrid({ value, onPick, exclude = [], initialLane, side = 'bl
         <input className="search" type="search" placeholder="Search champions" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search champions" autoFocus={matchMedia('(hover: hover)').matches} />
         <LaneSeg value={lane} onChange={setLane} all="All" />
       </div>
-      <div className="cgrid-list">
-        {list.map((c) => {
-          const off = value !== c.id && exclude.includes(c.id);
-          return (
-            <button key={c.id} type="button" className={`cpick ${value === c.id ? 'on' : ''}`} disabled={off} onClick={() => onPick(c.id)} title={c.name}>
-              <ChampIcon c={c} size={56} />
-              <span>{c.name}</span>
-            </button>
-          );
-        })}
-        {!list.length && <p className="empty">No champion matches.</p>}
+      <PagedGrid label="Champions" id={`pick:${lane}:${q}`} items={list} min={[62, 84]} row={[76, 88]} gap={6} empty={<p className="empty">No champion matches.</p>}
+        render={(c) => (
+          <button key={c.id} type="button" className={`cpick ${value === c.id ? 'on' : ''}`} disabled={value !== c.id && exclude.includes(c.id)} onClick={() => onPick(c.id)} title={c.name}>
+            <ChampIcon c={c} size={56} />
+            <span>{c.name}</span>
+          </button>
+        )} />
+    </div>
+  );
+}
+
+/** Phones: a row of icons, one lit, with its full text under it (as a tab list; the text turns pages when it is long). */
+export function IconTabs<T>({ items, label, id, icon, name, badge, children }: {
+  items: T[]; label: string; id: string; icon: (x: T) => string | null; name: (x: T) => string; badge?: (x: T) => string; children: (x: T) => ReactNode;
+}) {
+  const [k, setK] = useState(0);
+  const at = Math.min(k, items.length - 1);
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const move = (e: KeyboardEvent) => {
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!d) return;
+    e.preventDefault();
+    const n = (at + d + items.length) % items.length;
+    refs.current[n]?.focus();
+    setK(n);
+  };
+  return (
+    <div className="itabs">
+      <div className="itabs-row" role="tablist" aria-label={label} onKeyDown={move}>
+        {items.map((x, i) => (
+          <button key={name(x)} ref={(el) => { refs.current[i] = el; }} type="button" role="tab" aria-selected={i === at} aria-label={name(x)} tabIndex={i === at ? 0 : -1} onClick={() => setK(i)}>
+            <Img src={icon(x)} alt="" />{badge && <b>{badge(x)}</b>}
+          </button>
+        ))}
+      </div>
+      <div className="itabs-body" role="tabpanel" aria-label={name(items[at])}>
+        <PagedFlow key={at} label={name(items[at])} id={`${id}:${at}`} col={280} maxCols={1}>{children(items[at])}</PagedFlow>
       </div>
     </div>
   );
 }
+
+/** Whether a media query holds, kept up to date. */
+export function useMedia(query: string) {
+  const [on, setOn] = useState(() => matchMedia(query).matches);
+  useEffect(() => {
+    const m = matchMedia(query);
+    const set = () => setOn(m.matches);
+    set();
+    m.addEventListener('change', set);
+    return () => m.removeEventListener('change', set);
+  }, [query]);
+  return on;
+}
+/** A PagedFlow whose columns get narrower on a phone held sideways, so two fit there. */
+export function Flow(p: ComponentProps<typeof PagedFlow>) {
+  const short = useMedia('(max-height: 520px)');
+  return <PagedFlow {...p} col={short ? 250 : p.col} />;
+}
+export const PHONE = '(max-width: 860px), (max-height: 520px)';
 
 /** A dialog that rises from the bottom on phones and sits in the middle on wider screens. */
 export function Sheet({ title, onClose, children, side }: { title: ReactNode; onClose: () => void; children: ReactNode; side?: 'blue' | 'red' }) {
@@ -555,27 +573,11 @@ export function SeamCanvas({ score }: { score: number }) {
   return <canvas ref={canvas} className="seam-canvas" aria-hidden="true" />;
 }
 
-/**
- * Wraps every Wild Rift page: scopes the page styles (.wr), reveals [data-rv] blocks as they scroll in,
- * lights up cards under the pointer and names the tab. On pages with a full-art hero (the overview and each
- * champion), the header floats over the art until the page scrolls (classes on <html>, read by the theme CSS).
- */
-export function WrPage({ title, hero, children }: { title?: string; hero?: boolean; children: ReactNode }) {
-  const root = useRef<HTMLDivElement>(null);
-  const { pathname, search } = useLocation();
-  useReveal(root, pathname + search);
+/** Wraps every Wild Rift page: scopes the page styles (.wr), lights up cards under the pointer and names the tab. */
+export function WrPage({ title, children }: { title?: string; children: ReactNode }) {
   usePointerFx();
   useEffect(() => {
     document.title = title ? `${title} · Wild Rift · SomeGamesGeek` : 'Wild Rift · SomeGamesGeek';
   }, [title]);
-  useEffect(() => {
-    if (!hero) return;
-    const html = document.documentElement;
-    const on = () => html.classList.toggle('wr-scrolled', window.scrollY > 24);
-    html.classList.add('wr-hero');
-    on();
-    addEventListener('scroll', on, { passive: true });
-    return () => { removeEventListener('scroll', on); html.classList.remove('wr-hero', 'wr-scrolled'); };
-  }, [hero]);
-  return <div className={`wr${hero ? ' wr-on-hero' : ''}`} ref={root}>{children}</div>;
+  return <div className="wr">{children}</div>;
 }

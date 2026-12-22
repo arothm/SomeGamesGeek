@@ -31,6 +31,8 @@ img.brand-site { display: block; width: 34px; height: 34px; flex: none; border-r
 }
 .game-switcher-btn:hover, .game-switcher-btn[aria-expanded='true'] { border-color: rgba(230, 194, 122, .6); background: rgba(255, 255, 255, .07); }
 img.game-switcher-mark { display: block; width: 36px; height: 36px; flex: none; object-fit: contain; border-radius: 9px; }
+/* A game without an icon shows its letter in a badge of the same size. */
+span.game-switcher-mark, .game-menu span.game-menu-mark { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 9px; background: linear-gradient(180deg, #0a2a43, #04121f); box-shadow: inset 0 0 0 1px #c8aa6e; color: #c8aa6e; font: 700 1.15rem/1 var(--body-font); }
 .game-switcher-current { overflow: hidden; text-overflow: ellipsis; }
 .game-menu { left: 50%; transform: translateX(-50%); }
 .account-btn {

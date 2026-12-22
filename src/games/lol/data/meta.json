@@ -1,0 +1,13 @@
+{
+ "patch": "26.24",
+ "version": "16.24.1",
+ "updated": "2026-12-22",
+ "counts": {
+  "champions": 173,
+  "items": 208,
+  "runes": 62,
+  "shards": 9,
+  "spells": 9,
+  "images": 1333
+ }
+}

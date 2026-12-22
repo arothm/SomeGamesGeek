@@ -9,6 +9,13 @@ const A3 = '/img/aoe3de';
 const A4 = '/img/aoe4';
 const FM = '/img/forgemaster';
 
+const A2 = '/img/aoe2de';
+const LOL = '/img/lol/champions';
+
+const AOE2_CRESTS = ['britons', 'franks', 'byzantines', 'mongols', 'japanese', 'aztecs', 'vikings', 'persians', 'teutons', 'ethiopians', 'khmer', 'spanish',
+  'magyars', 'saracens', 'maya', 'poles', 'goths', 'hindustanis', 'celts', 'malians', 'chinese', 'sicilians', 'turks', 'berbers'].map((c) => `${A2}/civs/${c}.webp`);
+const LOL_FACES = ['garen', 'lux', 'zed', 'jinx', 'thresh', 'leona', 'darius', 'annie', 'lee-sin', 'ashe', 'braum', 'orianna',
+  'vi', 'ezreal', 'nasus', 'katarina', 'ekko', 'sona', 'riven', 'malphite', 'syndra', 'ornn', 'kaisa', 'irelia'].map((c) => `${LOL}/${c}.webp`);
 const AOE3_FLAGS = ['flag-britishde', 'flag-frenchde', 'flag-spanishde', 'flag-portuguesede', 'flag-dutchde', 'flag-russiande', 'flag-germande', 'flag-ottomande',
   'flag-japanesede', 'flag-chinesede', 'flag-indiande', 'flag-aztecde', 'flag-incande', 'flag-iroquoisde', 'flag-siouxde', 'flag-swedishde',
   'flag-italiande', 'flag-maltesede', 'flag-mexicande', 'flag-american-act3-aoe3de', 'flag-ethiopian-aoe3de', 'flag-hausa', 'aoe3de-flag-danes', 'aoe3de-flag-poles']
@@ -29,6 +36,28 @@ interface TileArt {
 }
 
 const ART: Record<string, TileArt> = {
+  aoe2de: {
+    mosaic: AOE2_CRESTS,
+    focal: (
+      <span className="lt-shields" aria-hidden="true">
+        {['longbowman', 'paladin', 'trebuchet'].map((u, i) => (
+          <span key={u} className="lt-shield" style={{ '--k': i } as CSSProperties}><img src={`${A2}/units/${u}.webp`} alt="" /></span>
+        ))}
+      </span>
+    ),
+    blurb: 'Every civilization, unit and technology, and a 1v1 Matchup Advisor.',
+  },
+  lol: {
+    mosaic: LOL_FACES,
+    focal: (
+      <span className="lt-hexes" aria-hidden="true">
+        {['lux', 'garen', 'jinx'].map((c, i) => (
+          <span key={c} className="lt-hex" style={{ '--k': i } as CSSProperties}><img src={`${LOL}/${c}.webp`} alt="" /></span>
+        ))}
+      </span>
+    ),
+    blurb: 'Every champion, item and rune, builds with a reason for each pick, and lane matchups.',
+  },
   aoe3de: {
     mosaic: AOE3_FLAGS,
     focal: (
@@ -111,6 +140,7 @@ export default function Landing() {
               {art.focal && <span className="lt-focal">{art.focal}</span>}
               <span className="lt-body">
                 {g.icon && <img className="lt-mark" src={g.icon} alt="" />}
+                {!g.icon && <span className="lt-mark lt-mark-text" aria-hidden="true">{g.mark}</span>}
                 <span className="lt-genre">{g.genre}</span>
                 <span className="lt-title">{g.fullTitle}</span>
                 <span className="lt-blurb">{art.blurb}</span>

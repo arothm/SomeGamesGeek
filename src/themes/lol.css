@@ -1,0 +1,348 @@
+/* League of Legends (PC), after the PC client: near-black navy, hairline gold frames with square corners, a small diamond on headings,
+   warm grey text and blue-green for what is selected. Set in Rubik and drawn in CSS and SVG: no client textures, no Riot logos.
+   1. palette, 2. shell (menu strip, phone tab bar, footer, feedback), 3. pages, scoped to .lol, 4. dialogs and tooltips, 5. small screens. */
+
+/* ---------- 1. palette ---------- */
+[data-theme='lol'] {
+  --bg: #010a13; --bg-2: #07121f; --panel: #0a1622; --panel-2: #12212e;
+  --line: rgba(200, 170, 110, .22); --line-2: rgba(200, 170, 110, .55);
+  --gold-d: #785a28; --gold: #c8aa6e; --gold-l: #f0e6d2;
+  --teal-d: #005a82; --teal: #0397ab; --teal-l: #43dbd0; --ice: #cdfafa;
+  --blue: #3f9ff0; --red: #e8505b; --red-l: #ff9aa0;
+  --text: #f0e6d2; --text-2: #bdb7a7; --muted: #938e80; --good: #49c795; --bad: #f0606b;
+  --display: 'Rubik Variable', 'Segoe UI', system-ui, sans-serif; --body: var(--display); --body-font: var(--display);
+  --surface: #0a1622; --surface-2: #12212e; --border: rgba(200, 170, 110, .28);
+  --accent: #0397ab; --accent-2: #43dbd0; --accent-ink: #011018; --accent-soft: rgba(3, 151, 171, .16); --accent-alt: #c8aa6e; --radius: 0;
+  --heading-transform: none; --heading-spacing: 0;
+  --frame: linear-gradient(180deg, #c8aa6e, #785a28 55%, #463714);
+  --page-bg: radial-gradient(1100px 620px at 50% -240px, rgba(3, 151, 171, .22), transparent 70%), linear-gradient(180deg, #06131f, #010a13 60%);
+  color-scheme: dark;
+}
+[data-theme='lol'] body { background: var(--page-bg) fixed; font-family: var(--body); -webkit-font-smoothing: antialiased; }
+.theme-lol { font-size: 16px; color: var(--text); }
+.theme-lol ::selection { background: rgba(3, 151, 171, .45); color: #fff; }
+.theme-lol :focus-visible { outline: 2px solid var(--teal-l); outline-offset: 2px; }
+
+/* ---------- 2. shell ---------- */
+.theme-lol .gamenav { background: rgba(1, 10, 19, .92); border-top: 1px solid rgba(200, 170, 110, .12); box-shadow: 0 1px 0 var(--gold-d); }
+.theme-lol .gamenav .mainnav { overflow: visible; gap: 0; }
+.theme-lol .mainnav a { position: relative; padding: 13px 18px; border-radius: 0; background: none; box-shadow: none; font: 600 .78rem/1 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--gold); transition: color .2s, background .2s; }
+.theme-lol .mainnav a:hover { color: var(--gold-l); background: linear-gradient(0deg, rgba(200, 170, 110, .12), transparent); text-decoration: none; }
+.theme-lol .mainnav a.active { color: var(--gold-l); background: linear-gradient(0deg, rgba(200, 170, 110, .18), transparent); }
+/* The client's marker: a gold line with a small notch pointing at the page. */
+.theme-lol .mainnav a::after { content: ''; position: absolute; left: 50%; bottom: -4px; width: 8px; height: 8px; margin-left: -4px; rotate: 45deg; scale: 0; background: var(--bg); border: 1px solid var(--gold); transition: scale .25s; }
+.theme-lol .mainnav a.active::after { scale: 1; }
+.theme-lol .mainnav a.nav-cta, .theme-lol .mainnav a.nav-cta.active { margin-left: 12px; color: var(--ice); background: linear-gradient(180deg, #0f3b4a, #06202c); box-shadow: inset 0 0 0 1px var(--teal); }
+.theme-lol .mainnav a.nav-cta:hover, .theme-lol .mainnav a.nav-cta.active { background: linear-gradient(180deg, #12566a, #083242); box-shadow: inset 0 0 0 1px var(--teal-l); }
+.theme-lol .mainnav a.nav-cta::after { border-color: var(--teal-l); }
+.theme-lol .feedback-fab { border: 1px solid var(--gold-d); border-radius: 50%; background: #0c1a26; color: var(--gold); box-shadow: 0 8px 20px rgba(0, 0, 0, .5); }
+.theme-lol .feedback-fab:hover { border-color: var(--gold); color: var(--gold-l); }
+@media (min-width: 861px) { .theme-lol .feedback-fab { border-radius: 2px; } }
+@media (min-width: 861px) { .app.fit.theme-lol .footer { padding-right: 150px; } }
+.theme-lol .footer { border-top: 1px solid rgba(200, 170, 110, .14); color: var(--muted); }
+.theme-lol .footer-links a { color: var(--text-2); }
+.theme-lol .account-dialog { border: 1px solid var(--gold-d); border-radius: 0; background: #07121f; color: var(--text); }
+@media (max-width: 860px) {
+  .theme-lol .tabbar { background: #050f1a; border-top: 1px solid var(--gold-d); }
+  .theme-lol .tabbar > a, .theme-lol .tabbar > button { color: var(--muted); font-weight: 600; }
+  .theme-lol .tabbar > a.active { color: var(--gold-l); background: linear-gradient(180deg, rgba(200, 170, 110, .16), transparent); }
+  .theme-lol .tabbar > a.active::before { content: ''; position: absolute; top: -5px; left: 50%; width: 8px; height: 8px; margin-left: -4px; rotate: 45deg; background: #050f1a; border: 1px solid var(--gold); }
+  .theme-lol .tabbar > a.tab-cta { color: var(--teal-l); }
+}
+
+/* ---------- 3. pages ---------- */
+.theme-lol .content:has(.lol) { max-width: none; padding: 0; }
+.lol { color: var(--text-2); font-size: .94rem; line-height: 1.5; }
+.lol .sr, .lol .lsheet .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (min-width: 1200px) and (min-height: 760px) { .lol { font-size: .98rem; } }
+.lol h1, .lol h2 { font-family: var(--display); margin: 0; color: var(--gold-l); }
+.lol a { color: var(--teal-l); }
+.lol p { margin: 0; }
+.lol b { color: var(--gold-l); font-weight: 600; }
+.lol .gold, [data-theme='lol'] .ltip .gold, .lol .lsheet .gold { color: var(--gold); font-variant-numeric: tabular-nums; }
+.lol .shead-t { font-size: clamp(1.25rem, 2.2vw, 1.7rem); font-weight: 700; letter-spacing: .01em; }
+.lol .shead > p { color: var(--muted); font-size: .86rem; }
+.lol .empty { color: var(--muted); }
+.lol img { display: block; }
+.lol .img-fallback { display: grid; place-items: center; background: #12212e; color: var(--gold); font: 600 .8rem/1 var(--display); }
+
+/* buttons, filters, fields */
+.lol .lrow { display: inline-flex; }
+.lol .lrow button { position: relative; display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; border: 0; background: none; color: var(--gold); font: 600 .84rem/1.1 var(--display); white-space: nowrap; cursor: pointer; transition: color .2s, background .2s; }
+.lol .lrow button:hover { color: var(--gold-l); }
+.lol .lrow-tabs { box-shadow: inset 0 -1px 0 var(--line); }
+.lol .lrow-tabs button::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; background: var(--gold); scale: 0 1; transition: scale .25s; }
+.lol .lrow-tabs button.on { color: var(--gold-l); background: linear-gradient(0deg, rgba(200, 170, 110, .14), transparent); }
+.lol .lrow-tabs button.on::after { scale: 1 1; }
+.lol .lrow-pills { border: 1px solid var(--line-2); background: rgba(1, 10, 19, .6); }
+.lol .lrow-pills button { padding: 7px 13px; color: var(--text-2); font-size: .8rem; }
+.lol .lrow-pills button + button { border-left: 1px solid var(--line); }
+.lol .lrow-pills button.on { background: linear-gradient(180deg, #0f3b4a, #06202c); color: var(--ice); }
+.lol .lanes { display: inline-flex; border: 1px solid var(--line-2); background: rgba(1, 10, 19, .6); }
+.lol .lane-b { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 42px; min-height: 36px; padding: 0 12px; border: 0; background: none; color: var(--muted); font: 600 .8rem/1 var(--display); cursor: pointer; transition: color .2s, background .2s; }
+.lol .lane-b + .lane-b { border-left: 1px solid var(--line); }
+.lol .lane-b b { color: inherit; }
+.lol .lane-b:hover { color: var(--gold-l); }
+.lol .lane-b.on { color: var(--ice); background: linear-gradient(180deg, #0f3b4a, #06202c); }
+.lol .lane-i { flex: none; fill: currentColor; }
+.lol .lane-i .dim { opacity: .35; }
+.lol .lsearch, .lol .sel, .lol .lsheet .sel { position: relative; margin: 0; }
+.lol .lsearch input, .lol .sel select, .lol .lsheet .sel select { width: 100%; min-height: 36px; padding: 6px 11px; border: 1px solid var(--line-2); border-radius: 0; background-color: rgba(1, 10, 19, .85); color: var(--text); font: 500 .86rem/1.2 var(--display); }
+.lol .lsearch input::placeholder { color: var(--muted); }
+.lol .lsearch input:focus, .lol .sel select:focus, .lol .lsheet .sel select:focus { outline: 0; border-color: var(--teal-l); box-shadow: 0 0 0 1px var(--teal); }
+.lol .tool-set { display: flex; gap: 8px; }
+.lol .tool-set .lsearch { width: 210px; }
+.lol .lbtn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border: 1px solid var(--gold); background: #111c25; color: var(--gold) !important; font: 600 .9rem/1 var(--display); cursor: pointer; transition: background .2s, color .2s, box-shadow .2s; }
+.lol .lbtn:hover { background: #1c2c38; color: var(--gold-l) !important; text-decoration: none; }
+/* The client's play button: blue-green, with a pointed end. */
+.lol .lbtn-main { border: 0; padding: 0 34px 0 24px; color: var(--ice) !important; background: linear-gradient(180deg, #0c6f86, #06364a); clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 50%, calc(100% - 15px) 100%, 0 100%); }
+.lol .lbtn-main:hover { background: linear-gradient(180deg, #1190a8, #084a61); color: #fff !important; }
+
+/* panels */
+.lol .lpan { position: relative; margin: 0 0 14px; padding: 14px 16px 16px; border: 1px solid; border-image: var(--frame) 1; background: linear-gradient(180deg, rgba(14, 30, 43, .82), rgba(4, 14, 24, .9)); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.lol .pgflow > .lpan { break-inside: auto; }
+.lol .pgflow > .lpan.keep { break-inside: avoid; }
+.lol .lpan-h { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 12px; margin: 0 0 11px !important; font-size: 1rem; font-weight: 600; line-height: 1.25; }
+.lol .lpan-h > span { display: inline-flex; align-items: baseline; gap: 9px; }
+.lol .lpan-h > span::before { content: ''; flex: none; width: 6px; height: 6px; rotate: 45deg; translate: 0 -2px; background: var(--gold); }
+.lol .lpan-h small { color: var(--muted); font-size: .76rem; font-weight: 500; text-align: right; }
+.lol .lpan-red .lpan-h > span::before { background: var(--red); }
+.lol .lpan-blue .lpan-h > span::before { background: var(--blue); }
+.lol .lpan p + p { margin-top: 8px; }
+.lol .lpan .fine { color: var(--muted); font-size: .78rem; line-height: 1.45; }
+.lol .lpan .bul, .lol .tips li, .lol .points li { position: relative; padding-left: 15px; }
+.lol .lpan .bul::before, .lol .tips li::before, .lol .points li::before { content: ''; position: absolute; left: 2px; top: .58em; width: 5px; height: 5px; rotate: 45deg; background: var(--gold-d); }
+.lol ul, .lol ol, .lol .lsheet ul, .lol .lsheet ol { margin: 0; padding: 0; list-style: none; }
+.lol .tips li + li, .lol .points li + li { margin-top: 8px; }
+.lol .lpan-blue .points li::before { background: var(--blue); } .lol .lpan-red .points li::before { background: var(--red); }
+.lol .facts { margin: 0; }
+.lol .facts > div { display: grid; grid-template-columns: minmax(92px, 38%) minmax(0, 1fr); gap: 10px; padding: 5px 0; break-inside: avoid; }
+.lol .facts > div + div { border-top: 1px solid rgba(200, 170, 110, .1); }
+.lol .facts dt { color: var(--muted); font-size: .84rem; } .lol .facts dd { margin: 0; color: var(--text); }
+.lol .lpan .facts + .fine { margin-top: 8px; }
+
+/* icons */
+.lol .face { flex: none; display: block; overflow: hidden; border: 1px solid var(--gold); background: #0a1622; }
+.lol .face img, .lol .face .img-fallback { width: 100% !important; height: 100% !important; object-fit: cover; scale: 1.08; }
+.lol .abi { position: relative; flex: none; display: block; border: 1px solid var(--gold-d); }
+.lol .abi img { width: 100% !important; height: 100% !important; }
+.lol .abi b { position: absolute; right: -1px; bottom: -1px; min-width: 16px; padding: 2px 3px; background: #010a13; border: 1px solid var(--gold-d); color: var(--gold-l); font-size: .62rem; line-height: 1; text-align: center; }
+.lol .ii { display: block; border: 1px solid var(--gold-d); transition: border-color .2s; } .lol .ii:hover { border-color: var(--gold-l); }
+.lol .ri { flex: none; display: grid; place-items: center; border-radius: 50%; }
+.lol .ri:not(.ri-k) { background: #06101a; box-shadow: 0 0 0 1px rgba(200, 170, 110, .3); }
+.lol .si { flex: none; display: block; border: 1px solid var(--gold-d); }
+.lol .ltip-a { display: inline-block; }
+
+/* champion tiles */
+.lol .ctile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 0; border: 0; background: none; color: var(--text-2) !important; font: 500 .74rem/1.1 var(--display); text-align: center; cursor: pointer; }
+.lol .ctile:hover { text-decoration: none; }
+.lol .ctile-i { flex: 0 1 auto; min-height: 0; aspect-ratio: 1; height: calc(100% - 20px); max-width: 100%; overflow: hidden; border: 1px solid var(--gold-d); transition: border-color .2s, box-shadow .2s; }
+.lol .ctile-i img, .lol .ctile-i .img-fallback { width: 100%; height: 100%; object-fit: cover; scale: 1.08; transition: scale .3s, filter .3s; }
+.lol .ctile:hover .ctile-i, .lol .ctile:focus-visible .ctile-i { border-color: var(--gold-l); box-shadow: 0 0 0 1px var(--gold), 0 0 16px rgba(200, 170, 110, .3); }
+.lol .ctile:hover img { scale: 1.16; filter: brightness(1.12); }
+.lol .ctile b { flex: none; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: inherit; font-weight: 500; }
+.lol .ctile:hover b { color: var(--gold-l); }
+
+/* champion page */
+.lol .cbar { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; min-height: 104px; padding: 13px 18px; overflow: hidden; border: 1px solid; border-image: var(--frame) 1; background: linear-gradient(90deg, #0c1c29, #06121d); }
+.lol .cbar > * { position: relative; }
+.lol .cbar .cbar-art { position: absolute; inset: 0 0 0 auto; width: min(62%, 800px); -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); opacity: .75; }
+.lol .cbar-art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.lol .cbar h1 { font-size: clamp(1.35rem, 2.6vw, 2rem); font-weight: 700; line-height: 1.05; text-shadow: 0 1px 8px #010a13; }
+.lol .cbar-t > p { margin-top: 3px; color: var(--gold); font-size: .88rem; }
+.lol .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px !important; }
+.lol .chips li { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; background: rgba(1, 10, 19, .78); box-shadow: inset 0 0 0 1px var(--line); color: var(--text-2); font-size: .74rem; line-height: 1; }
+.lol .chips li.main { color: var(--ice); box-shadow: inset 0 0 0 1px var(--teal); }
+.lol .cbar-nav { display: flex; gap: 8px; } .lol .cbar-nav .face { opacity: .85; transition: opacity .2s; } .lol .cbar-nav a:hover .face { opacity: 1; border-color: var(--gold-l); }
+.lol .ctabs { display: flex; }
+.lol .lvl { display: block; margin: 0 0 8px; }
+.lol input[type='range'] { -webkit-appearance: none; appearance: none; width: 100%; height: 26px; margin: 0; padding: 0; border: 0; background: linear-gradient(90deg, var(--gold) var(--p), #22303b var(--p)) center / 100% 3px no-repeat; cursor: pointer; }
+.lol input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border: 2px solid var(--gold); border-radius: 50%; background: #10202c; }
+.lol input[type='range']::-moz-range-thumb { width: 14px; height: 14px; border: 2px solid var(--gold); border-radius: 50%; background: #10202c; }
+.lol .stats { margin: 0; }
+.lol .stats > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 4px 0; }
+.lol .stats dt { color: var(--text-2); font-size: .85rem; } .lol .stats dd { margin: 0; color: var(--gold-l); font-weight: 600; font-variant-numeric: tabular-nums; }
+.lol .stat-b { position: relative; grid-column: 1 / -1; height: 3px; background: #17242f; overflow: hidden; }
+.lol .stat-b i { position: absolute; inset: 0 auto 0 0; background: var(--teal); transition: width .25s; } .lol .stat-b .ghost { background: rgba(3, 151, 171, .28); }
+.lol .glance li, .lol .why, .lol .threats li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 11px; align-items: start; break-inside: avoid; }
+.lol .glance li + li, .lol .why + .why, .lol .threats li + li { margin-top: 11px; }
+.lol .glance p, .lol .why p, .lol .threats p, .lol .weak p { font-size: .86rem; line-height: 1.42; }
+.lol .rates { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 22px; }
+.lol .rate { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .85rem; }
+.lol .rate-m { display: flex; gap: 4px; } .lol .rate-m i { width: 15px; height: 6px; background: #1b2a36; transform: skewX(-20deg); } .lol .rate-m i.on { background: var(--gold); }
+.lol .abrow { flex: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.lol .abrow button { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 7px 9px; border: 1px solid var(--line); background: rgba(6, 18, 29, .8); color: var(--muted); text-align: left; font: 500 .8rem/1.25 var(--display); cursor: pointer; transition: border-color .2s, background .2s; }
+.lol .abrow button:hover { border-color: var(--line-2); }
+.lol .abrow button.on { border-color: var(--gold); background: linear-gradient(180deg, rgba(200, 170, 110, .17), rgba(200, 170, 110, .04)); }
+.lol .abrow span:last-child { min-width: 0; } .lol .abrow small { display: block; font-size: .72rem; }
+.lol .abrow span:last-child b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.lol .ab-sum { color: var(--gold-l); font-size: .95rem; padding-bottom: 9px; border-bottom: 1px solid var(--line); }
+.lol .num { padding: 7px 0; break-inside: avoid; } .lol .num + .num { border-top: 1px solid rgba(200, 170, 110, .1); }
+.lol .num-l { display: block; margin-bottom: 5px; color: var(--text-2); font-size: .82rem; line-height: 1.3; } .lol .num-l small { color: var(--muted); }
+.lol .num-r { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; }
+.lol .num-r i, .lol .num-t { padding: 5px 2px; background: #0f1f2c; color: var(--gold-l); font: 600 .84rem/1.15 var(--display); text-align: center; font-variant-numeric: tabular-nums; }
+.lol .num-r i:last-child { box-shadow: inset 0 -2px 0 var(--gold-d); }
+.lol .num-t { display: block; padding: 5px 9px; text-align: left; line-height: 1.35; }
+.lol .num-m { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; } .lol .num-m em { padding: 2px 7px; background: rgba(3, 151, 171, .16); color: var(--teal-l); font-size: .76rem; font-style: normal; line-height: 1.4; }
+
+/* builds */
+.lol .tabhead { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 11px; }
+.lol .tabhead .tabnote { flex: 1 1 260px; margin: 0; color: var(--muted); font-size: .8rem; line-height: 1.4; }
+.lol .idea { margin-bottom: 12px !important; }
+.lol .path { display: flex; align-items: center; gap: 10px; } .lol .path small { color: var(--muted); font-size: .78rem; } .lol .path-row { display: flex; gap: 6px; }
+.lol .path-main { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; max-width: 370px; margin-top: 11px !important; }
+.lol .path-main li { position: relative; margin: 0; text-align: center; }
+.lol .path-main li + li::before { content: ''; position: absolute; left: -6px; top: 23px; width: 6px; height: 1px; background: var(--gold); }
+.lol .path-main + .fine { margin-top: 9px; }
+.lol .path-main .ltip-a { display: block; } .lol .path-main .ii img, .lol .path-main .ii .img-fallback { width: 100% !important; height: auto !important; aspect-ratio: 1; }
+.lol .path-main small { display: block; margin-top: 3px; color: var(--muted); font-size: .7rem; line-height: 1; }
+.lol .path-main .changed .ii { border-color: var(--teal-l); box-shadow: 0 0 10px rgba(67, 219, 208, .4); }
+.lol .why b, .lol .threats b { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: .9rem; line-height: 1.3; }
+.lol .why b small, .lol .threats b small { color: var(--muted); font-size: .72rem; font-weight: 500; } .lol .why b em { color: var(--teal-l); font-size: .72rem; font-style: normal; font-weight: 600; }
+.lol .why p, .lol .threats p { margin-top: 1px; }
+.lol .rpage-in { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; }
+.lol .rpage-in > div { display: grid; justify-items: center; align-content: start; gap: 10px; } .lol .rpage-in > div + div { border-left: 1px solid var(--line); padding-left: 12px; }
+.lol .tree-h { display: inline-flex; align-items: center; gap: 6px; font-size: .86rem; } .lol .rpage-row { display: flex; gap: 7px; }
+.lol .shards { display: grid; gap: 5px; } .lol .shards li { display: flex; align-items: center; gap: 7px; font-size: .74rem; line-height: 1.2; }
+
+/* opponents, items, runes */
+.lol .opp, .lol .itile, .lol .rcard { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 11px; width: 100%; padding: 7px 11px; overflow: hidden; border: 1px solid var(--line); background: rgba(8, 21, 32, .82); color: var(--text-2) !important; text-align: left; font: 400 .84rem/1.36 var(--display); cursor: pointer; transition: border-color .2s, background .2s; }
+.lol .opp:hover, .lol .itile:hover, .lol .rcard:hover { border-color: var(--gold); background: rgba(20, 40, 55, .9); text-decoration: none; }
+.lol .opp b, .lol .rcard b { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: .9rem; } .lol .opp em, .lol .rcard em { flex: none; color: var(--muted); font-size: .72rem; font-style: normal; font-weight: 500; }
+.lol .opp small, .lol .rcard small { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: .78rem; line-height: 1.34; }
+.lol .opp.tone-up { box-shadow: inset 3px 0 0 var(--good); } .lol .opp.tone-down { box-shadow: inset 3px 0 0 var(--bad); } .lol .opp.tone-even { box-shadow: inset 3px 0 0 var(--muted); }
+.lol .opp.tone-up em { color: var(--good); } .lol .opp.tone-down em { color: var(--bad); }
+.lol .itile img { border: 1px solid var(--gold-d); } .lol .itile b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .84rem; line-height: 1.2; } .lol .itile small { font-size: .8rem; }
+.lol .rcard-k { border-color: var(--line-2); background: linear-gradient(90deg, rgba(200, 170, 110, .12), rgba(8, 21, 32, .82) 45%); }
+.lol .istats { display: grid; gap: 3px; margin-bottom: 10px !important; } .lol .istats b { color: var(--teal-l); }
+.lol .ichips { display: flex; flex-wrap: wrap; gap: 6px; } .lol .lpan p + .ichips { margin-top: 10px; }
+.lol .ichips button { display: inline-flex; align-items: center; gap: 8px; padding: 0 10px 0 0; border: 1px solid var(--line); background: #0c1c28; color: var(--text); font: 500 .8rem/1.15 var(--display); text-align: left; cursor: pointer; } .lol .ichips button:hover { border-color: var(--gold); }
+.lol .evo { display: flex; align-items: center; gap: 10px; }
+.lol .tree ul { margin-left: 17px; border-left: 1px solid var(--gold-d); } .lol .tree li li { position: relative; padding: 6px 0 0 14px; } .lol .tree li li::before { content: ''; position: absolute; left: 0; top: 24px; width: 12px; height: 1px; background: var(--gold-d); }
+.lol .node { display: flex; align-items: center; gap: 9px; padding: 0; border: 0; background: none; color: var(--text); font: 500 .84rem/1.25 var(--display); text-align: left; cursor: pointer; } .lol .node:disabled { cursor: default; } .lol .node img { border: 1px solid var(--gold-d); } .lol .node:not(:disabled):hover b { color: var(--teal-l); }
+.lol .node small { display: block; font-size: .76rem; } .lol .node i { color: var(--muted); font-style: normal; }
+
+/* matchups */
+.lol .mu-lead { max-width: 620px; margin: 0 auto !important; text-align: center; }
+.lol .mu:not(.mu-done) .screen-head { position: relative; width: min(100%, 860px); margin: auto; gap: 24px; }
+.lol .mu:not(.mu-done) .screen-body { flex: 0 0 0; }
+.lol .mu:not(.mu-done) .screen-head > :not(.ring) { position: relative; }
+.lol .mu .ring { position: absolute; left: 50%; top: 50%; width: min(620px, 60vh); height: min(620px, 60vh); translate: -50% -50%; opacity: .35; pointer-events: none; }
+.lol .duel { display: grid; grid-template-columns: minmax(0, 1fr) 190px minmax(0, 1fr); align-items: center; gap: 16px; }
+.lol .slot { display: flex; align-items: center; gap: 13px; width: 100%; min-width: 0; padding: 9px 13px; border: 1px solid; background: linear-gradient(90deg, rgba(63, 159, 240, .2), rgba(6, 18, 29, .9)); border-color: #2a5f8f; color: var(--text); text-align: left; font: 500 .9rem/1.25 var(--display); cursor: pointer; transition: border-color .2s; }
+.lol .slot small { display: block; color: var(--text-2); font-size: .76rem; } .lol .slot b { display: block; overflow: hidden; text-overflow: ellipsis; font-size: 1.08rem; } .lol .slot > span:last-child { min-width: 0; }
+.lol .slot-blue:hover { border-color: var(--blue); } .lol .slot-blue .face { border-color: var(--blue); }
+.lol .slot-red { flex-direction: row-reverse; text-align: right; background: linear-gradient(270deg, rgba(232, 80, 91, .2), rgba(6, 18, 29, .9)); border-color: #87353d; } .lol .slot-red:hover { border-color: var(--red); } .lol .slot-red .face { border-color: var(--red); }
+.lol .slot-q { flex: none; display: grid; place-items: center; width: 54px; height: 54px; border: 1px dashed var(--line-2); color: var(--gold); font-size: 1.5rem; }
+.lol .mu:not(.mu-done) .slot { min-height: 104px; }
+.lol .duel-mid { display: grid; justify-items: center; gap: 6px; text-align: center; }
+.lol .verdict { width: 100%; } .lol .verdict b { display: block; margin-bottom: 7px; font-size: 1rem; line-height: 1.15; } .lol .verdict.tone-up b { color: var(--good); } .lol .verdict.tone-down b { color: var(--bad); }
+.lol .favor { position: relative; display: block; height: 6px; background: linear-gradient(90deg, var(--blue) var(--f), var(--red) var(--f)); } .lol .favor i { position: absolute; left: var(--f); top: -4px; width: 14px; height: 14px; margin-left: -7px; rotate: 45deg; scale: .75; background: #010a13; border: 2px solid var(--gold-l); }
+.lol .vs { font-size: 1.5rem; } .lol .swap { padding: 3px 10px; border: 0; background: none; color: var(--teal-l); font: 500 .78rem/1.2 var(--display); cursor: pointer; } .lol .swap:hover { text-decoration: underline; }
+.lol .lead-pan.tone-up { border-image: linear-gradient(180deg, var(--good), var(--gold-d)) 1; } .lol .lead-pan.tone-down { border-image: linear-gradient(180deg, var(--bad), var(--gold-d)) 1; }
+.lol .lead-t { color: var(--gold-l); font-size: 1.02rem; line-height: 1.4; }
+.lol .threats { display: block; }
+.lol .weak li + li, .lol .plan li + li { margin-top: 10px; } .lol .weak li, .lol .plan li { break-inside: avoid; } .lol .plan li { display: block; margin-bottom: 0; padding: 0; border: 0; } .lol .plan b { display: block; color: var(--gold); font-size: .84rem; }
+.lol .phases li + li { margin-top: 13px; padding-top: 12px; border-top: 1px solid rgba(200, 170, 110, .12); } .lol .phases b { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 5px; } .lol .phases b small { color: var(--muted); font-weight: 500; } .lol .phases p { margin-top: 5px; font-size: .85rem; }
+.lol .ph { position: relative; display: block; height: 19px; margin-top: 3px; background: #0f1c27; } .lol .ph i { position: absolute; inset: 0 auto 0 0; } .lol .ph.blue i { background: linear-gradient(90deg, #14405f, #2f7fc0); } .lol .ph.red i { background: linear-gradient(90deg, #5b2129, #b8424c); } .lol .ph em { position: relative; padding-left: 8px; color: #fff; font-size: .74rem; font-style: normal; line-height: 19px; }
+.lol .trade { margin: 0 0 8px; } .lol .trade figcaption { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-bottom: 6px; font-size: .82rem; } .lol .trade figcaption small { color: var(--muted); } .lol .k-blue::before, .lol .k-red::before { content: ''; display: inline-block; width: 12px; height: 3px; margin-right: 6px; vertical-align: middle; background: var(--blue); } .lol .k-red::before { background: var(--red); }
+.lol .trade svg { display: block; width: 100%; } .lol .trade line { stroke: rgba(200, 170, 110, .16); } .lol .trade .now { stroke: rgba(240, 230, 210, .4); stroke-dasharray: 3 3; } .lol .trade text { fill: var(--muted); font: 500 10px var(--display); } .lol .trade path { fill: none; stroke-width: 2.4; stroke-linejoin: round; } .lol .l-blue { stroke: var(--blue); } .lol .l-red { stroke: var(--red); } .lol .d-blue { fill: var(--blue); } .lol .d-red { fill: var(--red); }
+.lol .vs-t { width: 100%; border-collapse: collapse; margin-bottom: 8px; font-size: .88rem; } .lol .vs-t th { font-weight: 500; color: var(--text-2); text-align: center; padding: 5px 4px; } .lol .vs-t thead th { color: var(--gold-l); font-weight: 600; } .lol .vs-t td { width: 32%; text-align: center; color: var(--text-2); font-variant-numeric: tabular-nums; } .lol .vs-t tbody tr { border-top: 1px solid rgba(200, 170, 110, .1); } .lol .vs-t .win { color: var(--good); font-weight: 600; }
+
+/* overview */
+.lol .ring { fill: none; stroke: var(--gold); stroke-width: 1; } .lol .ring g { transform-origin: 300px 300px; }
+.lol .ring-a { opacity: .5; animation: lol-ring-turn 180s linear infinite; } .lol .ring-b { stroke: var(--teal-l); opacity: .4; animation: lol-ring-turn 120s linear infinite reverse; } .lol .ring-c { opacity: .55; animation: lol-ring-turn 90s linear infinite; }
+@keyframes lol-ring-turn { to { transform: rotate(360deg); } }
+.lol .lhero { position: relative; flex: 1 1 0; min-height: 0; width: 100%; display: grid; grid-template-columns: minmax(330px, 5fr) 7fr; align-items: center; gap: clamp(20px, 4vw, 64px); max-width: 1600px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 64px); overflow: clip; }
+.lol .lhero > .ring { position: absolute; right: -4%; top: 50%; height: 125%; aspect-ratio: 1; translate: 0 -50%; opacity: .55; pointer-events: none; }
+.lol .lhero-copy { position: relative; }
+.lol .lhero-patch { display: inline-block; margin-bottom: 14px !important; padding: 5px 12px; box-shadow: inset 0 0 0 1px var(--teal); color: var(--ice); font-size: .82rem; font-weight: 600; }
+.lol .lhero h1 { font-size: clamp(2.2rem, 4.6vw, 4.1rem); font-weight: 800; line-height: .98; letter-spacing: -.02em; background: linear-gradient(180deg, #fffaf0, #c8aa6e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lol .lhero-sub { max-width: 44ch; margin: 16px 0 22px !important; font-size: 1.02rem; }
+.lol .lhero-go { display: flex; flex-wrap: wrap; gap: 12px; }
+.lol .lcounts { display: flex; flex-wrap: wrap; gap: 14px 30px; margin: 30px 0 0; } .lol .lcounts dt { color: var(--muted); font-size: .8rem; } .lol .lcounts dd { margin: 0; color: var(--gold-l); font-size: 1.6rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.lol .banners { position: relative; align-self: start; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(6px, .9vw, 14px); height: min(94%, 700px); }
+/* Banners hang from the menu strip like a lobby's, the middle one lowest. */
+.lol .banner { position: relative; display: flex; flex-direction: column; height: calc(82% + (2 - max(var(--i) - 2, 2 - var(--i))) * 7%); color: var(--text) !important; animation: lol-hang .8s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i) * 70ms); }
+@keyframes lol-hang { from { translate: 0 -60px; opacity: 0; } }
+.lol .banner:hover { text-decoration: none; }
+.lol .banner-art { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; border: solid var(--gold-d); border-width: 0 1px; background: linear-gradient(180deg, #12303f, #06121d); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), 50% 100%, 0 calc(100% - 26px)); transition: border-color .3s; }
+.lol .banner-art > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; opacity: 0; transition: opacity .6s, scale .8s cubic-bezier(.2, .8, .2, 1); } .lol .art-ok .banner-art > img { opacity: 1; }
+.lol .banner:hover .banner-art > img { scale: 1.06; } .lol .banner:hover .banner-art { border-color: var(--gold-l); }
+.lol .banner-art::after { content: ''; position: absolute; inset: 60% 0 0; background: linear-gradient(0deg, rgba(1, 10, 19, .9), transparent); }
+.lol .banner-face { position: absolute; inset: 0; display: grid; place-items: center; } .lol .banner-face img, .lol .banner-face .img-fallback { width: 62%; max-width: 96px; aspect-ratio: 1; border: 1px solid var(--gold); border-radius: 50%; }
+.lol .banner-foot { flex: none; display: grid; justify-items: center; gap: 1px; padding-top: 8px; text-align: center; line-height: 1.2; } .lol .banner-foot .lane-i { color: var(--gold); margin-bottom: 3px; } .lol .banner-foot b { font-size: .92rem; } .lol .banner-foot small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--muted); font-size: .72rem; }
+.lol .lhero-404 { grid-template-columns: 1fr; justify-items: center; text-align: center; } .lol .lhero-404 .lhero-go { justify-content: center; } .lol .lhero-404 > .ring { right: auto; left: 50%; translate: -50% -50%; }
+
+/* ---------- 4. dialogs and tooltips ---------- */
+.lol .lsheet { width: min(1040px, calc(100vw - 32px)); max-width: none; max-height: none; margin: auto; padding: 0; border: 1px solid; border-image: var(--frame) 1; background: linear-gradient(180deg, #0b1b28, #04101b); color: var(--text-2); font-size: .92rem; line-height: 1.5; overflow: hidden; box-shadow: 0 30px 90px rgba(0, 0, 0, .7); }
+.lol .lsheet[open] { animation: lol-sheet-in .25s cubic-bezier(.2, .8, .2, 1); } @keyframes lol-sheet-in { from { opacity: 0; translate: 0 16px; } }
+.lol .lsheet::backdrop { background: rgba(1, 6, 12, .8); }
+.lol .lsheet-in { display: flex; flex-direction: column; height: min(84vh, 660px); height: min(84dvh, 660px); padding: 16px 20px 0; }
+.lol .lsheet-h { flex: none; display: flex; align-items: center; gap: 13px; margin-bottom: 13px; } .lol .lsheet-h > img, .lol .lsheet-h > .img-fallback { border: 1px solid var(--gold-d); } .lol .lsheet-h h2 { flex: 1; min-width: 0; margin: 0; color: var(--gold-l); font-size: 1.2rem; line-height: 1.2; }
+.lol .lx { width: 36px; height: 36px; border: 1px solid var(--line-2); background: none; color: var(--gold); font-size: 1.35rem; line-height: 1; cursor: pointer; } .lol .lx:hover { border-color: var(--gold-l); color: var(--gold-l); }
+.lol .pick-tools .lsearch { flex: 1 1 200px; max-width: 320px; }
+[data-theme='lol'] .ltip { position: fixed; z-index: 200; max-width: min(330px, calc(100vw - 16px)); padding: 11px 13px; border: 1px solid var(--gold-d); background: #010a13; color: var(--text-2); font: 400 .82rem/1.45 var(--display); pointer-events: none; box-shadow: 0 14px 36px rgba(0, 0, 0, .6); }
+[data-theme='lol'] .ltip p { margin: 7px 0 0; } [data-theme='lol'] .ltip b { color: var(--gold-l); font-weight: 600; } [data-theme='lol'] .ltip-h { display: flex; align-items: center; gap: 10px; line-height: 1.25; } [data-theme='lol'] .ltip-h small { display: block; } [data-theme='lol'] .ltip-s { color: var(--teal-l); }
+
+/* ---------- 5. small screens ---------- */
+@media (max-width: 1100px) { .lol .abrow button { flex-direction: column; text-align: center; gap: 6px; } .lol .lhero { grid-template-columns: minmax(280px, 1fr) minmax(0, 1.25fr); } .lol .champ-tools .lane-b span { display: none; } }
+@media (max-width: 860px) {
+  .lol { font-size: .89rem; }
+  .lol .shead > p { display: block; font-size: .8rem; }
+  .lol .stools { gap: 8px; }
+  .lol .champ-tools .lanes, .lol .mu .lanes, .lol .tabhead .lanes { display: flex; width: 100%; } .lol .champ-tools .lane-b, .lol .mu .lane-b, .lol .tabhead .lanes .lane-b { flex: 1 1 0; min-width: 0; padding: 0 4px; }
+  .lol .lane-b { min-height: 40px; }
+  .lol .mu .lane-b, .lol .tabhead .lanes .lane-b { flex-direction: column; gap: 3px; padding: 5px 2px; font-size: .64rem; }
+  .lol .shead-t { white-space: nowrap; } .lol .shead > p { text-align: right; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  .lol .tool-set { flex: 1 1 100%; } .lol .tool-set > * { flex: 1 1 0; min-width: 0; } .lol .tool-set .lsearch { width: auto; flex-grow: 1.35; }
+  .lol .item-tools .choice-narrow { flex: 1 1 100%; } .lol .rune-tools .choice-narrow, .lol .ctabs .choice-narrow { flex: 1 1 100%; }
+  .lol .sel select, .lol .lsearch input { min-height: 40px; }
+  .lol .cbar { grid-template-columns: auto minmax(0, 1fr); min-height: 0; gap: 11px; padding: 9px 11px; } .lol .cbar-nav { display: none; } .lol .cbar-face { width: 58px !important; height: 58px !important; } .lol .cbar .cbar-art { opacity: .5; }
+  .lol .cbar-t > p { font-size: .78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .lol .chips { gap: 4px; margin-top: 6px !important; } .lol .chips li { padding: 3px 6px; font-size: .67rem; }
+  .lol .abrow { gap: 5px; margin-bottom: 9px; } .lol .abrow button { padding: 5px 2px; justify-content: center; } .lol .abrow span:last-child { display: none; } .lol .abrow .abi { width: 42px !important; height: 42px !important; }
+  .lol .lpan { padding: 12px 13px 13px; margin-bottom: 10px; }
+  .lol .tabhead { gap: 7px; margin-bottom: 8px; } .lol .tabhead .tabnote { flex: 1 1 100%; font-size: .74rem; line-height: 1.35; }
+  .lol .ctile { gap: 4px; font-size: .66rem; } .lol .ctile-i { height: calc(100% - 16px); }
+  .lol .opp, .lol .rcard { padding: 6px 9px; gap: 9px; } .lol .opp small, .lol .rcard small { font-size: .74rem; line-height: 1.3; }
+  .lol .itile { padding: 5px 8px; gap: 8px; } .lol .itile img { width: 38px !important; height: 38px !important; } .lol .itile b { font-size: .76rem; } .lol .itile small { font-size: .74rem; }
+  .lol .mu-done .shead { display: block; } .lol .mu-done .shead-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .lol .mu:not(.mu-done) .shead { flex-direction: column; align-items: stretch; } .lol .mu:not(.mu-done) .shead-t { text-align: center; }
+  .lol .duel { grid-template-columns: minmax(0, 1fr) 100px minmax(0, 1fr); gap: 8px; } .lol .slot { padding: 6px 8px; gap: 8px; } .lol .slot b { font-size: .8rem; line-height: 1.15; } .lol .slot small { font-size: .68rem; } .lol .mu-done .slot .face { width: 38px !important; height: 38px !important; }
+  .lol .mu:not(.mu-done) .duel { grid-template-columns: 1fr; } .lol .mu:not(.mu-done) .slot { min-height: 78px; } .lol .mu:not(.mu-done) .slot b { font-size: 1rem; } .lol .mu:not(.mu-done) .screen-head { gap: 18px; }
+  .lol .verdict b { font-size: .78rem; margin-bottom: 6px; } .lol .swap { font-size: .72rem; padding: 2px 4px; }
+  .lol .lsheet { width: 100vw; margin: auto 0 0; } .lol .lsheet-in { height: calc(100vh - 40px); height: calc(100dvh - 40px); padding: 12px 13px 0; }
+  .lol .lsheet .pgbar { justify-content: center; padding-right: 0 !important; } .lol .pick-tools { flex-wrap: nowrap !important; } .lol .pick-tools .lrow button { padding: 9px 10px; }
+  .lol .lhero { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 14px; padding: 0 14px 12px; } .lol .banners { order: -1; align-self: stretch; height: 100%; gap: 5px; }
+  .lol .lhero > .ring { right: 50%; top: 32%; height: auto; width: 150%; translate: 50% -50%; } .lol .banner-foot { padding-top: 5px; } .lol .banner-foot b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .68rem; } .lol .banner-foot small { display: none; } .lol .banner-foot .lane-i { width: 15px; height: 15px; margin-bottom: 1px; }
+  .lol .banner-art { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 13px), 50% 100%, 0 calc(100% - 13px)); }
+  .lol .lhero-patch { margin-bottom: 8px !important; } .lol .lhero h1 { font-size: clamp(1.8rem, 8.6vw, 3rem); } .lol .lhero-sub { margin: 9px 0 13px !important; font-size: .9rem; line-height: 1.42; }
+  .lol .lhero-go { gap: 8px; } .lol .lbtn { flex: 1 1 auto; min-height: 42px; padding: 0 14px; font-size: .84rem; } .lol .lbtn-main { padding: 0 24px 0 14px; } .lol .lcounts { gap: 6px 22px; margin-top: 14px; } .lol .lcounts dt { font-size: .72rem; } .lol .lcounts dd { font-size: 1.2rem; }
+}
+@media (min-width: 861px) and (min-height: 521px) { .lol .rcard small { -webkit-line-clamp: 4; } }
+@media (max-width: 860px) { .lol .tool-set .sel select, .lol .tool-set .lsearch input { padding: 6px 4px 6px 8px; font-size: .78rem; } }
+@media (max-width: 860px) and (max-height: 620px) { .lol .lhero-sub { display: none; } .lol .lhero h1 { margin-bottom: 11px; } .lol .mu:not(.mu-done) .slot { min-height: 62px; } }
+@media (max-width: 380px) { .lol .lhero-go { flex-wrap: nowrap; gap: 6px; } .lol .lhero-go .lbtn { min-height: 38px; padding: 0 8px; font-size: .75rem; white-space: nowrap; } .lol .lhero-go .lbtn-main { padding: 0 20px 0 10px; } .lol .lhero-patch { padding: 3px 9px; font-size: .74rem; } .lol .lpan-h { font-size: .92rem; } .lol .lpan-h small { white-space: nowrap; } }
+/* Short phones: the champion bar and notes give their room to the content. */
+@media (max-width: 860px) and (max-height: 700px) {
+  .lol { font-size: .83rem; line-height: 1.42; } .lol .cbar { padding: 6px 9px; } .lol .cbar .chips, .lol .tabhead .tabnote { display: none; } .lol .cbar-face { width: 42px !important; height: 42px !important; } .lol .cbar h1 { font-size: 1.15rem; }
+  .lol .sel select, .lol .lsearch input { min-height: 36px; } .lol .lane-b { min-height: 36px; } .lol .lpan { padding: 9px 11px 10px; margin-bottom: 8px; } .lol .lpan-h { margin-bottom: 7px !important; } .lol .abrow .abi { width: 34px !important; height: 34px !important; } .lol .abrow { margin-bottom: 7px; }
+  .lol .opp small { -webkit-line-clamp: 2; }
+}
+/* A phone on its side: head and tools beside the content. */
+@media (max-height: 520px) {
+  .lol .shead { flex-wrap: wrap; } .lol .shead-t { font-size: 1.1rem; }
+  .lol .champ-tools .lanes, .lol .tabhead .lanes, .lol .mu .lanes { display: flex; width: 100%; } .lol .lane-b, .lol .tabhead .lanes .lane-b { flex: 1 1 0; min-width: 0; min-height: 34px; padding: 0 3px; } .lol .lane-b span { display: none; }
+  .lol .tool-set { flex: 1 1 100%; flex-direction: column; gap: 6px; } .lol .tool-set .lsearch { width: auto; flex: none; } .lol .tool-set > * { flex: none; } .lol .sel select, .lol .lsearch input { min-height: 34px; }
+  .lol .stools > .choice-narrow, .lol .ctabs .choice-narrow { flex: 1 1 100%; }
+  .lol .cbar { grid-template-columns: auto minmax(0, 1fr); min-height: 0; padding: 7px 9px; gap: 9px; } .lol .cbar-nav { display: none; } .lol .cbar-face { width: 44px !important; height: 44px !important; } .lol .cbar h1 { font-size: 1.02rem; } .lol .cbar-t > p { font-size: .72rem; } .lol .cbar .chips { display: none; }
+  .lol .abrow { gap: 5px; margin-bottom: 7px; } .lol .abrow button { flex-direction: row; justify-content: center; padding: 3px; } .lol .abrow span:last-child { display: none; } .lol .abrow .abi { width: 32px !important; height: 32px !important; }
+  .lol .tabhead { gap: 6px 10px; margin-bottom: 6px; flex-wrap: nowrap; } .lol .tabhead .lanes { flex: 0 0 auto; width: auto; } .lol .tabhead .lanes .lane-b { min-width: 36px; } .lol .tabhead .tabnote { flex: 1 1 0; font-size: .7rem; line-height: 1.25; } .lol .lrow-pills button { padding: 7px 9px; font-size: .74rem; }
+  .lol .duel { grid-template-columns: 1fr; gap: 5px; } .lol .slot, .lol .slot-red { flex-direction: row; text-align: left; padding: 4px 8px; } .lol .mu-done .slot .face { width: 30px !important; height: 30px !important; } .lol .mu-done .duel-mid .swap { display: none; } .lol .mu-done .duel-mid { order: 3; }
+  .app.fit .lol .mu:not(.mu-done) { justify-content: center; } .app.fit .lol .mu:not(.mu-done) .screen-head { width: min(100%, 640px); gap: 10px; } .lol .mu:not(.mu-done) .duel { grid-template-columns: 1fr auto 1fr; } .lol .mu:not(.mu-done) .slot { min-height: 66px; } .lol .mu:not(.mu-done) .shead { flex-direction: row; align-items: center; flex-wrap: nowrap; } .lol .mu:not(.mu-done) .lanes { width: auto; } .lol .mu:not(.mu-done) .lane-b { min-width: 46px; }
+  .lol .mu .ring { width: 270px; height: 270px; } .lol .lpan { padding: 9px 11px 10px; margin-bottom: 8px; } .lol .lpan-h { margin-bottom: 7px !important; } .lol .path-main { margin-top: 7px !important; } .lol .idea { margin-bottom: 8px !important; }
+  .lol .lsheet { width: calc(100vw - 20px); margin: auto; } .lol .lsheet-in { height: calc(100vh - 16px); height: calc(100dvh - 16px); padding: 8px 12px 0; } .lol .lsheet-h { margin-bottom: 7px; } .lol .lsheet-h img { width: 30px !important; height: 30px !important; } .lol .lsheet-h h2 { font-size: 1rem; } .lol .lx { width: 30px; height: 30px; }
+  .lol .lhero { grid-template-columns: 1fr 1.1fr; grid-template-rows: 1fr; padding: 0 16px; gap: 16px; } .lol .banners { order: 0; height: 96%; align-self: start; } .lol .lhero-sub, .lol .banner-foot small { display: none; } .lol .lhero h1 { margin-bottom: 10px; font-size: 1.7rem; } .lol .lhero-patch { margin-bottom: 6px !important; padding: 4px 9px; } .lol .lbtn { min-height: 36px; flex: 0 1 auto; padding: 0 12px; font-size: .78rem; } .lol .lbtn-main { padding-right: 22px; } .lol .lcounts { margin-top: 12px; gap: 6px 18px; } .lol .lcounts dd { font-size: 1.05rem; } .lol .banner-foot b { font-size: .7rem; }
+  .lol .lhero-404 { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .lol .ring g, .lol .banner, .lol .lsheet[open] { animation: none; } }

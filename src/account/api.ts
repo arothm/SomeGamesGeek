@@ -2,6 +2,8 @@
 
 export interface Subscription {
   provider: 'gumroad' | 'paypal'; status: string; renewsAt: string | null; endsAt: string | null;
+  /** Set during a free trial: when it ends and the first payment is taken. */
+  trialEndsAt?: string;
   /** Gumroad's page for this membership (cancel, change card), while it runs. */
   manageUrl?: string;
 }
@@ -22,6 +24,8 @@ export interface Billing {
   provider?: 'gumroad' | 'paypal';
   sandbox?: boolean;
   price?: string;
+  /** New members start with a free trial of this many days. */
+  trialDays?: number;
   /** Gumroad checkout for the signed-in account. */
   checkoutUrl?: string;
 }

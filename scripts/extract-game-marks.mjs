@@ -35,6 +35,7 @@ const tryIt = async (id, fn) => {
 console.log('Saving game icons…');
 for (const [id, exe] of [
   ['aoe3de', `${arg('aoe3', 'D:/SteamLibrary/steamapps/common/AoE3DE')}/AoE3DE_s.exe`],
+  ['aoe2de', `${arg('aoe2', 'D:/SteamLibrary/steamapps/common/AoE2DE')}/AoE2DE_s.exe`],
   ['aoe4', `${arg('aoe4', 'D:/SteamLibrary/steamapps/common/Age of Empires IV')}/RelicCardinal.exe`],
 ]) {
   await tryIt(id, async () => {

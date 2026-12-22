@@ -21,6 +21,8 @@
 //   GUMROAD_PING_KEY        a long random string; Gumroad's Ping URL is PUBLIC_URL/api/gumroad/ping/<this key>
 //   GUMROAD_PING_SECRET     optional: Gumroad's ping signing secret (or GUMROAD_PING_SECRET_FILE), checked when set
 //   GUMROAD_PRICE_LABEL     price shown on the site, default "monthly"
+//   GUMROAD_TRIAL=1         say on the site that new members get a 7-day free trial. Turn it on together with the product's own
+//                           "Offer a free trial" (one week) in Gumroad; trials are recognised either way
 // Every purchase is checked with Gumroad's license API before it counts, so a ping is only ever a hint.
 // When neither Gumroad nor PayPal is set up, members-only features are open to everyone.
 //
@@ -75,7 +77,7 @@ const LEGACY_DIR = path.join(DATA_DIR, 'fm-builds'); // saves from before accoun
 const TRUST_PROXY = process.env.TRUST_PROXY === '1';
 const STATIC_DIR = process.env.STATIC_DIR ? path.resolve(process.env.STATIC_DIR) : null;
 
-const GAMES = new Set(['aoe3de', 'aoe4', 'wildrift', 'forgemaster']);
+const GAMES = new Set(['aoe2de', 'aoe3de', 'aoe4', 'lol', 'wildrift', 'forgemaster']);
 /** Saved data that needs a membership while billing is on. */
 const MEMBERS_ONLY_DATA = new Set(['forgemaster']);
 
@@ -137,6 +139,7 @@ const GUMROAD = {
   pingKey: process.env.GUMROAD_PING_KEY ?? '',
   pingSecret: process.env.GUMROAD_PING_SECRET || (process.env.GUMROAD_PING_SECRET_FILE ? readKeyFile(process.env.GUMROAD_PING_SECRET_FILE) : ''),
   priceLabel: process.env.GUMROAD_PRICE_LABEL || 'monthly',
+  trial: process.env.GUMROAD_TRIAL === '1',
   api: String(process.env.GUMROAD_API_BASE || 'https://api.gumroad.com').replace(/\/+$/, ''), // only changed for tests
 };
 GUMROAD.urlOk = /^https:\/\/[a-z0-9-]+\.gumroad\.com\/l\/[A-Za-z0-9_-]+$/.test(GUMROAD.productUrl);
@@ -339,6 +342,7 @@ function publicUser(rec) {
     subscription: b ? {
       provider: b.provider ?? 'paypal', status: b.status,
       renewsAt: on ? b.nextBillingAt ?? null : null, endsAt: on ? null : b.paidThrough ?? null,
+      ...(b.trialEndsAt && Date.parse(b.trialEndsAt) > Date.now() && isMember(rec) ? { trialEndsAt: b.trialEndsAt } : {}),
       // Gumroad's own page for this membership, where the member cancels or changes the card (Gumroad has no cancel API).
       // A buyer who isn't signed in to Gumroad gets a one-time link by email to confirm it's them.
       ...(on && b.provider === 'gumroad' && b.subscriptionId
@@ -352,7 +356,7 @@ function publicUser(rec) {
 /** What the site needs to offer a membership. The Gumroad checkout link carries a signed reference to the account. */
 function billingInfo(rec) {
   if (GUMROAD.enabled) {
-    return { enabled: true, provider: 'gumroad', price: GUMROAD.priceLabel, ...(rec ? { checkoutUrl: gumroadCheckoutUrl(rec.username) } : {}) };
+    return { enabled: true, provider: 'gumroad', price: GUMROAD.priceLabel, ...(GUMROAD.trial ? { trialDays: 7 } : {}), ...(rec ? { checkoutUrl: gumroadCheckoutUrl(rec.username) } : {}) };
   }
   if (PAYPAL.enabled) return { enabled: true, provider: 'paypal', sandbox: PAYPAL.sandbox, price: PAYPAL.priceLabel };
   return { enabled: false };
@@ -529,11 +533,18 @@ async function verifyLicense(licenseKey) {
 }
 
 const stamp = (v) => { const t = Date.parse(v ?? ''); return Number.isFinite(t) ? t : null; };
-/** The next monthly charge after now, counted from the day the membership started. */
+/** When a free trial ends (Gumroad's one-week trial), or null. A trial is the only membership that starts at price 0. */
+const TRIAL_MS = 7 * 24 * 3600e3;
+function trialEnd(purchase) {
+  const start = stamp(purchase.sale_timestamp ?? purchase.created_at);
+  return start && Number(purchase.price) === 0 && purchase.subscription_id ? new Date(start + TRIAL_MS).toISOString() : null;
+}
+/** The next monthly charge after now, counted from the first payment (the start, or the end of a free trial). */
 function nextCharge(startIso) {
   const start = stamp(startIso);
   if (!start) return null;
   let d = new Date(start);
+  if (d.getTime() > Date.now()) return d.toISOString();
   for (let i = 0; i < 1200 && d.getTime() <= Date.now(); i++) d = new Date(addMonth(d.toISOString()));
   return d.toISOString();
 }
@@ -558,6 +569,7 @@ async function applyPurchase(purchase, hint, opts = {}) {
     else if (cancelled) { status = 'canceled'; paidThrough = new Date(cancelled).toISOString(); }
     else if (failed) status = 'past_due';
     else status = 'active';
+    const trialEndsAt = trialEnd(purchase);
     const old = rec.billing;
     const same = old && (old.licenseKey === key || (subId && old.subscriptionId === subId));
     // Another membership that isn't running must not replace a live one.
@@ -565,7 +577,8 @@ async function applyPurchase(purchase, hint, opts = {}) {
     if (old && !same) unindexBilling(old);
     rec.billing = {
       provider: 'gumroad', subscriptionId: subId, licenseKey: key, saleId: purchase.sale_id ?? null,
-      status, nextBillingAt: running({ status }) ? nextCharge(purchase.sale_timestamp ?? purchase.created_at) : null,
+      status, nextBillingAt: running({ status }) ? nextCharge(trialEndsAt ?? purchase.sale_timestamp ?? purchase.created_at) : null,
+      ...(trialEndsAt ? { trialEndsAt } : {}),
       paidThrough, checkedAt: now, updatedAt: now,
     };
     await writeAccount(rec);

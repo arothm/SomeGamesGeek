@@ -594,7 +594,7 @@ export function mountAtlas(canvas: HTMLCanvasElement, civs: AtlasCiv[], labels: 
   const dust = makeDust(window.innerWidth < 700 ? 140 : 360, new THREE.Vector3(22, 10, 12));
   stage.scene.add(world, dust.points);
 
-  // Turn the globe by dragging sideways (vertical swipes still scroll the page); click or tap a flag to open it.
+  // Turn the globe by dragging sideways; click or tap a flag to open it.
   const ray = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
   const hit = (ev: PointerEvent) => {

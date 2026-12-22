@@ -11,6 +11,21 @@ const CivPage = lazy(() => aoe3().then((m) => ({ default: m.CivPage })));
 const UnitsPage = lazy(() => aoe3().then((m) => ({ default: m.UnitsList })));
 const UnitPage = lazy(() => aoe3().then((m) => ({ default: m.UnitPage })));
 const MatchupPage = lazy(() => aoe3().then((m) => ({ default: m.Matchup })));
+const aoe2 = () => import('./games/aoe2de/pages');
+const A2Hub = lazy(() => aoe2().then((m) => ({ default: m.Hub })));
+const A2Civs = lazy(() => aoe2().then((m) => ({ default: m.CivList })));
+const A2Civ = lazy(() => aoe2().then((m) => ({ default: m.CivPage })));
+const A2Units = lazy(() => aoe2().then((m) => ({ default: m.UnitsList })));
+const A2Unit = lazy(() => aoe2().then((m) => ({ default: m.UnitPage })));
+const A2Matchup = lazy(() => aoe2().then((m) => ({ default: m.Matchup })));
+const lol = () => import('./games/lol/pages');
+const LolHub = lazy(() => lol().then((m) => ({ default: m.Hub })));
+const LolChampions = lazy(() => lol().then((m) => ({ default: m.Champions })));
+const LolChampion = lazy(() => lol().then((m) => ({ default: m.ChampionPage })));
+const LolItems = lazy(() => lol().then((m) => ({ default: m.Items })));
+const LolRunes = lazy(() => lol().then((m) => ({ default: m.Runes })));
+const LolMatchup = lazy(() => lol().then((m) => ({ default: m.Matchup })));
+const LolNotFound = lazy(() => lol().then((m) => ({ default: m.NotFound })));
 const aoe4 = () => import('./games/aoe4/pages');
 const A4Hub = lazy(() => aoe4().then((m) => ({ default: m.Hub })));
 const A4Civs = lazy(() => aoe4().then((m) => ({ default: m.CivList })));
@@ -57,6 +72,19 @@ export default function App() {
           <Route path="/aoe3de/units" element={<UnitsPage />} />
           <Route path="/aoe3de/units/:id" element={<UnitPage />} />
           <Route path="/aoe3de/1v1" element={<MatchupPage />} />
+          <Route path="/aoe2de" element={<A2Hub />} />
+          <Route path="/aoe2de/civs" element={<A2Civs />} />
+          <Route path="/aoe2de/civs/:id" element={<A2Civ />} />
+          <Route path="/aoe2de/units" element={<A2Units />} />
+          <Route path="/aoe2de/units/:id" element={<A2Unit />} />
+          <Route path="/aoe2de/1v1" element={<A2Matchup />} />
+          <Route path="/lol" element={<LolHub />} />
+          <Route path="/lol/champions" element={<LolChampions />} />
+          <Route path="/lol/champions/:id" element={<LolChampion />} />
+          <Route path="/lol/items" element={<LolItems />} />
+          <Route path="/lol/runes" element={<LolRunes />} />
+          <Route path="/lol/1v1" element={<LolMatchup />} />
+          <Route path="/lol/*" element={<LolNotFound />} />
           <Route path="/aoe4" element={<A4Hub />} />
           <Route path="/aoe4/civs" element={<A4Civs />} />
           <Route path="/aoe4/civs/:id" element={<A4Civ />} />

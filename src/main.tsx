@@ -9,10 +9,13 @@ import '@fontsource-variable/rubik/wght-italic.css';
 import './styles.css';
 import './themes/base.css';
 import './themes/aoe3de.css';
+import './themes/aoe2de.css';
 import './themes/aoe4.css';
+import './themes/lol.css';
 import './themes/wildrift.css';
 import './themes/forgemaster.css';
 import './themes/landing.css';
+import './themes/fit.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

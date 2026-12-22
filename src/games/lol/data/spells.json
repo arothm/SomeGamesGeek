@@ -1,0 +1,103 @@
+[
+ {
+  "id": "barrier",
+  "key": "SummonerBarrier",
+  "name": "Barrier",
+  "cooldown": 180,
+  "level": 4,
+  "range": "Self",
+  "summary": "Gain a brief Shield.",
+  "effect": "Grants your champion a shield that absorbs 100–460 (based on level) damage for 2.5 seconds.",
+  "icon": "/img/lol/spells/barrier.webp"
+ },
+ {
+  "id": "cleanse",
+  "key": "SummonerBoost",
+  "name": "Cleanse",
+  "cooldown": 240,
+  "level": 9,
+  "range": "Self",
+  "summary": "Removes all disables (excluding suppression and airborne) and summoner spell debuffs affecting your champion and gives Tenacity.",
+  "effect": "Removes all disables (excluding Airborne, Nearsight, and Suppression) and summoner spell debuffs (excluding Mark) affecting your champion, and grants you 75% tenacity for 3 seconds.",
+  "icon": "/img/lol/spells/cleanse.webp"
+ },
+ {
+  "id": "exhaust",
+  "key": "SummonerExhaust",
+  "name": "Exhaust",
+  "cooldown": 240,
+  "level": 4,
+  "range": "650",
+  "summary": "Slows target enemy champion and reduces their damage dealt.",
+  "effect": "Weakens the target enemy champion for 3 seconds, slowing them by 40% and reducing their damage dealt by 35%.",
+  "icon": "/img/lol/spells/exhaust.webp"
+ },
+ {
+  "id": "flash",
+  "key": "SummonerFlash",
+  "name": "Flash",
+  "cooldown": 300,
+  "level": 7,
+  "range": "400",
+  "summary": "Teleports you a short distance toward your cursor.",
+  "effect": "Blinks your champion a short distance toward the target location.",
+  "icon": "/img/lol/spells/flash.webp"
+ },
+ {
+  "id": "ghost",
+  "key": "SummonerHaste",
+  "name": "Ghost",
+  "cooldown": 240,
+  "level": 1,
+  "range": "Self",
+  "summary": "Gain Move Speed and ignore unit collision for the duration.",
+  "effect": "Your champion ignores unit collision and gains 24–48% (based on level) bonus movement speed for 10 seconds.",
+  "icon": "/img/lol/spells/ghost.webp"
+ },
+ {
+  "id": "heal",
+  "key": "SummonerHeal",
+  "name": "Heal",
+  "cooldown": 240,
+  "level": 1,
+  "range": "900",
+  "summary": "Restores Health and grants Move Speed to you and target allied champion.",
+  "effect": "Heals your champion and the allied champion nearest to the cursor for 80–318 (based on level), while also granting both of you 30% bonus total movement speed for 1 second.\nChampions affected by Heal within 35 seconds cause subsequent Heal casts on them to restore 50% less health. Heal prioritizes targeting the most wounded allied champion in range if no allied champions are near the cursor.",
+  "icon": "/img/lol/spells/heal.webp"
+ },
+ {
+  "id": "ignite",
+  "key": "SummonerDot",
+  "name": "Ignite",
+  "cooldown": 180,
+  "level": 9,
+  "range": "600",
+  "summary": "Deals true damage over time to target enemy champion and reduces healing effects on them for the duration.",
+  "effect": "Sets the target enemy champion on fire for 5 seconds, revealing them and dealing 70–475 (based on level) true damage over the duration, with the first tick of damage occurring briefly after the cast and subsequent ticks occurring every 1.056 seconds after the previous. The target is also inflicted with Grievous Wounds for the same duration.",
+  "icon": "/img/lol/spells/ignite.webp"
+ },
+ {
+  "id": "smite",
+  "key": "SummonerSmite",
+  "name": "Smite",
+  "cooldown": 15,
+  "level": 3,
+  "recharge": 90,
+  "charges": 2,
+  "range": "500",
+  "summary": "Deals true damage to a monster or minion.",
+  "effect": "Deals 600 true damage to the target medium / large monster or enemy minion. Against pets, deals 40 true damage instead.\nTransforms into Unleashed Smite once a jungle pet is fed 15 treats.",
+  "icon": "/img/lol/spells/smite.webp"
+ },
+ {
+  "id": "teleport",
+  "key": "SummonerTeleport",
+  "name": "Teleport",
+  "cooldown": 300,
+  "level": 7,
+  "range": "Global",
+  "summary": "After a brief channel, become untargetable and travel to an allied unit. Upgrades into Unleashed Teleport, which significantly increases travel speed.",
+  "effect": "After channeling for 3 seconds, removes any homestart or homeguard buff and causes your champion to dash to the location of the target allied turret, minion, or ward at the time of cast over 0.5–5 (based on distance to target) seconds, during which they are untargetable and unable to act. Upgrades to Unleashed Teleport at 10:00.",
+  "icon": "/img/lol/spells/teleport.webp"
+ }
+]

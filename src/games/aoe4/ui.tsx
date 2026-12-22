@@ -3,7 +3,7 @@ import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSPropert
 import { flushSync } from 'react-dom';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Img, { resolveImage } from '../../components/Img';
-import { at, ageFor, categoryOf, CATEGORY_NAMES, civById, civs, isFieldArmy, units } from './data';
+import { at, ageFor, categoryOf, CATEGORY_NAMES, isFieldArmy, units } from './data';
 import type { Civ, Cost as CostT, Unit } from './types';
 import { reducedMotion } from '../../components/motion';
 // three.js and the world map only load when a 3D canvas is on screen, so the list pages stay light.
@@ -34,22 +34,6 @@ export function vt(fn: () => void) {
 }
 
 /* ---------- headings ---------- */
-
-/** A section title between two gold rules that end in diamonds, like the game's menu headers. */
-export function Orn({ children, as: Tag = 'h2', id }: { children: ReactNode; as?: 'h2' | 'h3'; id?: string }) {
-  return <Tag className="orn" id={id} data-rv><span>{children}</span></Tag>;
-}
-
-export function PageHead({ eyebrow, title, lead, children }: { eyebrow: string; title: ReactNode; lead?: ReactNode; children?: ReactNode }) {
-  return (
-    <header className="ph">
-      <p className="eyebrow">{eyebrow}</p>
-      <h1 className="ph-title"><SplitTitle text={title} /></h1>
-      {lead && <p className="lead">{lead}</p>}
-      {children}
-    </header>
-  );
-}
 
 /** Titles rise in letter by letter. */
 export function SplitTitle({ text }: { text: ReactNode }) {
@@ -125,7 +109,7 @@ export function CountUp({ to, dur = 1400 }: { to: number; dur?: number }) {
 
 /* ---------- motion helpers ---------- */
 
-/** Anything marked data-rv fades up when it scrolls into view; siblings stagger by --i. */
+/** Anything marked data-rv fades up when its page is shown; siblings stagger by --i. */
 export function useReveal(root: RefObject<HTMLElement | null>, key: string) {
   useEffect(() => {
     const el = root.current;
@@ -133,7 +117,7 @@ export function useReveal(root: RefObject<HTMLElement | null>, key: string) {
     if (reducedMotion() || !('IntersectionObserver' in window)) { el.querySelectorAll('[data-rv]').forEach((e) => e.classList.add('in')); return; }
     const io = new IntersectionObserver((es) => {
       for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }, { rootMargin: '0px 0px -8% 0px' });
+    });
     // Kept per run: React runs effects twice in development, and a mark on the element would stop the second run.
     const seen = new WeakSet<Element>();
     const scan = () => el.querySelectorAll('[data-rv]:not(.in)').forEach((e) => { if (seen.has(e)) return; seen.add(e); io.observe(e); });
@@ -145,24 +129,16 @@ export function useReveal(root: RefObject<HTMLElement | null>, key: string) {
   }, [root, key]);
 }
 
-/** Cards light up where the pointer is (--mx/--my) and tilt toward it (--rx/--ry). */
+/** Cards light up where the pointer is (--mx/--my). */
 export function usePointerFx() {
   useEffect(() => {
     if (reducedMotion() || !matchMedia('(hover: hover)').matches) return;
-    let cur: HTMLElement | null = null;
     const move = (e: PointerEvent) => {
-      const el = (e.target as HTMLElement | null)?.closest?.('.spot, .tilt') as HTMLElement | null;
-      if (cur && cur !== el) { cur.style.removeProperty('--rx'); cur.style.removeProperty('--ry'); }
-      cur = el;
+      const el = (e.target as HTMLElement | null)?.closest?.('.spot') as HTMLElement | null;
       if (!el) return;
       const r = el.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      el.style.setProperty('--mx', `${x * 100}%`);
-      el.style.setProperty('--my', `${y * 100}%`);
-      if (el.classList.contains('tilt')) {
-        el.style.setProperty('--rx', `${(0.5 - y) * 9}deg`);
-        el.style.setProperty('--ry', `${(x - 0.5) * 11}deg`);
-      }
+      el.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
+      el.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
     };
     document.addEventListener('pointermove', move, { passive: true });
     return () => document.removeEventListener('pointermove', move);
@@ -181,8 +157,6 @@ export function Seg<T extends string | number>({ items, value, onChange, label, 
       const b = box.current?.querySelector<HTMLElement>('[aria-pressed="true"]');
       if (!b || !box.current) return;
       setMark({ width: b.offsetWidth, transform: `translateX(${b.offsetLeft}px)`, height: b.offsetHeight, top: b.offsetTop, opacity: 1 });
-      const s = box.current;
-      if (b.offsetLeft < s.scrollLeft || b.offsetLeft + b.offsetWidth > s.scrollLeft + s.clientWidth) s.scrollTo({ left: b.offsetLeft - 16, behavior: 'smooth' });
     };
     place();
     const ro = new ResizeObserver(place);
@@ -263,13 +237,12 @@ export function UnitCard({ u, civ, i = 0 }: { u: Unit; civ?: string; i?: number 
   const hp = at(u.hp, 0);
   const dmg = damageAt(u, 0);
   return (
-    <Link to={`/aoe4/units/${u.id}`} className="ucard spot tilt" data-rv style={{ '--i': i % 12, viewTransitionName: `u-${u.id}` } as CSSProperties}>
+    <Link to={`/aoe4/units/${u.id}`} className="ucard spot" data-rv style={{ '--i': i % 12, viewTransitionName: `u-${u.id}` } as CSSProperties}>
       <span className="ucard-top">
         <Portrait u={u} />
         <AgeGem age={age} />
       </span>
       <b className="ucard-name">{u.name}</b>
-      <small className="ucard-role">{roleName(u)}</small>
       <Cost cost={civ ? u.costByCiv?.[civ] ?? u.cost : u.cost} />
       {hp ? (
         <span className="ucard-meters">
@@ -285,22 +258,6 @@ export function UnitCard({ u, civ, i = 0 }: { u: Unit; civ?: string; i?: number 
 
 export function Flag({ civ, className = '' }: { civ: Pick<Civ, 'flag' | 'name'> | undefined; className?: string }) {
   return <span className={`flag ${className}`}><Img src={civ?.flag} alt={civ?.name ?? ''} eager /></span>;
-}
-
-export function CivSelect({ value, onChange, label, exclude }: { value: string; onChange: (id: string) => void; label: string; exclude?: string }) {
-  const civ = civById.get(value);
-  return (
-    <label className="civsel">
-      <span className="civsel-l">{label}</span>
-      <span className="civsel-row">
-        <Flag civ={civ} className="flag-xs" />
-        <select value={value} onChange={(e) => onChange(e.target.value)}>
-          {!value && <option value="">Choose…</option>}
-          {civs.filter((c) => c.id !== exclude).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-        </select>
-      </span>
-    </label>
-  );
 }
 
 /* ---------- where each civilization stands on the globe ---------- */
@@ -423,12 +380,8 @@ export function ClashCanvas({ you, opp, favor }: { you: Civ; opp: Civ; favor: nu
 
 /* ---------- page frame ---------- */
 
-/**
- * Wraps every Age of Empires IV page: scopes the page styles (.a4), reveals [data-rv] blocks as they scroll in,
- * lights up cards under the pointer and names the tab. On the overview, the header floats over the globe
- * until the page scrolls (classes on <html>, read by the theme CSS).
- */
-export function A4Page({ title, hero, children }: { title?: string; hero?: boolean; children: ReactNode }) {
+/** Wraps every Age of Empires IV page: scopes the page styles (.a4), reveals [data-rv] blocks, lights up cards under the pointer and names the tab. */
+export function A4Page({ title, children }: { title?: string; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const { pathname, search } = useLocation();
   useReveal(root, pathname + search);
@@ -436,14 +389,5 @@ export function A4Page({ title, hero, children }: { title?: string; hero?: boole
   useEffect(() => {
     document.title = title ? `${title} · Age of Empires IV · SomeGamesGeek` : 'Age of Empires IV · SomeGamesGeek';
   }, [title]);
-  useEffect(() => {
-    if (!hero) return;
-    const html = document.documentElement;
-    const on = () => html.classList.toggle('a4-scrolled', window.scrollY > 24);
-    html.classList.add('a4-hero');
-    on();
-    addEventListener('scroll', on, { passive: true });
-    return () => { removeEventListener('scroll', on); html.classList.remove('a4-hero', 'a4-scrolled'); };
-  }, [hero]);
-  return <div className={`a4${hero ? ' a4-on-hero' : ''}`} ref={root}>{children}</div>;
+  return <div className="a4" ref={root}>{children}</div>;
 }

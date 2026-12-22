@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useAccount } from '../../account/AccountContext';
+import { PagedFlow, Screen } from '../../components/paged';
 import { MEMBER_PERKS } from '../AccountPage';
 import { LEGAL_UPDATED, MEMBERSHIP_PRICE, REFUND_DAYS, SELLER, SITE_NAME, SITE_URL } from './seller';
 
@@ -13,17 +14,14 @@ function S({ k }: { k: keyof typeof SELLER }) {
 
 function LegalPage({ title, lead, children }: { title: string; lead?: string; children: ReactNode }) {
   return (
-    <div className="page narrow legal">
-      <section className="hero compact">
-        <p className="eyebrow">{SITE_NAME}</p>
+    <Screen className="site-screen legal" head={(
+      <header>
         <h1>{title}</h1>
         {lead && <p className="lead">{lead}</p>}
-      </section>
-      <div className="panel legal-body">{children}</div>
-      <p className="muted small legal-links">
-        <Link to="/pricing">Pricing</Link> · <Link to="/terms">Terms</Link> · <Link to="/privacy">Privacy</Link> · <Link to="/refunds">Refunds</Link>
-      </p>
-    </div>
+      </header>
+    )}>
+      <PagedFlow label={title} id="legal" col={340} gap={36} maxCols={2} className="legal-body">{children}</PagedFlow>
+    </Screen>
   );
 }
 
@@ -49,18 +47,20 @@ export function PricingPage() {
         <div className="pricing-card member">
           <h2>Member</h2>
           <p className="pricing-price">{MEMBERSHIP_PRICE}<span> a month</span></p>
+          {!!billing.trialDays && <p className="pricing-trial">First {billing.trialDays} days free</p>}
           <ul>
             <li>Everything in Free</li>
             {MEMBER_PERKS.map((p) => <li key={p}>{p}</li>)}
           </ul>
           {user?.member
             ? <p className="muted small">You're a member. Thank you!</p>
-            : <Link to="/account" className="btn btn-primary">{billing.enabled ? 'Become a member' : 'Memberships open soon'}</Link>}
+            : <Link to="/account" className="btn btn-primary">{!billing.enabled ? 'Memberships open soon' : billing.trialDays && !user?.subscription ? `Start the ${billing.trialDays}-day free trial` : 'Become a member'}</Link>}
           {!billing.enabled && entitled && <p className="muted small">Until memberships open, member features are free for everyone.</p>}
         </div>
       </div>
       <h2>Good to know</h2>
       <ul>
+        {!!billing.trialDays && <li>The free trial lasts {billing.trialDays} days, once per person. Checkout asks for a card but takes nothing until the trial ends; Gumroad emails you two days before. Cancel before then and you pay nothing.</li>}
         <li>Billed monthly and renews on its own until you cancel. Cancel any time from Manage membership in your Gumroad receipt email (<Link to="/account">your account</Link> says how); you keep member features until the end of the month you paid for.</li>
         <li>Not happy? Get a full refund within {REFUND_DAYS} days of any payment. See the <Link to="/refunds">refund policy</Link>.</li>
         <li>Prices are in US dollars. The checkout may show the price in your own currency; your bank may convert it at its own rate.</li>
@@ -106,6 +106,7 @@ export function TermsPage() {
         <li>{GUMROAD} Gumroad's own <a href="https://gumroad.com/terms" target="_blank" rel="noopener noreferrer">terms</a> also cover how you pay. {OLD_PAYPAL}</li>
         <li>The membership costs {MEMBERSHIP_PRICE} a month in US dollars, plus any sales tax or VAT, shown at checkout before you pay. It is paid monthly in advance.</li>
         <li>It renews automatically each month until you cancel. {CANCEL}; you keep member features until the end of the period you paid for, and you won't be charged again.</li>
+        <li>If checkout offers a free trial, it lasts 7 days and you can take it once. You give a card to start it, nothing is charged during it, and the first monthly payment is taken when it ends unless you cancel before then. If you cancel during it, you keep member features until it ends.</li>
         <li>If a payment fails, Gumroad may retry it. If it keeps failing, the membership ends.</li>
         <li>A membership belongs to the site account it was bought for, so start it from the Account page while signed in.</li>
         <li>If we change the price, the new price applies from your next renewal after we've given you at least 30 days' notice on the site. You can cancel before it applies.</li>

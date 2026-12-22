@@ -1,0 +1,95 @@
+/* Screens that never scroll (components/paged.tsx). The app is exactly one screen tall: header, content, tab bar or footer.
+   Layout.tsx puts .fit on .app for the pages built this way. */
+html:has(.app.fit), html:has(.app.fit) body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+.app.fit { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
+.app.fit .content { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; overflow: clip; }
+.app.fit .page-enter { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+.app.fit .page-enter > * { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+.app.fit .content:has(.screen) { max-width: none; padding: 0; }
+.app.fit .footer { flex: none; display: flex; align-items: center; justify-content: center; gap: 4px 20px; margin: 0; padding: 7px 16px; font-size: .72rem; line-height: 1.35; background: none; }
+.app.fit .footer::before { display: none; }
+.app.fit .footer p, .app.fit .footer-links { margin: 0; }
+.app.fit .footer-links { flex-wrap: nowrap; gap: 14px; }
+
+.screen { flex: 1 1 0; min-height: 0; width: 100%; max-width: 1440px; margin: 0 auto; padding: 14px clamp(12px, 3vw, 32px) 0; display: flex; flex-direction: column; gap: 12px; }
+.screen-head { flex: none; display: flex; flex-direction: column; gap: 10px; }
+.screen-body { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+.pgbox { position: relative; flex: 1 1 0; min-height: 0; overflow: clip; overflow-clip-margin: 3px; touch-action: none; }
+.pggrid { display: grid; height: 100%; animation: pg-in .3s cubic-bezier(.2, .7, .2, 1) both; }
+.pggrid > * { min-width: 0; min-height: 0; }
+@keyframes pg-in { from { opacity: 0; transform: translateX(18px); } }
+.pgflow { column-fill: auto; transition: transform .38s cubic-bezier(.2, .8, .2, 1); }
+.pgflow > * { margin-top: 0; }
+.pgflow .keep { break-inside: avoid; }
+.pgflow h2, .pgflow h3, .pgflow h4 { break-after: avoid; }
+.pgflow li, .pgflow p, .pgflow tr { orphans: 2; widows: 2; }
+
+.pgbar { flex: none; height: 44px; display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--text-2, inherit); font: 600 .8rem/1 var(--body-font, inherit); }
+.pgbtn { flex: none; width: 36px; height: 36px; display: grid; place-items: center; padding: 0 0 3px; border: 1px solid var(--line-2, var(--border)); border-radius: 50%; background: rgba(255, 255, 255, .04); color: inherit; font: 400 1.4rem/1 system-ui; cursor: pointer; transition: background .2s, opacity .2s; }
+.pgbtn:hover:not(:disabled) { background: rgba(255, 255, 255, .12); }
+.pgbtn:disabled { opacity: .3; cursor: default; }
+.pgdots { display: flex; min-width: 0; }
+.pgdots button { min-width: 0; width: 20px; height: 32px; padding: 0; border: 0; background: radial-gradient(circle, currentColor 3px, transparent 3.6px); color: inherit; opacity: .4; cursor: pointer; }
+.pgdots button.on { opacity: 1; color: var(--gold-l, var(--accent)); background: radial-gradient(circle, currentColor 4.4px, transparent 5px); }
+.pgnum { min-width: 3.4em; text-align: center; font-variant-numeric: tabular-nums; }
+.app .choice-narrow { display: none; }
+
+@media (max-width: 860px) {
+  .screen { padding-top: 10px; gap: 8px; }
+  .screen-head { gap: 8px; }
+  .choice-wide { display: none; }
+  .app .choice-narrow { display: flex; }
+  .screen-head > .choice-narrow { flex: none; }
+  .choice-narrow select { width: 100%; }
+  /* The feedback button sits at the right end of this row. */
+  .app.fit .pgbar { justify-content: flex-start; gap: 8px; padding-right: 54px; }
+  .app.fit .pgdots { flex: 1; justify-content: center; }
+  .app.fit .pgdots button { flex: 0 1 20px; }
+  .app.fit .pgnum:nth-child(2) { flex: 1; }
+  /* Phones: the publisher line sits on each game's overview and the site pages; game pages use the room. */
+  .app.fit.inner .footer { display: none; }
+  .app.fit .footer { flex-direction: column; padding: 5px 60px 7px; font-size: .66rem; text-align: center; }
+  .app.fit .feedback-fab { bottom: calc(62px + env(safe-area-inset-bottom)); padding: 0; width: 38px; height: 38px; display: grid; place-items: center; right: 12px; }
+  .app.fit:not(:has(.tabbar)) { padding-bottom: 0; }
+  .app.fit:not(:has(.tabbar)) .feedback-fab { bottom: 12px; }
+}
+@media (max-height: 480px) { .pgbar { height: 38px; } .pgbtn { width: 30px; height: 30px; } }
+@media (prefers-reduced-motion: reduce) { .pggrid { animation: none; } .pgflow { transition: none; } }
+
+/* Account, pricing and legal pages */
+.app.fit .content:has(.site-screen) { max-width: none; padding: 0; }
+.site-screen { max-width: 1000px; }
+.site-screen .screen-head h1 { margin: 0; font-size: clamp(1.4rem, 3vw, 2rem); }
+.site-screen .screen-head .lead { margin: .3rem 0 0; font-size: .95rem; }
+.site-screen .legal-body { font-size: .95rem; }
+.site-screen .legal-body h2 { margin: 0 0 .4rem; padding-top: .7rem; }
+.site-screen .legal-body > *:first-child { padding-top: 0; }
+.site-screen .legal-body > ul, .site-screen .legal-body > p { margin: 0 0 .7rem; }
+.site-flow > .panel { break-inside: avoid; margin: 0 0 14px; }
+.legal-body .pricing-grid { grid-template-columns: 1fr; }
+.legal-body .pricing-card { break-inside: avoid; }
+.pricing-trial { margin: 0; color: var(--accent); font-weight: 600; font-size: .9rem; }
+
+/* A phone on its side: the heading and tools stand beside the content, and the bars slim down. */
+@media (max-height: 520px) {
+  .app.fit .screen { flex-direction: row; padding-top: 8px; gap: 14px; }
+  .app.fit .screen-head { width: 210px; }
+  .app.fit .screen-body { flex: 1 1 0; min-width: 0; }
+  .app.fit .choice-wide { display: none; }
+  .app.fit .choice-narrow { display: flex; }
+  .app.fit .footer { display: none; }
+  .app.fit .topbar-in { min-height: 44px; padding-top: 3px; padding-bottom: 3px; }
+  .app.fit .tabbar > a, .app.fit .tabbar > button { min-height: 40px; padding: 4px 2px; }
+  .app.fit .tabbar > a span, .app.fit .tabbar > button span { display: none; }
+  .app.fit:has(.tabbar) { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+  .app.fit .feedback-fab { bottom: calc(41px + env(safe-area-inset-bottom)); width: 34px; height: 34px; }
+}
+
+/* Shared pieces of a screen's top part. Each game's theme gives them their look. */
+.shead { display: flex; align-items: center; justify-content: space-between; gap: 6px 20px; }
+.shead p { margin: 0; }
+.shead-t { margin: 0; }
+.stools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.stools-in { flex: none; margin-bottom: 10px; }
+.tabnote { flex: none; margin: 0 0 8px; }
+.pgbox > .empty { position: absolute; inset: 0; display: grid; place-items: center; }

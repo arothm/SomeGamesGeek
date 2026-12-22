@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../account/api';
 import { useAccount } from '../account/AccountContext';
+import { PagedFlow, Screen } from '../components/paged';
 import { GAMES } from '../games/registry';
 
 interface Item {
@@ -55,11 +56,8 @@ export default function FeedbackInbox() {
 
   const shown = (items ?? []).filter((x) => !game || x.game === game);
   return (
-    <div className="page">
-      <section className="hero compact">
-        <p className="eyebrow">Admin</p>
-        <h1>Feedback inbox</h1>
-      </section>
+    <Screen className="site-screen" head={(<>
+      <h1>Feedback inbox</h1>
       <div className="feedback-toolbar">
         <div className="seg">
           {(['new', 'done', 'all'] as const).map((s) => (
@@ -74,8 +72,9 @@ export default function FeedbackInbox() {
         <span className="muted small">{items ? `${shown.length} message${shown.length === 1 ? '' : 's'}` : ''}</span>
       </div>
       {error && <p className="account-error">{error}</p>}
-      {items && !shown.length && <div className="panel"><p className="muted" style={{ margin: 0 }}>Nothing here.</p></div>}
-      <div className="feedback-list">
+    </>)}>
+      <PagedFlow label="Feedback" id={`${status}:${game}`} col={340} maxCols={2} className="site-flow">
+        {items && !shown.length && <div className="panel"><p className="muted" style={{ margin: 0 }}>Nothing here.</p></div>}
         {shown.map((x) => (
           <article key={x.id} className={`panel feedback-item kind-${x.kind}${x.status === 'done' ? ' done' : ''}`}>
             <header>
@@ -98,7 +97,7 @@ export default function FeedbackInbox() {
             </footer>
           </article>
         ))}
-      </div>
-    </div>
+      </PagedFlow>
+    </Screen>
   );
 }

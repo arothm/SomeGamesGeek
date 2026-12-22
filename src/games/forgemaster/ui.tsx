@@ -1,9 +1,9 @@
 /* Shared pieces of the Forge Master pages. After the game's own look: flat bright art with thick dark outlines,
    white windows with coloured title bars, chunky buttons with a pressed lip, and a hand-drawn landscape that
    changes with the age. Every icon is the game's own (npm run icons:forgemaster); the scenes are drawn here. */
-import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import Img from '../../components/Img';
+import { PagedFlow, Screen } from '../../components/paged';
 import { ages, fmt, RARITY_NAMES, type Rarity } from './data';
 
 export const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -14,8 +14,9 @@ export { fmt };
 export type IconKind = 'items' | 'pets' | 'mounts' | 'skills' | 'skins' | 'ages' | 'slots' | 'ui' | 'tech';
 export const iconSrc = (kind: IconKind, id: string) => `/img/forgemaster/${kind}/${id}.webp`;
 
-export function GameIcon({ kind, id, alt = '', size = 32, eager, className = '' }: { kind: IconKind; id: string; alt?: string; size?: number; eager?: boolean; className?: string }) {
-  return <Img src={iconSrc(kind, id)} alt={alt} size={size} eager={eager} className={`gi ${className}`} />;
+/** Only what is on the open page is drawn, so icons load at once; the key drops the old picture when a slot changes. */
+export function GameIcon({ kind, id, alt = '', size = 32, className = '' }: { kind: IconKind; id: string; alt?: string; size?: number; className?: string }) {
+  return <Img key={`${kind}/${id}`} src={iconSrc(kind, id)} alt={alt} size={size} eager className={`gi ${className}`} />;
 }
 
 /** The game's sword (Damage) and heart (Health), drawn in its outlined style. */
@@ -60,18 +61,13 @@ export function AgePill({ age }: { age: number }) {
 /** Text with the game's thick dark outline. */
 export const Out = ({ children, className = '' }: { children: ReactNode; className?: string }) => <span className={`out ${className}`}>{children}</span>;
 
-/** A ribbon banner, like the game's section titles. */
-export function Ribbon({ children, tone = 'red', as: Tag = 'h2', id }: { children: ReactNode; tone?: 'red' | 'blue' | 'green' | 'yellow' | 'purple'; as?: 'h1' | 'h2' | 'h3'; id?: string }) {
-  return <Tag className={`ribbon rb-${tone}`} id={id} data-rv><span className="out">{children}</span></Tag>;
-}
-
-/** A game window: white body, thick outline, a coloured title bar. */
-export function Win({ title, tone = 'blue', icon, aside, children, className = '', id, rv = true }: {
+/** A game window: white body, thick outline, a coloured title bar. `fill` takes the height that is left. */
+export function Win({ title, tone = 'blue', icon, aside, children, className = '', fill }: {
   title?: ReactNode; tone?: 'blue' | 'green' | 'red' | 'yellow' | 'purple' | 'ink'; icon?: ReactNode; aside?: ReactNode;
-  children: ReactNode; className?: string; id?: string; rv?: boolean;
+  children: ReactNode; className?: string; fill?: boolean;
 }) {
   return (
-    <section className={`win ${className}`} id={id} data-rv={rv ? '' : undefined}>
+    <section className={`win ${fill ? 'fill' : ''} ${className}`}>
       {title && (
         <header className={`win-head wh-${tone}`}>
           {icon}<h3><Out>{title}</Out></h3>{aside && <span className="win-aside">{aside}</span>}
@@ -82,14 +78,14 @@ export function Win({ title, tone = 'blue', icon, aside, children, className = '
   );
 }
 
-/** A square item tile: frame in the age or rarity colour, the icon, a level badge. */
+/** A square item tile: frame in the age or rarity colour, the icon, a level badge. The theme can resize it with --ts. */
 export function Tile({ kind, id, name, color, level, size = 84, onClick, active, empty, emptyIcon, sub, stars, label }: {
   kind?: IconKind; id?: string; name?: string; color?: string; level?: number | string; size?: number; onClick?: () => void;
   active?: boolean; empty?: boolean; emptyIcon?: [IconKind, string]; sub?: ReactNode; stars?: number; label?: string;
 }) {
   const body = (
     <>
-      <span className="tile-face" style={{ width: size, height: size, '--tc': color ?? '#c9ced8' } as CSSProperties}>
+      <span className="tile-face" style={{ '--ts': `${size}px`, '--tc': color ?? '#c9ced8' } as CSSProperties}>
         {empty || !kind || !id
           ? emptyIcon ? <GameIcon kind={emptyIcon[0]} id={emptyIcon[1]} size={size * 0.56} className="tile-ghost" /> : <span className="tile-plus" aria-hidden="true">+</span>
           : <GameIcon kind={kind} id={id} alt={name ?? ''} size={size * 0.78} />}
@@ -144,7 +140,7 @@ export function AscStars({ value, onChange, label = 'Ascension' }: { value: numb
       {[1, 2, 3].map((n) => (
         <button key={n} type="button" className={`asc-star ${value >= n ? 'on' : ''}`} aria-pressed={value >= n}
           aria-label={`${label} ${n}`} title={['Mega', 'Ultra', 'Apex'][n - 1]} onClick={() => onChange(value === n ? n - 1 : n)}>
-          <GameIcon kind="ui" id="ascension" size={26} eager />
+          <GameIcon kind="ui" id="ascension" size={26} />
         </button>
       ))}
     </div>
@@ -162,9 +158,40 @@ export function RarityPills({ value, onChange, options }: { value: Rarity | ''; 
   );
 }
 
+/** The game's character-screen tabs: an icon over a short name, all in one row. */
+export function Tabs<T extends string>({ items, value, onChange, label }: {
+  items: readonly { v: T; label: string; short?: string; icon: ReactNode }[]; value: T; onChange: (v: T) => void; label: string;
+}) {
+  return (
+    <div className="ftabs" role="tablist" aria-label={label} style={{ '--n': items.length } as CSSProperties}>
+      {items.map((it) => (
+        <button key={it.v} type="button" role="tab" aria-selected={value === it.v} aria-label={it.label} className={value === it.v ? 'on' : ''} onClick={() => onChange(it.v)}>
+          {it.icon}<span className="tl">{it.label}</span><span className="tsh">{it.short ?? it.label}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** True while the screen matches a media query. */
+export function useMedia(query: string) {
+  const [on, setOn] = useState(() => window.matchMedia(query).matches);
+  useEffect(() => {
+    const m = window.matchMedia(query);
+    const set = () => setOn(m.matches);
+    set();
+    m.addEventListener('change', set);
+    return () => m.removeEventListener('change', set);
+  }, [query]);
+  return on;
+}
+
 /* ---------- popup window ---------- */
 
-export function Popup({ title, tone = 'blue', onClose, children, wide }: { title: ReactNode; tone?: 'blue' | 'green' | 'red' | 'yellow' | 'purple'; onClose: () => void; children: ReactNode; wide?: boolean }) {
+/** The game's pop-up. It has a fixed height (`h`, or the screen if that is smaller), so what is inside pages instead of scrolling. */
+export function Popup({ title, tone = 'blue', onClose, children, wide, h = 560, foot }: {
+  title: ReactNode; tone?: 'blue' | 'green' | 'red' | 'yellow' | 'purple'; onClose: () => void; children: ReactNode; wide?: boolean; h?: number; foot?: ReactNode;
+}) {
   const ref = useRef<HTMLDialogElement>(null);
   const done = useRef(onClose);
   done.current = onClose;
@@ -182,13 +209,25 @@ export function Popup({ title, tone = 'blue', onClose, children, wide }: { title
     setTimeout(() => done.current(), 180);
   };
   return (
-    <dialog ref={ref} className={`pop ${wide ? 'wide' : ''}`} onCancel={(e) => { e.preventDefault(); close(); }} onClick={(e) => e.target === ref.current && close()}>
+    <dialog ref={ref} className={`pop ${wide ? 'wide' : ''}`} style={{ '--ph': `${h}px` } as CSSProperties} onCancel={(e) => { e.preventDefault(); close(); }} onClick={(e) => e.target === ref.current && close()}>
       <div className="pop-in">
         <header className={`win-head wh-${tone}`}><h2><Out>{title}</Out></h2></header>
         <button type="button" className="pop-x" onClick={close} aria-label="Close">×</button>
         <div className="pop-body">{children}</div>
+        {foot && <footer className="pop-actions">{foot}</footer>}
       </div>
     </dialog>
+  );
+}
+
+/** The round "i" button: the page's rules and notes in a pop-up. */
+export function Help({ title, children, h = 520, label = 'How it works' }: { title: string; children: ReactNode; h?: number; label?: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button type="button" className="help" onClick={() => setOpen(true)} aria-label={label} title={label}>i</button>
+      {open && <Popup title={title} onClose={() => setOpen(false)} h={h}><PagedFlow label={title} id="help" col={300} className="help-flow">{children}</PagedFlow></Popup>}
+    </>
   );
 }
 
@@ -215,25 +254,6 @@ export function CountUp({ to, dur = 1200, format = (v: number) => fmt(Math.round
     return () => { io.disconnect(); cancelAnimationFrame(raf); };
   }, [to, dur]);
   return <span ref={el} className="num">{format(v)}</span>;
-}
-
-/** Elements with data-rv pop in as they scroll into view (springy, like the game's panels). */
-export function useReveal(root: RefObject<HTMLElement | null>, key: string) {
-  useEffect(() => {
-    const el = root.current;
-    if (!el) return;
-    if (reducedMotion() || !('IntersectionObserver' in window)) { el.querySelectorAll('[data-rv]').forEach((e) => e.classList.add('in')); return; }
-    const io = new IntersectionObserver((es) => {
-      for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }, { rootMargin: '0px 0px -6% 0px' });
-    const seen = new WeakSet<Element>();
-    const scan = () => el.querySelectorAll('[data-rv]:not(.in)').forEach((e) => { if (seen.has(e)) return; seen.add(e); io.observe(e); });
-    scan();
-    let raf = 0;
-    const mo = new MutationObserver(() => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; scan(); }); });
-    mo.observe(el, { childList: true, subtree: true });
-    return () => { io.disconnect(); mo.disconnect(); cancelAnimationFrame(raf); };
-  }, [root, key]);
 }
 
 /** Pointer position for the scene parallax and button shine. */
@@ -452,29 +472,26 @@ export function Scene({ age, compact, className = '' }: { age: string; compact?:
   );
 }
 
-/** Page title over a strip of landscape. */
-export function PageHead({ eyebrow, title, lead, age = 'medieval', children }: { eyebrow: ReactNode; title: ReactNode; lead?: ReactNode; age?: string; children?: ReactNode }) {
+/** One screen of a page: the landscape behind it, a title row with tools, and the part that pages. */
+export function Page({ scene = 'medieval', title, note, head, children, className = '' }: { scene?: string; title: ReactNode; note?: ReactNode; head?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <header className="phead">
-      <Scene age={age} compact />
-      <div className="phead-in">
-        <p className="eyebrow">{eyebrow}</p>
-        <h1><Out>{title}</Out></h1>
-        {lead && <p className="lead">{lead}</p>}
-        {children}
-      </div>
-    </header>
+    <>
+      <Scene age={scene} compact className="backdrop" />
+      <Screen className={className} head={(
+        <>
+          <header className="shead"><h1 className="shead-t"><Out>{title}</Out></h1>{note && <p>{note}</p>}</header>
+          {head}
+        </>
+      )}>{children}</Screen>
+    </>
   );
 }
 
-/** Wraps every Forge Master page: scopes its styles (.fm), runs the scroll reveal and the scene parallax, and sets the tab title. */
+/** Wraps every Forge Master page: scopes its styles (.fm), runs the scene parallax and sets the tab title. */
 export function FmPage({ title, children }: { title?: string; children: ReactNode }) {
-  const root = useRef<HTMLDivElement>(null);
-  const { pathname, search } = useLocation();
-  useReveal(root, pathname + search);
   usePointerFx();
   useEffect(() => {
     document.title = title ? `${title} · Forge Master · SomeGamesGeek` : 'Forge Master · SomeGamesGeek';
   }, [title]);
-  return <div className="fm" ref={root}>{children}</div>;
+  return <div className="fm">{children}</div>;
 }

@@ -816,3 +816,190 @@ html.a3-hero .app.theme-aoe3de:has(.hero-only) { height: 100vh; height: 100dvh; 
   .a3 .hero-only .stats > div { padding-left: 8px; }
   .a3 .hero-only .stats dt { letter-spacing: .1em; white-space: nowrap; }
 }
+
+/* ---------- AoE III on one screen (components/paged.tsx) ---------- */
+.a3 .shead { display: flex; align-items: center; justify-content: space-between; gap: 6px 20px; }
+.a3 .shead p { margin: 0; font-size: .86rem; color: var(--text-2); }
+.a3 .shead-t { margin: 0; font: 700 clamp(1.2rem, 2.6vw, 1.9rem)/1.1 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--gold-l); }
+.a3 .stools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.a3 .stools-in { flex: none; margin-bottom: 10px; }
+.a3 .srow4 > .choice-wide { display: none; }
+.a3 .srow4 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; flex: 1 1 480px; }
+.a3 .screen .search, .a3 .screen .srow4 .sel { max-width: none; }
+.a3 .stools > .search { flex: 0 1 280px; }
+.a3 .screen .search input, .a3 .screen .sel select, .a3 .screen .chero-vs select { padding-top: .55em; padding-bottom: .55em; font-size: .88rem; }
+.a3 .screen .seg button { padding: .55em .95em; }
+.a3 .screen .seg-tabs button { padding: .7em 1em; }
+.a3 .tabnote { flex: none; margin: 0 0 8px; font-size: .84rem; color: var(--text-2); }
+.a3 .pgbox > .empty { position: absolute; inset: 0; display: grid; place-items: center; }
+
+/* civ and unit bars */
+.a3 .cbar, .a3 .ubar { position: relative; display: grid; align-items: center; gap: 10px 22px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: linear-gradient(180deg, rgba(46, 27, 14, .94), rgba(24, 13, 6, .96)); }
+.a3 .cbar { grid-template-columns: 150px minmax(0, 1fr) auto 230px; }
+.a3 .cbar::before { content: ''; position: absolute; inset: -40px; background: var(--flag) center / cover; filter: blur(40px) brightness(.4); opacity: .55; }
+.a3 .cbar > * { position: relative; }
+.a3 .cbar-flag { height: 92px; }
+.a3 .cbar .crumbs, .a3 .ubar .crumbs { margin: 0 0 4px; }
+.a3 .cbar-tag { margin: 4px 0 0; font-size: .86rem; line-height: 1.4; color: var(--text-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.a3 .cbar-meta { display: flex; gap: 22px; margin: 0; font-size: .86rem; }
+.a3 .cbar-meta dt { font: 600 .58rem/1.2 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.a3 .cbar-meta dd { margin: 3px 0 0; color: var(--gold-l); }
+.a3 .ubar { grid-template-columns: 84px minmax(0, 1fr) auto auto; }
+.a3 .ubar > .port { width: 84px; height: 84px; }
+.a3 .ubar-cost { display: grid; gap: 6px; justify-items: end; }
+.a3 .ubar-mini { display: flex; gap: 14px; font-size: .86rem; }
+.a3 .ubar-mini span { display: inline-flex; align-items: center; gap: 5px; }
+.a3 .ubar-nav { display: flex; gap: 10px; }
+.a3 .ubar-nav a { display: inline-flex; align-items: center; gap: 6px; color: var(--gold-l); font-size: 1.2rem; text-decoration: none; }
+
+/* panels as column blocks */
+.a3 .pgflow > .panel, .a3 .pgflow > .parch, .a3 .pgflow > .atk, .a3 .pgflow > .clash, .a3 .pgflow > .cover-row { margin: 0 0 14px; padding: 16px 18px; break-inside: avoid; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.a3 .pgflow > .prose, .a3 .pgflow > .strategy, .a3 .pgflow > .strat { break-inside: auto; }
+.a3 .pgflow > .prose::before, .a3 .pgflow > .strategy::before { display: none; }
+.a3 .pgflow > .clash { padding: 0 0 12px; }
+.a3 .pgflow .clash-canvas { height: 170px; }
+.a3 .pgflow > .orn { margin: 0 0 12px; }
+.a3 .pgflow .strat { display: block; }
+.a3 .pgflow .strat-radar { max-width: 230px; margin: 0 auto 10px; }
+.a3 .pgflow .minis, .a3 .pgflow .threats { grid-template-columns: 1fr; }
+.a3 .pgflow .threat, .a3 .pgflow .pick, .a3 .pgflow .armyrow { break-inside: avoid; }
+
+/* cards that fill their cell */
+.a3 .pggrid .ctile, .a3 .pggrid .hcc, .a3 .pggrid .ucard, .a3 .pggrid .dcard { height: 100%; margin: 0; overflow: hidden; align-content: center; }
+.a3 .pggrid .ucard { justify-content: center; padding: 10px 8px; }
+.a3 .pggrid .ucard-top .agegem { right: -10px; top: -4px; }
+.a3 .pggrid .hcc { align-content: start; }
+.a3 .pggrid .hcc-desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.a3 .dcard-art { position: relative; flex: none; }
+.a3 .dcard-art .agegem { position: absolute; right: -6px; bottom: -4px; transform: scale(.8); }
+.a3 .pggrid .dcard small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* matchup */
+.a3 .screen .duel { margin: 0; }
+.a3 .mu-lead { margin: 0; text-align: center; color: var(--text-2); }
+.a3 .mu-screen button.seal { border: 0; cursor: pointer; }
+.a3 .mu-done .duel { gap: 14px; }
+.a3 .mu-done .seal-lg, .a3 .duel-team .seal-lg { width: 46px; height: 46px; font-size: .78rem; }
+.a3 .mu-done .slot, .a3 .duel-team .slot { padding: 7px 12px; }
+.a3 .duel-team .duel-side { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.a3 .mu-screen:not(.mu-done) .screen-head { margin: auto 0; gap: 22px; }
+.a3 .mu-screen:not(.mu-done) .screen-body { flex: 0 0 0; }
+.a3 .mxstep { display: inline-flex; align-items: center; gap: 8px; }
+.a3 .pgbox .matrix { margin: 0 auto; }
+.a3 .pgbox .matrix a { color: inherit; text-decoration: none; }
+.a3 .pgbox .matrix td, .a3 .pgbox .matrix .rowh { height: 40px; padding-top: 0; padding-bottom: 0; }
+.a3 .sheet-in { height: min(86svh, 640px); max-height: none; overflow: hidden; }
+
+@media (max-width: 1100px) {
+  .a3 .cbar { grid-template-columns: 110px minmax(0, 1fr) 200px; }
+  .a3 .cbar-meta { display: none; }
+  .a3 .cbar-flag { height: 70px; }
+}
+@media (max-width: 860px) {
+  .a3 .shead p { display: none; }
+  .a3 .mu-screen .shead-t { font-size: 1rem; }
+  .a3 .mu-screen .shead .seg button { padding: .55em .7em; }
+  .a3 .choice-narrow { max-width: none; }
+  .a3 .stools > .choice-narrow { flex: 1 1 100%; }
+  .a3 .stools > .choice-narrow:not(:only-child):has(+ .search) { flex: 1 1 40%; }
+  .a3 .stools > .search { flex: 1 1 40%; }
+  .a3 .srow4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; flex: 1 1 100%; }
+  .a3 .stools-in { margin-bottom: 8px; }
+  .a3 .cbar { grid-template-columns: 76px minmax(0, 1fr); padding: 8px 12px; gap: 8px 12px; }
+  .a3 .cbar .chero-vs { display: none; }
+  .a3 .cbar-flag { height: 52px; }
+  .a3 .cbar-tag { font-size: .78rem; -webkit-line-clamp: 2; }
+  .a3 .cbar .crumbs, .a3 .ubar .crumbs { font-size: .62rem; margin: 0 0 2px; }
+  .a3 .ubar { grid-template-columns: 58px minmax(0, 1fr) auto; padding: 8px 12px; gap: 6px 12px; }
+  .a3 .ubar > .port { width: 58px; height: 58px; }
+  .a3 .ubar-nav { display: none; }
+  .a3 .ubar-cost { font-size: .8rem; }
+  .a3 .ubar-mini { font-size: .76rem; gap: 8px; }
+  .a3 .pgflow > .panel, .a3 .pgflow > .parch, .a3 .pgflow > .atk { padding: 13px 14px; margin-bottom: 10px; }
+  .a3 .pggrid .ctile-pow { grid-template-columns: 44px minmax(0, 1fr); gap: 7px 9px; padding: 8px 9px; }
+  .a3 .pggrid .ctile-pow .flag-tile { width: 44px; }
+  .a3 .pggrid .ctile-pow b { font-size: .7rem; letter-spacing: .02em; }
+  .a3 .pggrid .pow small { font-size: .5rem; letter-spacing: 0; }
+  .a3 .pggrid .ctile-pow .ctile-text small { display: none; }
+  .a3 .pggrid .ctile-pow .pow { width: 100%; }
+  .a3 .pggrid .ucard { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-content: center; align-items: center; justify-items: start; gap: 1px 9px; padding: 4px 8px; text-align: left; }
+  .a3 .pggrid .ucard-top { grid-row: 1 / span 2; margin: 0; }
+  .a3 .pggrid .ucard .port { width: 42px; height: 42px; }
+  .a3 .pggrid .ucard-top .agegem { right: -7px; top: -5px; transform: scale(.72); }
+  .a3 .pggrid .ucard .cost { font-size: .68rem; gap: 6px; flex-wrap: nowrap; }
+  .a3 .pggrid .ucard .cost .res { width: 16px; height: 16px; }
+  .a3 .pggrid .ucard-name { font-size: .64rem; letter-spacing: .03em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .a3 .pggrid .ucard-meters, .a3 .pggrid .ucard-role { display: none; }
+  .a3 .pggrid .hcc { grid-template-columns: 40px minmax(0, 1fr); gap: 8px; padding: 8px; }
+  .a3 .pggrid .hcc-art, .a3 .pggrid .hcc-art img, .a3 .pggrid .hcc-art .img-fallback { width: 40px; height: 40px; }
+  .a3 .pggrid .hcc-body b { font-size: .64rem; }
+  .a3 .pggrid .hcc-tags { display: none; }
+  .a3 .pggrid .hcc-desc { font-size: .68rem; line-height: 1.35; -webkit-line-clamp: 5; }
+  .a3 .pggrid .dcard { padding: 6px; gap: 8px; font-size: .74rem; }
+  .a3 .tabnote { font-size: .76rem; margin-bottom: 6px; }
+  .a3 .mu-done .duel { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; }
+  .a3 .mu-done .slot { padding: 6px 8px; gap: 8px; }
+  .a3 .mu-done .slot-text b { font-size: .68rem; letter-spacing: .02em; }
+  .a3 .mu-done .duel-side.right .slot { flex-direction: row-reverse; text-align: right; }
+  .a3 .mu-done .seal-lg { width: 36px; height: 36px; font-size: .64rem; }
+  .a3 .mu-done .flag-sm { width: 32px; }
+  .a3 .mu-done .duel-team .duel-side { grid-template-columns: 1fr; gap: 4px; }
+  .a3 .mu-done .duel-team .slot { padding: 3px 6px; }
+  .a3 .mu-done .duel-team .slot-text small { display: none; }
+  .a3 .pgbox .matrix td { min-width: 44px; font-size: .74rem; }
+  .a3 .pgbox .matrix thead th { min-width: 44px; max-width: 47px; padding: 0; }
+  .a3 .pgbox .matrix thead th small { max-width: 44px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .5rem; }
+  .a3 .pgbox .matrix .rowh { max-width: 98px; }
+  .a3 .pgbox .matrix .rowh span:last-child { font-size: .6rem; }
+}
+
+/* Plan steps: the phase above its text, so columns stay readable. */
+.a3 .pgflow .plan li { display: block; break-inside: avoid; }
+.a3 .pgflow .plan-phase { display: block; margin-bottom: 3px; }
+
+.a3 .pggrid .ucard { gap: .22rem; padding: 7px 8px; }
+.a3 .pggrid .ucard > * { flex: none; }
+.a3 .pggrid .ucard-top { margin: 0; }
+.a3 .pggrid .ucard .port-m { width: 50px; height: 50px; }
+.a3 .pggrid .ucard-name { font-size: .72rem; letter-spacing: .04em; line-height: 1.2; }
+.a3 .pggrid .ucard-role { display: none; }
+.a3 .pggrid .ucard-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.a3 .pggrid .ucard .meter { margin: .15rem 0; }
+.a3 .pgflow .resists { row-gap: 6px; }
+@media (max-width: 860px) { .a3 .pggrid .ucard .port-m { width: 40px; height: 40px; } }
+@media (max-width: 860px) {
+  .a3 .pggrid .ucard { padding: 4px 8px; gap: 1px 9px; }
+  .a3 .pggrid .ucard-name { font-size: .64rem; }
+  .a3 .ubar .crumbs { display: none; }
+  .a3 .ubar .cost { flex-wrap: nowrap; font-size: .82rem; gap: 8px; }
+  .a3 .ubar .cost .res { width: 18px; height: 18px; }
+  .a3 .pggrid .hcc-desc { -webkit-line-clamp: 3; }
+  .a3 .pggrid .hcc-body b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+}
+@media (max-width: 860px) {
+  /* The tab bar already says where you are, so the size buttons get the row. */
+  .a3 .mu-screen .shead-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .a3 .mu-screen .shead .seg { display: flex; width: 100%; }
+  .a3 .mu-screen .shead .seg button { flex: 1 1 0; padding: .6em .3em; }
+  .a3 .mu-screen:not(.mu-done) .screen-head { gap: 14px; }
+}
+@media (max-width: 860px) and (max-height: 600px) { .a3 .mu-lead { display: none; } }
+@media (max-height: 520px) {
+  .a3 .shead p, .a3 .cbar .crumbs, .a3 .cbar .chero-vs, .a3 .cbar-meta, .a3 .mu-lead, .a3 .ubar-nav, .a3 .ubar .crumbs { display: none; }
+  .a3 .shead-t { font-size: 1rem; }
+  .a3 .srow4, .a3 .cbar, .a3 .ubar { grid-template-columns: 1fr; }
+  .a3 .cbar, .a3 .ubar { padding: 8px 10px; gap: 6px; }
+  .a3 .cbar-flag { height: 44px; width: 80px; }
+  .a3 .ubar > .port { width: 40px; height: 40px; }
+  .a3 .ubar-cost { justify-items: start; }
+  .a3 .stools > .search, .a3 .stools > .choice-narrow { flex: 1 1 100%; }
+  .a3 .stools-in { margin-bottom: 6px; }
+  .a3 .stools-in > .search { flex: 1 1 40%; }
+  .a3 .stools-in > .choice-narrow { flex: 1 1 40%; }
+  .a3 .mu-done .duel { grid-template-columns: 1fr; justify-items: stretch; gap: 4px; }
+  .a3 .mu-done .duel-mid { display: none; }
+  .a3 .mu-done .duel-side.right .slot { flex-direction: row; text-align: left; }
+  .a3 .mu-screen:not(.mu-done) { justify-content: center; }
+  .a3 .mu-screen:not(.mu-done) .screen-head { width: min(100%, 640px); }
+  .a3 .pgflow .clash-canvas { height: 110px; }
+}

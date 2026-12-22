@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { PagedFlow, Screen } from '../components/paged';
 import { useAccount } from '../account/AccountContext';
 import { api, PIN_RE, type User } from '../account/api';
 import { GAMES } from '../games/registry';
@@ -16,12 +17,8 @@ export default function AccountPage() {
   const { loading, available, user, openSignIn } = useAccount();
   if (loading) return <div className="loading">Loading…</div>;
   return (
-    <div className="page narrow">
-      <section className="hero compact">
-        <p className="eyebrow">SomeGamesGeek</p>
-        <h1>Your account</h1>
-        <p className="lead">One username and 6-digit PIN for every game on the site. No email.</p>
-      </section>
+    <Screen className="site-screen" head={<header><h1>Your account</h1><p className="lead">One username and 6-digit PIN for every game on the site. No email.</p></header>}>
+      <PagedFlow label="Your account" id="account" col={340} maxCols={2} className="site-flow">
       {!available && <div className="panel"><p style={{ margin: 0 }}>Accounts are not available right now. Try again later.</p></div>}
       {available && !user && (
         <div className="panel stack-sm">
@@ -33,7 +30,8 @@ export default function AccountPage() {
         </div>
       )}
       {available && user && <SignedIn user={user} />}
-    </div>
+      </PagedFlow>
+    </Screen>
   );
 }
 
@@ -41,7 +39,7 @@ function SignedIn({ user }: { user: User }) {
   const { signOut } = useAccount();
   const saved = GAMES.filter((g) => user.games[g.id]?.savedAt);
   return (
-    <div className="stack">
+    <>
       <div className="panel">
         <div className="panel-head">
           <h2 style={{ margin: 0 }}>{user.username}{user.member && <span className="account-member" title="Member"> ★</span>}</h2>
@@ -57,7 +55,7 @@ function SignedIn({ user }: { user: User }) {
       <Membership user={user} />
       <ChangePin />
       <DeleteAccount user={user} />
-    </div>
+    </>
   );
 }
 
@@ -76,6 +74,8 @@ function Membership({ user }: { user: User }) {
   const returned = useRef(false);
   const sub = user.subscription;
   const gumroad = billing.provider === 'gumroad';
+  // Offered to people who never had a membership here; Gumroad itself decides who can still take one.
+  const trial = gumroad && !sub ? billing.trialDays : undefined;
   const checkout = gumroad && billing.checkoutUrl && GUMROAD_PAGE.test(billing.checkoutUrl) ? billing.checkoutUrl : null;
 
   // Back from PayPal: /account?paypal=return&subscription_id=I-… (or paypal=cancel).
@@ -169,6 +169,8 @@ function Membership({ user }: { user: User }) {
               ? (viaGumroad
                 ? 'Your last payment did not go through. Gumroad will try again; to keep your membership, update your card on your Gumroad membership page (the Unsubscribe button below opens it).'
                 : 'Your last payment did not go through. PayPal will try again; check the card or balance in your PayPal account to keep your membership.')
+              : sub?.trialEndsAt && running ? <>Your free trial runs until <strong>{date(sub.trialEndsAt)}</strong>. The first payment of {billing.price} is taken then; unsubscribe before that and you pay nothing.</>
+              : sub?.trialEndsAt ? <>Your free trial runs until <strong>{date(sub.trialEndsAt)}</strong>. It's cancelled, so you won't be charged.</>
               : !running && sub?.endsAt ? <>You are a member until <strong>{date(sub.endsAt)}</strong>. It won't renew.</>
               : sub?.renewsAt ? <>You are a member. Next payment on <strong>{date(sub.renewsAt)}</strong>.</>
               : 'You are a member. Thank you!'}
@@ -182,7 +184,7 @@ function Membership({ user }: { user: User }) {
                 {running && manage
                   ? "Cancel or change your card on Gumroad; it may email you a link first to confirm it's you. "
                   : running ? 'To cancel or change your card, open your latest Gumroad receipt email and choose Manage membership. ' : ''}
-                You keep member features until the end of the month you paid for.
+                {sub?.trialEndsAt ? 'You keep member features until the trial ends.' : 'You keep member features until the end of the month you paid for.'}
               </p>
               <button className="btn small-btn" disabled={busy} onClick={check}>{busy ? 'Checking…' : 'Check my membership'}</button>
             </>
@@ -202,19 +204,20 @@ function Membership({ user }: { user: User }) {
         </>
       ) : (
         <>
-          <p className="lead" style={{ marginTop: 0 }}>{billing.price}. Cancel any time.</p>
+          <p className="lead" style={{ marginTop: 0 }}>{trial ? <>Free for {trial} days, then {billing.price}. Cancel any time.</> : <>{billing.price}. Cancel any time.</>}</p>
           <ul className="members-perks">{MEMBER_PERKS.map((p) => <li key={p}>{p}</li>)}</ul>
           {(sub?.status === 'canceled' || sub?.status === 'ended' || sub?.status === 'expired') && sub.endsAt && <p className="muted small">Your last membership ended {date(sub.endsAt)}.</p>}
           {sub?.status === 'refunded' && <p className="muted small">Your last membership was refunded.</p>}
           {sub?.status === 'suspended' && <p className="muted small">Your last membership stopped after payments failed.</p>}
           {gumroad ? (
             checkout ? (
-              <a className="btn btn-primary" href={checkout} target="_blank" rel="noopener noreferrer" onClick={() => { setWaiting(true); setMsg(null); }}>Become a member</a>
+              <a className="btn btn-primary" href={checkout} target="_blank" rel="noopener noreferrer" onClick={() => { setWaiting(true); setMsg(null); }}>{trial ? `Start the ${trial}-day free trial` : 'Become a member'}</a>
             ) : <button className="btn btn-primary" disabled>Become a member</button>
           ) : (
             <button className="btn btn-primary" disabled={busy} onClick={subscribe}>{busy ? 'One moment…' : 'Become a member'}</button>
           )}
-          {waiting && <p className="account-msg ok">Finish paying in the Gumroad tab. Your membership turns on here as soon as the payment goes through.</p>}
+          {trial && <p className="muted small">The checkout asks for a card but takes nothing today. One trial per person; if you've had one, you pay from the first day.</p>}
+          {waiting && <p className="account-msg ok">{trial ? 'Finish the checkout in the Gumroad tab. Your trial starts here within seconds.' : 'Finish paying in the Gumroad tab. Your membership turns on here as soon as the payment goes through.'}</p>}
         </>
       )}
       <p role="status" className={`account-msg ${msg ? (msg.ok ? 'ok' : 'bad') : ''}`}>{msg?.text}</p>
