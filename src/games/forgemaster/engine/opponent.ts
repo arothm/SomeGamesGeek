@@ -3,7 +3,8 @@ import { attackInterval, itemById, rules, skillAt, skillById } from '../data';
 import type { SkillPiece, Stats } from './build';
 import { simulate } from './sim';
 
-/** The % lines that matter in a fight. Health %, Melee and Ranged Damage % are already in the profile's totals. */
+/** The % lines that matter in a fight. Health %, Melee and Ranged Damage % are already in the profile's totals, but a buff
+    skill's own Damage and Health still get them: `buff` lines are only asked for when the opponent has one. */
 export const OPP_STATS = [
   { id: 'attackSpeed', name: 'Attack Speed' },
   { id: 'doubleChance', name: 'Double Chance' },
@@ -14,7 +15,10 @@ export const OPP_STATS = [
   { id: 'regen', name: 'Health Regen' },
   { id: 'skillDamage', name: 'Skill Damage' },
   { id: 'skillCooldown', name: 'Skill Cooldown' },
+  { id: 'skillTech', name: 'Skill research' },
   { id: 'damage', name: 'Damage' },
+  { id: 'health', name: 'Health', buff: true },
+  { id: 'weapon', name: 'Melee or Ranged Damage', buff: true },
   { id: 'fifthHit', name: 'Every 5th attack' },
 ] as const;
 export type OppStat = (typeof OPP_STATS)[number]['id'];
@@ -31,6 +35,8 @@ export interface Opponent {
 }
 export const emptyOpponent = (): Opponent => ({ damage: null, health: null, weapon: null, skills: [null, null, null], skillAsc: 0, pct: {} });
 
+export const hasBuff = (o: Opponent) => o.skills.some((k) => k && skillById.get(k.skill)?.kind === 'buff');
+
 /** An opponent from storage, with anything unknown dropped. */
 export function normalizeOpponent(o: Partial<Opponent> | null | undefined): Opponent {
   const e = emptyOpponent();
@@ -46,11 +52,11 @@ export function normalizeOpponent(o: Partial<Opponent> | null | undefined): Oppo
 }
 
 /** Your own stats as an opponent: a quick start when they are close to yours. */
-export const fromStats = (s: Stats, skillAsc: number): Opponent => normalizeOpponent({
+export const fromStats = (s: Stats, skillAsc: number, skillTech = 0): Opponent => normalizeOpponent({
   damage: s.totalDamage, health: s.health, weapon: s.weapon?.id ?? null, skills: s.skills.map((k) => ({ skill: k.skill.id, level: k.level })), skillAsc,
   pct: {
     attackSpeed: s.attackSpeed, doubleChance: s.doubleChance, lifesteal: s.lifesteal, critChance: s.critChance, critDamage: s.critDamage - rules.baseCritDamage,
-    blockChance: s.blockChance, regen: s.regen, skillDamage: s.skillDamagePct, skillCooldown: s.skillCooldown, damage: s.damagePct, fifthHit: s.fifthHit,
+    blockChance: s.blockChance, regen: s.regen, skillDamage: s.skillDamagePct, skillCooldown: s.skillCooldown, skillTech, damage: s.damagePct, health: s.healthPct, weapon: s.weaponPct, fifthHit: s.fifthHit,
   },
 });
 
@@ -59,15 +65,17 @@ export function opponentStats(o: Opponent): Stats | null {
   if (!o.damage || !o.health) return null;
   const p = (k: OppStat) => Math.max(0, o.pct[k] ?? 0);
   const weapon = (o.weapon && itemById.get(o.weapon)) || null;
+  // Their total Damage includes this, so it is taken out here and put back on every weapon hit.
+  const weaponPct = p('weapon');
   return {
-    damage: o.damage, totalDamage: o.damage, health: o.health, power: 0, weapon, melee: weapon ? weapon.kind !== 'ranged' : true,
+    damage: o.damage / (1 + weaponPct), totalDamage: o.damage, health: o.health, power: 0, weapon, melee: weapon ? weapon.kind !== 'ranged' : true,
     attackSpeed: p('attackSpeed'), interval: attackInterval(p('attackSpeed')),
     critChance: Math.min(1, p('critChance')), critDamage: rules.baseCritDamage + p('critDamage'),
     doubleChance: Math.min(1, p('doubleChance')), blockChance: Math.min(1, p('blockChance')), lifesteal: p('lifesteal'), regen: p('regen'),
-    weaponPct: 0, // already in their total Damage
+    weaponPct,
     skillDamagePct: p('skillDamage'), skillCooldown: Math.min(0.9, p('skillCooldown')), fifthHit: p('fifthHit'),
-    damagePct: p('damage'), healthPct: 0, skinBonus: { damage: 0, health: 0, set: null },
-    skills: o.skills.flatMap((k) => { const skill = k && skillById.get(k.skill); if (!skill) return []; const l = skillAt(skill, k!.level, o.skillAsc); return [{ skill, level: k!.level, damage: l.damage, health: l.health }]; }),
+    damagePct: p('damage'), healthPct: p('health'), skinBonus: { damage: 0, health: 0, set: null },
+    skills: o.skills.flatMap((k) => { const skill = k && skillById.get(k.skill); if (!skill) return []; const l = skillAt(skill, k!.level, o.skillAsc); return [{ skill, level: k!.level, damage: l.damage * (1 + p('skillTech')), health: l.health * (1 + p('skillTech')) }]; }),
     // Pets and a mount only raise the Arena's Health multiplier, which both sides share, so a full set is assumed.
     pets: 3, hasMount: true, parts: [], calibrated: null,
   };

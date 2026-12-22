@@ -9,7 +9,7 @@ import { exampleBuild, NumText } from './buildParts';
 import { useMyBuild } from './buildStore';
 import { itemById, pct, rules, skillById } from './data';
 import { avgHit, computeStats, type SkillPiece, type Stats } from './engine/build';
-import { emptyOpponent, fromStats, gapToEven, normalizeOpponent, opponentStats, OPP_STATS, type Opponent } from './engine/opponent';
+import { emptyOpponent, fromStats, gapToEven, hasBuff, normalizeOpponent, opponentStats, OPP_STATS, type Opponent } from './engine/opponent';
 import { simulate, type SimSummary } from './engine/sim';
 import { ageColor, AscStars, FmPage, fmt, GameIcon, Heart, Help, Out, Page, Popup, rarityColor, Seg, Sword, Tabs, Tile, useMedia, Vals, Win } from './ui';
 
@@ -57,7 +57,8 @@ function OpponentForm({ opp, set, mine }: { opp: Opponent; set: (f: (o: Opponent
   const two = useMedia('(min-width: 700px)');
   const weapon = opp.weapon ? itemById.get(opp.weapon) : undefined;
   const skill = typeof edit === 'number' ? opp.skills[edit] : null;
-  const { asc } = useMyBuild().build;
+  const buff = hasBuff(opp);
+  const { asc, tech } = useMyBuild().build;
   const fill = (o: Opponent) => { set((x) => Object.assign(x, o)); setRev((r) => r + 1); };
   const any = !!(opp.damage || opp.health || opp.weapon || opp.skills.some(Boolean) || Object.keys(opp.pct).length);
   return (
@@ -68,7 +69,7 @@ function OpponentForm({ opp, set, mine }: { opp: Opponent; set: (f: (o: Opponent
           <label className="fld"><span><Sword size={15} /> Total Damage</span><NumText label="Opponent's total Damage" placeholder="e.g. 12.2m" value={opp.damage} onChange={(v) => set((o) => { o.damage = v; })} /></label>
           <label className="fld"><span><Heart size={15} /> Total Health</span><NumText label="Opponent's total Health" placeholder="e.g. 88.2m" value={opp.health} onChange={(v) => set((o) => { o.health = v; })} /></label>
           <p className="opp-fill">
-            {mine && <button type="button" className="btn b-white sm" onClick={() => { if (!any || confirm('Replace this opponent with your own stats?')) fill(fromStats(mine, asc.skills)); }}><span>Start from my stats</span></button>}
+            {mine && <button type="button" className="btn b-white sm" onClick={() => { if (!any || confirm('Replace this opponent with your own stats?')) fill(fromStats(mine, asc.skills, tech?.skillDamage)); }}><span>Start from my stats</span></button>}
             {any && <button type="button" className="btn b-white sm" onClick={() => fill(emptyOpponent())}><span>Clear</span></button>}
           </p>
         </section>
@@ -87,13 +88,13 @@ function OpponentForm({ opp, set, mine }: { opp: Opponent; set: (f: (o: Opponent
         </section>
         <h4>Their % stats</h4>
         <p className="small muted keep">The grey lines on their items, pets and mount. Same stat on several? Type them with a plus: 28.8+35.1</p>
-        {OPP_STATS.map((t) => (
+        {OPP_STATS.filter((t) => !('buff' in t) || buff).map((t) => (
           <div key={t.id} className="tech-row two keep">
-            <span>{t.name}{t.id === 'damage' && <small className="muted"> (for their skills)</small>}{t.id === 'fifthHit' && <small className="muted"> (fairy Lora)</small>}</span>
+            <span>{t.name}{t.id === 'damage' && <small className="muted"> (for their skills)</small>}{t.id === 'skillTech' && <small className="muted"> (tech tree, if you know it)</small>}{'buff' in t && <small className="muted"> (for their buff skill)</small>}{t.id === 'fifthHit' && <small className="muted"> (fairy Lora)</small>}</span>
             <SumPct label={t.name} value={opp.pct[t.id]} onChange={(v) => set((o) => { if (v) o.pct[t.id] = v; else delete o.pct[t.id]; })} />
           </div>
         ))}
-        <p className="small muted keep">Skip Health, Melee Damage and Ranged Damage: they are already in the totals.</p>
+        <p className="small muted keep">{buff ? 'Their totals already include Health, Melee and Ranged Damage, so those only make their buff stronger.' : 'Skip Health, Melee Damage and Ranged Damage: they are already in the totals.'}</p>
       </PagedFlow>
       {edit === 'weapon' && (
         <Popup title="Their weapon" onClose={() => setEdit(null)} wide h={560} foot={weapon && <button type="button" className="btn b-red" onClick={() => { set((o) => { o.weapon = null; }); setEdit(null); }}><span>Remove</span></button>}>
@@ -272,7 +273,7 @@ function PvpView() {
     <Help title="PvP" h={480}>
       <p>Open your opponent's profile in the game. Copy their total Damage and total Health, then tap each item, pet and the mount for the grey % lines. The more you fill in, the better the answer. Attack Speed, Double Chance and Lifesteal matter most.</p>
       <p>Your build then fights them {FIGHTS} times with the Arena rules: {rules.arenaSeconds} s, then the higher Health % wins; crits, double hits, blocks, lifesteal and regen; skills from 4 s on.</p>
-      <p>It is an estimate. It leaves out walking, assumes they have three pets and a mount, and can't see their Skill Damage research. The verdict goes by the margin: under 5% is too close to call, however many of the fights you win.</p>
+      <p>It is an estimate. It leaves out walking, and assumes they have three pets and a mount. The verdict goes by the margin: under 5% is too close to call, however many of the fights you win.</p>
     </Help>
   );
   return wide ? (
