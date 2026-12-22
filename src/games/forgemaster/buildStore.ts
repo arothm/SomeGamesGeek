@@ -1,4 +1,4 @@
-// My Build: one Forge Master build per browser, shared by My Build and Build Compare, and synced to the account of a
+// My Build: one Forge Master build per browser, shared by My Build and PvP, and synced to the account of a
 // signed-in member. The newer side wins when the two differ, so editing on a phone then a PC just works.
 import { useEffect, useSyncExternalStore } from 'react';
 import { api } from '../../account/api';

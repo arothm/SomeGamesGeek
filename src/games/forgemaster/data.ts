@@ -128,14 +128,19 @@ export function attackInterval(attackSpeed: number) {
   return Math.max(0.4, Math.round(ticks) / 10);
 }
 
+/** The first `digits` digits of v (1 to 999), without rounding up. */
+const cut = (v: number, digits: number) => {
+  const f = 10 ** Math.max(0, digits - (v >= 100 ? 3 : v >= 10 ? 2 : 1));
+  return Math.floor(v * f + 1e-6) / f;
+};
 const SUFFIX = ['', 'k', 'm', 'b', 't', 'q', 'Q', 's', 'S'];
-/** 1234567 → "1.23m", the way the game writes big numbers. */
+/** 1239567 → "1.23m", the way the game writes big numbers: extra digits are cut off, not rounded. */
 export function fmt(n: number, digits = 3): string {
   if (!Number.isFinite(n)) return '—';
   const neg = n < 0;
   let v = Math.abs(n), i = 0;
   while (v >= 1000 && i < SUFFIX.length - 1) { v /= 1000; i++; }
-  const s = i === 0 ? (Number.isInteger(v) ? String(v) : v.toFixed(v < 10 ? 2 : 1).replace(/\.?0+$/, '')) : Number(v.toPrecision(digits)).toString();
+  const s = i === 0 ? (Number.isInteger(v) ? String(v) : v.toFixed(v < 10 ? 2 : 1).replace(/\.?0+$/, '')) : String(cut(v, digits));
   return `${neg ? '−' : ''}${s}${SUFFIX[i]}`;
 }
 export const pct = (v: number, digits = 1) => `${(v * 100).toFixed(digits).replace(/\.0+$/, '')}%`;

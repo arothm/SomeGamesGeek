@@ -1229,3 +1229,23 @@ html.lock { overflow: hidden; }
 
   .fm .scene .lay { transform: none; }
 }
+
+/* ---------- PvP: the opponent's profile as a form, and the two sides ---------- */
+.fm .opp h4 { margin-top: 0; }
+.fm .opp .fld > span { display: inline-flex; align-items: center; gap: 6px; }
+.fm .opp-fill { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.fm .opp-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
+.fm .opp-tiles .tile { min-width: 0; }
+.fm .opp-tiles .tile-name { max-width: 100%; font-size: .68rem; line-height: 1.15; overflow-wrap: anywhere; }
+.fm .sum-in input { width: 104px; }
+.fm .sum-in small { white-space: nowrap; font-size: .72rem; }
+.fm .sum-in.bad input { border-color: var(--red); background: #fff0ee; }
+.fm .pvp .bstrip-stats { display: inline-flex; align-items: center; gap: 6px 8px; font-weight: 800; }
+.fm .pvp-gap { text-align: center; } .fm .pvp-res .side .vals { justify-content: center; flex-wrap: wrap; gap: 0 8px; }
+.fm .sides-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); gap: 8px; align-items: center; min-height: 36px; padding: 4px; border-bottom: 2px solid var(--paper-2); text-align: center; font-size: .9rem; }
+.fm .sides-row span { color: var(--ink-2); font-weight: 600; font-size: .84rem; line-height: 1.2; }
+.fm .sides-row b { font-weight: 900; } .fm .sides-row b.good { color: var(--green-d, #2f8f2a); } .fm .sides-row b.bad { color: var(--red); }
+@container res (max-height: 470px) { .fm .pvp-res .res-note { display: none; } }
+@media (max-width: 380px) { .fm .sum-in input { width: 84px; } }
+/* In PvP you are green on every screen. */
+.fm .pvp .rp-bars .hp.a i { background: var(--green); } .fm .pvp .rp-bars .hp.b i { background: var(--red); }

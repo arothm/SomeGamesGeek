@@ -93,7 +93,7 @@ const ART: Record<string, TileArt> = {
         ))}
       </span>
     ),
-    blurb: 'Every item, pet, mount and skill, My Build, and a 1v1 Build Compare.',
+    blurb: 'Every item, pet, mount and skill, My Build, and a PvP fight simulator.',
   },
 };
 

@@ -110,7 +110,7 @@ export const GAMES: GameShell[] = [
       { to: '/forgemaster/mounts', label: 'Mounts', icon: '/img/forgemaster/mounts/brown-horse.webp', more: true },
       { to: '/forgemaster/skills', label: 'Skills', icon: '/img/forgemaster/skills/meteorite.webp', more: true },
       { to: '/forgemaster/build', label: 'My Build', short: 'Build', icon: '/img/forgemaster/items/knight-helmet.webp' },
-      { to: '/forgemaster/compare', label: 'Build Compare', short: 'Compare', icon: '/img/forgemaster/ui/power.webp', cta: true },
+      { to: '/forgemaster/pvp', label: 'PvP', icon: '/img/forgemaster/ui/arena-7.webp', cta: true },
     ],
     credit: <>Forge Master is © Lessmore. Not endorsed by Lessmore.</>,
   },

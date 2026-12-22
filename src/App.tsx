@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
 import NotFound from './pages/NotFound';
 import Landing from './pages/Landing';
@@ -50,7 +50,7 @@ const FmPets = lazy(() => forgemaster().then((m) => ({ default: m.Pets })));
 const FmMounts = lazy(() => forgemaster().then((m) => ({ default: m.Mounts })));
 const FmSkills = lazy(() => forgemaster().then((m) => ({ default: m.Skills })));
 const FmNotFound = lazy(() => forgemaster().then((m) => ({ default: m.NotFound })));
-const FmCompare = lazy(() => fmBuild().then((m) => ({ default: m.ComparePage })));
+const FmPvp = lazy(() => import('./games/forgemaster/pvp').then((m) => ({ default: m.PvpPage })));
 const FmMyBuild = lazy(() => fmBuild().then((m) => ({ default: m.MyBuildPage })));
 const AccountPage = lazy(() => import('./pages/AccountPage'));
 const PricingPage = lazy(() => import('./pages/legal/LegalPages').then((m) => ({ default: m.PricingPage })));
@@ -105,7 +105,9 @@ export default function App() {
           <Route path="/forgemaster/mounts" element={<FmMounts />} />
           <Route path="/forgemaster/skills" element={<FmSkills />} />
           <Route path="/forgemaster/build" element={<FmMyBuild />} />
-          <Route path="/forgemaster/compare" element={<FmCompare />} />
+          <Route path="/forgemaster/pvp" element={<FmPvp />} />
+          {/* Build Compare became a tab of My Build. */}
+          <Route path="/forgemaster/compare" element={<Navigate to="/forgemaster/build?tab=try" replace />} />
           <Route path="/forgemaster/*" element={<FmNotFound />} />
           <Route path="/account" element={<AccountPage />} />
           <Route path="/pricing" element={<PricingPage />} />

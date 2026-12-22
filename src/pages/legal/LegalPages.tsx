@@ -40,7 +40,7 @@ export function PricingPage() {
           <ul>
             <li>All game guides: civilizations, units, champions, items, runes, pets, mounts and skills</li>
             <li>Matchup and counter advisors</li>
-            <li>Forge Master Build Compare, with your build kept in this browser</li>
+            <li>Forge Master PvP: see if you would beat an opponent, with your build kept in this browser</li>
             <li>A free account: one username and PIN for every game</li>
           </ul>
         </div>
@@ -174,7 +174,7 @@ export function PrivacyPage() {
       <h2>Cookies and storage on your device</h2>
       <ul>
         <li>One cookie, <code>sgg_session</code>, keeps you signed in for up to 30 days. It is strictly necessary, so there is no consent banner.</li>
-        <li>Your browser's local storage keeps the last game you opened and your Forge Master build and test piece, so they're there next time. They stay on your device until you clear them.</li>
+        <li>Your browser's local storage keeps the last game you opened and your Forge Master build, test piece and PvP opponent, so they're there next time. They stay on your device until you clear them.</li>
         <li>The site loads no payment scripts: becoming a member opens Gumroad's own checkout page in a new tab, which has its own cookies.</li>
         <li>No analytics, advertising or tracking cookies.</li>
       </ul>

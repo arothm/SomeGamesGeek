@@ -50,6 +50,8 @@ interface Fighter {
   buffs: { until: number; d: number; h: number }[];
   nextSwing: number;
   pendingHits: number[];
+  /** Attacks landed so far, for bonuses on every 5th one. */
+  attacks: number;
   skillNext: number[];
   summons: { until: number; next: number; dmg: number }[];
   dealt: { weapon: number; skills: number };
@@ -58,7 +60,7 @@ interface Fighter {
 function fighter(s: Stats, mult: number): Fighter {
   return {
     s, hp: s.health * mult, maxHp: s.health * mult, buffD: 0, buffs: [],
-    nextSwing: 0, pendingHits: [],
+    nextSwing: 0, pendingHits: [], attacks: 0,
     skillNext: s.skills.map((k) => ticks(k.skill.firstCast)),
     summons: [], dealt: { weapon: 0, skills: 0 },
   };
@@ -93,10 +95,11 @@ export function fight(a: Stats, b: Stats, seed = 1, seconds = rules.arenaSeconds
       }
       for (const at of me.pendingHits.filter((x) => x === k)) {
         const hits = rnd() < s.doubleChance ? 2 : 1;
+        const fifth = ++me.attacks % 5 === 0 ? 1 + s.fifthHit : 1;
         for (let h = 0; h < hits; h++) {
           if (rnd() < foe.s.blockChance) { if (trace) events.push({ to: (1 - i) as 0 | 1, amount: 0, kind: 'block' }); continue; }
           const crit = rnd() < s.critChance ? 1 + s.critDamage : 1;
-          const d = heroDamage * (1 + s.weaponPct) * crit;
+          const d = heroDamage * (1 + s.weaponPct) * crit * fifth;
           dmgTo[1 - i] += d;
           if (trace) events.push({ to: (1 - i) as 0 | 1, amount: d, kind: crit > 1 ? 'crit' : 'hit' });
           me.dealt.weapon += d;

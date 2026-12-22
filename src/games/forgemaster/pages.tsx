@@ -13,12 +13,12 @@ import {
 } from './ui';
 
 const CAND_KEY = 'fm:candidate';
-/** Put a piece in Build Compare's "new piece" slot and go there. */
+/** Put a piece in My Build's "Try a new piece" tab and go there. */
 function useTryIt() {
   const nav = useNavigate();
   return (cand: unknown) => {
     try { localStorage.setItem(CAND_KEY, JSON.stringify(cand)); } catch { /* private mode */ }
-    nav('/forgemaster/compare');
+    nav('/forgemaster/build?tab=try');
   };
 }
 const byRarityDesc = <T extends { rarity: Rarity; name: string }>(xs: T[]) => [...xs].sort((a, b) => rarityIndex(b.rarity) - rarityIndex(a.rarity) || a.name.localeCompare(b.name));
@@ -45,8 +45,8 @@ function HubView() {
             <p className="eyebrow">Version {data.version} · updated {new Date(data.scraped).toLocaleDateString()}</p>
             <h1 className="title"><Out>Forge</Out><Out className="t2">Master</Out></h1>
             <p className="lead">
-              Every item, pet, mount and skill with its stats at any level, the rules behind the fights, and Build Compare:
-              add a piece you just forged and see who wins a simulated Arena fight.
+              Every item, pet, mount and skill with its stats at any level, the rules behind the fights, and PvP:
+              type in an opponent and see if your build would beat them.
             </p>
             <div className="counts">
               {([
@@ -61,7 +61,7 @@ function HubView() {
               ))}
             </div>
             <div className="actions">
-              <Link className="btn b-green big" to="/forgemaster/compare"><GameIcon kind="ui" id="power" size={26} /><span>Build Compare</span></Link>
+              <Link className="btn b-green big" to="/forgemaster/pvp"><GameIcon kind="ui" id="arena-7" size={26} /><span>PvP</span></Link>
               <Link className="btn b-blue big" to="/forgemaster/build"><GameIcon kind="ui" id="forge" size={26} /><span>My Build</span></Link>
             </div>
             <div className="sides">
@@ -340,7 +340,7 @@ function ItemPop({ it, level, asc, onClose, onPick }: { it: Item; level: number;
   const row = (lv: number) => { const v = itemStats(it, lv, asc); return <Vals damage={v.damage} health={v.health} />; };
   return (
     <Popup title={it.name} onClose={onClose} tone="blue" h={next.length > 5 ? 650 : 570}
-      foot={<button type="button" className="btn b-green" onClick={() => tryIt({ kind: 'gear', piece: { item: it.id, level, subs: [] } })}><GameIcon kind="ui" id="power" size={22} /><span>Try it in Build Compare</span></button>}>
+      foot={<button type="button" className="btn b-green" onClick={() => tryIt({ kind: 'gear', piece: { item: it.id, level, subs: [] } })}><GameIcon kind="ui" id="power" size={22} /><span>Try it on my build</span></button>}>
       <PagedFlow label={it.name} id={`item:${it.id}`} col={300}>
         <div className="pop-hero keep" style={{ '--tc': ageColor(it.age) } as CSSProperties}>
           <i className="rays" aria-hidden="true" />
@@ -455,7 +455,7 @@ function CompanionPop({ name, r, kind, id, onClose, max, level, asc, stats, subs
   const s = stats(level);
   return (
     <Popup title={name} onClose={onClose} tone="purple" h={450}
-      foot={<button type="button" className="btn b-green" onClick={() => tryIt(cand)}><GameIcon kind="ui" id="power" size={22} /><span>Try it in Build Compare</span></button>}>
+      foot={<button type="button" className="btn b-green" onClick={() => tryIt(cand)}><GameIcon kind="ui" id="power" size={22} /><span>Try it on my build</span></button>}>
       <PagedFlow label={name} id={`${kind}:${id}`} col={300}>
         <div className="pop-hero keep" style={{ '--tc': rarityColor(r) } as CSSProperties}>
           <i className="rays" aria-hidden="true" />
@@ -586,7 +586,7 @@ function SkillPop({ s, level, asc, onClose }: { s: Skill; level: number; asc: nu
   const cur = Math.min(vals.length, level) - 1;
   return (
     <Popup title={s.name} onClose={onClose} tone="purple" h={600}
-      foot={<button type="button" className="btn b-green" onClick={() => tryIt({ kind: 'skill', slot: 0, piece: { skill: s.id, level } })}><GameIcon kind="ui" id="power" size={22} /><span>Try it in Build Compare</span></button>}>
+      foot={<button type="button" className="btn b-green" onClick={() => tryIt({ kind: 'skill', slot: 0, piece: { skill: s.id, level } })}><GameIcon kind="ui" id="power" size={22} /><span>Try it on my build</span></button>}>
       <PagedFlow label={s.name} id={`skill:${s.id}`} col={300}>
         <div className="pop-hero keep" style={{ '--tc': rarityColor(s.rarity) } as CSSProperties}>
           <i className="rays" aria-hidden="true" />

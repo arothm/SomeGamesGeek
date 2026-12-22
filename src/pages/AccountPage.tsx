@@ -7,7 +7,8 @@ import { GAMES } from '../games/registry';
 
 /** What a membership adds, shown on the account page. Keep it to features that exist. */
 export const MEMBER_PERKS = [
-  'Forge Master: My Build, your whole build saved to your account and used by Build Compare on any device.',
+  'Forge Master: My Build, your whole build saved to your account and ready for PvP on any device.',
+  'Forge Master: Try a new piece, to see what something you just got changes and whether it wins, before you equip it.',
 ];
 
 const date = (v: string | number | null | undefined) => (v ? new Date(v).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '');

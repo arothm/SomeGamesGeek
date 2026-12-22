@@ -27,7 +27,7 @@ export interface Build {
   /** Ascension per pillar, 0–3. */
   asc: { forge: number; pets: number; mounts: number; skills: number };
   /** Bonuses we can not see (other owned skills' passives, events…). */
-  extra: { damagePct: number; healthPct: number; attackSpeed: number; critChance: number; critDamage: number };
+  extra: { damagePct: number; healthPct: number; attackSpeed: number; critChance: number; critDamage: number; /** The fairy's bonus Damage on every 5th attack (builds saved before it have none). */ fifthHit?: number };
   /** The Damage and Health on the player's stats screen, to account for everything else. Optional. */
   screen: { damage: number | null; health: number | null };
 }
@@ -40,8 +40,10 @@ export const emptyBuild = (): Build => ({
 });
 
 export interface Stats {
-  /** Hero Damage and Health (what the stats screen shows). */
+  /** Hero Damage before the weapon's Melee or Ranged Damage %, which only weapon hits get. Fights use this one. */
   damage: number;
+  /** Total Damage as the stats screen shows it: with the Melee or Ranged Damage % of the weapon worn. */
+  totalDamage: number;
   health: number;
   power: number;
   weapon: Item | null;
@@ -58,7 +60,9 @@ export interface Stats {
   weaponPct: number;
   skillDamagePct: number;
   skillCooldown: number;
-  /** Damage % from substats and extras: also boosts active skills. */
+  /** Extra Damage on every 5th attack (a fairy's bonus). */
+  fifthHit: number;
+  /** Damage % from substats, extras and skins together: also boosts active skills. */
   damagePct: number;
   healthPct: number;
   /** Damage % and Health % from skins, and the full set worn (if any). */
@@ -121,10 +125,11 @@ export function computeStats(b: Build, other?: { damage: number; health: number 
     const k = subKey[s.stat];
     if (k && substatById.has(s.stat)) t[k] += s.value || 0;
   }
-  // Skins and set bonuses are plain Damage % / Health %: they add with the Damage and Health substats.
+  // Skins and set bonuses multiply on top of the Damage and Health substats (checked against a real profile's
+  // stats screen: adding them gives too little Health for its Power).
   const skin = skinBonus(b);
-  t.damagePct += skin.damage;
-  t.healthPct += skin.health;
+  t.damagePct = (1 + t.damagePct) * (1 + skin.damage) - 1;
+  t.healthPct = (1 + t.healthPct) * (1 + skin.health) - 1;
 
   const calibrating = !!(other || b.screen.damage || b.screen.health);
   const tech = (k: TechId) => 1 + Math.max(0, b.tech?.[k] ?? 0);
@@ -168,6 +173,8 @@ export function computeStats(b: Build, other?: { damage: number; health: number 
     parts.push({ label: `${skill.name} (passive, not equipped)`, damage: l.passiveDamage * tech('passiveDamage'), health: l.passiveHealth * tech('passiveHealth') });
   }
 
+  const melee = weapon ? weapon.kind !== 'ranged' : true;
+  const weaponPct = melee ? t.meleePct : t.rangedPct;
   let flatD = parts.reduce((a, p) => a + p.damage, 0);
   let flatH = parts.reduce((a, p) => a + p.health, 0);
   let damage = flatD * (1 + t.damagePct);
@@ -175,7 +182,7 @@ export function computeStats(b: Build, other?: { damage: number; health: number 
   // Calibrate to the stats screen: whatever is missing is added as flat Damage/Health from "other sources".
   let calibrated: Stats['calibrated'] = null;
   if (other || b.screen.damage || b.screen.health) {
-    const addD = other ? other.damage : b.screen.damage ? Math.max(0, b.screen.damage / (1 + t.damagePct) - flatD) : 0;
+    const addD = other ? other.damage : b.screen.damage ? Math.max(0, b.screen.damage / ((1 + t.damagePct) * (1 + weaponPct)) - flatD) : 0;
     const addH = other ? other.health : b.screen.health ? Math.max(0, b.screen.health / (1 + t.healthPct) - flatH) : 0;
     if (addD || addH) parts.push({ label: 'Other sources', damage: addD, health: addH });
     flatD += addD; flatH += addH;
@@ -184,24 +191,24 @@ export function computeStats(b: Build, other?: { damage: number; health: number 
     calibrated = { damage: addD, health: addH };
   }
 
-  const melee = weapon ? weapon.kind !== 'ranged' : true;
   return {
-    damage, health,
-    power: rules.powerDamage * damage + rules.powerHealth * health,
+    damage, totalDamage: damage * (1 + weaponPct), health,
+    // Power leaves out every substat; skins count.
+    power: rules.powerDamage * flatD * (1 + skin.damage) + rules.powerHealth * flatH * (1 + skin.health),
     weapon, melee,
     attackSpeed: t.attackSpeed, interval: attackInterval(t.attackSpeed),
     critChance: Math.min(1, t.critChance), critDamage: t.critDamage,
     doubleChance: Math.min(1, t.doubleChance), blockChance: Math.min(1, t.blockChance),
     lifesteal: t.lifesteal, regen: t.regen,
-    weaponPct: melee ? t.meleePct : t.rangedPct,
-    skillDamagePct: t.skillDamagePct, skillCooldown: Math.min(0.9, t.skillCooldown),
+    weaponPct,
+    skillDamagePct: t.skillDamagePct, skillCooldown: Math.min(0.9, t.skillCooldown), fifthHit: Math.max(0, b.extra.fifthHit ?? 0),
     damagePct: t.damagePct, healthPct: t.healthPct, skinBonus: skin,
     skills: sk, pets, hasMount: !!mount, parts, calibrated,
   };
 }
 
-/** Average weapon hit, counting crits and double hits. */
-export const avgHit = (s: Stats) => s.damage * (1 + s.weaponPct) * (1 + s.critChance * s.critDamage) * (1 + s.doubleChance);
+/** Average weapon hit, counting crits, double hits and every 5th attack. */
+export const avgHit = (s: Stats) => s.totalDamage * (1 + s.fifthHit / 5) * (1 + s.critChance * s.critDamage) * (1 + s.doubleChance);
 
 /** A copy of a build with one piece swapped in. */
 export type Candidate =

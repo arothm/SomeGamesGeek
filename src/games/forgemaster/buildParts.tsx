@@ -1,4 +1,4 @@
-// Build helpers shared by My Build, Build Compare and the build store.
+// Build helpers shared by My Build, PvP and the build store.
 import { useEffect, useState } from 'react';
 import { fmt, itemsBySlot, mountById, mounts, petById, pets, skillById, skills, skinById, skinSetById, skinSets, slots, type Slot } from './data';
 import { emptyBuild, type Build, type SkinPiece, type SubRoll } from './engine/build';

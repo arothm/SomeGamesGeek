@@ -1,13 +1,14 @@
-/* Forge Master: My Build (the game's equipment screen) and Build Compare (an Arena result with a fight replay).
+/* Forge Master: My Build (the game's equipment screen), with Try a new piece as one of its tabs (an Arena result with a fight
+   replay). PvP (pvp.tsx) borrows its screens and replay from here.
    Both run on the site's real build engine, store and simulator. */
 import { useDeferredValue, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Choice, PagedFlow, PagedGrid } from '../../components/paged';
 import {
   ages, gearSubs, itemById, items, itemStats, MAX_MOUNT_LEVEL, MAX_PET_LEVEL, MAX_SKILL_LEVEL, mountById, mounts, mountStats, pct, petById,
   pets, petStats, petSubs, rarities, rarityIndex, RARITY_NAMES, rules, skillAt, skillById, skills, skinById, skins, SKIN_SLOTS,
   skinSets, skinValue, SLOT_NAMES, slots, substatById, substats, TECH_BONUSES,
-  type Rarity, type SkinSlot, type Slot,
+  type Rarity, type SkinSlot, type Slot, type TechId,
 } from './data';
 import {
   avgHit, computeStats, emptyBuild, withCandidate, type Build, type Candidate, type GearPiece, type MountPiece, type PetPiece,
@@ -26,7 +27,7 @@ import {
 const CAND_KEY = 'fm:candidate';
 const FIGHTS = 400;
 /** Room for two windows side by side (the build and its stats, the new piece and the result). */
-const WIDE = '(min-width: 1100px) and (min-height: 521px)';
+export const WIDE = '(min-width: 1100px) and (min-height: 521px)';
 type Pillar = keyof Build['asc'];
 type Upd = (f: (b: Build) => void) => void;
 type PieceKind = 'gear' | 'pet' | 'mount' | 'skill' | 'skin';
@@ -42,7 +43,7 @@ const KIND_ICON: Record<PieceKind, [IconKind, string]> = {
 interface Opt { kind: IconKind; id: string; name: string; color: string }
 interface Group { label: string; options: Opt[] }
 
-function groupsFor(kind: PieceKind, slot: Slot | SkinSlot | null): Group[] {
+export function groupsFor(kind: PieceKind, slot: Slot | SkinSlot | null): Group[] {
   const byR = <T extends { id: string; name: string; rarity: Rarity }>(xs: T[], k: IconKind) =>
     rarities.slice().reverse().map((r) => ({ label: RARITY_NAMES[r], options: xs.filter((x) => x.rarity === r).sort((a, b) => a.name.localeCompare(b.name)).map((x) => ({ kind: k, id: x.id, name: x.name, color: rarityColor(r) })) })).filter((g) => g.options.length);
   if (kind === 'gear') {
@@ -61,7 +62,7 @@ function groupsFor(kind: PieceKind, slot: Slot | SkinSlot | null): Group[] {
 
 let opened = 0;
 /** A searchable grid of tiles, like the game's inventory. It opens with the piece that is in the slot first. */
-function PickGrid({ groups, value, onPick }: { groups: Group[]; value: string; onPick: (id: string) => void }) {
+export function PickGrid({ groups, value, onPick }: { groups: Group[]; value: string; onPick: (id: string) => void }) {
   const [q, setQ] = useState('');
   const [group, setGroup] = useState('');
   const [uid] = useState(() => ++opened); // a fresh first page each time
@@ -143,7 +144,7 @@ function pieceTile(kind: PieceKind, id: string): { kind: IconKind; id: string; n
 }
 
 /** Choose a piece, then its level, substats (or a skin's stat, roll and level). Side by side where there is room (`two`), else one after the other. */
-function PieceEditor({ kind, slot, piece, onChange, two, more }: {
+export function PieceEditor({ kind, slot, piece, onChange, two, more }: {
   kind: PieceKind; slot: Slot | SkinSlot | null; piece: AnyPiece | null | undefined; onChange: (p: AnyPiece | null) => void; two: boolean; more?: ReactNode;
 }) {
   const groups = useMemo(() => groupsFor(kind, slot), [kind, slot]);
@@ -201,6 +202,9 @@ function PieceFields({ kind, piece, onChange }: { kind: PieceKind; piece: AnyPie
 
 /* ---------- the equipment screen ---------- */
 
+/** A piece's own Damage and Health with the build's tech tree bonuses, which is what the game shows on it. */
+const withTech = (b: Build, v: { damage: number; health: number }, d: TechId, h: TechId = d) => ({ damage: v.damage * (1 + (b.tech?.[d] ?? 0)), health: v.health * (1 + (b.tech?.[h] ?? 0)) });
+
 type EditKey = { t: 'gear'; slot: Slot } | { t: 'skin'; slot: SkinSlot } | { t: 'pet'; i: number } | { t: 'skill'; i: number } | { t: 'mount' };
 
 const SubDots = ({ n, of }: { n: number; of: number }) => (of ? <span className="dots" aria-label={`${n} of ${of} substats`}>{Array.from({ length: of }, (_, i) => <i key={i} className={i < n ? 'on' : ''} />)}</span> : null);
@@ -208,7 +212,7 @@ const SubDots = ({ n, of }: { n: number; of: number }) => (of ? <span className=
 function Equipment({ build, stats, onEdit, onExample }: { build: Build; stats: Stats; onEdit: (k: EditKey) => void; onExample: () => void }) {
   const gear = (slot: Slot) => {
     const g = build.gear[slot], it = g && itemById.get(g.item);
-    const v = it && itemStats(it, g!.level, build.asc.forge);
+    const v = it && withTech(build, itemStats(it, g!.level, build.asc.forge), slot);
     return (
       <Tile key={slot} kind="items" id={it?.id} name={it?.name} empty={!it} emptyIcon={['slots', slot]} color={it ? ageColor(it.age) : undefined}
         level={g?.level} stars={it ? build.asc.forge : 0} label={it ? it.name : SLOT_NAMES[slot]} onClick={() => onEdit({ t: 'gear', slot })}
@@ -220,7 +224,7 @@ function Equipment({ build, stats, onEdit, onExample }: { build: Build; stats: S
       <div className="eq-col">{LEFT.map(gear)}</div>
       <div className="eq-hero">
         <div className="power"><GameIcon kind="ui" id="power" size={40} /><b><Out>{fmt(stats.power)}</Out></b><small>Power</small></div>
-        <Vals damage={stats.damage} health={stats.health} big />
+        <Vals damage={stats.totalDamage} health={stats.health} big />
         <p className="eq-weapon small">{stats.weapon ? <>{stats.melee ? 'Melee' : 'Ranged'} · a hit every {`${stats.interval.toFixed(1)}\u00a0s`}</> : <span className="muted">No weapon yet</span>}</p>
         {!Object.keys(build.gear).length && <button type="button" className="btn b-yellow sm" onClick={onExample}><span>Load an example</span></button>}
         <div className="eq-skins">
@@ -247,7 +251,7 @@ function Companions({ build, upd, onEdit }: { build: Build; upd: Upd; onEdit: (k
         {head('Mount', 'mounts', 'Mount ascension')}
         <div className="comp-tiles">
           <Tile kind="mounts" id={mount?.id} name={mount?.name} empty={!mount} color={mount ? rarityColor(mount.rarity) : undefined} level={m?.level} stars={mount ? build.asc.mounts : 0}
-            label={mount?.name ?? 'Mount'} onClick={() => onEdit({ t: 'mount' })} sub={mount ? sub(mountStats(mount, m!.level, build.asc.mounts), m!.subs.length, petSubs(mount.rarity)) : undefined} />
+            label={mount?.name ?? 'Mount'} onClick={() => onEdit({ t: 'mount' })} sub={mount ? sub(withTech(build, mountStats(mount, m!.level, build.asc.mounts), 'mountDamage', 'mountHealth'), m!.subs.length, petSubs(mount.rarity)) : undefined} />
         </div>
       </div>
       <div className="comp-row">
@@ -256,7 +260,7 @@ function Companions({ build, upd, onEdit }: { build: Build; upd: Upd; onEdit: (k
           {build.pets.map((p, i) => {
             const pet = p && petById.get(p.pet);
             return <Tile key={i} kind="pets" id={pet?.id} name={pet?.name} empty={!pet} color={pet ? rarityColor(pet.rarity) : undefined} level={p?.level} stars={pet ? build.asc.pets : 0}
-              label={pet?.name ?? `Pet ${i + 1}`} onClick={() => onEdit({ t: 'pet', i })} sub={pet ? sub(petStats(pet, p!.level, build.asc.pets), p!.subs.length, petSubs(pet.rarity)) : undefined} />;
+              label={pet?.name ?? `Pet ${i + 1}`} onClick={() => onEdit({ t: 'pet', i })} sub={pet ? sub(withTech(build, petStats(pet, p!.level, build.asc.pets), 'petDamage', 'petHealth'), p!.subs.length, petSubs(pet.rarity)) : undefined} />;
           })}
         </div>
       </div>
@@ -266,7 +270,7 @@ function Companions({ build, upd, onEdit }: { build: Build; upd: Upd; onEdit: (k
           {build.skills.map((p, i) => {
             const s = p && skillById.get(p.skill), l = s && skillAt(s, p!.level, build.asc.skills);
             return <Tile key={i} kind="skills" id={s?.id} name={s?.name} empty={!s} color={s ? rarityColor(s.rarity) : undefined} level={p?.level} stars={s ? build.asc.skills : 0}
-              label={s?.name ?? `Skill ${i + 1}`} onClick={() => onEdit({ t: 'skill', i })} sub={l ? <Vals damage={l.passiveDamage} health={l.passiveHealth} /> : undefined} />;
+              label={s?.name ?? `Skill ${i + 1}`} onClick={() => onEdit({ t: 'skill', i })} sub={l ? <Vals {...withTech(build, { damage: l.passiveDamage, health: l.passiveHealth }, 'passiveDamage', 'passiveHealth')} /> : undefined} />;
           })}
         </div>
       </div>
@@ -306,7 +310,7 @@ function Extras({ build, upd }: { build: Build; upd: Upd }) {
     <PagedFlow label="Other bonuses" id="extras" col={280}>
       <section className="tech-group keep">
         <h4>Match your stats screen</h4>
-        <p className="small muted">Type the Damage and Health your stats screen shows: the difference (passives of skills you own but don't equip, other bonuses) is added as "other sources", the same for both builds in Compare.</p>
+        <p className="small muted">Type the Damage and Health your stats screen shows: the difference (passives of skills you own but don't equip, other bonuses) is added as "other sources", the same for your build and the one you try.</p>
         <label className="fld">Damage on your stats screen<NumText label="Stats screen Damage" placeholder="e.g. 1.25b" value={build.screen.damage} onChange={(v) => upd((b) => { b.screen.damage = v; })} /></label>
         <label className="fld">Health on your stats screen<NumText label="Stats screen Health" placeholder="e.g. 9.8b" value={build.screen.health} onChange={(v) => upd((b) => { b.screen.health = v; })} /></label>
       </section>
@@ -316,6 +320,8 @@ function Extras({ build, upd }: { build: Build; upd: Upd }) {
           <label key={k} className="tech-row two"><span>{l}</span><span className="pct-in"><span aria-hidden="true">+</span>
             <input type="number" step="0.1" value={+(build.extra[k] * 100).toFixed(2)} onChange={(e) => upd((b) => { b.extra[k] = (+e.target.value || 0) / 100; })} /><span aria-hidden="true">%</span></span></label>
         ))}
+        <label className="tech-row two"><span>Every 5th attack <small className="muted">(fairy Lora)</small></span><span className="pct-in"><span aria-hidden="true">+</span>
+          <input type="number" step="1" min={0} placeholder="0" value={build.extra.fifthHit ? +(build.extra.fifthHit * 100).toFixed(2) : ''} onChange={(e) => upd((b) => { b.extra.fifthHit = Math.max(0, +e.target.value || 0) / 100; })} /><span aria-hidden="true">%</span></span></label>
       </section>
     </PagedFlow>
   );
@@ -326,13 +332,15 @@ function StatRows({ s }: { s: Stats }) {
   return (
     <>
       {row(<GameIcon kind="ui" id="power" size={28} />, 'Power', fmt(s.power), 'big')}
-      {row(<Sword size={24} />, 'Damage', <span className="v-d">{fmt(s.damage)}</span>)}
+      {row(<Sword size={24} />, 'Damage', <span className="v-d">{fmt(s.totalDamage)}</span>)}
       {row(<Heart size={24} />, 'Health', <span className="v-h">{fmt(s.health)}</span>)}
       {row(<GameIcon kind="ui" id="clock" size={24} />, 'Hits every', <>{s.interval.toFixed(1)} s <small className="muted">+{pct(s.attackSpeed)} speed</small></>)}
       {row(<GameIcon kind="ui" id="up" size={22} />, 'Critical', <>{pct(s.critChance)} <small className="muted">for +{pct(s.critDamage, 0)}</small></>)}
+      {s.weaponPct > 0 && row(<Sword size={20} />, `${s.melee ? 'Melee' : 'Ranged'}`, <>+{pct(s.weaponPct)} <small className="muted">included</small></>)}
       {s.doubleChance > 0 && row(<b className="ts-x">×2</b>, 'Double hit', pct(s.doubleChance))}
       {s.blockChance > 0 && row(<b className="ts-x">⛨</b>, 'Block', pct(s.blockChance))}
       {s.lifesteal > 0 && row(<Heart size={20} />, 'Lifesteal', pct(s.lifesteal))}
+      {s.fifthHit > 0 && row(<b className="ts-x">5th</b>, 'Every 5th attack', `+${pct(s.fifthHit)}`)}
       {s.regen > 0 && row(<Heart size={20} />, 'Health Regen', `${pct(s.regen)} a second`)}
       {(s.skinBonus.damage > 0 || s.skinBonus.health > 0) && row(<GameIcon kind="ui" id="ascension" size={22} />, 'Skins', <>{s.skinBonus.damage > 0 && `+${pct(s.skinBonus.damage)} D`} {s.skinBonus.health > 0 && `+${pct(s.skinBonus.health)} H`}</>)}
       {s.calibrated && row(<span className="ts-x">≈</span>, 'Other sources', <small><Vals damage={s.calibrated.damage} health={s.calibrated.health} /></small>)}
@@ -363,7 +371,7 @@ function EditPopup({ k, build, upd, onClose }: { k: EditKey; build: Build; upd: 
 }
 
 /** Where the build is kept, and whether it is saved. */
-function SyncNote({ sync }: { sync: SyncStatus }) {
+export function SyncNote({ sync }: { sync: SyncStatus }) {
   const { user, available, openSignIn } = useAccount();
   if (!available) return <span className="sync">Saved in this browser.</span>;
   if (!user) return <span className="sync">Saved in this browser. <button type="button" className="link" onClick={() => openSignIn('login', 'Sign in to keep your build on every device.')}>Sign in</button> to keep it on every device.</span>;
@@ -380,13 +388,16 @@ const BUILD_TABS = [
   { v: 'tech', label: 'Tech bonuses', short: 'Tech', icon: <GameIcon kind="tech" id="weapon" size={26} /> },
   { v: 'extra', label: 'Other bonuses', short: 'Other', icon: <GameIcon kind="ui" id="up" size={26} /> },
   { v: 'stats', label: 'Total stats', short: 'Stats', icon: <GameIcon kind="ui" id="power" size={26} /> },
+  { v: 'try', label: 'Try a new piece', short: 'Try', icon: <GameIcon kind="ui" id="forge" size={26} /> },
 ] as const;
 type BuildTab = (typeof BUILD_TABS)[number]['v'];
 
 /** The game's character screen: tabs on top, the slots below, and the total stats beside them where there is room. */
-function BuildScreen({ build, setBuild, stats, sync, title, action }: { build: Build; setBuild: SetBuild; stats: Stats; sync: SyncStatus; title: string; action: ReactNode }) {
+/** `nav`: the page keeps the tab itself (My Build, which also has Try a new piece). Without it the screen does, and has no such tab. */
+export function BuildScreen({ build, setBuild, stats, sync, title, action, nav }: { build: Build; setBuild: SetBuild; stats: Stats; sync: SyncStatus; title: string; action: ReactNode; nav?: { tab: BuildTab; go: (t: BuildTab) => void } }) {
   const wide = useMedia(WIDE);
-  const [want, setTab] = useState<BuildTab>('gear');
+  const [own, setOwn] = useState<BuildTab>('gear');
+  const want = nav?.tab ?? own, setTab = nav?.go ?? setOwn;
   const [edit, setEdit] = useState<EditKey | null>(null);
   const tab = wide && want === 'stats' ? 'gear' : want;
   const upd: Upd = (f) => setBuild((b) => { const n = structuredClone(b); f(n); return n; });
@@ -403,17 +414,17 @@ function BuildScreen({ build, setBuild, stats, sync, title, action }: { build: B
       <Page scene="divine" title={title} className="build-screen" head={(
         <>
           <div className="build-bar">
-            <span className="pstrip"><GameIcon kind="ui" id="power" size={22} /><b>{fmt(stats.power)}</b><Vals damage={stats.damage} health={stats.health} /></span>
+            <span className="pstrip"><GameIcon kind="ui" id="power" size={22} /><b>{fmt(stats.power)}</b><Vals damage={stats.totalDamage} health={stats.health} /></span>
             <SyncNote sync={sync} />
             <span className="bar-actions">{action}<span className="only-wide">{manage}</span>
               <Help title={title} h={480}>
-                <p>Everything you have equipped, in one place: gear, skins and mount, skills, pets and tech tree bonuses. Build Compare tests new pieces against it.</p>
+                <p>Everything you have equipped, in one place: gear, skins and mount, skills, pets and tech tree bonuses. {nav && 'Try a new piece tests what you just got against it. '}PvP fights an opponent with it.</p>
                 <p>Tap a slot to change it. Values are what your item, pet and mount screens show; substats are in %.</p>
                 <section className="keep"><h4>Your build</h4><p><SyncNote sync={sync} /></p><p className="manage">{manage}</p></section>
               </Help>
             </span>
           </div>
-          <Tabs label="Build" value={tab} onChange={setTab} items={BUILD_TABS.filter((t) => !wide || t.v !== 'stats')} />
+          <Tabs label="Build" value={tab} onChange={setTab} items={BUILD_TABS.filter((t) => (!wide || t.v !== 'stats') && (nav || t.v !== 'try'))} />
         </>
       )}>
         <div className="char">
@@ -439,7 +450,7 @@ function BuildScreen({ build, setBuild, stats, sync, title, action }: { build: B
 function MyBuildView() {
   const { loading, entitled } = useAccount();
   const members = (
-    <Members feature="My Build" perks={['Your whole build saved to your account, on every device.', 'Build Compare uses it, and one click equips a better piece.']}>
+    <Members feature="My Build" perks={['Your whole build saved to your account, on every device.', 'Try a new piece: see what it changes and whether it wins, then equip it with one click.', 'PvP uses it to tell you who you would beat.']}>
       <MyBuild />
     </Members>
   );
@@ -450,14 +461,18 @@ function MyBuildView() {
 function MyBuild() {
   const { build, sync, setBuild } = useMyBuild();
   const stats = useMemo(() => computeStats(build), [build]);
+  const [params, setParams] = useSearchParams();
+  const tab = BUILD_TABS.find((t) => t.v === params.get('tab'))?.v ?? 'gear';
+  const nav = { tab, go: (t: BuildTab) => setParams(t === 'gear' ? {} : { tab: t }, { replace: true }) };
+  if (tab === 'try') return <TryView build={build} setBuild={setBuild} current={stats} sync={sync} go={nav.go} />;
   return (
-    <BuildScreen title="My Build" build={build} setBuild={setBuild} stats={stats} sync={sync}
-      action={<Link className="btn b-yellow" to="/forgemaster/compare"><GameIcon kind="ui" id="power" size={22} /><span>Try a new piece</span></Link>} />
+    <BuildScreen title="My Build" build={build} setBuild={setBuild} stats={stats} sync={sync} nav={nav}
+      action={<Link className="btn b-yellow" to="/forgemaster/pvp"><GameIcon kind="ui" id="arena-7" size={22} /><span>PvP</span></Link>} />
   );
 }
 
 /* =====================================================================================
-   Build Compare
+   Try a new piece: a tab of My Build
    ===================================================================================== */
 
 function candidateName(c: Candidate) {
@@ -468,21 +483,17 @@ function candidateName(c: Candidate) {
   return skillById.get(c.piece.skill)?.name ?? 'the new skill';
 }
 
-function CompareView() {
-  const { build, sync, setBuild } = useMyBuild();
-  const { entitled } = useAccount();
+function TryView({ build, setBuild, current, sync, go }: { build: Build; setBuild: SetBuild; current: Stats; sync: SyncStatus; go: (t: BuildTab) => void }) {
   const [cand, setCand] = useState<Candidate | null>(() => { try { return JSON.parse(localStorage.getItem(CAND_KEY) ?? 'null'); } catch { return null; } });
   const [kind, setKind] = useState<PieceKind>(cand?.kind ?? 'gear');
   const [undo, setUndo] = useState<{ prev: Build; name: string } | null>(null);
-  const [open, setOpen] = useState(false);
-  const [want, setView] = useState<CompareTab>('piece');
+  const [want, setView] = useState<TryTab>('piece');
   const [gearSlot, setGearSlot] = useState<Slot>(cand?.kind === 'gear' ? itemById.get(cand.piece.item)?.slot ?? 'weapon' : 'weapon');
   const [skinSlot, setSkinSlot] = useState<SkinSlot>(cand?.kind === 'skin' ? skinById.get(cand.piece.skin)?.slot ?? 'helmet' : 'helmet');
   const wide = useMedia(WIDE);
   const sparks = useSparks();
   useEffect(() => { try { localStorage.setItem(CAND_KEY, JSON.stringify(cand)); } catch { /* full or private */ } }, [cand]);
 
-  const current = useMemo(() => computeStats(build), [build]);
   const dBuild = useDeferredValue(build), dCand = useDeferredValue(cand);
   const result = useMemo(() => {
     if (!dCand) return null;
@@ -492,7 +503,7 @@ function CompareView() {
     return { cand: dCand, before, after, sim: simulate(before, after, FIGHTS) };
   }, [dBuild, dCand]);
   const hasBuild = Object.keys(build.gear).length > 0;
-  const where = entitled ? 'My Build' : 'your build';
+  const where = 'My Build';
   const change = (c: Candidate | null) => { setCand(c); if (c) setUndo(null); };
   const equip = (e: React.MouseEvent) => {
     if (!cand) return;
@@ -504,17 +515,10 @@ function CompareView() {
     if (c) sparks.burst(e.clientX - c.left, e.clientY - c.top, ['#5fcf4f', '#ffcd34', '#ffffff', '#2fa8f5'], 60);
   };
 
-  if (!entitled && open) {
-    return <BuildScreen title="Your build" build={build} setBuild={setBuild} stats={current} sync={sync}
-      action={<button type="button" className="btn b-green" onClick={() => setOpen(false)}><GameIcon kind="ui" id="arena-7" size={22} /><span>Back</span></button>} />;
-  }
-
   // On a small screen each of these is a tab; on a wide one the new piece and its result are side by side.
-  const view = wide && (want === 'piece' || want === 'build') ? 'result' : want;
+  const view = wide && want === 'piece' ? 'result' : want;
   const example = <button type="button" className="btn b-white" onClick={() => setBuild(exampleBuild())}><span>Load an example</span></button>;
-  const editBtn = entitled
-    ? <Link className="btn b-blue" to="/forgemaster/build"><span>{hasBuild ? 'Edit My Build' : 'Fill in My Build'}</span></Link>
-    : <button type="button" className="btn b-blue" onClick={() => setOpen(true)}><span>{hasBuild ? 'Edit your build' : 'Fill in your build'}</span></button>;
+  const editBtn = <button type="button" className="btn b-blue" onClick={() => go('gear')}><span>Fill in My Build</span></button>;
   const kinds = (['gear', 'pet', 'mount', 'skill', 'skin'] as const).map((k) => ({ v: k, label: k === 'gear' ? 'Forged item' : k[0].toUpperCase() + k.slice(1) }));
   const pickKind = (k: PieceKind) => { setKind(k); change(null); };
   const pickGear = (s: Slot) => { setGearSlot(s); change(null); };
@@ -557,7 +561,7 @@ function CompareView() {
     </div>
   );
   const help = (
-    <Help title="Build Compare" h={420}>
+    <Help title="Try a new piece" h={420}>
       <p>Add something you just forged, hatched or summoned. See what it changes, and who wins a simulated 1v1 Arena fight: your build as it is, against your build with the new piece.</p>
       <p>Simulated with the Arena rules: {rules.arenaSeconds} s, then the higher Health % wins; weapon swings in 0.1 s steps with windup and projectile flight; crits, double hits, blocks, lifesteal and regen; skills from 4 s on.</p>
       <p>It leaves out walking (melee starts in reach) and assumes the drone shoots once a second. Treat close results as a coin flip.</p>
@@ -567,12 +571,15 @@ function CompareView() {
     <>
       <canvas ref={sparks.ref} className="sparks fixed" aria-hidden="true" />
       {wide ? (
-        <Page scene="heroic" title="Build Compare" className="cmp-screen" note="Add a piece you just got and see who wins: your build now, or with it." head={(
-          <div className="strip">
-            <BuildStrip build={build} stats={current} />
-            <SyncNote sync={sync} />
-            <span className="bar-actions">{editBtn}{!hasBuild && example}{help}</span>
-          </div>
+        <Page scene="heroic" title="My Build" className="cmp-screen" head={(
+          <>
+            <div className="strip">
+              <BuildStrip build={build} stats={current} />
+              <SyncNote sync={sync} />
+              <span className="bar-actions">{help}</span>
+            </div>
+            <Tabs label="Build" value="try" onChange={go} items={BUILD_TABS.filter((t) => t.v !== 'stats')} />
+          </>
         )}>
           <div className="lab">
             <Win fill title="New piece" tone="yellow" icon={<GameIcon kind="ui" id="forge" size={30} />}>{pickers}{editor}</Win>
@@ -583,37 +590,35 @@ function CompareView() {
           </div>
         </Page>
       ) : (
-        <Page scene="heroic" title="Build Compare" className="cmp-screen" head={(
+        <Page scene="heroic" title="Try a new piece" className="cmp-screen" head={(
           <>
-            <div className="tabrow"><Tabs label="Build Compare" value={view} onChange={setView} items={COMPARE_TABS} />{help}</div>
+            <div className="tabrow"><Tabs label="Try a new piece" value={view} onChange={(v) => (v === 'back' ? go('gear') : setView(v))} items={TRY_TABS} />{help}</div>
             {view === 'piece' && (
               <>
                 {pickers}
                 {undone || (cand && result
                   ? <Banner r={result} onClick={() => setView('result')} />
-                  : !hasBuild ? <button type="button" className="banner" onClick={() => setView('build')}><span>Your build is empty. Fill it in or load an example.</span><i aria-hidden="true">›</i></button>
+                  : !hasBuild ? <button type="button" className="banner" onClick={() => go('gear')}><span>Your build is empty. Fill it in first.</span><i aria-hidden="true">›</i></button>
                     : null)}
               </>
             )}
           </>
         )}>
-          <Win fill className={view === 'piece' || view === 'build' ? '' : 'arena'}>
-            {view === 'piece' ? editor : view === 'build' ? <YourBuild build={build} stats={current}><SyncNote sync={sync} /><span className="bar-actions">{editBtn}{!hasBuild && example}</span></YourBuild> : outcome}
-          </Win>
+          <Win fill className={view === 'piece' ? '' : 'arena'}>{view === 'piece' ? editor : outcome}</Win>
         </Page>
       )}
     </>
   );
 }
 
-const COMPARE_TABS = [
+const TRY_TABS = [
+  { v: 'back', label: 'Back to My Build', short: 'My Build', icon: <GameIcon kind="ui" id="hammer" size={26} /> },
   { v: 'piece', label: 'New piece', short: 'Piece', icon: <GameIcon kind="ui" id="forge" size={26} /> },
   { v: 'result', label: 'Result', icon: <GameIcon kind="ui" id="arena-7" size={26} /> },
   { v: 'changes', label: 'What changes', short: 'Changes', icon: <GameIcon kind="ui" id="up" size={26} /> },
   { v: 'fight', label: 'Watch a fight', short: 'Fight', icon: <GameIcon kind="ui" id="arena-5" size={26} /> },
-  { v: 'build', label: 'Your build', short: 'Build', icon: <GameIcon kind="ui" id="power" size={26} /> },
 ] as const;
-type CompareTab = (typeof COMPARE_TABS)[number]['v'];
+type TryTab = Exclude<(typeof TRY_TABS)[number]['v'], 'back'>;
 
 type Piece = [IconKind, string, string, string, number?];
 /** Every equipped piece, for the build strip. */
@@ -631,7 +636,7 @@ function BuildStrip({ build, stats }: { build: Build; stats: Stats }) {
   const pieces = piecesOf(build);
   return (
     <span className="bstrip">
-      <span className="bstrip-stats"><GameIcon kind="ui" id="power" size={22} /><b>{fmt(stats.power)}</b><Vals damage={stats.damage} health={stats.health} /></span>
+      <span className="bstrip-stats"><GameIcon kind="ui" id="power" size={22} /><b>{fmt(stats.power)}</b><Vals damage={stats.totalDamage} health={stats.health} /></span>
       <span className="bstrip-icons">
         {pieces.length ? pieces.map(([k, id, name, c], i) => <span key={`${k}-${id}-${i}`} className="mini-tile" style={{ '--tc': c } as CSSProperties} title={name}><GameIcon kind={k} id={id} size={24} /></span>)
           : <span className="muted small">Your build is empty so far.</span>}
@@ -641,11 +646,11 @@ function BuildStrip({ build, stats }: { build: Build; stats: Stats }) {
 }
 
 /** The build as its own tab, on small screens. */
-function YourBuild({ build, stats, children }: { build: Build; stats: Stats; children: ReactNode }) {
+export function YourBuild({ build, stats, children }: { build: Build; stats: Stats; children: ReactNode }) {
   const pieces = piecesOf(build);
   return (
     <div className="ybuild">
-      <div className="ybuild-top"><div className="power"><GameIcon kind="ui" id="power" size={36} /><b><Out>{fmt(stats.power)}</Out></b><small>Power</small></div><Vals damage={stats.damage} health={stats.health} big /></div>
+      <div className="ybuild-top"><div className="power"><GameIcon kind="ui" id="power" size={36} /><b><Out>{fmt(stats.power)}</Out></b><small>Power</small></div><Vals damage={stats.totalDamage} health={stats.health} big /></div>
       {pieces.length ? <div className="ybuild-tiles">{pieces.map(([k, id, name, c, lv], i) => <Tile key={`${k}-${id}-${i}`} kind={k} id={id} name={name} color={c} level={lv} label="" />)}</div>
         : <p className="note">Your build is empty so far.</p>}
       <div className="ybuild-foot">{children}</div>
@@ -703,20 +708,20 @@ function Swap({ cand, build }: { cand: Candidate; build: Build }) {
   let slot = '', now: View = null, next: View = null;
   if (cand.kind === 'gear') {
     const it = itemById.get(cand.piece.item);
-    const v = (g?: GearPiece): View => { const x = g && itemById.get(g.item); if (!x || !g) return null; const s = itemStats(x, g.level, build.asc.forge); return { kind: 'items', id: x.id, name: x.name, color: ageColor(x.age), level: g.level, line: <Vals damage={s.damage} health={s.health} /> }; };
+    const v = (g?: GearPiece): View => { const x = g && itemById.get(g.item); if (!x || !g) return null; const s = withTech(build, itemStats(x, g.level, build.asc.forge), x.slot); return { kind: 'items', id: x.id, name: x.name, color: ageColor(x.age), level: g.level, line: <Vals damage={s.damage} health={s.health} /> }; };
     slot = it ? SLOT_NAMES[it.slot] : 'Item'; now = it ? v(build.gear[it.slot]) : null; next = v(cand.piece);
   } else if (cand.kind === 'pet') {
-    const v = (x: PetPiece | null): View => { const p = x && petById.get(x.pet); if (!p || !x) return null; const s = petStats(p, x.level, build.asc.pets); return { kind: 'pets', id: p.id, name: p.name, color: rarityColor(p.rarity), level: x.level, line: <Vals damage={s.damage} health={s.health} /> }; };
+    const v = (x: PetPiece | null): View => { const p = x && petById.get(x.pet); if (!p || !x) return null; const s = withTech(build, petStats(p, x.level, build.asc.pets), 'petDamage', 'petHealth'); return { kind: 'pets', id: p.id, name: p.name, color: rarityColor(p.rarity), level: x.level, line: <Vals damage={s.damage} health={s.health} /> }; };
     slot = `Pet ${cand.slot + 1}`; now = v(build.pets[cand.slot]); next = v(cand.piece);
   } else if (cand.kind === 'mount') {
-    const v = (x: MountPiece | null): View => { const m = x && mountById.get(x.mount); if (!m || !x) return null; const s = mountStats(m, x.level, build.asc.mounts); return { kind: 'mounts', id: m.id, name: m.name, color: rarityColor(m.rarity), level: x.level, line: <Vals damage={s.damage} health={s.health} /> }; };
+    const v = (x: MountPiece | null): View => { const m = x && mountById.get(x.mount); if (!m || !x) return null; const s = withTech(build, mountStats(m, x.level, build.asc.mounts), 'mountDamage', 'mountHealth'); return { kind: 'mounts', id: m.id, name: m.name, color: rarityColor(m.rarity), level: x.level, line: <Vals damage={s.damage} health={s.health} /> }; };
     slot = 'Mount'; now = v(build.mount); next = v(cand.piece);
   } else if (cand.kind === 'skin') {
     const s = skinById.get(cand.piece.skin);
     const v = (x?: SkinPiece): View => { const k = x && skinById.get(x.skin); if (!k || !x) return null; return { kind: 'skins', id: k.id, name: k.name, color: k.set ? '#ffcd34' : undefined, level: k.maxLevel ? `+${x.level}` : undefined, line: <b className={x.stat === 'damage' ? 'v-d' : 'v-h'}>+{pct(skinValue(x.roll, x.level))} {x.stat === 'damage' ? 'Damage' : 'Health'}</b> }; };
     slot = s ? `${SLOT_NAMES[s.slot]} skin` : 'Skin'; now = s ? v(build.skins?.[s.slot]) : null; next = v(cand.piece);
   } else {
-    const v = (x: SkillPiece | null): View => { const s = x && skillById.get(x.skill); if (!s || !x) return null; const l = skillAt(s, x.level, build.asc.skills); return { kind: 'skills', id: s.id, name: s.name, color: rarityColor(s.rarity), level: x.level, line: <span className="small">Passive <Vals damage={l.passiveDamage} health={l.passiveHealth} /></span> }; };
+    const v = (x: SkillPiece | null): View => { const s = x && skillById.get(x.skill); if (!s || !x) return null; const l = skillAt(s, x.level, build.asc.skills); return { kind: 'skills', id: s.id, name: s.name, color: rarityColor(s.rarity), level: x.level, line: <span className="small">Passive <Vals {...withTech(build, { damage: l.passiveDamage, health: l.passiveHealth }, 'passiveDamage', 'passiveHealth')} /></span> }; };
     slot = `Skill ${cand.slot + 1}`; now = v(build.skills[cand.slot]); next = v(cand.piece);
   }
   if (!next) return null;
@@ -735,7 +740,7 @@ function Swap({ cand, build }: { cand: Candidate; build: Build }) {
 }
 
 /** A fighter's face for the Arena: the helmet skin if one is worn, else the weapon. */
-function Avatar({ build, side }: { build: Build; side: 'a' | 'b' }) {
+export function Avatar({ build, side }: { build: Build; side: 'a' | 'b' }) {
   const skin = build.skins?.helmet && skinById.get(build.skins.helmet.skin);
   const w = build.gear.weapon && itemById.get(build.gear.weapon.item);
   return (
@@ -771,7 +776,7 @@ function Banner({ r, onClick }: { r: Outcome; onClick: () => void }) {
 const BIG = ['Damage', 'Health', 'Power', 'Average weapon hit'];
 function changeRows(a: Stats, b: Stats) {
   const rows: [string, number, number, (v: number) => string, boolean?][] = [
-    ['Damage', a.damage, b.damage, (v) => fmt(v)],
+    ['Damage', a.totalDamage, b.totalDamage, (v) => fmt(v)],
     ['Health', a.health, b.health, (v) => fmt(v)],
     ['Power', a.power, b.power, (v) => fmt(v)],
     ['Average weapon hit', avgHit(a), avgHit(b), (v) => fmt(v)],
@@ -785,6 +790,7 @@ function changeRows(a: Stats, b: Stats) {
     [`${b.melee ? 'Melee' : 'Ranged'} Damage`, a.weaponPct, b.weaponPct, (v) => `+${pct(v)}`],
     ['Skill Damage', a.skillDamagePct, b.skillDamagePct, (v) => `+${pct(v)}`],
     ['Skill Cooldown', a.skillCooldown, b.skillCooldown, (v) => `−${pct(v)}`],
+    ['Every 5th attack', a.fifthHit, b.fifthHit, (v) => `+${pct(v)}`],
   ];
   return rows.filter(([, x, y]) => Math.abs(x - y) > 1e-9 * Math.max(1, Math.abs(x)));
 }
@@ -865,11 +871,11 @@ function Fight({ r, build }: { r: Outcome; build: Build }) {
   const skills = (d: { weapon: number; skills: number }) => pct(d.skills / Math.max(1, d.weapon + d.skills), 0);
   return (
     <PagedFlow label="Watch a fight" id="fight" col={290} maxCols={2}>
-      <Replay a={r.before} b={r.after} buildA={build} buildB={withBuild} name={candidateName(cand)} />
+      <Replay a={r.before} b={r.after} faces={[<Avatar build={build} side="a" />, <Avatar build={withBuild} side="b" />]} names={['Now', `With ${candidateName(cand)}`]} wins={['Current build wins', `${candidateName(cand)} wins`]} />
       <section className="keep">
         <h4>About the {sim.fights} fights</h4>
         <dl className="kv">
-          <dt>Average length</dt><dd>{sim.avgTime.toFixed(1)} s{sim.koShare < 1 && <span className="muted"> · {pct(1 - sim.koShare, 0)} went to the {rules.arenaSeconds} s timer</span>}</dd>
+          <dt>Average length</dt><dd>{sim.avgTime.toFixed(1)} s{sim.koShare < 0.995 && <span className="muted"> · {pct(1 - sim.koShare, 0)} went to the {rules.arenaSeconds} s timer</span>}</dd>
           <dt>Arena Health</dt><dd>×{sim.hpMultiplier} for both</dd>
           <dt>Damage a second</dt><dd>{fmt(sim.dps[0].weapon + sim.dps[0].skills)} → {fmt(sim.dps[1].weapon + sim.dps[1].skills)}</dd>
           <dt>From skills</dt><dd>{skills(sim.dps[0])} → {skills(sim.dps[1])}</dd>
@@ -880,7 +886,7 @@ function Fight({ r, build }: { r: Outcome; build: Build }) {
 }
 
 /** One simulated fight, played back sped up: Health bars, hits and crits. It starts when its tab opens. */
-function Replay({ a, b, buildA, buildB, name }: { a: Stats; b: Stats; buildA: Build; buildB: Build; name: string }) {
+export function Replay({ a, b, faces, names, wins }: { a: Stats; b: Stats; faces: [ReactNode, ReactNode]; names: [string, string]; wins: [string, string] }) {
   const [run, setRun] = useState(1);
   const [t, setT] = useState(0);
   const [floats, setFloats] = useState<{ id: number; to: 0 | 1; text: string; kind: string; x: number }[]>([]);
@@ -918,7 +924,7 @@ function Replay({ a, b, buildA, buildB, name }: { a: Stats; b: Stats; buildA: Bu
   const winner = trace.res.winner;
   return (
     <div className="replay keep">
-      <div className="rp-top"><span>Now</span><b className="rp-time">{t.toFixed(1)} s</b><span>With {name}</span></div>
+      <div className="rp-top"><span>{names[0]}</span><b className="rp-time">{t.toFixed(1)} s</b><span>{names[1]}</span></div>
       <div className="rp-bars">
         <span className="hp a"><i style={{ width: `${hp[0] * 100}%` }} /></span>
         <span className="hp b"><i style={{ width: `${hp[1] * 100}%` }} /></span>
@@ -926,11 +932,11 @@ function Replay({ a, b, buildA, buildB, name }: { a: Stats; b: Stats; buildA: Bu
       <div className="rp-stage">
         {([0, 1] as const).map((s) => (
           <div key={s} className={`rp-fighter f${s} ${done && winner !== null && winner !== s ? 'down' : ''}`}>
-            <Avatar build={s === 0 ? buildA : buildB} side={s === 0 ? 'a' : 'b'} />
+            {faces[s]}
             {floats.filter((f) => f.to === s).map((f) => <span key={f.id} className={`float k-${f.kind}`} style={{ '--x': `${f.x}px` } as CSSProperties} onAnimationEnd={() => setFloats((xs) => xs.filter((x) => x.id !== f.id))}>{f.text}</span>)}
           </div>
         ))}
-        {done && <div className="rp-result"><Out>{winner === null ? 'Draw' : winner === 1 ? `${name} wins` : 'Current build wins'}</Out><small>{trace.res.ko ? `KO at ${trace.res.time.toFixed(1)} s` : 'On Health % at the timer'}</small></div>}
+        {done && <div className="rp-result"><Out>{winner === null ? 'Draw' : wins[winner]}</Out><small>{trace.res.ko ? `KO at ${trace.res.time.toFixed(1)} s` : 'On Health % at the timer'}</small></div>}
       </div>
       <div className="rp-foot">
         <span className="small muted">One of the simulated fights, ×{speed.toFixed(0)} speed.</span>
@@ -941,4 +947,3 @@ function Replay({ a, b, buildA, buildB, name }: { a: Stats; b: Stats; buildA: Bu
 }
 
 export function MyBuildPage() { return <FmPage title="My Build"><MyBuildView /></FmPage>; }
-export function ComparePage() { return <FmPage title="Build Compare"><CompareView /></FmPage>; }
