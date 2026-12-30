@@ -1,6 +1,6 @@
 // A player's build (gear, pets, mount, skills, ascension) and the stats it gives.
 import {
-  attackInterval, itemById, itemStats, mountById, mountStats, petById, petStats, rules, skillAt, skillById,
+  attackInterval, fairyBonus, itemById, itemStats, mountById, mountStats, petById, petStats, rules, skillAt, skillById,
   skinById, skinSetById, skinValue, substatById, type Item, type Skill, type SkinSet, type SkinSlot, type Slot, type TechId,
 } from '../data';
 
@@ -24,10 +24,12 @@ export interface Build {
   tech?: Partial<Record<TechId, number>>;
   /** Skills owned but not equipped that we know of: they still give their passive. */
   ownedSkills?: SkillPiece[];
+  /** This season's fairy. */
+  fairy?: { id: string; level: number } | null;
   /** Ascension per pillar, 0–3. */
   asc: { forge: number; pets: number; mounts: number; skills: number };
   /** Bonuses we can not see (other owned skills' passives, events…). */
-  extra: { damagePct: number; healthPct: number; attackSpeed: number; critChance: number; critDamage: number; /** The fairy's bonus Damage on every 5th attack (builds saved before it have none). */ fifthHit?: number };
+  extra: { damagePct: number; healthPct: number; attackSpeed: number; critChance: number; critDamage: number; };
   /** The Damage and Health on the player's stats screen, to account for everything else. Optional. */
   screen: { damage: number | null; health: number | null };
 }
@@ -60,8 +62,8 @@ export interface Stats {
   weaponPct: number;
   skillDamagePct: number;
   skillCooldown: number;
-  /** Extra Damage on every 5th attack (a fairy's bonus). */
-  fifthHit: number;
+  /** What the fairy adds, if any (already in the stat). */
+  fairy: { stat: string; value: number } | null;
   /** Damage % from substats, extras and skins together: also boosts active skills. */
   damagePct: number;
   healthPct: number;
@@ -125,6 +127,9 @@ export function computeStats(b: Build, other?: { damage: number; health: number 
     const k = subKey[s.stat];
     if (k && substatById.has(s.stat)) t[k] += s.value || 0;
   }
+  // The fairy goes by the substats equipped, and its bonus adds to them.
+  const fairy = fairyBonus(b.fairy?.id, b.fairy?.level ?? 1, (stat) => t[subKey[stat]] ?? 0);
+  if (fairy) t[subKey[fairy.stat]] += fairy.value;
   // Skins and set bonuses multiply on top of the Damage and Health substats (checked against a real profile's
   // stats screen: adding them gives too little Health for its Power).
   const skin = skinBonus(b);
@@ -201,14 +206,14 @@ export function computeStats(b: Build, other?: { damage: number; health: number 
     doubleChance: Math.min(1, t.doubleChance), blockChance: Math.min(1, t.blockChance),
     lifesteal: t.lifesteal, regen: t.regen,
     weaponPct,
-    skillDamagePct: t.skillDamagePct, skillCooldown: Math.min(0.9, t.skillCooldown), fifthHit: Math.max(0, b.extra.fifthHit ?? 0),
+    skillDamagePct: t.skillDamagePct, skillCooldown: Math.min(0.9, t.skillCooldown), fairy,
     damagePct: t.damagePct, healthPct: t.healthPct, skinBonus: skin,
     skills: sk, pets, hasMount: !!mount, parts, calibrated,
   };
 }
 
-/** Average weapon hit, counting crits, double hits and every 5th attack. */
-export const avgHit = (s: Stats) => s.totalDamage * (1 + s.fifthHit / 5) * (1 + s.critChance * s.critDamage) * (1 + s.doubleChance);
+/** Average weapon hit, counting crits and double hits. */
+export const avgHit = (s: Stats) => s.totalDamage * (1 + s.critChance * s.critDamage) * (1 + s.doubleChance);
 
 /** A copy of a build with one piece swapped in. */
 export type Candidate =

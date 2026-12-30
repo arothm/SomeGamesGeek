@@ -60,6 +60,12 @@ function renderWR(n, pos, params) {
       const lv = pos[1].replace(/\s+for\s+\d+$/, '').replace(/\s+to\s+/, '–').replace(/;/g, ' / ');
       return `${range(p0, false)}${key} (levels ${lv})`;
     }
+    case 'pplevel': {
+      // By champion level: "1 to 2", or a line in x, the level ("10 + 5*x"). Wild Rift goes to level 15.
+      const f = p0.match(/^([\d.]+)\s*\+\s*([\d.]+)\s*\*\s*x$/);
+      const span = f ? `${+f[1] + +f[2]} to ${+f[1] + +f[2] * 15}` : p0;
+      return range(span, true).replace(' (by level)', `${params.key ?? ''} (by level)`);
+    }
     case 'rd': return `${p0} (melee) / ${pos[1] ?? p0} (ranged)`;
     case 'dv': return pos.filter(Boolean).join(' / ');
     case 'adaptive': return `${range(p0, / to /.test(p0))} adaptive force`;

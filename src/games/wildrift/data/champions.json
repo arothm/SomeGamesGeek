@@ -1259,10 +1259,10 @@
    "mrLvl": 1.4,
    "hp5": 6,
    "hp5Lvl": 0.55,
-   "ad": 58,
-   "adLvl": 2.65,
-   "as": 0.83,
-   "asLvl": 3.2,
+   "ad": 60,
+   "adLvl": 4,
+   "as": 0.80934,
+   "asLvl": 3,
    "range": 625,
    "ms": 335
   },
@@ -1280,7 +1280,7 @@
     "key": "P",
     "name": "Frost Shot",
     "icon": "/img/wildrift/abilities/ashe-p-frost-shot.png",
-    "description": "Innate: Ashe's basic attacks and abilities slow enemies hit by 15–25% (levels 1–13 by 3) for 2 seconds. Her basic attacks also deal bonus physical damage equal to 10% (+ 0–75%) of the attack's damage. Critical strikes do not deal any additional damage.\nInnate - Critical Slow: Critical strikes increase the slow to 40–60% (levels 1–13 by 3), decaying over 1 second to normal strength.",
+    "description": "Innate: Ashe's basic attacks and abilities slow enemies hit by 20–30% (levels 1–13 by 3) for 2 seconds. Her basic attacks also deal bonus physical damage equal to 0–95% of the attack's damage. Critical strikes do not deal any additional damage.\nInnate - Critical Slow: Critical strikes increase the slow to 40–60% (levels 1–13 by 3), decaying over 1 second to normal strength.",
     "targeting": "Passive",
     "damageType": "Physical"
    },
@@ -1289,7 +1289,7 @@
     "name": "Ranger's Focus",
     "icon": "/img/wildrift/abilities/ashe-q-rangers-focus.png",
     "description": "Passive: While Ranger's Focus is inactive, Ashe's basic attacks on-attack generate a stack of Focus for 4 seconds, refreshing on subsequent attacks and stacking up to 4 times. After the duration, the stacks expire by one every 2 seconds.\nActive: For 6 seconds, Ashe gains bonus attack speed and augments her basic attacks to fire a flurry of five arrows. Each arrow deals modified physical damage. Flurries apply on-hit effects only once.\nRanger's Focus resets Ashe's basic attack timer.",
-    "cost": "50 Mana + 4 Focus",
+    "cost": "30 Mana + 4 Focus",
     "targeting": "Auto",
     "damageType": "Physical"
    },
@@ -1298,9 +1298,9 @@
     "name": "Volley",
     "icon": "/img/wildrift/abilities/ashe-w-volley.png",
     "description": "Active: Ashe shoots arrows in a cone in the target direction, each dealing physical damage to the first enemy hit, and applying Critical Slow to enemy champions hit.\nEnemies can intercept multiple arrows but take damage from only one.",
-    "leveling": "Arrows: 5–11\n\nPhysical Damage: 20–65 (+ 115% AD)",
-    "cooldown": "16–8.5",
-    "cost": "50 Mana",
+    "leveling": "Arrows: 5–11\n\nPhysical Damage: 70–190 (+ 100% bonus AD)",
+    "cooldown": "15–6",
+    "cost": "65–50 Mana",
     "targeting": "Direction",
     "damageType": "Physical"
    },
@@ -6790,7 +6790,7 @@
     "key": "P",
     "name": "Dauntless Instinct",
     "icon": "/img/wildrift/abilities/ksante-p-dauntless-instinct.png",
-    "description": "Innate: K'Sante's abilities mark enemies hit for 4 seconds. His basic attacks against marked enemies are empowered to consume the mark, dealing 12 (+ 1 + (2-1)/17*(x-1) for 20 of target's maximum health) bonus physical damage. The damage based on the target's health ratio deals a minimum of 10 + 5*x for 20 against minions and is capped at 15 + 5*x for 20 against monsters.\nAll Out Bonus: K'Sante's basic attacks and ability damage, as well as Dauntless Instinct's mark consumption, are empowered to deal bonus physical damage equal to 1% (+ 1% per 100 bonus armor) (+ 1% per 100 bonus magic resistance) of the target's maximum health.",
+    "description": "Innate: K'Sante's abilities mark enemies hit for 4 seconds. His basic attacks against marked enemies are empowered to consume the mark, dealing 12 (+ 1–2% (by level) of target's maximum health) bonus physical damage. The damage based on the target's health ratio deals a minimum of 15–85 (by level) against minions and is capped at 20–90 (by level) against monsters.\nAll Out Bonus: K'Sante's basic attacks and ability damage, as well as Dauntless Instinct's mark consumption, are empowered to deal bonus physical damage equal to 1% (+ 1% per 100 bonus armor) (+ 1% per 100 bonus magic resistance) of the target's maximum health.",
     "targeting": "Passive",
     "damageType": "physical"
    },
@@ -8413,7 +8413,7 @@
     "key": "P",
     "name": "Icathian Surprise",
     "icon": "/img/wildrift/abilities/kogmaw-p-icathian-surprise.png",
-    "description": "Innate: Upon taking fatal damage, Kog'Maw enters a zombie state for 4 seconds, becoming ghosted and gaining 10% bonus movement speed that increases up to 50% over the duration. At the end of the duration, he explodes to deal 140 + (650-140)/17*(x-1) for 20 true damage to nearby enemies.\nWhile under this state, Kog'Maw becomes invulnerable, untargetable, and immune to crowd control, but is also rendered unable to declare basic attacks, cast abilities, use summoner spells, and activate items.",
+    "description": "Innate: Upon taking fatal damage, Kog'Maw enters a zombie state for 4 seconds, becoming ghosted and gaining 10% bonus movement speed that increases up to 50% over the duration. At the end of the duration, he explodes to deal 140–650 (by level) true damage to nearby enemies.\nWhile under this state, Kog'Maw becomes invulnerable, untargetable, and immune to crowd control, but is also rendered unable to declare basic attacks, cast abilities, use summoner spells, and activate items.",
     "targeting": "Passive",
     "damageType": "True"
    },
@@ -13206,7 +13206,8 @@
    "range",
    "ms"
   ],
-  "released": "2026-12-31",
+  "released": "2026-12-04",
+  "patch": "7.3g",
   "price": {
    "bm": 5500,
    "wc": 725
@@ -13285,7 +13286,7 @@
     "key": "P",
     "name": "Break the Mold",
     "icon": "/img/wildrift/abilities/rell-p-break-the-mold.png",
-    "description": "Innate: Rell's basic attacks deal bonus magic damage on-hit equal to the sum of 5% of her total armor and 5% of her total magic resistance.\nInnate: Rell's basic attacks on-hit and abilities against non-minions apply a stack of Break The Mold for 5 seconds, refreshing on subsequent hits and stacking up to 5 times. Each stack reduces the target's armor and magic resistance by 3% for a maximum of 15% reduction.\nRell gains bonus armor and bonus magic resistance equal to the sum resistances reduced from all afflicted enemies.\nBreak the Mold will reduce the target's armor and magic resistance by a minimum of 1.5 + (3-1.5)/17*(x-1) for 20.",
+    "description": "Innate: Rell's basic attacks deal bonus magic damage on-hit equal to the sum of 5% of her total armor and 5% of her total magic resistance.\nInnate: Rell's basic attacks on-hit and abilities against non-minions apply a stack of Break The Mold for 5 seconds, refreshing on subsequent hits and stacking up to 5 times. Each stack reduces the target's armor and magic resistance by 3% for a maximum of 15% reduction.\nRell gains bonus armor and bonus magic resistance equal to the sum resistances reduced from all afflicted enemies.\nBreak the Mold will reduce the target's armor and magic resistance by a minimum of 1.5–3 (by level).",
     "targeting": "Passive",
     "damageType": "magic"
    },
@@ -13316,7 +13317,7 @@
     "key": "E",
     "name": "Full Tilt",
     "icon": "/img/wildrift/abilities/rell-e-full-tilt.png",
-    "description": "Active: Rell powers up herself and the target allied champion for 3 seconds, both gaining 15% bonus movement speed, increased to 30% while facing the empowered ally or a visible enemy champion.\nAdditionally, Rell's next basic attack or Shattering Strike within 5 seconds creates an explosion around the target that deals bonus magic damage, capped at 150 + (300-150)/17*(x-1) for 20 against monsters and structures.\nIf cast without a valid target, or self-cast, Full Tilt will automatically target the closest allied champion in range.",
+    "description": "Active: Rell powers up herself and the target allied champion for 3 seconds, both gaining 15% bonus movement speed, increased to 30% while facing the empowered ally or a visible enemy champion.\nAdditionally, Rell's next basic attack or Shattering Strike within 5 seconds creates an explosion around the target that deals bonus magic damage, capped at 150–300 (by level) against monsters and structures.\nIf cast without a valid target, or self-cast, Full Tilt will automatically target the closest allied champion in range.",
     "cooldown": "14–10",
     "cost": "40 Mana",
     "targeting": "Unit / Auto",
@@ -14247,8 +14248,8 @@
    "hp5Lvl": 0.55,
    "ad": 50,
    "adLvl": null,
-   "as": 0.625,
-   "asLvl": 1.2,
+   "as": 0.63,
+   "asLvl": 2.5,
    "range": 625,
    "ms": 340
   },
@@ -16210,7 +16211,8 @@
    "range",
    "ms"
   ],
-  "released": "2026-12-12",
+  "released": "2026-11-12",
+  "patch": "7.3f",
   "price": {
    "bm": 5500,
    "wc": 725

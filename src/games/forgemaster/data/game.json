@@ -1,6 +1,6 @@
 {
- "version": "2.12.1",
- "scraped": "2026-12-08",
+ "version": "2.13.0",
+ "scraped": "2026-12-30",
  "ages": [
   {
    "id": "primitive",
@@ -3160,7 +3160,7 @@
    "health": 12800000,
    "damage100": 4284854,
    "health100": 34278832,
-   "topUse": 0
+   "topUse": 6
   },
   {
    "id": "genie",
@@ -3171,7 +3171,7 @@
    "health": 19200000,
    "damage100": 2142427,
    "health100": 51418248,
-   "topUse": 9
+   "topUse": 0
   },
   {
    "id": "spectral-tiger",
@@ -3182,7 +3182,7 @@
    "health": 6400000,
    "damage100": 6427281,
    "health100": 17139416,
-   "topUse": 6
+   "topUse": 7
   },
   {
    "id": "hover-bot",
@@ -3204,7 +3204,7 @@
    "health": 76800000,
    "damage100": 8569707,
    "health100": 205672968,
-   "topUse": 6
+   "topUse": 0
   },
   {
    "id": "white-lion-cub",
@@ -3226,7 +3226,7 @@
    "health": 204800000,
    "damage100": 68557657,
    "health100": 548461256,
-   "topUse": 0
+   "topUse": 8
   },
   {
    "id": "star-whale",
@@ -3237,7 +3237,7 @@
    "health": 307200000,
    "damage100": 34278828.5,
    "health100": 822691884,
-   "topUse": 0
+   "topUse": 9
   },
   {
    "id": "ink-stag",
@@ -3248,7 +3248,7 @@
    "health": 102400000,
    "damage100": 102836485.5,
    "health100": 274230628,
-   "topUse": 0
+   "topUse": 7
   },
   {
    "id": "prism-crane",
@@ -3363,7 +3363,7 @@
    "health": 1600000,
    "damage100": 361601,
    "health100": 2892808,
-   "topUse": 2
+   "topUse": 0
   },
   {
    "id": "goat",
@@ -3423,7 +3423,7 @@
    "health": 64000000,
    "damage100": 14464055,
    "health100": 115712440,
-   "topUse": 4
+   "topUse": 3
   },
   {
    "id": "hover-board",
@@ -3453,7 +3453,7 @@
    "health": 256000000,
    "damage100": 57856222,
    "health100": 462849776,
-   "topUse": 5
+   "topUse": 0
   },
   {
    "id": "celestial-throne",
@@ -3463,7 +3463,7 @@
    "health": 1024000000,
    "damage100": 231424881,
    "health100": 1851399048,
-   "topUse": 0
+   "topUse": 6
   },
   {
    "id": "skull-bear",
@@ -3473,7 +3473,7 @@
    "health": 1024000000,
    "damage100": 231424881,
    "health100": 1851399048,
-   "topUse": 7
+   "topUse": 9
   },
   {
    "id": "spectral-steed",
@@ -3483,7 +3483,7 @@
    "health": 4096000000,
    "damage100": 925699550,
    "health100": 7405596400,
-   "topUse": 2
+   "topUse": 0
   },
   {
    "id": "jade-serpent",
@@ -3493,7 +3493,7 @@
    "health": 4096000000,
    "damage100": 925699550,
    "health100": 7405596400,
-   "topUse": 0
+   "topUse": 3
   }
  ],
  "skills": [
@@ -20468,6 +20468,45 @@
    "maxLevel": 3
   },
   {
+   "id": "helmet-30",
+   "name": "Dino Hood",
+   "slot": "helmet",
+   "set": "dino-costume",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "helmet-31",
+   "name": "Laurel Wreath",
+   "slot": "helmet",
+   "set": "thunder-god",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "helmet-32",
+   "name": "Frog Tower",
+   "slot": "helmet",
+   "set": "pond-frog",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
    "id": "helmet-100",
    "name": "Red Nose",
    "slot": "helmet",
@@ -20769,6 +20808,32 @@
   {
    "id": "helmet-123",
    "name": "Vampire Fangs",
+   "slot": "helmet",
+   "set": null,
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.01,
+   "max": 0.01,
+   "maxLevel": 0
+  },
+  {
+   "id": "helmet-124",
+   "name": "Afro",
+   "slot": "helmet",
+   "set": null,
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.01,
+   "max": 0.01,
+   "maxLevel": 0
+  },
+  {
+   "id": "helmet-125",
+   "name": "Party Hat",
    "slot": "helmet",
    "set": null,
    "stats": [
@@ -21170,6 +21235,45 @@
    "maxLevel": 3
   },
   {
+   "id": "armour-30",
+   "name": "Dino Suit",
+   "slot": "armour",
+   "set": "dino-costume",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "armour-31",
+   "name": "Olympian Toga",
+   "slot": "armour",
+   "set": "thunder-god",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "armour-32",
+   "name": "Frog Suit",
+   "slot": "armour",
+   "set": "pond-frog",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
    "id": "weapon-0",
    "name": "Santa's Sack",
    "slot": "weapon",
@@ -21558,6 +21662,45 @@
    "min": 0.02,
    "max": 0.12,
    "maxLevel": 3
+  },
+  {
+   "id": "weapon-30",
+   "name": "Dino Grabber",
+   "slot": "weapon",
+   "set": "dino-costume",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "weapon-31",
+   "name": "Thunderbolt",
+   "slot": "weapon",
+   "set": "thunder-god",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
+  },
+  {
+   "id": "weapon-32",
+   "name": "Lily Pad",
+   "slot": "weapon",
+   "set": "pond-frog",
+   "stats": [
+    "damage",
+    "health"
+   ],
+   "min": 0.02,
+   "max": 0.12,
+   "maxLevel": 3
   }
  ],
  "skinSets": [
@@ -21890,9 +22033,72 @@
    ],
    "damage": 0.1,
    "health": 0.1
+  },
+  {
+   "id": "dino-costume",
+   "name": "Dino Costume",
+   "pieces": [
+    "helmet-30",
+    "armour-30",
+    "weapon-30"
+   ],
+   "damage": 0.1,
+   "health": 0.1
+  },
+  {
+   "id": "thunder-god",
+   "name": "Thunder God",
+   "pieces": [
+    "helmet-31",
+    "armour-31",
+    "weapon-31"
+   ],
+   "damage": 0.1,
+   "health": 0.1
+  },
+  {
+   "id": "pond-frog",
+   "name": "Pond Frog",
+   "pieces": [
+    "helmet-32",
+    "armour-32",
+    "weapon-32"
+   ],
+   "damage": 0.1,
+   "health": 0.1
   }
  ],
  "skinStep": 0.1,
+ "fairies": [
+  {
+   "id": "mira",
+   "name": "Mira",
+   "stat": "lifesteal",
+   "by": "health",
+   "per": 0.05,
+   "at1": 0.021099999999999997,
+   "at20": 0.06860000000000001
+  },
+  {
+   "id": "tira",
+   "name": "Tira",
+   "stat": "ranged-damage",
+   "by": "attack-speed",
+   "per": 0.1,
+   "at1": 0.012199999999999999,
+   "at20": 0.044500000000000005
+  },
+  {
+   "id": "lora",
+   "name": "Lora",
+   "stat": "double-chance",
+   "by": "lifesteal",
+   "per": 0.1,
+   "at1": 0.0335,
+   "at20": 0.1
+  }
+ ],
+ "fairyEnds": "22 Feb",
  "rules": {
   "baseDamage": 10,
   "baseHealth": 80,
@@ -21976,10 +22182,7 @@
   ]
  },
  "meta": {
-  "topPlayers": 28,
-  "meleeShare": {
-   "melee": 24,
-   "of": 28
-  }
+  "topPlayers": 31,
+  "meleeShare": null
  }
 }

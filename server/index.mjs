@@ -533,11 +533,18 @@ async function verifyLicense(licenseKey) {
 }
 
 const stamp = (v) => { const t = Date.parse(v ?? ''); return Number.isFinite(t) ? t : null; };
-/** When a free trial ends (Gumroad's one-week trial), or null. A trial is the only membership that starts at price 0. */
+/** Whether a discount code made the membership free ("100%", or an amount off that covers the price). */
+function codeMadeItFree(purchase) {
+  const off = String(purchase.offer_code?.displayed_amount_off ?? '');
+  const n = parseFloat(off.replace(/[^\d.]/g, ''));
+  if (!Number.isFinite(n)) return false;
+  return off.includes('%') ? n >= 100 : n >= (parseFloat(GUMROAD.priceLabel.replace(/[^\d.]/g, '')) || Infinity);
+}
+/** When a free trial ends (Gumroad's one-week trial), or null. A trial starts at price 0 without a code that makes it free. */
 const TRIAL_MS = 7 * 24 * 3600e3;
 function trialEnd(purchase) {
   const start = stamp(purchase.sale_timestamp ?? purchase.created_at);
-  return start && Number(purchase.price) === 0 && purchase.subscription_id ? new Date(start + TRIAL_MS).toISOString() : null;
+  return start && Number(purchase.price) === 0 && purchase.subscription_id && !codeMadeItFree(purchase) ? new Date(start + TRIAL_MS).toISOString() : null;
 }
 /** The next monthly charge after now, counted from the first payment (the start, or the end of a free trial). */
 function nextCharge(startIso) {

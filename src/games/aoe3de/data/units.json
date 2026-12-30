@@ -174,7 +174,7 @@
    "ranged": {
     "damage": 12,
     "rof": 1.5,
-    "range": 2,
+    "range": 16,
     "multipliers": [
      {
       "x": 2.5,
@@ -310,7 +310,7 @@
    "ranged": {
     "damage": 13,
     "rof": 3,
-    "range": 2,
+    "range": 20,
     "multipliers": [
      {
       "x": 2.5,
@@ -341,7 +341,7 @@
     "multipliers": []
    }
   },
-  "overview": "The Arquebusier has a long range attack with bonus damage against heavy infantry and light ranged cavalry and a good ranged resistance, but (like all Skirmishers) has low hit points and a weak hand attack.\n\nTheir base statistics are fairly unimpressive; however, they are extremely upgradable in the Fortress Age and can become one of the most powerful light infantry in this age, while maintaining their low cost."
+  "overview": "The Arquebusier has a long range attack with bonus damage against heavy infantry and light ranged cavalry and a good ranged resistance, but (like all Skirmishers) has low hit points and a weak hand attack.\n\nTheir base statistics are fairly unimpressive; however, they can be significantly improved in the Fortress Age and can become one of the most powerful light infantry in this age, while maintaining their low cost."
  },
  {
   "id": "arrow-knight",
@@ -491,7 +491,7 @@
     "multipliers": []
    }
   },
-  "overview": "Ashigaru Musketeers are a more expensive version of the regular Musketeer, with slightly more hit points, speed and ranged attack, but with noticeably less damage vs units in melee, including cavalry and shock troops. One thing to note is that they are less cost effective than regular Musketeers in terms of hit points and damage, but they have a higher speed to make up for it. Like most heavy infantry, Ashigaru can easily be countered by Skirmishers, archers and artillery.\n\nOne of the advantages of the Ashigaru Musketeer is the upgrade stacking advantages it gets. Between the Golden Pavilion passive boost, the Golden Pavilion Arsenal improvements, the regular Arsenal improvements (acquired by allying with Dutch in the Consulate), the Ashigaru attack cards, the passive consulate boost, the Daimyo boost, and the Shogun boost, the Ashigaru can reach very high power in the early ages, making them difficult to counter."
+  "overview": "Ashigaru Musketeers are a more expensive version of the regular Musketeer, with slightly more hit points, speed and ranged attack, but with noticeably less damage vs. units in melee, including cavalry and shock troops. One thing to note is that they are less cost effective than regular Musketeers in terms of hit points and damage, but they have a higher speed to make up for it. Like most heavy infantry, Ashigaru can easily be countered by Skirmishers, archers and artillery.\n\nOne of the advantages of the Ashigaru Musketeer is the stacking of upgrades it receives. Between the Golden Pavilion passive boost, the Golden Pavilion Arsenal improvements, the regular Arsenal improvements (acquired by allying with Dutch in the Consulate), the Ashigaru attack cards, the passive consulate boost, the Daimyo boost, and the Shogun boost, the Ashigaru can reach very high power in the early ages, making them difficult to counter."
  },
  {
   "id": "atakebune",
@@ -643,7 +643,7 @@
    "ranged": {
     "damage": 8,
     "rof": 1.75,
-    "range": 3,
+    "range": 14,
     "multipliers": [
      {
       "x": 3.5,
@@ -750,7 +750,7 @@
    "ranged": {
     "damage": 20,
     "rof": 2,
-    "range": 2,
+    "range": 18,
     "multipliers": [
      {
       "x": 2.5,
@@ -888,7 +888,7 @@
    "ranged": {
     "damage": 16,
     "rof": 3,
-    "range": 2,
+    "range": 20,
     "multipliers": [
      {
       "x": 2.5,
@@ -1062,7 +1062,7 @@
    "ranged": {
     "damage": 15,
     "rof": 3,
-    "range": 2,
+    "range": 12,
     "multipliers": [
      {
       "x": 2,
@@ -1261,7 +1261,7 @@
     ]
    }
   },
-  "overview": "Brahmins have weak basic stats, but they inflict trample damage and have the Stomp ability, which gives them a chance to stun enemy units around them when attacking. They possess a higher ranged resistance than the other Monks, and due to being cavalry they have higher speed as well. Their Line of Sight is the same as the Shaolin Master, and both have less than the Sohei Archer.\n\nThe Brahmin's healing ability is very weak, a mere 4 hit points per second versus the standard rate of 10 per second for units such as Priests. This still generates significant value/second. An un-upgraded Brahmin healing an un-upgraded Sepoy generates about 2.67 resource value/second, or 1.33 resource value/second depending on how one contemplates it. Either way, it is significantly better than the resource generation of a single villager. The healing rate can be increased by Improved Healing at the Monastery."
+  "overview": "Brahmins have weak basic stats, but they inflict trample damage and have the Stomp ability, which gives them a chance to stun enemy units around them when attacking. They possess a higher ranged resistance than the other Monks, and due to being cavalry they have higher speed as well. Their Line of Sight is the same as the Shaolin Master, and both have less than the Sohei Archer.\n\nThe Brahmin's healing ability is very weak, a mere 4 hit points per second versus the standard rate of 10 per second for units such as Priests. This still generates significant value/second. An unupgraded Brahmin healing a non-upgraded Sepoy generates about 2.67 resource value/second, or 1.33 resource value/second depending on how one contemplates it. Either way, it is significantly better than the resource generation of a single villager. The healing rate can be increased by Improved Healing at the Monastery."
  },
  {
   "id": "cannon-boat",
@@ -1392,7 +1392,7 @@
    "ranged": {
     "damage": 416.67,
     "rof": 6,
-    "range": 4,
+    "range": 40,
     "multipliers": [
      {
       "x": 1.25,
@@ -1598,7 +1598,7 @@
    "ranged": {
     "damage": 19,
     "rof": 2.5,
-    "range": 3,
+    "range": 12,
     "multipliers": [
      {
       "x": 1.5,
@@ -1686,7 +1686,7 @@
    "ranged": {
     "damage": 18,
     "rof": 3,
-    "range": 2,
+    "range": 20,
     "multipliers": [
      {
       "x": 2.5,
@@ -1846,7 +1846,7 @@
    "ranged": {
     "damage": 15,
     "rof": 1.5,
-    "range": 2,
+    "range": 16,
     "multipliers": [
      {
       "x": 2.5,
@@ -1963,7 +1963,7 @@
     "multipliers": []
    }
   },
-  "overview": "The Changdao Swordsman is a moderately powerful hand infantry, falling somewhere between a Pikeman and a Halberdier. It has very low hit points, but a fairly strong attack. Additionally, it has a high speed.\n\nIn battle, this unit tends to be killed very quickly, even by cavalry. However, due to it being so cheap, it trades cost effectively, and provides a meatshield for ranged units. With its strong base damage and decent siege damage, it can be used for raiding, taking down enemy Pikemen, or sieging down important buildings such as Trading Posts."
+  "overview": "The Changdao Swordsman is a moderately powerful hand infantry, falling somewhere between a Pikeman and a Halberdier. It has very low hit points, but a fairly strong attack. Additionally, it has a high speed.\n\nIn battle, this unit tends to be slain very quickly, even by cavalry. However, due to it being so cheap, it trades cost-effectively, and provides a meatshield for ranged units. With its strong base damage and decent siege damage, it can be used for raiding, taking down enemy Pikemen, or sieging down important buildings such as Trading Posts."
  },
  {
   "id": "chasqui",
@@ -2241,7 +2241,7 @@
    "ranged": {
     "damage": 5,
     "rof": 3,
-    "range": 2,
+    "range": 16,
     "multipliers": [
      {
       "x": 2.5,
@@ -2272,7 +2272,7 @@
     "multipliers": []
    }
   },
-  "overview": "Chu Ko Nu is the effective option for the Chinese to counter heavy infantry and light ranged cavalry although they are not a best option against light ranged cavalry such as War Wagons, Howdahs, or Yabusame Archer due to their shorter range and low base damage.\n\nThe Chu Ko Nu is relatively cheap and are available since Commerce Age. Due to their fast firing speed, the Chu Ko Nu's arrows deal only 5 damage, less than a Crossbowman, but fires three shots simultaneously and has bigger bonus damage against heavy infantry. Also, they can be enhanced with the \"Old Han Reforms\" Home City Card, which allows them to be used in later Ages. They fall quickly to heavy cavalry as they are fairly weak, with only 90 hit points."
+  "overview": "The Chu Ko Nu is an effective option for the Chinese to counter heavy infantry and light ranged cavalry, although it is not the best option against light ranged cavalry such as War Wagons, Howdahs, or Yabusame Archers due to its shorter range and low base damage.\n\nThe Chu Ko Nu is relatively cheap and is available since the Commerce Age. Due to its fast firing speed, the Chu Ko Nu's arrows deal only 5 damage, less than a Crossbowman, but it fires three shots simultaneously and has more bonus damage against heavy infantry. Also, they can be enhanced with the \"Old Han Reforms\" Home City Card, which allows them to be used in later Ages. They fall quickly to heavy cavalry, as they are fairly weak, with only 90 hit points."
  },
  {
   "id": "club-warrior",
@@ -2512,7 +2512,7 @@
    "ranged": {
     "damage": 8,
     "rof": 3,
-    "range": 2,
+    "range": 12,
     "multipliers": [
      {
       "x": 2,
@@ -2739,7 +2739,7 @@
    "ranged": {
     "damage": 16,
     "rof": 3,
-    "range": 2,
+    "range": 16,
     "multipliers": [
      {
       "x": 2.5,
@@ -3092,7 +3092,7 @@
    "ranged": {
     "damage": 20,
     "rof": 3,
-    "range": 16,
+    "range": 22,
     "multipliers": [
      {
       "x": 2.5,
@@ -3251,7 +3251,7 @@
    "ranged": {
     "damage": 14,
     "rof": 1.5,
-    "range": 2,
+    "range": 12,
     "multipliers": []
    },
    "siege": {
@@ -3464,7 +3464,7 @@
     "multipliers": []
    }
   },
-  "overview": "The Doppelsoldner's potential is incredible. Doppelsoldners wield great two-handed swords, \"Zweihänder\" (German for 'two-handed sword), dealing area damage. They are good against most hand infantry, shock troops (such as Coyote Runners), buildings, and cavalry, but are vulnerable to light infantry and artillery. Doppelsoldners have high siege damage and can destroy buildings within seconds in large numbers.\n\nThey cost roughly the same as a Hussar, so they can be difficult to mass early, unless proper investments are made into economy. They are quite powerful for a Commerce Age unit, but are vulnerable to light infantry. Combining them with Uhlans and Crossbowmen can make for an effective early composition. They become less useful after the Commerce Age, but can be used as a meatshield against cavalry or for sieging down enemy buildings."
+  "overview": "The Doppelsoldner's potential is incredible. Doppelsoldners wield great two-handed swords, \"Zweihänder\" (German for “two-handed sword”), dealing area damage. They are good against most hand infantry, shock troops (such as Coyote Runners), buildings, and cavalry, but are vulnerable to light infantry and artillery. Doppelsoldners have high siege damage and can destroy buildings within seconds in large numbers.\n\nThey cost roughly the same as a Hussar, so they can be difficult to mass early, unless proper investments are made into economy. They are quite powerful for a Commerce Age unit, but are vulnerable to light infantry. Combining them with Uhlans and Crossbowmen can make for an effective early composition. They become less useful after the Commerce Age, but can be used as a meat shield against cavalry or for sieging down enemy buildings."
  },
  {
   "id": "dragoon",
@@ -3610,7 +3610,7 @@
    "ranged": {
     "damage": 15,
     "rof": 1.5,
-    "range": 2,
+    "range": 12,
     "multipliers": [
      {
       "x": 3,
@@ -3677,7 +3677,7 @@
    "ranged": {
     "damage": 10,
     "rof": 1.5,
-    "range": 2,
+    "range": 12,
     "multipliers": [
      {
       "x": 1.8,
@@ -4008,7 +4008,7 @@
    "ranged": {
     "damage": 16,
     "rof": 3,
-    "range": 4,
+    "range": 16,
     "multipliers": [
      {
       "x": 1.75,
@@ -4471,7 +4471,7 @@
    "ranged": {
     "damage": 15.2,
     "rof": 3,
-    "range": 2,
+    "range": 20,
     "multipliers": [
      {
       "x": 2.5,
@@ -4647,7 +4647,7 @@
    "ranged": {
     "damage": 9,
     "rof": 1.5,
-    "range": 0,
+    "range": 17,
     "multipliers": [
      {
       "x": 2.5,
@@ -5234,7 +5234,7 @@
     ]
    }
   },
-  "overview": "The Griot is a powerful support unit which can be used in different ways: offensively by speeding military building work speed, enhancing military units movement speed on the battlefield and reducing enemy units' fire rate; defensively by healing wounded units; economically by enhancing the training speed of villagers and fishing ships. As it can also enhance Age up speed, the Griot may play an important part in Fast Fortress or Fast Industrial strategies.\n\nThe Griot's inspire ability increases the movement speed of nearby units by 5% in an Area of Effect of 32. The effect does not stack (a unit in the Area of Effect of multiple Griots will benefit from only one effect) and does not affect the units of allies in team games. The Griot's aura does not extend to himself unless there is another Griot nearby."
+  "overview": "The Griot is a powerful support unit which can be used in different ways: offensively by speeding military building work speed, enhancing military units movement speed on the battlefield, increasing enemy units' fire rate and decreasing enemy units' healing rate; defensively by healing wounded units; economically by enhancing the training speed of villagers and fishing ships. As it can also enhance Age up speed, the Griot may play an important part in Fast Fortress or Fast Industrial strategies.\n\nThe Griot's inspire ability increases the movement speed of nearby units by 5% in an Area of Effect of 32. The effect does not stack (a unit in the Area of Effect of multiple Griots will benefit from only one effect) and does not affect the units of allies in team games. The Griot's aura does not extend to himself unless there is another Griot nearby."
  },
  {
   "id": "gunboat",
@@ -5415,7 +5415,7 @@
    "ranged": {
     "damage": 16,
     "rof": 3,
-    "range": 2,
+    "range": 18,
     "multipliers": [
      {
       "x": 2.5,
@@ -5446,7 +5446,7 @@
     "multipliers": []
    }
   },
-  "overview": "Gurkhas are expensive but have a strong attack and long range, that increases with every upgrade for them at the barracks, going up to 21 range. They are strong against infantry but are weak against cavalry. They are stronger than an ordinary Skirmisher and are also available in Commerce Age, meaning that the Indians can have a very powerful anti-infantry support even in the Commerce Age. As such they should be combined with Sepoys or Zamburaks to defeat any cavalry units that get too close while the Gurkhas snipe infantry that pose a threat.\n\nGurkhas, when combined with the Howdah can host a formidable all-rounder attack force as they provide multipliers against many categories of units in the game."
+  "overview": "Gurkhas are expensive but have a strong attack and long range, which increases with every upgrade for them at the Barracks, going up to 21 range. They are strong against infantry, but are weak against cavalry. They are stronger than ordinary Skirmishers and are also available in Commerce Age, meaning that the Indians can have a very powerful anti-infantry support early. They should be combined with Sepoys or Zamburaks to defeat any cavalry units that get too close while the Gurkhas snipe infantry.\n\nGurkhas, when combined with the Howdah can host a formidable all-rounder attack force as they provide multipliers against many categories of units in the game."
  },
  {
   "id": "hakkapelit",
@@ -5511,7 +5511,7 @@
    "ranged": {
     "damage": 20,
     "rof": 3,
-    "range": 2,
+    "range": 10,
     "multipliers": [
      {
       "x": 2.5,
@@ -5640,7 +5640,7 @@
    "ranged": {
     "damage": 5,
     "rof": 4,
-    "range": 4,
+    "range": 34,
     "multipliers": [
      {
       "x": 16,
@@ -5669,7 +5669,7 @@
     ]
    }
   },
-  "overview": "The Hand Mortar has a high ranged resistance and it complements it with a bonus against artillery. They also out-range most artillery, with exception of the Mortar, Morutaru, and the Culverin (which has equal range), and most other units. It is a relatively weak artillery unit and deals a base damage of 5 points per shot, but has large multipliers against buildings, ships and artillery.\n\nThe Hand Mortar is ineffective against all forms of infantry and cavalry, and should not be left exposed. However, it is difficult to destroy by shelling, and with its low cost, it is an effective \"meat shield\" to protect the Chinese army, which is usually massed in large numbers, from enemy artillery fire. Due to its mediocre range compared to other mortars, it should be positioned outside a city's fortifications and attached to a Territorial or Old Han Army."
+  "overview": "The Hand Mortar possesses high resistance to ranged attacks, complemented by a bonus against artillery. They also out-range most artillery, with exception of the Mortar, Morutaru, and the Culverin (which has equal range), and most other units. It is a relatively vulnerable artillery unit and deals a base damage of 5 points per shot, but has large multipliers against buildings, ships and artillery.\n\nThe Hand Mortar is ineffective against all forms of infantry and cavalry, and should not be left exposed. However, it is difficult to destroy by shelling, and with its low cost, it is an effective \"meat shield\" to protect the Chinese army, which is usually massed in large numbers, from enemy artillery fire. Due to its mediocre range compared to other mortars, it should be positioned outside a city's fortifications and attached to a Territorial or Old Han Army."
  },
  {
   "id": "heavy-cannon",
@@ -5958,7 +5958,7 @@
     "multipliers": []
    }
   },
-  "overview": "Howdahs are elephants that carry a howdah - which gave the units its name - on their backs, with a gunner in the howdah. The man in the howdah uses his gun to shoot at units at a fairly good range and with a high attack, making it the most powerful ranged cavalry in the game. However, it costs a lot of resources and population, which is its main disadvantage. They are similar to German War Wagons, but have a ranged resistance.\n\nHowdah pack the toughness of a War Elephant with an extremely powerful ranged attack able to kill most units in only one or a few shots. Howdah has a large amount of hit points, and a huge ranged attack. They can kill any hand cavalry unit in only a few shots, and are incredibly durable, but they are very slow for ranged cavalry units, and are hard to micromanage, balancing out their incredible military power. The Howdah is an excellent counter to Hand Cavalry and artillery, and does well against most units, although they should stay out of melee combat with Heavy Infantry, and should usually stay away from ranged infantry altogether. The Howdah also has a quite high siege attack for a ranged Cavalry unit, and a group of them can do a fairly good job of taking out buildings, but this is offset by their huge cost and population usage."
+  "overview": "Howdahs are elephants that carry a howdah - which gave the unit its name - on their backs, with a gunner in the howdah. The man in the howdah uses his gun to shoot at units at a fairly good range and with a high attack, making it the most powerful ranged cavalry in the game. However, it costs a lot of resources and population, which is its main disadvantage. They are similar to German War Wagons, but have a ranged resistance.\n\nThe Howdah packs the toughness of a War Elephant with an extremely powerful ranged attack able to kill most units in only one or a few shots. The Howdah has a large amount of hit points, and a huge ranged attack. They can kill any hand cavalry unit in only a few shots, and are incredibly durable, but they are very slow for ranged cavalry units, and are hard to micromanage, balancing out their incredible military power. The Howdah is an excellent counter to Hand Cavalry and artillery, and does well against most units, although they should stay out of melee combat with Heavy Infantry, and should usually stay away from ranged infantry altogether. The Howdah also has a quite high siege attack for a ranged Cavalry unit, and a group of them can do a fairly good job of taking out buildings, but this is offset by their huge cost and population usage."
  },
  {
   "id": "huaraca",
@@ -6058,7 +6058,7 @@
    "ranged": {
     "damage": 18,
     "rof": 3,
-    "range": 4,
+    "range": 14,
     "multipliers": [
      {
       "x": 2,
@@ -6264,7 +6264,7 @@
    "ranged": {
     "damage": 15,
     "rof": 3,
-    "range": 5,
+    "range": 10,
     "multipliers": []
    }
   },
@@ -6319,7 +6319,7 @@
     "multipliers": []
    }
   },
-  "overview": "The Iron Flail is a powerful heavy cavalry available to the Chinese. It behaves similarly to the Naginata Rider, in that it possesses bonus damage against infantry, with the exception of heavy infantry (this does not include shock troops such as Coyote Runners). The thing that sets the Iron Flail apart is that it has a Area of Effect damage on hand attacks, making it especially effective against massed infantry and an exceptional raider as well. If the \"Double Faced Armor\" card is shipped, it boosts the ranged resistance to 35%, allowing it to withstand significant ranged fire and even allowing it to stand up to ranged cavalry for a short time.\n\nThe Iron Flail can be trained in the Imperial Army alongside Arquebusiers, or in the Forbidden Army alongside Meteor Hammers."
+  "overview": "The Iron Flail is a powerful heavy cavalry available to the Chinese. It behaves similarly to the Naginata Rider, in that it possesses bonus damage against infantry, with the exception of heavy infantry (this does not include shock troops such as Coyote Runners). The thing that sets the Iron Flail apart is that it has an Area of Effect damage on hand attacks, making it especially effective against massed infantry and an exceptional raider as well. If the \"Double Faced Armor\" card is shipped, it boosts the ranged resistance to 35%, allowing it to withstand significant ranged fire and even allowing it to stand up to ranged cavalry for a short time.\n\nThe Iron Flail can be trained in the Imperial Army alongside Arquebusiers, or in the Forbidden Army alongside Meteor Hammers."
  },
  {
   "id": "ironclad",
@@ -6441,7 +6441,7 @@
    "ranged": {
     "damage": 30,
     "rof": 3,
-    "range": 2,
+    "range": 20,
     "multipliers": [
      {
       "x": 2.5,
@@ -6655,7 +6655,7 @@
    "ranged": {
     "damage": 10,
     "rof": 1.5,
-    "range": 2,
+    "range": 12,
     "multipliers": [
      {
       "x": 3,
@@ -6903,7 +6903,7 @@
     "multipliers": []
    }
   },
-  "overview": "The Keshik is a light ranged cavalry unit, so they are very fast, outrunning hand cavalry and infantry units, and they counter heavy cavalry and artillery. The Keshik is by far the weakest ranged cavalry unit, but are also the cheapest. Unlike other light ranged cavalry, Keshiks do not have bonus damage against artillery in the default status.\n\nSince Keshiks cannot be trained alone, making a lot of them is a challenge, since they can only be obtained as part of mixed armies, which have higher base cost and train time."
+  "overview": "The Keshik is a light ranged cavalry unit, so they are very fast, outrunning hand cavalry and infantry units, and they counter heavy cavalry and artillery. The Keshik is by far the weakest ranged cavalry unit, but also the cheapest. Unlike other light ranged cavalry, Keshiks do not have bonus damage against artillery in the default status.\n\nSince Keshiks cannot be trained alone, making a lot of them is a challenge, since they can only be obtained as part of mixed armies, which have higher base cost and train time."
  },
  {
   "id": "lancer",
@@ -6960,7 +6960,7 @@
     "multipliers": []
    }
   },
-  "overview": "Unlike most cavalry which are weak against heavy infantry units, the Lancer has a large bonus damage against infantry (double the damage of a Hussar). It is somewhat at a disadvantage when fighting other cavalry or enemy villagers due to its reduced base damage and movement speed. In rare cases, it can pick off Settlers who stray too far off from the Town Center, as well as quickly kill most Explorers due to their classification as infantry. The main advantage of the Lancer appears to be its higher durability and the possibility of getting a Royal Guard upgrade in the late game, unlike the Spanish Hussar.\n\nThe \"Unction\" card, ten Missionaries, the \"Caballeros\" Home City Card, Stable upgrades and all Spanish cavalry cards (+30% hit points and damage) stack to allow the Lancer to quickly kill infantry units. The numbers do not take into account minor civilization bonuses. Lancers are capable of using trample mode when all upgrades and shipments have been sent and when backed by Missionaries using Unction. It's better to only activate the mode on a handful of units rather than en masse. The Unction Lancer, however, can be beaten by light ranged cavalry such as Keshiks or Dragoons. Though Lancers beat the Ashigaru Musketeer in combat, it is not cost effective to get into an extended confrontation with them due to the inability of the unit to ultimately come out ahead (due to cost and population effectiveness). Hit and run raids on masses of Ashigaru Musketeer or other anti-cavalry infantry are best."
+  "overview": "Unlike most cavalry which are weak against heavy infantry units, the Lancer has a large bonus damage against infantry (double the damage of a Hussar). It is somewhat at a disadvantage when fighting other cavalry or enemy villagers due to its reduced base damage and movement speed. In rare cases, it can pick off Settlers who stray too far off from the Town Center, as well as quickly slaying most Explorers due to their classification as infantry. The main advantage of the Lancer appears to be its higher durability and the possibility of getting a Royal Guard upgrade in the late game, unlike the Spanish Hussar.\n\nThe \"Unction\" card, ten Missionaries, the \"Caballeros\" Home City Card, Stable upgrades and all Spanish cavalry cards (+30% hit points and damage) stack to allow the Lancer to quickly kill infantry units. The numbers do not take into account minor civilization bonuses. Lancers are capable of using trample mode when all upgrades and shipments have been sent and when backed by Missionaries using Unction. It's better to only activate the mode on a handful of units rather than en masse. The Unction Lancer, however, can be beaten by light ranged cavalry such as Keshiks or Dragoons. Though Lancers beat the Ashigaru Musketeer in combat, it is not cost effective to get into an extended confrontation with them due to the inability of the unit to ultimately come out ahead (due to cost and population effectiveness). Hit and run raids on masses of Ashigaru Musketeer or other anti-cavalry infantry are best."
  },
  {
   "id": "landwehr",
@@ -7006,7 +7006,7 @@
    "ranged": {
     "damage": 20,
     "rof": 3,
-    "range": 2,
+    "range": 16,
     "multipliers": [
      {
       "x": 1.67,
@@ -7164,7 +7164,7 @@
    "ranged": {
     "damage": 16,
     "rof": 3,
-    "range": 2,
+    "range": 16,
     "multipliers": [
      {
       "x": 2.5,
@@ -7489,7 +7489,7 @@
    "ranged": {
     "damage": 16,
     "rof": 1.5,
-    "range": 2,
+    "range": 22,
     "multipliers": [
      {
       "x": 2.5,
@@ -7680,7 +7680,7 @@
     "multipliers": []
    }
   },
-  "overview": "The Mahout Lancers cost considerable resources and population, but have a high hand attack with good area effect, and a huge number of hit points. They are most easily compared to the French Cuirassier. The Mahout Lancer is a durable heavy cavalry unit that is good against non-heavy infantry such as archers, and artillery, much like other units of the same class.\n\nUnlike the Spanish Lancer, it is not as effective against heavy infantry, but it can slay many before dying. Furthermore, unlike most other cavalry, Mahout Lancers have a high siege damage, as their elephants can ram over buildings, which makes them decent building killers in absence of artillery. The Indian Two and Three Mahout Lancer cards available in the Fortress Age may be worth adding to a deck. They also have elephant combat cards that increase hit points and damage."
+  "overview": "Mahout Lancers cost considerable resources and population, but have a high hand attack with good Area of Effect, and a huge number of hit points. They are most comparable to the French Cuirassier. The Mahout Lancer is a durable heavy cavalry unit that is good against non-heavy infantry such as archers and artillery, much like other units of the same class.\n\nUnlike the Spanish Lancer, it is not as effective against heavy infantry, but it can slay many before dying. Furthermore, unlike most other cavalry, Mahout Lancers have a high siege damage, as their elephants can ram over buildings, which makes them decent building killers in the absence of artillery. The Indians' \"2 Mahout Lancers\" and \"3 Mahout Lancers\" cards available in the Fortress Age may be worth adding to a deck. They also have elephant combat cards that increase hit points and damage."
  },
  {
   "id": "maigadi",
@@ -7839,7 +7839,7 @@
    "ranged": {
     "damage": 3,
     "rof": 3,
-    "range": 2,
+    "range": 12,
     "multipliers": [
      {
       "x": 4,
@@ -7919,7 +7919,7 @@
     "multipliers": []
    }
   },
-  "overview": "Meteor Hammers are a very unique heavy cavalry available to the Chinese. They are characterized by their ranged hand attack, an attribute not shared with any other cavalry unit. Their attack inflict hand damage, like any other heavy cavalry, but is able to attack a unit at a range of 4. Thus, in crowded battles, they are able to fight much more effectively than other melee units. They are quite fragile, however, so should be properly guarded with other units.\n\nMeteor Hammers are specialists at countering artillery, with powerful bonus damage and high hand damage. Coupled with the range on their attack, they are nearly impossible to block from reaching their target without a very large number of units, and can take out artillery in mere seconds."
+  "overview": "Meteor Hammers are a very unique heavy cavalry available to the Chinese. They are characterized by their ranged hand attack, an attribute not shared with any other cavalry unit. Their attack inflicts hand damage, like any other heavy cavalry, but is able to attack a unit at a range of 4. Thus, in crowded battles, they are able to fight much more effectively than other melee units. They are quite fragile, however, so should be properly guarded with other units.\n\nMeteor Hammers are specialists at countering artillery, with powerful bonus damage and high hand damage. Coupled with the range on their attack, they are nearly impossible to block from reaching their target without a very large number of units, and can take out artillery in mere seconds."
  },
  {
   "id": "mill-wagon",
@@ -8110,7 +8110,7 @@
    "ranged": {
     "damage": 500,
     "rof": 6,
-    "range": 4,
+    "range": 40,
     "multipliers": [
      {
       "x": 1.25,
@@ -8159,7 +8159,7 @@
    "ranged": {
     "damage": 385,
     "rof": 6,
-    "range": 4,
+    "range": 38,
     "multipliers": [
      {
       "x": 1.25,
@@ -8781,7 +8781,7 @@
     ]
    }
   },
-  "overview": "Unlike the Falconet which it replaces, the Organ Gun hits multiple times at an enemy target to mimic the Falconet's damage.\n\nWhile it's slightly cheaper than the Falconet and only costs 4 population, the Organ Gun has less health and damage penalty modifiers against many targets, while Falconet has damage boosting modifiers instead. Organ Guns are still useful in clearing out clumps of units, as Falconets can occasionally leave a few units behind because of their single cannon fire compared to a burst from an Organ Gun. Also, switching from Limber mode to Bombard mode and vice versa is faster with the Organ Gun."
+  "overview": "Unlike the Falconet it replaces, the Organ Gun fires multiple projectiles at a target to achieve similar total damage.\n\nWhile it's slightly cheaper than the Falconet and only costs 4 population, the Organ Gun has less health and damage penalty modifiers against many targets, while Falconet has damage boosting modifiers instead. Organ Guns are still useful in clearing out clumps of units, as Falconets can occasionally leave a few units behind because of their single cannon fire compared to a burst from an Organ Gun. Also, switching from Limber mode to Bombard mode and vice versa is faster with the Organ Gun."
  },
  {
   "id": "oromo-warrior",
@@ -8895,7 +8895,7 @@
    "ranged": {
     "damage": 14,
     "rof": 3,
-    "range": 2,
+    "range": 16,
     "multipliers": [
      {
       "x": 2.5,
@@ -8994,7 +8994,7 @@
    "ranged": {
     "damage": 20,
     "rof": 2,
-    "range": 2,
+    "range": 18,
     "multipliers": [
      {
       "x": 2.5,
@@ -9470,7 +9470,7 @@
    "ranged": {
     "damage": 16,
     "rof": 3,
-    "range": 2,
+    "range": 16,
     "multipliers": [
      {
       "x": 3,
@@ -9642,7 +9642,7 @@
    "ranged": {
     "damage": 15,
     "rof": 1.5,
-    "range": 2,
+    "range": 12,
     "multipliers": []
    },
    "siege": {
@@ -10169,7 +10169,7 @@
    "ranged": {
     "damage": 12,
     "rof": 3,
-    "range": 2,
+    "range": 16,
     "multipliers": [
      {
       "x": 3,
@@ -10408,7 +10408,7 @@
    "ranged": {
     "damage": 20,
     "rof": 2,
-    "range": 2,
+    "range": 18,
     "multipliers": [
      {
       "x": 2.5,
@@ -10729,7 +10729,7 @@
     "multipliers": []
    }
   },
-  "overview": "Outfitted with a sword and buckler, Rodeleros are quite different compared to the typical heavy infantry. Their hand resistance enables them to negate hand bonus damage, and attack units that would otherwise overpower them in a one to one fight. They move very quickly (similar to cavalry). This makes them a relatively cheap raiding/scouting unit in the very early stages of the game. Rodelero deal less damage against cavalry compared to Pikemen (even at Imperial level), however, Rodeleros can catch up to fleeing enemies due to their speed. They are also a decent melee unit against non-cavalry units as they possess a higher base damage compared to Pikemen. They are also more durable than Pikemen, with higher hitpoints and an exceptional hand resistance for non-mercenary units.\n\nHowever, when destroying buildings, Rodeleros are not recommended, as they possess siege damage similar to that of light infantry, despite being a heavy infantry unit. Pikemen and Musketeers are far more efficient at razing buildings. Rodeleros should also be wary of light infantry and artillery, as they can be easily destroyed by them in battle."
+  "overview": "Outfitted with a sword and buckler, Rodeleros are quite different compared to the typical heavy infantry. Their hand resistance enables them to negate hand bonus damage, and attack units that would otherwise overpower them in a one to one fight. They move very quickly (similar to cavalry). This makes them a relatively cheap raiding/scouting unit in the very early stages of the game. Rodeleros deal less damage against cavalry compared to Pikemen (even at Imperial level), however, Rodeleros can catch up to fleeing enemies due to their speed. They are also a decent melee unit against non-cavalry units, as they possess a higher base damage compared to Pikemen. They are also more durable than Pikemen, with higher hitpoints and an exceptional hand resistance for non-mercenary units.\n\nHowever, when destroying buildings, Rodeleros are not recommended, as they possess siege damage similar to that of light infantry, despite being a heavy infantry unit. Pikemen and Musketeers are far more efficient at razing buildings. Rodeleros should also be wary of light infantry and artillery, as they can be easily destroyed by them in battle."
  },
  {
   "id": "ronin",
@@ -10788,7 +10788,7 @@
     "multipliers": []
    }
   },
-  "overview": "Ronin are the strongest melee unit in game, and a vastly superior version of Doppelsoldners and Samurai. They have an extremely high starting attack that is additionally dealt as Area of Effect damage, along with having bonus damage against cavalry and shock troops. Likewise, their siege damage is incredibly high, matching that of an Imperial Doppelsoldner without any card upgrades.\n\nIn battle, Ronin can kill anything in their path in just a few hits, even bulky cavalry such as Mahout Lancers and Mamelukes. They are fairly durable infantry, and have an impressive 40% hand resistance, compared to the Samurai's 30% and Doppelsoldner's 20%. If facing Ronin in battle, artillery can safely eliminate them from a distance. Spies are also useful in eliminating them due to their large bonus and faster attack speed, although they will not be able to withstand their attacks if they cannot eliminate them quickly."
+  "overview": "Ronin are the strongest melee unit in-game, and a vastly superior version of Doppelsoldners and Samurai. They have an extremely high starting attack that is additionally dealt as Area of Effect damage, along with having bonus damage against cavalry and shock troops. Likewise, their siege damage is incredibly high, matching that of an Imperial Doppelsoldner without any card upgrades.\n\nIn battle, Ronin can kill anything in their path in just a few hits, even bulky cavalry such as Mahout Lancers and Mamelukes. They are fairly durable infantry, and have an impressive 40% hand resistance, compared to the Samurai's 30% and Doppelsoldner's 20%. If facing Ronin in battle, artillery can safely eliminate them from a distance. Spies are also useful in slaying them due to their large bonus and faster attack speed, although they will not be able to withstand their attacks if they cannot dispatch them quickly."
  },
  {
   "id": "ruyter",
@@ -10971,7 +10971,7 @@
    "ranged": {
     "damage": 17,
     "rof": 3,
-    "range": 1,
+    "range": 18,
     "multipliers": [
      {
       "x": 2.5,
@@ -11072,7 +11072,7 @@
     ]
    }
   },
-  "overview": "Unlike most infantry recruited at the Barracks, the Samurai takes two population slots. Samurai are deadly against cavalry, shock troops and buildings, being able to kill large groups of cavalry and shock troops, or high hit point buildings in mere seconds, and do OK against other heavy infantry if they aren't spread apart too much. Samurai should stay away from ranged infantry, which can kill them with ease, but if the Samurai get in close, they can easily wipe the Skirmishers and archers out with their area attacks, due to the low hit points of most skirmishers. The same goes for artillery, because of their low hit points and 75% ranged resist, and the Samurai's high hand damage.\n\nSamurai are very similar to the German Doppelsoldner, although they are less useful against cavalry and shock troops, have a smaller Area of Effect, slightly less hit points, and are slightly stronger against all other units and buildings. They also cost more food, but less coin, and have a 30% hand resistance versus the Doppelsoldner's 20%."
+  "overview": "Unlike most infantry recruited at the Barracks, the Samurai takes two population slots. Samurai are deadly against cavalry, shock troops and buildings, being able to kill large groups of cavalry and shock troops, or high hit point buildings in mere seconds, and do reasonably well against other heavy infantry if they aren't spread apart too much. Samurai should stay away from ranged infantry, which can kill them with ease, but if the Samurai get in close, they can easily wipe the Skirmishers and archers out with their area attacks, due to the low hit points of most skirmishers. The same goes for artillery, because of their low hit points and 75% ranged resist, and the Samurai's high hand damage.\n\nSamurai are very similar to the German Doppelsoldner, although they are less useful against cavalry and shock troops, have a smaller Area of Effect, slightly less hit points, and are slightly stronger against all other units and buildings. They also cost more food, but less coin, and have a 30% hand resistance versus the Doppelsoldner's 20%."
  },
  {
   "id": "sanga-cattle",
@@ -11149,7 +11149,7 @@
    },
    "ranged": {
     "damage": 13.5,
-    "range": 2,
+    "range": 18,
     "multipliers": [
      {
       "x": 2.5,
@@ -11245,7 +11245,7 @@
    "siege": {
     "damage": 400,
     "rof": 6,
-    "range": 4,
+    "range": 28,
     "multipliers": [
      {
       "x": 2,
@@ -11467,7 +11467,7 @@
    "ranged": {
     "damage": 3,
     "rof": 3,
-    "range": 2,
+    "range": 12,
     "multipliers": [
      {
       "x": 4,
@@ -11546,7 +11546,7 @@
    "ranged": {
     "damage": 3,
     "rof": 3,
-    "range": 2,
+    "range": 12,
     "multipliers": [
      {
       "x": 5.75,
@@ -11704,7 +11704,7 @@
    "ranged": {
     "damage": 15,
     "rof": 3,
-    "range": 2,
+    "range": 21,
     "multipliers": [
      {
       "x": 3.1,
@@ -11782,7 +11782,7 @@
    "ranged": {
     "damage": 20,
     "rof": 3,
-    "range": 2,
+    "range": 14,
     "multipliers": []
    },
    "siege": {
@@ -11917,7 +11917,7 @@
     ]
    }
   },
-  "overview": "The Siege Elephant is effective against buildings, ships and artillery. It is by far the most durable artillery unit of the game with the HP of a war elephant.\n\nThey have the advantage in mobility compared to many other artillery units as they don't need to stop and set up before firing. This allows for quick and destructive attacks against enemy structures. They can also flee losing battles as they are faster than normal cannons – especially with the Terror Charge aura effect. However, despite its brutal strength, the Siege Elephant can fall if overwhelmed with hand cavalry units."
+  "overview": "The Siege Elephant is effective against buildings, ships and artillery. It is by far the most durable artillery unit in the game, and has the hit points of a war elephant.\n\nThey have the advantage in mobility compared to many other artillery units as they don't need to stop and set up before firing. This allows for quick and destructive attacks against enemy structures. They can also flee losing battles as they are faster than normal cannons – especially with the Terror Charge aura effect. However, despite its brutal strength, the Siege Elephant can fall if overwhelmed with hand cavalry units."
  },
  {
   "id": "sipahi",
@@ -12035,7 +12035,7 @@
    "ranged": {
     "damage": 15,
     "rof": 3,
-    "range": 2,
+    "range": 20,
     "multipliers": [
      {
       "x": 2.5,
@@ -12203,7 +12203,7 @@
    "ranged": {
     "damage": 26,
     "rof": 3,
-    "range": 2,
+    "range": 14,
     "multipliers": [
      {
       "x": 2,
@@ -12440,7 +12440,7 @@
     "multipliers": []
    }
   },
-  "overview": "Sowar is especially good against Light Infantry (like archers and Skirmishers). Its speed is the Sowar's greatest asset, it has a very high speed even when compared to other cavalry units, which enables it to both reinforce a battle and retreat from unfavorable engagements swiftly.\n\nThe Sowar does not perform well against heavy infantry and other cavalry due to the fact that it has a lower base damage than most cavalry units."
+  "overview": "The Sowar is especially good against Light Infantry (like archers and Skirmishers). Its speed is its greatest asset, as it has a very high speed even when compared to other cavalry units, which enables it to both reinforce a battle and retreat from unfavorable engagements swiftly.\n\nThe Sowar does not perform well against heavy infantry and other cavalry due to the fact that it has a lower base damage than most cavalry units."
  },
  {
   "id": "spy",
@@ -12517,7 +12517,7 @@
    "ranged": {
     "damage": 15,
     "rof": 3,
-    "range": 2,
+    "range": 12,
     "multipliers": [
      {
       "x": 5,
@@ -12608,7 +12608,7 @@
    "ranged": {
     "damage": 13,
     "rof": 3,
-    "range": 2,
+    "range": 13,
     "multipliers": [
      {
       "x": 2.5,
@@ -12738,7 +12738,7 @@
     "multipliers": []
    }
   },
-  "overview": "Steppe Riders have a fairly low attack and hit points, but they are cheap and can be fielded in large numbers. They have a high multiplier against infantry, making them equally effective against units like Skirmishers and Crossbowmen as a Hussar. They are also classified as a siege unit, giving it good resistance to building fire, but making them especially vulnerable to Minutemen fire. Steppe Riders are not used as much beyond the Commerce Age, as the Chinese have other, superior hand cavalry units that become available to them at that time.\n\nThe Mongolian Scourge card increases Steppe Riders' attack against Villagers to that of a Hussar, making them extremely good raiders. They are a lot easier to mass-produce, as they are cheaper and are shipped in larger numbers. This card is fairly important if a player is planning on raiding a lot with Steppe Riders, as a single Villager with Great Coat and Blunderbuss (or other civilizations' equivalent) will quite easily beat a Steppe Rider in melee. Steppe Riders' biggest advantage as a unit is their excellent siege."
+  "overview": "Steppe Riders have a fairly low attack and hit points, but they are cheap and can be fielded in large numbers. They have a high multiplier against infantry, making them equally effective against units like Skirmishers and Crossbowmen as a Hussar. They are also classified as a siege unit, giving them good resistance to building fire, but especially vulnerable to Minutemen fire. Steppe Riders are not used as much beyond the Commerce Age, as the Chinese have other, superior hand cavalry units that become available to them at that time.\n\nThe Mongolian Scourge card increases Steppe Riders' attack against Villagers to that of a Hussar, making them extremely good raiders. They are a lot easier to mass-produce, as they are cheaper and are shipped in larger numbers. This card is fairly important if a player is planning on raiding a lot with Steppe Riders, as a single Villager with Great Coat and Blunderbuss (or other civilizations' equivalent) will quite easily beat a Steppe Rider in melee. Steppe Riders' biggest advantage as a unit is their excellent siege."
  },
  {
   "id": "strelet",
@@ -12806,7 +12806,7 @@
    "ranged": {
     "damage": 8,
     "rof": 3,
-    "range": 2,
+    "range": 14,
     "multipliers": [
      {
       "x": 2.5,
@@ -13165,7 +13165,7 @@
     "multipliers": []
    }
   },
-  "overview": "Whereas the Hussar has hit points and the Cossack (a unique Russian unit) has cost-effectiveness on their side, the Uhlan has a much higher damage than all other hand cavalry (excluding mercenaries).\n\nFrom the Commerce Age, Uhlans are received from the Home City with every shipment. The only exceptions to this are any Exploration Age, INFINITE, TEAM, Uhlan, and mercenary shipments; the latter two have additional units that other civilizations can acquire (e.g. German \"Hire Black Riders\" card ships nine Black Riders instead of other civilizations' seven). However, the Germans require 10% more experience points to reach the next shipment to balance this. If the Germans pick The Logistician for advancing to the Commerce Age, they will receive +1 Uhlan with each Commerce Age and Exploration Age shipment. The Germans will also receive seven Uhlans if picking The Cavalry Marshal for advancing into the Industrial Age. After revolting, the Germans no longer gain Uhlans with Home City shipments."
+  "overview": "Whereas the Hussar has higher hit points and the Cossack (a unique Russian unit) has cost-effectiveness on their side, the Uhlan deals much more damage than all other hand cavalry (excluding mercenaries).\n\nFrom the Commerce Age, Uhlans are received from the Home City with every shipment. The only exceptions to this are any Exploration Age, INFINITE, TEAM, Uhlan, and mercenary shipments; the latter two have additional units that other civilizations can acquire (e.g. German \"Hire Black Riders\" card ships nine Black Riders instead of other civilizations' seven). However, the Germans require 10% more experience points to reach the next shipment to balance this. If the Germans pick The Logistician for advancing to the Commerce Age, they will receive +1 Uhlan with each Commerce Age and Exploration Age shipment. The Germans will also receive seven Uhlans if picking The Cavalry Marshal for advancing into the Industrial Age. After revolting, the Germans no longer gain Uhlans with Home City shipments."
  },
  {
   "id": "villager",
@@ -13220,7 +13220,7 @@
    "ranged": {
     "damage": 3,
     "rof": 3,
-    "range": 2,
+    "range": 12,
     "multipliers": [
      {
       "x": 4,
@@ -13318,7 +13318,7 @@
    "ranged": {
     "damage": 16,
     "rof": 3,
-    "range": 2,
+    "range": 18,
     "multipliers": [
      {
       "x": 2.5,
@@ -13653,7 +13653,7 @@
    "ranged": {
     "damage": 180,
     "rof": 3,
-    "range": 16,
+    "range": 32,
     "multipliers": [
      {
       "x": 0.5,
@@ -13851,7 +13851,7 @@
    "ranged": {
     "damage": 3,
     "rof": 3,
-    "range": 2,
+    "range": 12,
     "multipliers": [
      {
       "x": 4,
@@ -13952,7 +13952,7 @@
    "ranged": {
     "damage": 19,
     "rof": 3,
-    "range": 2,
+    "range": 18,
     "multipliers": [
      {
       "x": 2.5,

@@ -5,7 +5,7 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState, type CSSPropert
 import { Link, useSearchParams } from 'react-router-dom';
 import { Choice, PagedFlow, PagedGrid } from '../../components/paged';
 import {
-  ages, gearSubs, itemById, items, itemStats, MAX_MOUNT_LEVEL, MAX_PET_LEVEL, MAX_SKILL_LEVEL, mountById, mounts, mountStats, pct, petById,
+  ages, fairies, fairyById, fairyEnds, fairyStep, gearSubs, itemById, items, itemStats, MAX_FAIRY_LEVEL, MAX_MOUNT_LEVEL, MAX_PET_LEVEL, MAX_SKILL_LEVEL, mountById, mounts, mountStats, pct, petById,
   pets, petStats, petSubs, rarities, rarityIndex, RARITY_NAMES, rules, skillAt, skillById, skills, skinById, skins, SKIN_SLOTS,
   skinSets, skinValue, SLOT_NAMES, slots, substatById, substats, TECH_BONUSES,
   type Rarity, type SkinSlot, type Slot, type TechId,
@@ -304,6 +304,20 @@ function Tech({ build, upd }: { build: Build; upd: Upd }) {
   );
 }
 
+/** This season's fairy and its level, with what it gives. */
+export function FairyPicker({ fairy, onChange }: { fairy: Build['fairy']; onChange: (f: Build['fairy']) => void }) {
+  const f = fairy ? fairyById.get(fairy.id) : undefined;
+  const name = (id?: string) => substatById.get(id ?? '')?.name ?? '';
+  return (
+    <section className="tech-group keep">
+      <h4>Fairy{fairyEnds && <small className="muted"> until {fairyEnds}</small>}</h4>
+      <Seg label="Fairy" value={f?.id ?? ''} onChange={(id) => onChange(id ? { id, level: fairy?.level ?? 1 } : null)} items={[{ id: '', label: 'None' }, ...fairies.map((x) => ({ id: x.id, label: x.name }))]} />
+      {f && <Stepper value={fairy!.level} max={MAX_FAIRY_LEVEL} onChange={(level) => onChange({ id: f.id, level })} />}
+      {f?.stat && <p className="small muted">+{pct(fairyStep(f, fairy!.level), 2)} {name(f.stat)} for every {pct(f.per ?? 0, 0)} {name(f.by)} equipped.</p>}
+    </section>
+  );
+}
+
 /** What the build screen can't know: other % bonuses, and the totals the game itself shows. */
 function Extras({ build, upd }: { build: Build; upd: Upd }) {
   return (
@@ -314,14 +328,13 @@ function Extras({ build, upd }: { build: Build; upd: Upd }) {
         <label className="fld">Damage on your stats screen<NumText label="Stats screen Damage" placeholder="e.g. 1.25b" value={build.screen.damage} onChange={(v) => upd((b) => { b.screen.damage = v; })} /></label>
         <label className="fld">Health on your stats screen<NumText label="Stats screen Health" placeholder="e.g. 9.8b" value={build.screen.health} onChange={(v) => upd((b) => { b.screen.health = v; })} /></label>
       </section>
+      <FairyPicker fairy={build.fairy} onChange={(f) => upd((b) => { b.fairy = f; })} />
       <section className="tech-group keep">
         <h4>Other % bonuses</h4>
         {([['damagePct', 'Damage'], ['healthPct', 'Health'], ['attackSpeed', 'Attack Speed'], ['critChance', 'Critical Chance'], ['critDamage', 'Critical Damage']] as const).map(([k, l]) => (
           <label key={k} className="tech-row two"><span>{l}</span><span className="pct-in"><span aria-hidden="true">+</span>
             <input type="number" step="0.1" value={+(build.extra[k] * 100).toFixed(2)} onChange={(e) => upd((b) => { b.extra[k] = (+e.target.value || 0) / 100; })} /><span aria-hidden="true">%</span></span></label>
         ))}
-        <label className="tech-row two"><span>Every 5th attack <small className="muted">(fairy Lora)</small></span><span className="pct-in"><span aria-hidden="true">+</span>
-          <input type="number" step="1" min={0} placeholder="0" value={build.extra.fifthHit ? +(build.extra.fifthHit * 100).toFixed(2) : ''} onChange={(e) => upd((b) => { b.extra.fifthHit = Math.max(0, +e.target.value || 0) / 100; })} /><span aria-hidden="true">%</span></span></label>
       </section>
     </PagedFlow>
   );
@@ -340,7 +353,7 @@ function StatRows({ s }: { s: Stats }) {
       {s.doubleChance > 0 && row(<b className="ts-x">×2</b>, 'Double hit', pct(s.doubleChance))}
       {s.blockChance > 0 && row(<b className="ts-x">⛨</b>, 'Block', pct(s.blockChance))}
       {s.lifesteal > 0 && row(<Heart size={20} />, 'Lifesteal', pct(s.lifesteal))}
-      {s.fifthHit > 0 && row(<b className="ts-x">5th</b>, 'Every 5th attack', `+${pct(s.fifthHit)}`)}
+      {s.fairy && row(<GameIcon kind="ui" id="up" size={22} />, 'Fairy', <>+{pct(s.fairy.value)} <small className="muted">{substatById.get(s.fairy.stat)?.name}</small></>)}
       {s.regen > 0 && row(<Heart size={20} />, 'Health Regen', `${pct(s.regen)} a second`)}
       {(s.skinBonus.damage > 0 || s.skinBonus.health > 0) && row(<GameIcon kind="ui" id="ascension" size={22} />, 'Skins', <>{s.skinBonus.damage > 0 && `+${pct(s.skinBonus.damage)} D`} {s.skinBonus.health > 0 && `+${pct(s.skinBonus.health)} H`}</>)}
       {s.calibrated && row(<span className="ts-x">≈</span>, 'Other sources', <small><Vals damage={s.calibrated.damage} health={s.calibrated.health} /></small>)}
@@ -790,7 +803,6 @@ function changeRows(a: Stats, b: Stats) {
     [`${b.melee ? 'Melee' : 'Ranged'} Damage`, a.weaponPct, b.weaponPct, (v) => `+${pct(v)}`],
     ['Skill Damage', a.skillDamagePct, b.skillDamagePct, (v) => `+${pct(v)}`],
     ['Skill Cooldown', a.skillCooldown, b.skillCooldown, (v) => `−${pct(v)}`],
-    ['Every 5th attack', a.fifthHit, b.fifthHit, (v) => `+${pct(v)}`],
   ];
   return rows.filter(([, x, y]) => Math.abs(x - y) > 1e-9 * Math.max(1, Math.abs(x)));
 }

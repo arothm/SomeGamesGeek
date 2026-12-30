@@ -1,7 +1,10 @@
 {
  "source": "https://wiki.leagueoflegends.com/en-us/Wild_Rift",
- "scraped": "2026-12-07",
- "withoutData": [],
+ "scraped": "2026-12-30",
+ "withoutData": [
+  "Aphelios",
+  "Renata Glasc"
+ ],
  "counts": {
   "champions": 144,
   "items": 198,

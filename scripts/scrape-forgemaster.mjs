@@ -14,6 +14,8 @@ const OUT = 'src/games/forgemaster/data/game.json';
 const cachedOnly = process.argv.includes('--cached');
 const get = createFetcher('scripts/.cache/fmpro', { maxAgeHours: cachedOnly ? Infinity : 24 });
 
+const problems = [];
+
 // --- HTML helpers ---------------------------------------------------------------------
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#x27': "'", '#39': "'" };
 const decode = (s) => s.replace(/&(#x?[0-9a-f]+|\w+);/gi, (m, e) => {
@@ -47,7 +49,14 @@ function tables(html) {
   });
 }
 const findTable = (html, ...cols) => tables(html).find((t) => cols.every((c) => t.head.some((h) => h.toLowerCase() === c.toLowerCase())));
-const col = (t, name) => t.head.findIndex((h) => h.toLowerCase() === name.toLowerCase());
+/** The index of a column, by any of the names it has had. A missing one is a problem, never a silent gap. */
+const col = (t, ...names) => {
+  const i = t.head.findIndex((h) => names.some((n) => h.toLowerCase() === n.toLowerCase()));
+  if (i < 0) { const m = `column not found: ${names.join(' / ')} in ${t.head.join(', ')}`; if (!problems.includes(m)) problems.push(m); }
+  return i;
+};
+/** A column only some tables have (a buff skill gives Damage or Health, not always both). */
+const colIf = (t, name) => t.head.findIndex((h) => h.toLowerCase() === name.toLowerCase());
 const cellNum = (c) => (c == null ? null : c.v ?? num(c.t));
 const slug = (s) => s.toLowerCase().replace(/&/g, 'and').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 /** "Used by 9 of 28" style anonymous counts from a "What the server #1s use" list. */
@@ -62,7 +71,6 @@ const usage = (html, kind) => {
 const RARITIES = ['Common', 'Rare', 'Epic', 'Legendary', 'Ultimate', 'Mythic', 'Heroic', 'Infinite', 'Eternal'];
 const AGES = ['Primitive', 'Medieval', 'Early-Modern', 'Modern', 'Space', 'Interstellar', 'Multiverse', 'Quantum', 'Underworld', 'Divine', 'Heroic', 'Infinite', 'Eternal'];
 const SLOTS = ['Weapon', 'Helmet', 'Armour', 'Gloves', 'Necklace', 'Ring', 'Shoes', 'Belt'];
-const problems = [];
 
 // --- Items (and weapons' combat values) ---------------------------------------------------
 const itemHtml = await get('forge/item-stats.html');
@@ -131,8 +139,8 @@ const pets = (pt?.rows ?? []).map((r) => {
   const name = r[col(pt, 'Pet')].t;
   return {
     id: slug(name), name, rarity: r[col(pt, 'Rarity')].t.toLowerCase(), type: r[col(pt, 'Type')].t.toLowerCase(),
-    damage: cellNum(r[col(pt, 'Dmg Lv 1')]), health: cellNum(r[col(pt, 'HP Lv 1')]),
-    damage100: cellNum(r[col(pt, 'Dmg Lv 100')]), health100: cellNum(r[col(pt, 'HP Lv 100')]),
+    damage: cellNum(r[col(pt, 'Damage Lv 1', 'Dmg Lv 1')]), health: cellNum(r[col(pt, 'HP Lv 1')]),
+    damage100: cellNum(r[col(pt, 'Damage Lv 100', 'Dmg Lv 100')]), health100: cellNum(r[col(pt, 'HP Lv 100')]),
     topUse: petUse.used[slug(name)] ?? 0,
   };
 });
@@ -163,8 +171,8 @@ for (const r of sk?.rows ?? []) {
   const lt = tables(page).find((t) => t.head[0] === 'Lv' && t.head.includes('Passive Damage'));
   const c = (h) => (lt ? col(lt, h) : -1);
   const levels = (lt?.rows ?? []).map((row) => ({
-    damage: c('Damage') >= 0 ? cellNum(row[c('Damage')]) : 0,
-    health: c('Health') >= 0 ? cellNum(row[c('Health')]) : 0,
+    damage: colIf(lt, 'Damage') >= 0 ? cellNum(row[colIf(lt, 'Damage')]) : 0,
+    health: colIf(lt, 'Health') >= 0 ? cellNum(row[colIf(lt, 'Health')]) : 0,
     passiveDamage: cellNum(row[c('Passive Damage')]),
     passiveHealth: cellNum(row[c('Passive Health')]),
   }));
@@ -245,7 +253,7 @@ for (const t of tables(skinHtml).filter((t) => t.head[0] === 'Skin' && t.head.in
     skins.push({
       id: `${idm[1]}-${idm[2]}`, name: r[0].t, slot: idm[1], set: setName && setName !== '—' ? slug(setName) : null,
       stats: [dmg && 'damage', hp && 'health'].filter(Boolean), min: range[0], max: range[1],
-      maxLevel: cellNum(r[col(t, 'Max lvl')]) ?? 0,
+      maxLevel: cellNum(r[col(t, 'Max Lv', 'Max lvl')]) ?? 0,
     });
   }
 }
@@ -266,14 +274,31 @@ for (const s of skinSets) for (const p of s.pieces) {
   else if (sk.set !== s.id) sk.set = s.id; // the skins table names a few sets differently (e.g. "Granite Warden")
 }
 
+// --- Fairies ---------------------------------------------------------------------------------
+// One of three a season. Most give a stat for every step of another stat you have equipped ("+3.35% Double Chance for
+// every 10% Lifesteal"), growing evenly from level 1 to 20. Any other kind keeps only its name.
+const fairyHtml = await get('cosmetics/fairies.html');
+const fairyIds = Object.fromEntries(substats.map((s) => [s.name.toLowerCase(), s.id]));
+const fairies = [...fairyHtml.matchAll(/id="fairy-([a-z-]+)"[\s\S]*?<\/a>/g)].map((m) => {
+  const t = text(m[0].replace(/^[^>]*>/, ''));
+  const name = text(m[0].match(/<bdi>([\s\S]*?)<\/bdi>/)?.[1] ?? m[1]);
+  const g = t.match(/Gain \+([\d.]+)% ([A-Za-z ]+?) for every ([\d.]+)% ([A-Za-z ]+?) you have equipped/), top = t.match(/\+([\d.]+)% per step at level 20/);
+  const stat = g && fairyIds[g[2].toLowerCase()], by = g && fairyIds[g[4].toLowerCase()];
+  if (!g || !top || !stat || !by) { problems.push(`fairy ${name}: bonus not understood: ${t.slice(0, 120)}`); return { id: m[1], name }; }
+  return { id: m[1], name, stat, by, per: +g[3] / 100, at1: +g[1] / 100, at20: +top[1] / 100 };
+});
+const fairyEnds = text(main(fairyHtml)).match(/The season ends on (\d+ \w+)/)?.[1] ?? null;
+if (fairies.length !== 3) problems.push(`${fairies.length} fairies`);
+
 const home = text(main(await get('')));
-const version = home.match(/Forge Master ([\d.]+)/)?.[1] ?? null;
+const version = (await get('')).match(/Game version <b>([\d.]+)<\/b>/)?.[1] ?? home.match(/Forge Master ([\d.]+)/)?.[1] ?? null;
+if (!version) problems.push('game version not found');
 const melee = home.match(/Melee: (\d+) of the (\d+) server #1s/);
 
 const data = {
   version, scraped: new Date().toISOString().slice(0, 10),
   ages: ageBase, rarities: RARITIES.map((r) => r.toLowerCase()), slots: SLOTS.map((s) => s.toLowerCase()),
-  gearSubCount, petSubCount, substats, items, pets, mounts, skills, skins, skinSets, skinStep, rules,
+  gearSubCount, petSubCount, substats, items, pets, mounts, skills, skins, skinSets, skinStep, fairies, fairyEnds, rules,
   meta: { topPlayers: petUse.of || mountUse.of, meleeShare: melee ? { melee: +melee[1], of: +melee[2] } : null },
 };
 
@@ -286,7 +311,14 @@ if (skills.length < 25) problems.push(`only ${skills.length} skills`);
 if (substats.length !== 13) problems.push(`${substats.length} substats`);
 if (skins.length < 100 || skinSets.length < 25) problems.push(`only ${skins.length} skins, ${skinSets.length} sets`);
 
-fs.mkdirSync('src/games/forgemaster/data', { recursive: true });
-fs.writeFileSync(OUT, JSON.stringify(data, null, 1) + '\n');
-console.log(`Done: v${version}, ${items.length} items (${items.filter((i) => i.slot === 'weapon').length} weapons), ${pets.length} pets, ${mounts.length} mounts, ${skills.length} skills, ${substats.length} substats, ${skins.length} skins in ${skinSets.length} sets.`);
-for (const p of problems) console.log('  ! ' + p);
+// The pages change their layout now and then: never save half-read data over good data.
+if (problems.length && !process.argv.includes('--force')) {
+  for (const p of problems) console.log('  ! ' + p);
+  console.log('Nothing saved. Fix the reader, or pass --force.');
+  process.exitCode = 1;
+} else {
+  fs.mkdirSync('src/games/forgemaster/data', { recursive: true });
+  fs.writeFileSync(OUT, JSON.stringify(data, null, 1) + '\n');
+  console.log(`Done: v${version}, ${items.length} items (${items.filter((i) => i.slot === 'weapon').length} weapons), ${pets.length} pets, ${mounts.length} mounts, ${skills.length} skills, ${substats.length} substats, ${skins.length} skins in ${skinSets.length} sets.`);
+  for (const p of problems) console.log('  ! ' + p);
+}

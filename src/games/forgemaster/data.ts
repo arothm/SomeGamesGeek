@@ -24,12 +24,14 @@ export type SkinSlot = 'helmet' | 'armour' | 'weapon';
 export interface Skin { id: string; name: string; slot: SkinSlot; set: string | null; stats: ('damage' | 'health')[]; min: number; max: number; maxLevel: number }
 /** Wearing every piece of a set adds its Damage % and Health %. */
 export interface SkinSet { id: string; name: string; pieces: string[]; damage: number; health: number }
+/** A season's fairy: `stat` goes up for every `per` of `by` you have equipped, by `at1` at level 1 up to `at20` at level 20. */
+export interface Fairy { id: string; name: string; stat?: string; by?: string; per?: number; at1?: number; at20?: number }
 export interface Substat { id: string; name: string; min: number; max: number; layer: 'add' | 'compound'; affects: string }
 
 interface GameData {
   version: string; scraped: string; ages: Age[]; rarities: Rarity[]; slots: Slot[];
   gearSubCount: number[]; petSubCount: number[]; substats: Substat[];
-  items: Item[]; pets: Pet[]; mounts: Mount[]; skills: Skill[]; skins: Skin[]; skinSets: SkinSet[]; skinStep: number;
+  items: Item[]; pets: Pet[]; mounts: Mount[]; skills: Skill[]; skins: Skin[]; skinSets: SkinSet[]; skinStep: number; fairies: Fairy[]; fairyEnds: string | null;
   rules: {
     baseDamage: number; baseHealth: number; baseCritDamage: number; meleeMultiplier: number; attackInterval: number;
     tick: number; regenPeriod: number; powerDamage: number; powerHealth: number; arenaSeconds: number;
@@ -41,7 +43,7 @@ interface GameData {
 
 export const data = raw as unknown as GameData;
 registerImageSources(imageSources);
-export const { ages, items, pets, mounts, skills, substats, rules, slots, rarities, skins, skinSets, skinStep } = data;
+export const { ages, items, pets, mounts, skills, substats, rules, slots, rarities, skins, skinSets, skinStep, fairies, fairyEnds } = data;
 
 export const itemById = new Map(items.map((i) => [i.id, i]));
 export const petById = new Map(pets.map((p) => [p.id, p]));
@@ -76,6 +78,17 @@ export const TECH_BONUSES = [
 export type TechId = (typeof TECH_BONUSES)[number]['id'];
 /** A skin's bonus: its roll plus one step per level. */
 export const skinValue = (roll: number, level: number) => roll + skinStep * level;
+export const MAX_FAIRY_LEVEL = 20;
+export const fairyById = new Map(fairies.map((f) => [f.id, f]));
+/** What one full step of a fairy's stat gives at a level (it grows evenly). */
+export const fairyStep = (f: Fairy, level: number) => (f.at1 ?? 0) + ((f.at20 ?? 0) - (f.at1 ?? 0)) * (Math.min(MAX_FAIRY_LEVEL, Math.max(1, level)) - 1) / (MAX_FAIRY_LEVEL - 1);
+/** A fairy's bonus: only full steps count. `have` gives the total of a substat. null: no such fairy this season, or no bonus. */
+export function fairyBonus(id: string | undefined, level: number, have: (stat: string) => number): { stat: string; value: number } | null {
+  const f = id ? fairyById.get(id) : undefined;
+  if (!f?.stat || !f.by || !f.per) return null;
+  const value = Math.floor(have(f.by) / f.per + 1e-9) * fairyStep(f, level);
+  return value > 0 ? { stat: f.stat, value } : null;
+}
 export const substatById = new Map(substats.map((s) => [s.id, s]));
 
 export const SLOT_NAMES: Record<Slot, string> = {

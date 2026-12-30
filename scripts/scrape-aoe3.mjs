@@ -274,6 +274,13 @@ function pct(v) {
   const n = num(v);
   return n === undefined ? undefined : n;
 }
+/** A range is one number or "minimum-maximum" (2-16): the maximum is the unit's range. Old values sit in {{tt|now|before}}. */
+function range(v) {
+  if (v == null) return undefined;
+  const now = String(v).replace(/\{\{tt\|([^|}]*)\|[^}]*\}\}/gi, '$1');
+  const m = now.match(/^\s*[\d.]+\s*[-–]\s*([\d.]+)/);
+  return m ? parseFloat(m[1]) : num(now);
+}
 function multipliers(v) {
   if (!v) return [];
   return clean(v)
@@ -288,7 +295,7 @@ function attacks(p) {
   for (const [k, [dmg, mul, rof, rng]] of Object.entries(kinds)) {
     const d = num(p[dmg]);
     if (d === undefined) continue;
-    a[k] = { damage: d, rof: num(p[rof]), range: num(p[rng]), multipliers: multipliers(p[mul]) };
+    a[k] = { damage: d, rof: num(p[rof]), range: range(p[rng]), multipliers: multipliers(p[mul]) };
   }
   // Numbered attacks: Name1/HDamage1|RDamage1|SDamage1/Multi1/Range1/ROF1 …
   for (let n = 1; n <= 6; n++) {
@@ -300,10 +307,10 @@ function attacks(p) {
     // Hand damage is always a melee attack (e.g. Shaolin Master's roundhouse, the War Chief's sweep).
     const kind = dKey === 'HDamage' ? 'hand' : /^siege attack|^ranged siege/.test(label) ? 'siege' : 'ranged';
     if (a[kind]) continue;
-    a[kind] = { damage: num(p[`${dKey}${n}`]), rof: num(p[`ROF${n}`]), range: num(p[`Range${n}`]), multipliers: multipliers(p[`Multi${n}`]) };
+    a[kind] = { damage: num(p[`${dKey}${n}`]), rof: num(p[`ROF${n}`]), range: range(p[`Range${n}`]), multipliers: multipliers(p[`Multi${n}`]) };
   }
   // some infoboxes use alternate names
-  if (!a.ranged && num(p.RDamage)) a.ranged = { damage: num(p.RDamage), rof: num(p.RROF), range: num(p.RRange), multipliers: multipliers(p.RMulti) };
+  if (!a.ranged && num(p.RDamage)) a.ranged = { damage: num(p.RDamage), rof: num(p.RROF), range: range(p.RRange), multipliers: multipliers(p.RMulti) };
   if (!a.hand && num(p.HDamage)) a.hand = { damage: num(p.HDamage), rof: num(p.HROF), multipliers: multipliers(p.HMulti) };
   return a;
 }

@@ -1,6 +1,6 @@
 // Build helpers shared by My Build, PvP and the build store.
 import { useEffect, useState } from 'react';
-import { fmt, itemsBySlot, mountById, mounts, petById, pets, skillById, skills, skinById, skinSetById, skinSets, slots, type Slot } from './data';
+import { fairyById, fmt, itemsBySlot, mountById, mounts, petById, pets, skillById, skills, skinById, skinSetById, skinSets, slots, type Slot } from './data';
 import { emptyBuild, type Build, type SkinPiece, type SubRoll } from './engine/build';
 
 /** "1.5m", "2,000", "3b" → number. */
@@ -34,7 +34,7 @@ export function normalizeBuild(b: Partial<Build> | null | undefined): Build {
   const three = <T,>(xs: unknown): (T | null)[] => [0, 1, 2].map((i) => (Array.isArray(xs) ? (xs[i] as T) ?? null : null));
   return {
     ...e, ...b,
-    gear: b.gear ?? {}, pets: three(b.pets), skills: three(b.skills), mount: b.mount ?? null, skins: b.skins ?? {}, tech: b.tech ?? {},
+    gear: b.gear ?? {}, pets: three(b.pets), skills: three(b.skills), mount: b.mount ?? null, skins: b.skins ?? {}, tech: b.tech ?? {}, fairy: b.fairy && fairyById.has(b.fairy.id) ? b.fairy : null,
     asc: { ...e.asc, ...b.asc }, extra: { ...e.extra, ...b.extra }, screen: { ...e.screen, ...b.screen },
   };
 }

@@ -4,12 +4,12 @@ import { useDeferredValue, useEffect, useMemo, useState, type ReactNode } from '
 import { Link } from 'react-router-dom';
 import { useAccount } from '../../account/AccountContext';
 import { PagedFlow } from '../../components/paged';
-import { Avatar, BuildScreen, groupsFor, PickGrid, PieceEditor, Replay, SyncNote, WIDE, YourBuild } from './build';
+import { Avatar, BuildScreen, FairyPicker, groupsFor, PickGrid, PieceEditor, Replay, SyncNote, WIDE, YourBuild } from './build';
 import { exampleBuild, NumText } from './buildParts';
 import { useMyBuild } from './buildStore';
 import { itemById, pct, rules, skillById } from './data';
 import { avgHit, computeStats, type SkillPiece, type Stats } from './engine/build';
-import { emptyOpponent, fromStats, gapToEven, hasBuff, normalizeOpponent, opponentStats, OPP_STATS, type Opponent } from './engine/opponent';
+import { emptyOpponent, fairyNeedsHealth, fromStats, gapToEven, hasBuff, normalizeOpponent, opponentStats, OPP_STATS, type Opponent } from './engine/opponent';
 import { simulate, type SimSummary } from './engine/sim';
 import { ageColor, AscStars, FmPage, fmt, GameIcon, Heart, Help, Out, Page, Popup, rarityColor, Seg, Sword, Tabs, Tile, useMedia, Vals, Win } from './ui';
 
@@ -57,7 +57,7 @@ function OpponentForm({ opp, set, mine }: { opp: Opponent; set: (f: (o: Opponent
   const two = useMedia('(min-width: 700px)');
   const weapon = opp.weapon ? itemById.get(opp.weapon) : undefined;
   const skill = typeof edit === 'number' ? opp.skills[edit] : null;
-  const buff = hasBuff(opp);
+  const buff = hasBuff(opp), needsHealth = fairyNeedsHealth(opp);
   const { asc, tech } = useMyBuild().build;
   const fill = (o: Opponent) => { set((x) => Object.assign(x, o)); setRev((r) => r + 1); };
   const any = !!(opp.damage || opp.health || opp.weapon || opp.skills.some(Boolean) || Object.keys(opp.pct).length);
@@ -86,15 +86,16 @@ function OpponentForm({ opp, set, mine }: { opp: Opponent; set: (f: (o: Opponent
           </div>
           {opp.skills.some(Boolean) && <AscStars value={opp.skillAsc} onChange={(v) => set((o) => { o.skillAsc = v; })} label="Skill ascension" />}
         </section>
+        <FairyPicker fairy={opp.fairy} onChange={(f) => set((o) => { o.fairy = f ?? null; })} />
         <h4>Their % stats</h4>
         <p className="small muted keep">The grey lines on their items, pets and mount. Same stat on several? Type them with a plus: 28.8+35.1</p>
-        {OPP_STATS.filter((t) => !('buff' in t) || buff).map((t) => (
+        {OPP_STATS.filter((t) => !('buff' in t) || buff || (t.id === 'health' && needsHealth)).map((t) => (
           <div key={t.id} className="tech-row two keep">
-            <span>{t.name}{t.id === 'damage' && <small className="muted"> (for their skills)</small>}{t.id === 'skillTech' && <small className="muted"> (tech tree, if you know it)</small>}{'buff' in t && <small className="muted"> (for their buff skill)</small>}{t.id === 'fifthHit' && <small className="muted"> (fairy Lora)</small>}</span>
+            <span>{t.name}{t.id === 'damage' && <small className="muted"> (for their skills)</small>}{t.id === 'skillTech' && <small className="muted"> (tech tree, if you know it)</small>}{'buff' in t && <small className="muted"> ({buff ? 'for their buff skill' : 'for their fairy'})</small>}</span>
             <SumPct label={t.name} value={opp.pct[t.id]} onChange={(v) => set((o) => { if (v) o.pct[t.id] = v; else delete o.pct[t.id]; })} />
           </div>
         ))}
-        <p className="small muted keep">{buff ? 'Their totals already include Health, Melee and Ranged Damage, so those only make their buff stronger.' : 'Skip Health, Melee Damage and Ranged Damage: they are already in the totals.'}</p>
+        <p className="small muted keep">{buff ? 'Their totals already include Health, Melee and Ranged Damage, so those only make their buff stronger.' : 'Skip the other lines: Melee and Ranged Damage, and Health unless it is asked for here, are already in the totals.'}</p>
       </PagedFlow>
       {edit === 'weapon' && (
         <Popup title="Their weapon" onClose={() => setEdit(null)} wide h={560} foot={weapon && <button type="button" className="btn b-red" onClick={() => { set((o) => { o.weapon = null; }); setEdit(null); }}><span>Remove</span></button>}>
@@ -192,7 +193,6 @@ function Sides({ r }: { r: Fought }) {
     ['Health Regen', a.regen, b.regen, (v) => pct(v)],
     ['Skill Damage', a.skillDamagePct, b.skillDamagePct, (v) => `+${pct(v)}`],
     ['Skill Cooldown', a.skillCooldown, b.skillCooldown, (v) => (v ? `−${pct(v)}` : '0%')],
-    ['Every 5th attack', a.fifthHit, b.fifthHit, (v) => `+${pct(v)}`],
   ];
   return (
     <PagedFlow label="Side by side" id="sides" col={290} maxCols={2} className="duel-stats">

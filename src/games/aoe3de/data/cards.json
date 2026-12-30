@@ -12146,7 +12146,7 @@
   {
    "id": "russians:4-sami-allies",
    "name": "4 Sámi Allies",
-   "description": "Delivers 4 Sámi Noaidi; costs 500 coin",
+   "description": "Delivers 4 Sámi Noaidi; costs 200 coin",
    "age": 3,
    "ageName": "Fortress",
    "tab": "Harbor",
@@ -31717,7 +31717,7 @@
   {
    "id": "indians:recruit-maratha-10-dacoit",
    "name": "Recruit Maratha +10 Dacoit",
-   "description": "Ships 3 Marathan Catamarans with 10 Dacoits in it; +1 Hindu Villager; costs 500 coin",
+   "description": "Ships 3 Marathan Catamarans with 10 Marathan Dacoits in it; +1 Hindu Villager; costs 500 coin",
    "age": 2,
    "ageName": "Commerce",
    "tab": "Customs House",
@@ -31727,7 +31727,7 @@
   {
    "id": "indians:recruit-maratha-6-thuggee",
    "name": "Recruit Maratha +6 Thuggee",
-   "description": "Ships 3 Marathan Catamarans with 6 Thuggees in it; +1 Hindu Villager; costs 500 coin",
+   "description": "Ships 3 Marathan Catamarans with 6 Marathan Thuggees in it; +1 Hindu Villager; costs 500 coin",
    "age": 2,
    "ageName": "Commerce",
    "tab": "Customs House",
@@ -31737,7 +31737,7 @@
   {
    "id": "indians:team-recruit-maratha-10-thuggee",
    "name": "TEAM Recruit Maratha +10 Thuggee",
-   "description": "Ships 4 Marathan Catamarans with 10 Thuggees in it; costs 1,000 coin",
+   "description": "Ships 4 Marathan Catamarans with 10 Marathan Thuggees in it; costs 1,000 coin",
    "age": 3,
    "ageName": "Fortress",
    "color": "green",
@@ -34629,7 +34629,7 @@
   {
    "id": "ethiopians:hegemony",
    "name": "Hegemony",
-   "description": "Gascenya, Shotel Warriors, Neftenya, Javelin Riders, and Ordinance Besteiros generate 0.03 influence/sec. Oromo Warriors generate 0.09 influence/sec.",
+   "description": "Gascenya, Shotel Warriors, Neftenya, Javelin Riders, and Order Besteiros generate 0.03 influence/sec. Oromo Warriors generate 0.09 influence/sec.",
    "age": 1,
    "ageName": "Exploration",
    "tab": "Royal Library",
@@ -35615,7 +35615,7 @@
   {
    "id": "hausa:hadejia-emirate",
    "name": "Hadejia Emirate",
-   "description": "Ships 4 Raiders and 3 Lifidi Knights; Elite Hand Cavalry upgrade is free and researched instantly; Champion Hand Cavalry upgrade cost and research time -50%; Legendary Hand Cavalry upgrade cost and research time -20%; costs 1,000 influence",
+   "description": "Ships 3 Raiders and 4 Lifidi Knights; Elite Hand Cavalry upgrade is free and researched instantly; Champion Hand Cavalry upgrade cost and research time -50%; Legendary Hand Cavalry upgrade cost and research time -20%; costs 1,000 influence",
    "age": 3,
    "ageName": "Fortress",
    "tab": "Palace",
