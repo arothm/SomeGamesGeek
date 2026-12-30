@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useAccount } from '../../account/AccountContext';
 import { PagedFlow, Screen } from '../../components/paged';
 import { MEMBER_PERKS } from '../AccountPage';
-import { LEGAL_UPDATED, MEMBERSHIP_PRICE, REFUND_DAYS, SELLER, SITE_NAME, SITE_URL } from './seller';
+import { LEGAL_UPDATED, MEMBERSHIP_PERIOD, MEMBERSHIP_PRICE, REFUND_DAYS, SELLER, SITE_NAME, SITE_URL } from './seller';
 
 /** A seller detail, or a red mark while it is still missing in seller.ts. */
 function S({ k }: { k: keyof typeof SELLER }) {
@@ -46,7 +46,7 @@ export function PricingPage() {
         </div>
         <div className="pricing-card member">
           <h2>Member</h2>
-          <p className="pricing-price">{MEMBERSHIP_PRICE}<span> a month</span></p>
+          <p className="pricing-price">{MEMBERSHIP_PRICE}<span> every {MEMBERSHIP_PERIOD}</span></p>
           {!!billing.trialDays && <p className="pricing-trial">First {billing.trialDays} days free</p>}
           <ul>
             <li>Everything in Free</li>
@@ -61,7 +61,7 @@ export function PricingPage() {
       <h2>Good to know</h2>
       <ul>
         {!!billing.trialDays && <li>The free trial lasts {billing.trialDays} days, once per person. Checkout asks for a card but takes nothing until the trial ends; Gumroad emails you two days before. Cancel before then and you pay nothing.</li>}
-        <li>Billed monthly and renews on its own until you cancel. Cancel any time from Manage membership in your Gumroad receipt email (<Link to="/account">your account</Link> says how); you keep member features until the end of the month you paid for.</li>
+        <li>Billed once every {MEMBERSHIP_PERIOD} and renews on its own until you cancel. Gumroad emails you a reminder before each renewal. Cancel any time from Manage membership in your Gumroad receipt email (<Link to="/account">your account</Link> says how); you keep member features until the end of the {MEMBERSHIP_PERIOD} you paid for.</li>
         <li>Not happy? Get a full refund within {REFUND_DAYS} days of any payment. See the <Link to="/refunds">refund policy</Link>.</li>
         <li>Prices are in US dollars. The checkout may show the price in your own currency; your bank may convert it at its own rate.</li>
         <li>{GUMROAD} Gumroad emails you a receipt for each payment.</li>
@@ -104,14 +104,14 @@ export function TermsPage() {
       <h2>6. Membership and payments</h2>
       <ul>
         <li>{GUMROAD} Gumroad's own <a href="https://gumroad.com/terms" target="_blank" rel="noopener noreferrer">terms</a> also cover how you pay. {OLD_PAYPAL}</li>
-        <li>The membership costs {MEMBERSHIP_PRICE} a month in US dollars, plus any sales tax or VAT, shown at checkout before you pay. It is paid monthly in advance.</li>
-        <li>It renews automatically each month until you cancel. {CANCEL}; you keep member features until the end of the period you paid for, and you won't be charged again.</li>
-        <li>If checkout offers a free trial, it lasts 7 days and you can take it once. You give a card to start it, nothing is charged during it, and the first monthly payment is taken when it ends unless you cancel before then. If you cancel during it, you keep member features until it ends.</li>
+        <li>The membership costs {MEMBERSHIP_PRICE} every {MEMBERSHIP_PERIOD} in US dollars, plus any sales tax or VAT, shown at checkout before you pay. It is paid in advance.</li>
+        <li>It renews automatically every {MEMBERSHIP_PERIOD} until you cancel. {CANCEL}; you keep member features until the end of the period you paid for, and you won't be charged again.</li>
+        <li>If checkout offers a free trial, it lasts 7 days and you can take it once. You give a card to start it, nothing is charged during it, and the first payment is taken when it ends unless you cancel before then. If you cancel during it, you keep member features until it ends.</li>
         <li>If a payment fails, Gumroad may retry it. If it keeps failing, the membership ends.</li>
         <li>A membership belongs to the site account it was bought for, so start it from the Account page while signed in.</li>
         <li>If we change the price, the new price applies from your next renewal after we've given you at least 30 days' notice on the site. You can cancel before it applies.</li>
         <li>Refunds are covered by our <Link to="/refunds">refund policy</Link>.</li>
-        <li>We may change or improve member features. If we remove the main ones, we'll tell you and refund the current month on request.</li>
+        <li>We may change or improve member features. If we remove the main ones, we'll tell you and refund the unused part of the period you paid for on request.</li>
       </ul>
       <h2>7. Ownership</h2>
       <p>
@@ -225,7 +225,7 @@ export function RefundsPage() {
       <h2>Cancelling</h2>
       <p>
         {CANCEL}. You keep member features until the end of the period you've paid for, and you
-        won't be charged again. After {REFUND_DAYS} days a payment isn't refunded, but it always buys you the full month.
+        won't be charged again. After {REFUND_DAYS} days a payment isn't refunded, but it always buys you the full period.
       </p>
       <h2>Your legal rights</h2>
       <p>This policy doesn't affect your rights as a consumer under the law where you live. {GUMROAD}</p>

@@ -1,5 +1,5 @@
 // Small API server for SomeGamesGeek accounts: a username and a 6-digit PIN, no email. One account works for every
-// game on the site, keeps a little saved data per game, and can hold a monthly membership paid through PayPal.
+// game on the site, keeps a little saved data per game, and can hold a membership paid through Gumroad.
 // No dependencies: Node 18+ only. Each account is one JSON file.
 //
 //   node server/index.mjs
@@ -20,7 +20,7 @@
 //   GUMROAD_PRODUCT_URL     its page, e.g. https://you.gumroad.com/l/membership
 //   GUMROAD_PING_KEY        a long random string; Gumroad's Ping URL is PUBLIC_URL/api/gumroad/ping/<this key>
 //   GUMROAD_PING_SECRET     optional: Gumroad's ping signing secret (or GUMROAD_PING_SECRET_FILE), checked when set
-//   GUMROAD_PRICE_LABEL     price shown on the site, default "monthly"
+//   GUMROAD_PRICE_LABEL     price shown on the site, e.g. "$1.99 every 6 months" (the default)
 //   GUMROAD_TRIAL=1         say on the site that new members get a 7-day free trial. Turn it on together with the product's own
 //                           "Offer a free trial" (one week) in Gumroad; trials are recognised either way
 // Every purchase is checked with Gumroad's license API before it counts, so a ping is only ever a hint.
@@ -138,7 +138,7 @@ const GUMROAD = {
   productUrl: String(process.env.GUMROAD_PRODUCT_URL ?? '').replace(/\/+$/, ''),
   pingKey: process.env.GUMROAD_PING_KEY ?? '',
   pingSecret: process.env.GUMROAD_PING_SECRET || (process.env.GUMROAD_PING_SECRET_FILE ? readKeyFile(process.env.GUMROAD_PING_SECRET_FILE) : ''),
-  priceLabel: process.env.GUMROAD_PRICE_LABEL || 'monthly',
+  priceLabel: process.env.GUMROAD_PRICE_LABEL || '$1.99 every 6 months',
   trial: process.env.GUMROAD_TRIAL === '1',
   api: String(process.env.GUMROAD_API_BASE || 'https://api.gumroad.com').replace(/\/+$/, ''), // only changed for tests
 };
@@ -319,7 +319,7 @@ async function requireAccount(ctx) {
 
 // --- Membership ---------------------------------------------------------------------------------
 // A membership is on while Gumroad or PayPal says the subscription is running (also while a failed payment is being
-// retried), and after a cancel until the end of the month already paid for. Accounts in GIFTED_MEMBERS are members for good.
+// retried), and after a cancel until the end of the period already paid for. Accounts in GIFTED_MEMBERS are members for good.
 const gifted = (rec) => !!rec && GIFTED.has(rec.username);
 const isMember = (rec) => {
   if (gifted(rec)) return true;
@@ -415,7 +415,15 @@ async function paypal(method, url, body) {
 
 const getSubscription = (id) => paypal('GET', `/v1/billing/subscriptions/${encodeURIComponent(id)}`);
 const SUB_ID = /^I-[A-Z0-9]{6,40}$/;
-const addMonth = (iso) => { const d = new Date(iso); d.setUTCMonth(d.getUTCMonth() + 1); return d.toISOString(); };
+/** A date some months later; the 31st becomes the last day of a shorter month. */
+function addMonths(iso, months) {
+  const d = new Date(iso), day = d.getUTCDate();
+  d.setUTCDate(1);
+  d.setUTCMonth(d.getUTCMonth() + months);
+  d.setUTCDate(Math.min(day, new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate()));
+  return d.toISOString();
+}
+const addMonth = (iso) => addMonths(iso, 1); // PayPal memberships are monthly
 
 /** Store a PayPal subscription on its account, unless we already have a newer state of it. */
 async function applySubscription(sub, hint) {
@@ -538,7 +546,7 @@ function codeMadeItFree(purchase) {
   const off = String(purchase.offer_code?.displayed_amount_off ?? '');
   const n = parseFloat(off.replace(/[^\d.]/g, ''));
   if (!Number.isFinite(n)) return false;
-  return off.includes('%') ? n >= 100 : n >= (parseFloat(GUMROAD.priceLabel.replace(/[^\d.]/g, '')) || Infinity);
+  return off.includes('%') ? n >= 100 : n >= (Number(GUMROAD.priceLabel.match(/\d+(\.\d+)?/)?.[0]) || Infinity);
 }
 /** When a free trial ends (Gumroad's one-week trial), or null. A trial starts at price 0 without a code that makes it free. */
 const TRIAL_MS = 7 * 24 * 3600e3;
@@ -546,14 +554,16 @@ function trialEnd(purchase) {
   const start = stamp(purchase.sale_timestamp ?? purchase.created_at);
   return start && Number(purchase.price) === 0 && purchase.subscription_id && !codeMadeItFree(purchase) ? new Date(start + TRIAL_MS).toISOString() : null;
 }
-/** The next monthly charge after now, counted from the first payment (the start, or the end of a free trial). */
-function nextCharge(startIso) {
+/** Months between two payments, by the period Gumroad gives for the purchase. New memberships are billed every 6 months. */
+const PERIOD_MONTHS = { monthly: 1, quarterly: 3, biannually: 6, yearly: 12, every_two_years: 24 };
+/** The next charge after now, counted from the first payment (the start, or the end of a free trial). */
+function nextCharge(startIso, months) {
   const start = stamp(startIso);
   if (!start) return null;
-  let d = new Date(start);
-  if (d.getTime() > Date.now()) return d.toISOString();
-  for (let i = 0; i < 1200 && d.getTime() <= Date.now(); i++) d = new Date(addMonth(d.toISOString()));
-  return d.toISOString();
+  const from = new Date(start).toISOString();
+  let next = from;
+  for (let n = 1; n < 1200 && Date.parse(next) <= Date.now(); n++) next = addMonths(from, months * n);
+  return next;
 }
 
 /** Store a Gumroad purchase (as the license API describes it) on its account. */
@@ -584,7 +594,7 @@ async function applyPurchase(purchase, hint, opts = {}) {
     if (old && !same) unindexBilling(old);
     rec.billing = {
       provider: 'gumroad', subscriptionId: subId, licenseKey: key, saleId: purchase.sale_id ?? null,
-      status, nextBillingAt: running({ status }) ? nextCharge(trialEndsAt ?? purchase.sale_timestamp ?? purchase.created_at) : null,
+      status, nextBillingAt: running({ status }) ? nextCharge(trialEndsAt ?? purchase.sale_timestamp ?? purchase.created_at, PERIOD_MONTHS[purchase.recurrence] ?? 6) : null,
       ...(trialEndsAt ? { trialEndsAt } : {}),
       paidThrough, checkedAt: now, updatedAt: now,
     };

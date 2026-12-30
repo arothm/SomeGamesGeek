@@ -145,7 +145,7 @@ function Membership({ user }: { user: User }) {
     setBusy(true); setMsg(null);
     const r = await api<{ user: User }>('POST', '/api/billing/cancel');
     setBusy(false); setSure(false);
-    if (r.ok) { setUser(r.user); setMsg({ ok: true, text: 'Cancelled. You keep the membership until the end of the month you paid for.' }); }
+    if (r.ok) { setUser(r.user); setMsg({ ok: true, text: 'Cancelled. You keep the membership until the end of the period you paid for.' }); }
     else setMsg({ ok: false, text: r.error });
   };
   const check = async () => {
@@ -170,7 +170,7 @@ function Membership({ user }: { user: User }) {
               ? (viaGumroad
                 ? 'Your last payment did not go through. Gumroad will try again; to keep your membership, update your card on your Gumroad membership page (the Unsubscribe button below opens it).'
                 : 'Your last payment did not go through. PayPal will try again; check the card or balance in your PayPal account to keep your membership.')
-              : sub?.trialEndsAt && running ? <>Your free trial runs until <strong>{date(sub.trialEndsAt)}</strong>. The first payment of {billing.price} is taken then; unsubscribe before that and you pay nothing.</>
+              : sub?.trialEndsAt && running ? <>Your free trial runs until <strong>{date(sub.trialEndsAt)}</strong>. After that it's {billing.price}; unsubscribe before then and you pay nothing.</>
               : sub?.trialEndsAt ? <>Your free trial runs until <strong>{date(sub.trialEndsAt)}</strong>. It's cancelled, so you won't be charged.</>
               : !running && sub?.endsAt ? <>You are a member until <strong>{date(sub.endsAt)}</strong>. It won't renew.</>
               : sub?.renewsAt ? <>You are a member. Next payment on <strong>{date(sub.renewsAt)}</strong>.</>
@@ -185,7 +185,7 @@ function Membership({ user }: { user: User }) {
                 {running && manage
                   ? "Cancel or change your card on Gumroad; it may email you a link first to confirm it's you. "
                   : running ? 'To cancel or change your card, open your latest Gumroad receipt email and choose Manage membership. ' : ''}
-                {sub?.trialEndsAt ? 'You keep member features until the trial ends.' : 'You keep member features until the end of the month you paid for.'}
+                {sub?.trialEndsAt ? 'You keep member features until the trial ends.' : 'You keep member features until the end of the period you paid for.'}
               </p>
               <button className="btn small-btn" disabled={busy} onClick={check}>{busy ? 'Checking…' : 'Check my membership'}</button>
             </>

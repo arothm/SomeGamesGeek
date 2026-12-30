@@ -11,7 +11,7 @@ export default function Members({ feature, children, perks }: { feature: string;
     <div className="panel members-gate">
       <p className="eyebrow">Members</p>
       <h2 style={{ marginTop: 0 }}>{feature} is for members</h2>
-      <p className="lead">{billing.trialDays ? `Try it free for ${billing.trialDays} days, then` : 'Membership is'} {billing.price ?? 'monthly'}. It keeps this site running, and you can cancel any time.</p>
+      <p className="lead">{billing.trialDays ? `Try it free for ${billing.trialDays} days, then` : 'Membership is'} {billing.price ?? 'paid every 6 months'}. It keeps this site running, and you can cancel any time.</p>
       {perks && <ul className="members-perks">{perks.map((p) => <li key={p}>{p}</li>)}</ul>}
       <div className="hero-actions">
         {user

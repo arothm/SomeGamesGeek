@@ -154,7 +154,7 @@ New memberships go through Gumroad, which takes cards, Apple Pay and Google Pay 
 ```sh
 GUMROAD_PRODUCT_ID=...            # from the license key block on the product's Content tab
 GUMROAD_PRODUCT_URL=https://you.gumroad.com/l/membership
-GUMROAD_PRICE_LABEL=$1.99 a month
+GUMROAD_PRICE_LABEL=$1.99 every 6 months
 GUMROAD_PING_KEY=...              # long random string, e.g. node -e "console.log(require('crypto').randomBytes(24).toString('base64url'))"
 GUMROAD_PING_SECRET_FILE=...      # optional: file holding Gumroad's ping signing secret
 ```
@@ -165,7 +165,7 @@ How it works:
 
 - "Become a member" opens Gumroad's checkout in a new tab (`?wanted=true`). The link carries `sgg=<username>.<signature>`, which Gumroad sends back in the ping's `url_params`, so the payment lands on the right account and can't be pointed at someone else's. The site loads no payment scripts. With `PUBLIC_URL` set, the link also carries `referrer=<site>/account`, so Gumroad's "Continue shopping" button leads back to the site instead of Gumroad's marketplace (Gumroad has no setting to hide it).
 - A ping is only a hint: the server takes its license key and asks Gumroad's license API (no secret needed) for the real state, then turns the membership on. The account tab checks every 5 seconds and turns "member" by itself.
-- Memberships are re-read from Gumroad every 6 hours (and on "Check my membership"): cancelled ones run to the end of the paid month, failed payments keep access while Gumroad retries, ended or refunded ones stop.
+- Memberships are re-read from Gumroad every 6 hours (and on "Check my membership"): cancelled ones run to the end of the period paid for, failed payments keep access while Gumroad retries, ended or refunded ones stop.
 - Bought on Gumroad without the site's button? The account page no longer offers linking, but `POST /api/billing/link` with `{licenseKey}` (signed in) still links a purchase by the license key from the receipt.
 - Members cancel or change their card from "Manage membership" in their Gumroad receipt email (Gumroad has no cancel API). Refunds: Gumroad > Sales > the sale > Refund.
 - Testing: buying your own product on Gumroad makes a free test purchase. The server only accepts test purchases for `ADMIN_USERS` accounts.

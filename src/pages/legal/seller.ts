@@ -17,5 +17,6 @@ export const SELLER = {
 export const SITE_NAME = 'SomeGamesGeek';
 export const SITE_URL = 'somegamesgeek.online';
 export const MEMBERSHIP_PRICE = '$1.99';
+export const MEMBERSHIP_PERIOD = '6 months';
 export const REFUND_DAYS = 30;
-export const LEGAL_UPDATED = '22 December 2026';
+export const LEGAL_UPDATED = '30 December 2026';
