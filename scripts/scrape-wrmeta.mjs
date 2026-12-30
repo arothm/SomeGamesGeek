@@ -283,8 +283,8 @@ for (const n of Object.keys(catalog.items)) {
   } else if (bootNames.has(n)) catalog.items[n].boots = true;
 }
 
-// Keep the bundle lean: abilities only for champions the wiki doesn't cover; placeholders only by id.
-const wikiIds = new Set(fs.existsSync('src/games/wildrift/data/champions.json') ? JSON.parse(fs.readFileSync('src/games/wildrift/data/champions.json', 'utf8')).map((c) => c.id) : []);
+// Keep the bundle lean: abilities only for champions whose abilities the wiki doesn't have (some it lists without any); placeholders only by id.
+const wikiIds = new Set(fs.existsSync('src/games/wildrift/data/champions.json') ? JSON.parse(fs.readFileSync('src/games/wildrift/data/champions.json', 'utf8')).filter((c) => c.abilities.length).map((c) => c.id) : []);
 const placeholders = [];
 for (const [id, c] of Object.entries(champions)) {
   if (c.placeholder) { placeholders.push(id); delete champions[id]; continue; }

@@ -356,7 +356,8 @@ function addUnit(title, wt, ib, variant) {
     name,
     wikiTitle: title,
     icon: img(iconFor.get(title) ?? firstImage(p.Image), 'units', 96),
-    type: clean(p.Type ?? '').split('\n').map((s) => s.trim()).filter(Boolean),
+    // Herd animals (Highland Cattle) have no type on the wiki; they belong with the economy units.
+    type: clean(p.Type ?? (/herdable animal/.test(wt.slice(0, 2500)) ? 'Worker' : '')).split('\n').map((s) => s.trim()).filter(Boolean),
     classes: [],
     age: unitAge(p.Age),
     ageByCiv: civAges(p.Age),
