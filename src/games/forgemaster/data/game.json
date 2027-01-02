@@ -1,6 +1,6 @@
 {
  "version": "2.13.0",
- "scraped": "2026-12-30",
+ "scraped": "2027-01-02",
  "ages": [
   {
    "id": "primitive",
@@ -3160,7 +3160,7 @@
    "health": 12800000,
    "damage100": 4284854,
    "health100": 34278832,
-   "topUse": 6
+   "topUse": 0
   },
   {
    "id": "genie",
@@ -3193,7 +3193,7 @@
    "health": 51200000,
    "damage100": 17139414,
    "health100": 137115312,
-   "topUse": 6
+   "topUse": 0
   },
   {
    "id": "crystal-golem",
@@ -3237,7 +3237,7 @@
    "health": 307200000,
    "damage100": 34278828.5,
    "health100": 822691884,
-   "topUse": 9
+   "topUse": 10
   },
   {
    "id": "ink-stag",
@@ -3248,7 +3248,7 @@
    "health": 102400000,
    "damage100": 102836485.5,
    "health100": 274230628,
-   "topUse": 7
+   "topUse": 8
   },
   {
    "id": "prism-crane",
@@ -3423,7 +3423,7 @@
    "health": 64000000,
    "damage100": 14464055,
    "health100": 115712440,
-   "topUse": 3
+   "topUse": 0
   },
   {
    "id": "hover-board",
@@ -3463,7 +3463,7 @@
    "health": 1024000000,
    "damage100": 231424881,
    "health100": 1851399048,
-   "topUse": 6
+   "topUse": 5
   },
   {
    "id": "skull-bear",
@@ -3473,7 +3473,7 @@
    "health": 1024000000,
    "damage100": 231424881,
    "health100": 1851399048,
-   "topUse": 9
+   "topUse": 10
   },
   {
    "id": "spectral-steed",
@@ -3483,7 +3483,7 @@
    "health": 4096000000,
    "damage100": 925699550,
    "health100": 7405596400,
-   "topUse": 0
+   "topUse": 3
   },
   {
    "id": "jade-serpent",
@@ -22182,7 +22182,7 @@
   ]
  },
  "meta": {
-  "topPlayers": 31,
+  "topPlayers": 32,
   "meleeShare": null
  }
 }
